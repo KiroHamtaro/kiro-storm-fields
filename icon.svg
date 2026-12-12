@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#7fd8ff"/>
+      <stop offset="1" stop-color="#8b6bff"/>
+    </linearGradient>
+    <radialGradient id="fur" cx=".42" cy=".38" r=".7">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset=".55" stop-color="#dcebff"/>
+      <stop offset="1" stop-color="#a9c6f2"/>
+    </radialGradient>
+    <radialGradient id="eye" cx=".4" cy=".35" r=".7">
+      <stop offset="0" stop-color="#3b4f8f"/>
+      <stop offset="1" stop-color="#151a3a"/>
+    </radialGradient>
+  </defs>
+  <rect width="128" height="128" rx="28" fill="url(#bg)"/>
+  <circle cx="22" cy="24" r="3" fill="#fff" opacity=".8"/>
+  <circle cx="106" cy="20" r="2.2" fill="#fff" opacity=".7"/>
+  <circle cx="110" cy="104" r="2.6" fill="#fff" opacity=".6"/>
+  <!-- ears -->
+  <path d="M30 52 L34 16 L58 40 Z" fill="#c5dcfb" stroke="#7d9fd6" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M36 44 L38 26 L50 39 Z" fill="#ffc3d6"/>
+  <path d="M98 52 L94 16 L70 40 Z" fill="#c5dcfb" stroke="#7d9fd6" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M92 44 L90 26 L78 39 Z" fill="#ffc3d6"/>
+  <!-- head -->
+  <ellipse cx="64" cy="72" rx="42" ry="38" fill="url(#fur)" stroke="#7d9fd6" stroke-width="3"/>
+  <!-- eyes -->
+  <ellipse cx="46" cy="68" rx="10" ry="12" fill="url(#eye)"/>
+  <ellipse cx="82" cy="68" rx="10" ry="12" fill="url(#eye)"/>
+  <circle cx="42.5" cy="63" r="4.2" fill="#fff"/>
+  <circle cx="78.5" cy="63" r="4.2" fill="#fff"/>
+  <circle cx="49" cy="73" r="1.8" fill="#9fe8ff"/>
+  <circle cx="85" cy="73" r="1.8" fill="#9fe8ff"/>
+  <!-- blush -->
+  <ellipse cx="34" cy="84" rx="7" ry="4.2" fill="#ff8fb3" opacity=".7"/>
+  <ellipse cx="94" cy="84" rx="7" ry="4.2" fill="#ff8fb3" opacity=".7"/>
+  <!-- nose and smile -->
+  <path d="M60.5 79 Q64 76.5 67.5 79 Q64 83 60.5 79 Z" fill="#ff7aa2"/>
+  <path d="M56 86 Q60 90 64 86 Q68 90 72 86" fill="none" stroke="#4a3a5a" stroke-width="2.4" stroke-linecap="round"/>
+  <!-- lightning tuft -->
+  <path d="M66 30 L58 46 L65 46 L60 58 L72 41 L65 41 L70 30 Z" fill="#ffe95c" stroke="#e0a800" stroke-width="1.8" stroke-linejoin="round"/>
+</svg>
