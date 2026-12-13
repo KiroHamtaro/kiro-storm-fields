@@ -214,7 +214,7 @@ body.cine .u5row,body.cine #pauseBtn,body.cine .hud,body.cine .ctrl,body.cine .u
       <li><b>Ember's passives</b> (adult): Tiamat's Grace, a 3.5 cm gravity aura that deals 1x damage every 2 seconds, cracks the floor and has a 25% chance per second to halve enemy speed. Nidhogg's Glare, in the same aura: a 25% chance every 2 seconds to cancel an enemy's skills, and enemies lose 20% Block and penetration. Bahamut's Oath: the whole team gets x1.25 defense, attack and attack speed. If Ember is hidden from the map, the aura surrounds Kiro.</li>
       <li><b>Storm Cloud</b>: follows Kiro and strikes enemies with lightning. In its gold mood its strikes leave golden circles that heal Kiro 5% every half second while he stands inside. Kiro can ride it (Cloud Nine, +50% speed). <b>Elder Nimbus</b>, its grown-up form: Mirage Trio makes three copies of it for 20 s (30 s cooldown). Passives: healing +25%, a 25% extra chance to shake off each debuff, and +25% HP for the team. <i>We Take the Damage!</i>: when Kiro reaches 0 HP he holds at 1 HP for 8 seconds, and hits taken at 1 HP are shared, 25% to each teammate on the map (30 s cooldown). <i>Tutto Passa</i>: anyone below 60% HP regenerates twice as fast, and below 30% four times as fast; while Kiro is below 50% HP, all skill cooldowns run 4 times faster.</li>
       <li><b>Ember's Act</b> (New Game+): enter Hell and follow Ember to Ashgrim's Hollow. Light the five Memory Flames, pass the Trial of Three Lessons (protect the flower, fight in the dark, hold the ring), then defeat the Cinder Wyrm and Ashgrim's Echo. Ember grows into the Dusk Regent and the Storm Cloud into Elder Nimbus.</li>
-      <li><b>Late game.</b> In the Void, up to 15 bosses fight you at once. After you defeat the Father, the Masked Host returns 300 kills later. Your first title, Master of Light and Dark, is earned when you are reborn into New Game+; 1,000 Unified World bosses also unlock New Game+.</li></ul>
+      <li><b>Late game.</b> In the Unified World, up to 15 bosses fight you at once; in the Void, up to 2. After you defeat the Father, the Masked Host returns 300 kills later. Your first title, Master of Light and Dark, is earned when you are reborn into New Game+; 1,000 Unified World bosses also unlock New Game+.</li></ul>
     <p style="font-size:13px;opacity:.7">Keyboard: WASD or arrows to move, Space to zap, E for Thunder, R for Release, P to pause.</p></details>
       <button class="go" id="setBack" style="margin-top:10px">Back</button>
     </div>
@@ -1878,7 +1878,7 @@ function progress(){
     return}
   if(land==='blossom'){if(F.water){goLand('hell');return}if(F.st>=50&&near(LM.spring,74)){F.water=true;ritualFx={kind:'waterFill',at:performance.now(),x:LM.spring.x,y:LM.spring.y};save();dialog(L.water,()=>goLand('hell'))}return}
   if(land==='hell'){
-    if(!F.wd&&near(LM.hell,110)){ritualFx={kind:'waterPour',at:performance.now(),x:LM.hell.x,y:LM.hell.y};dialog(LL('ignis'),()=>{F.wd=true;save()});return}
+    if(!F.wd&&near(LM.hell,110)){if(window.__wdAsk)return;window.__wdAsk=true;ritualFx={kind:'waterPour',at:performance.now(),x:LM.hell.x,y:LM.hell.y};dialog(LL('ignis'),()=>{F.wd=true;window.__wdAsk=false;save()});return}
     if(F.wd&&!F.demon&&!nb&&near(LM.throne,520)){dialog(F.seen.demon?L.demonShort:L.demon,()=>{F.seen.demon=true;spawnBoss('demon',LM.throne.x,LM.throne.y)});return}
     if(F.demon&&F.st>=50)goLand('void');return}
   if(land==='void'&&F.god){goLand(memDone()?'origin':'cradle');return}
@@ -2024,9 +2024,9 @@ function update(dt){
   chestT-=dt;if(chestT<=0){chestT=3;let n=0;for(const c of chests)if(d2(c,P)<1400*1400)n++;if(n<5){const a=rnd(0,TAU),r=rnd(600,1200);chests.push(mkChest(P.x+Math.cos(a)*r,P.y+Math.sin(a)*r))}if(chests.length>90)chests.shift()}
 
   if(slot==='K')updQuest(dt);
-  if(land==='unified'&&!enemies.some(e=>e.boss==='shadow'&&!e.dead)){riftT-=dt;const hb=hhB();if(riftT<=0||hb===0){riftT=7;if(hb<8){let n=0;for(let gN=ri(8,20);gN>0&&hhB()<20;gN--){const r3=Math.random(),id=pick(r3<.34?VBF:r3<.67?VBD:VBH),a=rnd(0,TAU),d=rnd(450,950);spawnBoss(id,P.x+Math.cos(a)*d,P.y+Math.sin(a)*d);n++}if(n)toast(`${n} bosses descend on the Unified World!`,'#ff8a8a')}}}
+  if(land==='unified'&&!enemies.some(e=>e.boss==='shadow'&&!e.dead)){riftT-=dt;const hb=hhB();if(riftT<=0||hb===0){riftT=7;if(hb<8){let n=0;for(let gN=ri(8,15);gN>0&&hhB()<15;gN--){const r3=Math.random(),id=pick(r3<.34?VBF:r3<.67?VBD:VBH),a=rnd(0,TAU),d=rnd(450,950);spawnBoss(id,P.x+Math.cos(a)*d,P.y+Math.sin(a)*d);n++}if(n)toast(`${n} bosses descend on the Unified World!`,'#ff8a8a')}}}
   if(land==='void'){const sen=enemies.some(e=>e.boss==='god'&&!e.dead);
-    riftT-=dt;if(riftT<=0){riftT=7.5;if(!sen)for(let gN=15;gN>0&&hhB()<15;gN--){const hvDone=F.vb>=VBN&&F.hb<VBN,hlDone=F.hb>=VBN&&F.vb<VBN,id=pick(hvDone?VBD:hlDone?VBH:Math.random()<.5?VBH:VBD),a=rnd(0,TAU),b=spawnBoss(id,P.x+Math.cos(a)*520,P.y+Math.sin(a)*520);toast(`${b.B.n} appears: ${b.B.lore}. (${b.B.cat==='heaven'?'Heaven':'Hell'})`,b.B.cat==='heaven'?'#ffe9a0':'#ff8a8a')}}
+    riftT-=dt;if(riftT<=0){riftT=7.5;if(!sen)for(let gN=ng>=1?ri(1,2):1;gN>0&&hhB()<2;gN--){const hvDone=F.vb>=VBN&&F.hb<VBN,hlDone=F.hb>=VBN&&F.vb<VBN,id=pick(hvDone?VBD:hlDone?VBH:Math.random()<.5?VBH:VBD),a=rnd(0,TAU),b=spawnBoss(id,P.x+Math.cos(a)*520,P.y+Math.sin(a)*520);toast(`${b.B.n} appears: ${b.B.lore}. (${b.B.cat==='heaven'?'Heaven':'Hell'})`,b.B.cat==='heaven'?'#ffe9a0':'#ff8a8a')}}
     eventT-=dt;if(eventT<=0){eventT=45;voidEvent()}
     if(meteorT>0){meteorT-=dt;meteorK-=dt;if(meteorK<=0){meteorK=.35;tele.push({k:'c',x:P.x+rnd(-320,320),y:P.y+rnd(-320,320),r:80,t:1.2,T:1.2,dmg:eDmg(P.k+40)*1.2,src:null,c:'#ff7a2a',hitE:1})}}}
   const vr=viewR();
