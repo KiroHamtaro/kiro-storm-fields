@@ -1900,7 +1900,7 @@ function update(dt){
   P.mv=Lm>.1?1:0;if(Lm>.1){P.mx=ix;P.my=iy;if(Math.abs(ix)>.15)P.face=ix<0?-1:1}
   if(P.frz>0){P.frz-=dt;P.cd=Math.max(P.cd,.1)}const wk=(P.frz>0||(P.tr&&P.tr.t>0))?0:kSpd()*(P.slowT>0?1-.5*(P.slowF!=null?P.slowF:1):1);P.x=clamp(P.x+ix*wk*dt,30,WORLD-30);P.y=clamp(P.y+iy*wk*dt,30,WORLD-30);{const Z=zoneAt(P.x,P.y);if(Z&&zoneNow!==Z.id){zoneNow=Z.id;F.zones=F.zones||{};const first=!F.zones[Z.id];F.zones[Z.id]=true;if(first){toast(`${Z.name} discovered`,Z.color);save()}}}wallPush(P,P.r);tickCurse(dt);tickHoles(dt);tickUlw(dt);titleTick();
   if(slot==='K')P.k=(F.k2||0)+(bLeg?(F.lk||0):0);
-  if(fused&&!infOn())unfuse(true);P.r=fused?25:SZ;const mx=pMax();P.hp=Math.min(mx,P.hp+mx*.012*dt+(P.hot>0?mx*.1*dt:0));if(P.hot>0)P.hot-=dt;if(P.hit>0)P.hit-=dt;
+  if(fused&&!infOn())unfuse(true);P.r=fused?25:SZ;const mx=pMax();P.hp=Math.min(mx,P.hp+mx*kRegen()*dt+(P.hot>0?mx*.1*dt:0));if(P.hot>0)P.hot-=dt;if(P.hit>0)P.hit-=dt;
   if(O.on&&aLv3()&&O.c3<=0&&P.hp<mx*.3)phoenixBirth();
   P.cd-=dt;P.tcd-=dt;
   if(allyWin>0)allyWin-=dt;if(shockHeld||keys.Space||keys.KeyJ||thunderWant||relT>0)allyWin=1.5;allyAtk=allyMode==='auto'||(allyMode==='mine'&&allyWin>0);
@@ -1948,7 +1948,7 @@ function update(dt){
     else{p.x+=(D.x-p.x)*Math.min(1,dt*3);p.y+=(D.y-p.y)*Math.min(1,dt*3)}}
   pets=pets.filter(p=>p.t>0);
   if(relT>0)relT-=dt;P.c3-=dt;if(trialCD>0)trialCD-=dt;
-  if(F.pD&&D.on&&allyAtk&&!fused){dragT-=dt;if(dragT<=0){dragT=4;const nAdd=Math.max(1,Math.min(drags.length,8-drags.length));for(let q=0;q<nAdd;q++){const k=Math.random()<.5?1:0;if(drags.length<8)drags.push({x:D.x+rnd(-20,20),y:D.y+rnd(-20,20),kind:k,hp:2,tg:null,cl:false,hitT:0,ph:rnd(0,TAU),ox:rnd(-.6,.6),oy:rnd(-.6,.6),face:1})}}}
+  if(F.pD&&D.on&&allyAtk){dragT-=dt;if(dragT<=0){dragT=4;const nAdd=Math.max(1,Math.min(drags.length,8-drags.length)),DA=heroAnchor(D);for(let q=0;q<nAdd;q++){const k=Math.random()<.5?1:0;if(drags.length<8)drags.push({x:DA.x+rnd(-20,20),y:DA.y+rnd(-20,20),kind:k,hp:2,tg:null,cl:false,hitT:0,ph:rnd(0,TAU),ox:rnd(-.6,.6),oy:rnd(-.6,.6),face:1})}}}
   for(const d of drags){if(!d.tg||d.tg.dead){d.cl=false;let b=null,bd=Infinity;for(const e of enemies){if(e.dead)continue;const n=drags.filter(x=>x.tg===e).length,dd=d2(e,d)*(1+n*2);if(dd<bd){bd=dd;b=e}}d.tg=b}
     if(d.tg){const e=d.tg,tx=e.x+d.ox*er(e),ty=e.y+d.oy*er(e),dx=tx-d.x,dy=ty-d.y,dd=Math.hypot(dx,dy)||1;d.face=dx<0?-1:1;
       if(dd<8){d.cl=true;d.x=tx;d.y=ty;d.hitT-=dt;if(d.hitT<=0){d.hitT=.5;damage(e,e.max*(e.boss?.005:.025),D,true)}}else{const v=Math.min(kSpd()*1.5*dt,dd);d.x+=dx/dd*v;d.y+=dy/dd*v}}}
@@ -2780,8 +2780,8 @@ function drawHeroHfx(){for(const f of hfxL){const p=f.t/f.T,R=Math.max(f.k==='Sk
  else if(f.k==='Star Pop'){ctx.globalCompositeOperation='lighter';const z=R*(.4+p*.9);ctx.rotate(p*2);ctx.globalAlpha=a;ctx.fillStyle='#fff3a0';ctx.beginPath();for(let k=0;k<10;k++){const rr=k%2?z*.42:z,aa=k/10*TAU-Math.PI/2;ctx.lineTo(Math.cos(aa)*rr,Math.sin(aa)*rr)}ctx.closePath();ctx.fill();ctx.strokeStyle='#ffffff';ctx.lineWidth=1.2;ctx.stroke()}
  else if(f.k==='Ink Splash'){ctx.globalAlpha=a*.9;ell(0,0,R*(.45+p*.3),R*(.4+p*.3),'#1a0a24');for(let i=0;i<7;i++){const an=f.s+i*.9,d=R*(.5+p*.7)*(0.7+0.3*Math.sin(i*3.1));ell(Math.cos(an)*d,Math.sin(an)*d,R*.12*(1-p*.5),R*.12*(1-p*.5),i%3?'#2a0a3a':'#5a1a7a')}ctx.strokeStyle='#b06bff';ctx.lineWidth=1.2;ctx.beginPath();ctx.ellipse(0,0,R*(.45+p*.3),R*(.4+p*.3),0,0,TAU);ctx.stroke()}
  ctx.restore()}}
-let impT=0,shAT=0,impsP=[0,0,0].map((_,i)=>({x:0,y:0,ph:i*2.1}));const impOn=()=>!!(F&&F.mem&&F.mem.abyss>=1&&G.on&&!fused);
-function updAllies(dt){if(impOn()){impT-=dt;for(const[i,m]of impsP.entries()){const a=time*1.3+m.ph,tx=G.x+Math.cos(a)*55,ty=G.y-10+Math.sin(a)*30;m.x+=(tx-m.x)*Math.min(1,dt*4);m.y+=(ty-m.y)*Math.min(1,dt*4)}
+let impT=0,shAT=0,impsP=[0,0,0].map((_,i)=>({x:0,y:0,ph:i*2.1}));const impOn=()=>!!(F&&F.mem&&F.mem.abyss>=1&&G.on);
+function updAllies(dt){if(impOn()){impT-=dt;for(const[i,m]of impsP.entries()){const a=time*1.3+m.ph,GA=heroAnchor(G),tx=GA.x+Math.cos(a)*55,ty=GA.y-10+Math.sin(a)*30;m.x+=(tx-m.x)*Math.min(1,dt*4);m.y+=(ty-m.y)*Math.min(1,dt*4)}
   if(impT<=0){impT=1.4;const v=visible().filter(e=>!e.dead);for(const m of impsP){if(!v.length)break;let best=null,bd=1e12;for(const e of v){const d=d2(e,m);if(d<bd){bd=d;best=e}}if(best&&bd<420*420){zap(m.x,m.y,best.x,best.y,'#c08bff',2,.15);damage(best,a2d()*1.2,G)}}}}
  if(F&&F.shRef&&!F.shadow){shAT-=dt;if(shAT<=0){shAT=3;const sh=enemies.find(e=>e.boss==='shadow'&&!e.dead);if(sh){rings.push({x:sh.x,y:sh.y,r:10,c:'#5fffe0',t:.8,max:.8});burst(sh.x,sh.y,'#5fffe0',24);damage(sh,a2d()*4,D);if(O.on){zap(O.x,O.y,sh.x,sh.y,'#ff7a3a',4,.25);damage(sh,a2d()*4,O)}texts.push({x:sh.x,y:sh.y-er(sh)-30,v:'Hades & Cindrel!',t:.9,c:'#ffd27a'})}}}}
 function drawAllies(){if(impOn())for(const m of impsP){ctx.save();ctx.translate(m.x,m.y+Math.sin(time*6+m.ph)*3);ctx.scale(1.4,1.4);ell(0,0,6,6,'#2a1040');poly([[-5,-3],[-7,-10],[-2,-5]],'#5a2a7a');poly([[5,-3],[7,-10],[2,-5]],'#5a2a7a');glowEyes([-2,2],-1,1.2,1.2,'#ff5ad8');poly([[-3,6],[0,11],[3,6]],'#2a1040');ctx.restore()}
@@ -3613,7 +3613,7 @@ function updUlts(dt){
     if(r.tg){const dx=r.tg.x-r.x,dy=r.tg.y-r.y,d=Math.hypot(dx,dy)||1;r.vx=dx/d;r.vy=dy/d}const v=SPEED*3*dt;r.x+=r.vx*v;r.y+=r.vy*v;
     for(const e of enemies){if(e.dead||r.hit.has(e.id))continue;if(d2(e,r)<(er(e)+14)**2){r.hit.add(e.id);r.hits++;damage(e,a2d(),D,true);if(r.hits>=5){r.t=0;break}}}}runners=runners.filter(r=>r.t>0);
   updHoly(dt);
-  if(D.on&&dLv3()&&!fused){const cr=46*igS();for(const e of enemies){if(e.dead)continue;if(d2(e,D)<(cr+er(e))**2){e.vt=(e.vt||0)-dt;if(e.vt<=0){e.vt=.4;damage(e,a1dmg(),D,true);e.vc=(e.vc||0)+1;if(e.vc>10&&!e.boss){e.vc=0;e.conf=2;texts.push({x:e.x,y:e.y-er(e)-14,v:'CONFUSED',t:1,c:'#ff9be6'})}}}}}}
+  if(D.on&&dLv3()){const cr=46*igS(),DA=heroAnchor(D);for(const e of enemies){if(e.dead)continue;if(d2(e,DA)<(cr+er(e))**2){e.vt=(e.vt||0)-dt;if(e.vt<=0){e.vt=.4;damage(e,a1dmg(),D,true);e.vc=(e.vc||0)+1;if(e.vc>10&&!e.boss){e.vc=0;e.conf=2;texts.push({x:e.x,y:e.y-er(e)-14,v:'CONFUSED',t:1,c:'#ff9be6'})}}}}}}
 function drawLava(){if(!lava)return;const a=Math.min(1,lava.t/.5,(8-lava.t)/.3+.2);ctx.save();ctx.globalAlpha=a*.92;const g=ctx.createRadialGradient(lava.x,lava.y,lava.r*.2,lava.x,lava.y,lava.r);g.addColorStop(0,'#08040a');g.addColorStop(.85,'#120608');g.addColorStop(1,'rgba(20,4,6,0)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(lava.x,lava.y,lava.r,0,TAU);ctx.fill();
   ctx.globalAlpha=a;const vw=VW/2/cam.s+20,vh=VH/2/cam.s+20;for(let i=0;i<70;i++){const ph=(time*.9+hsh(i,1,71))%1,bx=cam.x+(hsh(i,2,71)-.5)*vw*2,by=cam.y+(hsh(i,3,71)-.5)*vh*2;if((bx-lava.x)**2+(by-lava.y)**2>lava.r*lava.r*.8)continue;ctx.strokeStyle=`rgba(255,255,255,${.8*(1-ph)})`;ctx.lineWidth=1.5;ctx.beginPath();ctx.arc(bx,by,3+ph*9,0,TAU);ctx.stroke();if(ph<.3)ell(bx,by,2,2,'rgba(255,255,255,.8)')}
   ctx.strokeStyle='rgba(255,80,40,.35)';ctx.lineWidth=2;for(let i=0;i<10;i++){const a0=hsh(i,4,71)*TAU;ctx.beginPath();ctx.moveTo(lava.x+Math.cos(a0)*30,lava.y+Math.sin(a0)*30);ctx.lineTo(lava.x+Math.cos(a0+.2)*lava.r*.7,lava.y+Math.sin(a0+.2)*lava.r*.7);ctx.stroke()}ctx.restore();drawGates()}
@@ -5176,7 +5176,7 @@ L.hwGrowE=[
 L.hwGrowN=[
  [['Storm Cloud','...I too would like to grow up. Is there a form to fill in?',NMB],['','FLASH. A small grey cloud rains on Kiro on his very first day.',NR]],
  [['','FLASH. A cloud learns to make rainbows by accident, while sneezing.',NR],['Storm Cloud','I have learned that the sky is just the ground, looking up.',NMB]],
- [['','FLASH. The cloud swells into three great thunderheads, rumbles softly, and grows a magnificent moustache.',NR],['','The Storm Cloud has grown up: Elder Nimbus! New power: Mirage Trio. Passive: healing +25%, debuff resistance and +25% HP for the team.','#ffe08a'],['Dravoryn','WHY DOES THE WEATHER HAVE A MOUSTACHE.',COL.D],['Ember','Do try to keep up, Father.',EMBC]]];
+ [['','FLASH. The cloud swells into three great thunderheads, rumbles softly, and grows a magnificent moustache.',NR],['','The Storm Cloud has grown up: Elder Nimbus! New power: Mirage Trio. Passives: healing +25%, debuff resistance and +25% HP for the team; We Take the Damage!; Tutto Passa.','#ffe08a'],['Dravoryn','WHY DOES THE WEATHER HAVE A MOUSTACHE.',COL.D],['Ember','Do try to keep up, Father.',EMBC]]];
 let HW={flower:null,tr:null,lastPulse:0,pul:[],sent:false,arrived:false,boss:null};
 function hwFlashSeq(list,cb){let i=0;const nx=()=>{HW.finBusy=time;if(i>=list.length){cb&&cb();return}const st=list[i++];flash=.95;shake=Math.max(shake||0,12);if(P)burst(P.x,P.y-40,'#fff6d0',40);setTimeout(()=>dialog(st,nx),380)};nx()}
 function hwSpawn(x,y,n,r0,r1,types){for(let i=0;i<n;i++){const a=rnd(0,TAU),d=rnd(r0,r1);spawnAt(clamp(x+Math.cos(a)*d,80,WORLD-80),clamp(y+Math.sin(a)*d,80,WORLD-80),pick(types||LANDS.hollow.e),rollK())}}
@@ -5307,6 +5307,27 @@ function wtdShare(amt,e){const hh=typeof heroesHidden==='function'&&heroesHidden
 {const _dgt2=drawGate;drawGate=function(){const r=_dgt2.apply(this,arguments);if(WTD.t>0&&P){ctx.save();ctx.translate(P.x,P.y-P.r*.3);const R=P.r*2.4,pu=.5+.5*Math.sin(time*6);
   ctx.globalCompositeOperation='lighter';for(let i=0;i<9;i++){const a=i/9*TAU+time*.8;const g=ctx.createRadialGradient(Math.cos(a)*R,Math.sin(a)*R*.7,0,Math.cos(a)*R,Math.sin(a)*R*.7,R*.45);g.addColorStop(0,'rgba(220,240,255,.35)');g.addColorStop(1,'rgba(200,230,255,0)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(Math.cos(a)*R,Math.sin(a)*R*.7,R*.45,0,TAU);ctx.fill()}
   ctx.strokeStyle=`rgba(191,232,255,${.5+.3*pu})`;ctx.lineWidth=3;ctx.beginPath();ctx.ellipse(0,0,R,R*.7,0,-Math.PI/2,-Math.PI/2+TAU*WTD.t/8);ctx.stroke();ctx.restore()}return r}}
+
+/* ===== Elder Nimbus passive: "Tutto Passa" (everything passes) =====
+   Health regeneration x2 for anyone under 60% HP, x4 under 30% (also while Kiro hangs on at 1 HP).
+   While Kiro is under 50% HP, every skill cooldown runs 4x faster (4x shorter). */
+const ttM=f=>f<.3?4:f<.6?2:1;
+function tuttoTick(dt){if(!nimPassOn()||state!=='play'||!P)return;
+  const mx=pMax(),fK=P.hp/mx,mK=ttM(fK);
+  if(mK>1){const r=kRegen()+(P.bf&&P.bf.regen>0?(P.bf.regenV||0):0)+(P.hot>0?.1:0);P.hp=Math.min(mx,P.hp+(mK-1)*r*mx*dt)}
+  for(const k of['O','G','D']){const b={O,G,D}[k];if(!b||!b.on||b.reviveT>0||!Number.isFinite(b.hp))continue;const bm=partyMax(k),m=ttM(b.hp/bm);if(m>1)b.hp=Math.min(bm,b.hp+(m-1)*PARTY_RULES[k].regen*bm*dt)}
+  if(F&&F.egg&&EMH.rev<=0&&EMH.hp!=null){const em=emberMax(),m=ttM(EMH.hp/em);if(m>1)EMH.hp=Math.min(em,EMH.hp+(m-1)*.06*em*dt)}
+  if(fK<.5){const x=3*dt,dec=(o,ks)=>{for(const q of ks)if(o&&o[q]>0)o[q]=Math.max(0,o[q]-x)};
+    dec(P,['tcd','c3']);for(const b of[O,G,D])dec(b,['c2','c3','c4','c5']);
+    if(typeof EMU!=='undefined')for(let i=0;i<3;i++)EMU.cd[i]=Math.max(0,EMU.cd[i]-x);if(typeof emCd!=='undefined'&&emCd.cw>0)emCd.cw=Math.max(0,emCd.cw-x);
+    if(!WTD.tpT||time-WTD.tpT>12){WTD.tpT=time;texts.push({x:P.x,y:P.y-P.r-34,v:'TUTTO PASSA',t:1.2,c:'#bfe8ff'})}}}
+{const _u4=update;update=function(dt){_u4(dt);try{tuttoTick(dt)}catch(e){console.error(e)}}}
+
+/* Kiro's natural regeneration: 1.2%/s, 2.5%/s once Transformed Kiro has been reached, 10%/s during Fusion All */
+function kTransNow(){try{const lv=Math.floor((P&&P.k||0)/10)+1;return lv>=200&&!!(F&&(F.seneschalReached||F.god))&&seedOn()&&heroU('O')&&heroU('G')&&heroU('D')}catch(e){return false}}
+function kRegen(){return fused?.1:(F&&F.kTrans)?.025:.012}
+function heroAnchor(b){return (fused||(typeof heroesHidden==='function'&&heroesHidden()))?P:b}
+{let kt=0;const _u5=update;update=function(dt){_u5(dt);kt-=dt;if(kt<=0){kt=1;if(F&&P&&!F.kTrans&&kTransNow()){F.kTrans=1;save();toast('Transformed Kiro reached! Kiro now regenerates 2.5% HP per second.','#7fe6ff')}}}}
 }
 </script>
 </body>
