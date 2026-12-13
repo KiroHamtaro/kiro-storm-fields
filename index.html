@@ -222,6 +222,7 @@ body.cine .u5row,body.cine #pauseBtn,body.cine .hud,body.cine .ctrl,body.cine .u
     <div id="pStats" style="display:grid;grid-template-columns:1fr 1fr;gap:3px 12px;text-align:left;font-size:12px;line-height:1.35;margin:6px 2px 10px;padding:8px 10px;border:1px solid var(--line);border-radius:12px;background:rgba(0,0,0,.25)"></div>
     <div class="spdrow"><span>Music</span><div class="seg musseg"></div></div>
     <div class="spdrow"><span>Allies attack (Auto: they attack whenever Kiro attacks)</span><div class="seg allyseg"></div></div>
+    <div class="spdrow" id="partyRow"><span>On the map (fewer characters means less clutter)</span><div class="seg partyseg"></div></div>
     <div class="spdrow" ><span>Divine Armor (2x HP, damage, speed, defense; resists debuffs)</span><div class="seg armseg"></div></div>
     <div class="spdrow"><span>Outfit set bonus (AttUp, DefUp, HpUp x1.08 to x1.25)</span><div class="seg bseg" data-b="Rar"></div></div>
       <div class="spdrow"><span>Star power (x3.3 / x6.6 / x9.9)</span><div class="seg bseg" data-b="Star"></div></div>
@@ -4442,7 +4443,7 @@ const _playerDownParty=playerDown;playerDown=function(){const first=!(F&&F.kiroD
 fresh();buildGear();setupLand('meadow',true);showMenu();requestAnimationFrame(frame);
 // NG+ companions persist across all lands and are repaired if an older save cleared their party flags.
 function ngHello(){if(ng<1||!F||F.ngHello||state!=='play'||dlg||cine)return;F.ngHello=1;for(const b of[O,G,D])if(b.on)burst(b.x,b.y,'#fff6c8',16);dialog([['Aurelith','Kiro! We were reborn with you this time. Every feather remembers.','#ffd36b'],['Vaelzareth','The wheel turned, and we turned with it. Our forms are ready whenever you need them.','#c08bff'],['Dravoryn','HA! Did you think a new world could keep the three of us away? Lead the way, little spark.','#ff8a4a']])}
-function keepNGPartyPresent(){ngHello();if(ng<1||!P||!F||fused||soloL())return;F.o=F.g=F.it=true;HERO.O=HERO.G=HERO.D=true;for(const [i,k] of['O','G','D'].entries()){const b={O,G,D}[k];b.on=true;const far=Math.hypot(b.x-P.x,b.y-P.y),lim=(typeof roamMode==='function'&&roamMode())?44*CM():Math.max(520,9*CM());if(!Number.isFinite(b.x)||!Number.isFinite(b.y)||far>lim){b.x=P.x+(i-1)*66;b.y=P.y+30;burst(b.x,b.y,PARTY_RULES[k].color,10)}b.x=clamp(b.x,60,WORLD-60);b.y=clamp(b.y,60,WORLD-60);if(!Number.isFinite(b.hp)){b.reviveT=0;b.hp=partyMax(k)}if(!Number.isFinite(b.reviveT))b.reviveT=0}try{localStorage.setItem('kiroHero',JSON.stringify(HERO))}catch(e){}updatePartyBars()}
+function keepNGPartyPresent(){if(typeof partyHideNow!=='undefined'&&partyHideNow)return;ngHello();if(ng<1||!P||!F||fused||soloL())return;F.o=F.g=F.it=true;HERO.O=HERO.G=HERO.D=true;for(const [i,k] of['O','G','D'].entries()){const b={O,G,D}[k];b.on=true;const far=Math.hypot(b.x-P.x,b.y-P.y),lim=(typeof roamMode==='function'&&roamMode())?44*CM():Math.max(520,9*CM());if(!Number.isFinite(b.x)||!Number.isFinite(b.y)||far>lim){b.x=P.x+(i-1)*66;b.y=P.y+30;burst(b.x,b.y,PARTY_RULES[k].color,10)}b.x=clamp(b.x,60,WORLD-60);b.y=clamp(b.y,60,WORLD-60);if(!Number.isFinite(b.hp)){b.reviveT=0;b.hp=partyMax(k)}if(!Number.isFinite(b.reviveT))b.reviveT=0}try{localStorage.setItem('kiroHero',JSON.stringify(HERO))}catch(e){}updatePartyBars()}
 const _drawBudsNGPersistent=drawBuds;drawBuds=function(){keepNGPartyPresent();_drawBudsNGPersistent()};
 const _updHeroesNGPersistent=updHeroes;updHeroes=function(dt){keepNGPartyPresent();_updHeroesNGPersistent(dt)};
 
@@ -4608,7 +4609,7 @@ function drawEmberCloud(){ctx.save();ctx.globalAlpha=.95;for(const [x,y,r] of[[-
 
 // Ember in the world: follows Dravoryn (or Kiro) and spits bouncing fireballs.
 let EMB=null,emberFB=[];
-const emberOn=()=>!!(F&&F.egg&&P&&state!=='start');
+const emberOn=()=>!!(F&&F.egg&&P&&state!=='start'&&!(typeof partyShow!=='undefined'&&partyShow==='heroes'));
 function emberTick(dt){if(!emberOn()){EMB=null;emberFB=[];return}
  // baby Ember stays at Kiro's side like the Storm Cloud; adult Ember roams out to hunt like the heroes
  const face=P.face||1;let tx=P.x-52*face,ty=P.y-60+(F.emberRide?-8:0),fol=6;
@@ -4880,7 +4881,7 @@ L.emberAct2=[
  ['Ember','He asked you a question once, and you could not answer. So he became the answer. I am what he was trying to teach you, Father.','#c77dff'],
  ['Ember','And yes. Obviously. Do try to keep up.','#c77dff'],
  ['','The feather cloak blazes with dawn light. Ember\'s shadow stretches across the peaks, and her wings open wider than her father\'s.',NR],
- ['','Ember has grown up: Ember, the Dusk Regent! New powers: Feather Eclipse, Blindsight Veil, Last King\'s Roar and Inheritance.','#ffe08a'],
+ ['','Ember has grown up: Ember, the Dusk Regent! New powers: Feather Eclipse, Blindsight Veil and Last King\'s Roar, used in turn every 10 seconds.','#ffe08a'],
  ['Storm Cloud','...I too would like to grow up. Is there a form to fill in?','#bfe8ff'],
  ['','The Storm Cloud swells, rumbles softly, and grows a magnificent moustache.',NR],
  ['','The Storm Cloud has grown up: Elder Nimbus! New power: Mirage Trio.','#ffe08a'],
@@ -4910,9 +4911,8 @@ function launchClaw(){const t=EMB.clawT&&!EMB.clawT.dead?EMB.clawT:emTargets(12*
 function emberAdultTick(dt){if(!EMB||!emberAdult()||state!=='play'||dlg||trans)return;for(const k in emCd)emCd[k]-=dt;
  // Red claw: when more than 4 enemies gather, three waves of three huge claw slashes, 1.5 s apart
  if(EMB.claw){EMB.claw.t-=dt;if(EMB.claw.t<=0&&EMB.claw.n<3){EMB.claw.n++;EMB.claw.t=1.5;launchClaw()}if(EMB.claw.n>=3&&EMB.claw.t<=0)EMB.claw=null}
- else{emCd.cw=(emCd.cw??3)-dt;if(emCd.cw<=0){const ts=emTargets(9*CM());let best=null,bn=0;for(const e of ts){let n=0;for(const o of ts)if(d2(o,e)<(3*CM())**2)n++;if(n>bn){bn=n;best=e}}if(bn>4){EMB.clawT=best;EMB.claw={n:0,t:0};emCd.cw=12;toast('Ember: Crimson Claw!','#ff3b3b')}else emCd.cw=.5}}
- if(emCd.inh<=0){if(emTargets(9*CM()).length){emCd.inh=30;emCd.fe=Math.max(emCd.fe,4);emCd.bv=Math.max(emCd.bv,6);emCd.kr=Math.max(emCd.kr,5);flash=.45;toast('Ember: INHERITANCE!','#ffe08a');featherEclipse(1.5);blindsightVeil(1.5);lastKingsRoar(1.5)}else emCd.inh=1}
- if(emCd.rot==null)emCd.rot=2;if(emCd.rot<=0){const sk=[featherEclipse,blindsightVeil,lastKingsRoar],i=(EMB.rot||0)%3;if(sk[i](1)){EMB.rot=i+1;emCd.rot=6}else emCd.rot=.5}
+ else{emCd.cw=(emCd.cw??3)-dt;if(emCd.cw<=0){const ts=emTargets(9*CM());let best=null,bn=0;for(const e of ts){let n=0;for(const o of ts)if(d2(o,e)<(3*CM())**2)n++;if(n>bn){bn=n;best=e}}if(bn>4){EMB.clawT=best;EMB.claw={n:0,t:0};emCd.cw=5;toast('Ember: Crimson Claw!','#ff3b3b')}else emCd.cw=.5}}
+ if(emCd.rot==null)emCd.rot=2;if(emCd.rot<=0){const sk=[featherEclipse,blindsightVeil,lastKingsRoar],i=(EMB.rot||0)%3;if(sk[i](1)){EMB.rot=i+1;emCd.rot=10}else emCd.rot=.5}
  for(const f of emFx){if(f.k==='fe'){const t=f.t;if(!t||t.dead){f.t=null}const tx=t&&!t.dead?t.x:f.x,ty=t&&!t.dead?t.y:f.y+60,dx=tx-f.x,dy=ty-f.y,d=Math.hypot(dx,dy)||1,v=900*dt;if(d<=v+6){if(t&&!t.dead){const was=t.dead;teamHit(t,emDmg(5*f.m),P);if(!t.dead){addDot(t,emDmg(5*f.m),P,3,1);t.slow=Math.max(t.slow||0,3)}if(!was&&t.dead&&typeof soulHold==='function')soulHold(t)}burst(tx,ty,'#ffe08a',6);f.done=true}else{f.x+=dx/d*v;f.y+=dy/d*v;f.a=Math.atan2(dy,dx)}}
   else if(f.k==='bv'){f.t-=dt;f.tk-=dt;for(const e of enemies){if(e.dead||d2(e,f)>(f.R+er(e))**2)continue;e.frz=Math.max(e.frz||0,.25);e.veilU=time+.3}if(f.tk<=0){f.tk=.5;for(const e of enemies){if(!e.dead&&d2(e,f)<(f.R+er(e))**2)teamHit(e,emDmg(1*f.m),P)}}if(f.t<=0)f.done=true}
   else if(f.k==='kr'){f.t-=dt;if(f.t<=0)f.done=true}
@@ -4969,6 +4969,15 @@ function drawEmberFx(){if(!emFx.length&&!mirage)return;ctx.save();ctx.setTransfo
 const ccFormsFor=id=>id==='E'?(emberAdult()?[['baby','Baby'],['adult','Adult']]:[['baby','Baby']]):id==='C'?(nimbusOn()?[['summoned','Storm Cloud'],['elder','Elder Nimbus']]:CCSUMMON):(id==='F'||id==='T')?CCSUMMON:CCFORMS;
 const ccChars=()=>['K','O','G','D','F','C','T'].concat((F&&F.egg)||EMBS.egg?['E']:[]);
 function lookDrawId(id,fn){const L=LK(id);const f0=ctx.filter;const lf=lookFilter(id);if(lf)ctx.filter=lf;if(L.bodyColor)tintPass(fn,lookTint(id),lookGlow(id));else fn();ctx.filter=f0}
+
+/* Who appears on the map: Ember + heroes, 3 heroes, or Ember. The heroes also step aside while Trinity is summoned. */
+var partyShow='both';try{partyShow=localStorage.getItem('kiroPartyShow')||'both'}catch(e){}
+var partyHideNow=false;
+function buildPartySeg(){document.querySelectorAll('.partyseg').forEach(el=>{const row=el.closest('.spdrow');if(row)row.style.display=(F&&F.egg)?'':'none';el.innerHTML=[['both','Ember + heroes'],['heroes','3 heroes'],['ember','Ember']].map(([v,n])=>`<button data-v="${v}" class="${partyShow===v?'on':''}">${n}</button>`).join('');el.querySelectorAll('button').forEach(b=>b.onclick=()=>{partyShow=b.dataset.v;try{localStorage.setItem('kiroPartyShow',partyShow)}catch(e){}buildPartySeg()})})}
+const heroesHidden=()=>!!tmu||(partyShow==='ember'&&!!(F&&F.egg));
+{const _db=drawBuds;drawBuds=function(){if(!heroesHidden())return _db.apply(this,arguments);const sv=[O.on,G.on,D.on];O.on=G.on=D.on=false;partyHideNow=true;try{return _db.apply(this,arguments)}finally{partyHideNow=false;O.on=sv[0];G.on=sv[1];D.on=sv[2]}}}
+{const _uh=updHeroes;updHeroes=function(){if(!heroesHidden())return _uh.apply(this,arguments);const sv=[O.on,G.on,D.on];O.on=G.on=D.on=false;partyHideNow=true;try{return _uh.apply(this,arguments)}finally{partyHideNow=false;O.on=sv[0];G.on=sv[1];D.on=sv[2]}}}
+{const _pz=pause;pause=function(){const r=_pz.apply(this,arguments);try{buildPartySeg()}catch(e){}return r}}
 }
 </script>
 </body>
