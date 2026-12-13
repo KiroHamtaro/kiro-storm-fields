@@ -657,14 +657,14 @@ function updGWaves(dt){if(!gwaves.length)return;const R6=6*CM(),dm=a2d()*6;
 function drawGWaves(){for(const w of gwaves){if(w.d>0)continue;const R6=6*CM()*.67,rr=R6*(1-Math.max(0,w.t)),a=Math.max(0,w.t);ctx.save();ctx.globalAlpha=.25+.55*a;ctx.strokeStyle=G.shiny?'#ff3a4a':'#a855f7';ctx.lineWidth=10*a+3;ctx.beginPath();ctx.ellipse(w.x,w.y+10,rr,rr*.6,0,0,TAU);ctx.stroke();ctx.strokeStyle='rgba(20,0,30,.6)';ctx.lineWidth=3;ctx.beginPath();ctx.ellipse(w.x,w.y+10,rr*.92,rr*.55,0,0,TAU);ctx.stroke();ctx.restore()}}
 
 /* titles */
-const TITLES=[['master','Master of Light and Dark','Defeat 1,000 bosses in the Unified World'],['son','The Son','Defeat the Father'],['one','The One','Defeat the Shadow of the Father'],['faces','Thousand Faces of a Singularity','Defeat the Masked Host in the Unwritten Verge']];
+const TITLES=[['master','Master of Light and Dark','Complete the game and be reborn into New Game+'],['son','The Son','Defeat the Father'],['one','The One','Defeat the Shadow of the Father'],['faces','Thousand Faces of a Singularity','Defeat the Masked Host in the Unwritten Verge']];
 let titles={};try{titles=JSON.parse(localStorage.getItem('kiroTitles')||'{}')}catch(e){}
 function grantTitle(k){if(titles[k])return;titles[k]=1;try{localStorage.setItem('kiroTitles',JSON.stringify(titles))}catch(e){}const t=TITLES.find(q=>q[0]===k);if(t&&state==='play')toast(`New title: ${t[1]}!${TITLES.every(q=>titles[q[0]])?' You hold every title. They now shine in rainbow colours.':''}`,'#ffe066')}
 let ukL=-1;
-function titleTick(){if(F&&(F.shadow||ng>=1)&&!infU){infU=true;armorU=true;try{localStorage.setItem('kiroInfU','1');localStorage.setItem('kiroArmorU','1')}catch(e){}buildArmor();buildBuffs()}if(!F||slot!=='P')return;if(F.father)grantTitle('son');if(F.shadow||infU)grantTitle('one');if(F.hostWin)grantTitle('faces');
-  if(land==='unified'){if((F.ub||0)>=1000&&!F.ukP&&state==='play'&&!dlg&&!bigFight()){F.ukP=true;grantTitle('master');F.ngU=true;save();showNgp()}}}
+function titleTick(){if(F&&(F.shadow||ng>=1)&&!infU){infU=true;armorU=true;try{localStorage.setItem('kiroInfU','1');localStorage.setItem('kiroArmorU','1')}catch(e){}buildArmor();buildBuffs()}if(!F||slot!=='P')return;if(ng>=1)grantTitle('master');if(F.father)grantTitle('son');if(F.shadow||infU)grantTitle('one');if(F.hostWin)grantTitle('faces');
+  if(land==='unified'){if((F.ub||0)>=1000&&!F.ukP&&state==='play'&&!dlg&&!bigFight()){F.ukP=true;F.ngU=true;save();showNgp()}}}
 function drawTitles(){const el=$('pTitles');if(!el)return;const all=TITLES.every(q=>titles[q[0]]);
-  el.innerHTML='<div style="opacity:.65;font-size:11px;margin-bottom:2px">Titles</div>'+TITLES.map(t=>titles[t[0]]?`<div><b class="${all?'rbw':''}" style="color:#ffe066">${t[1]}</b></div>`:`<div style="opacity:.4">Locked: ${t[2]}</div>`).join('')+(land==='unified'&&slot==='P'&&!titles.master?`<div style="opacity:.6;font-size:11px">Unified World bosses defeated: ${fmtN(F.ub||0)} / 1,000</div>`:'')}
+  el.innerHTML='<div style="opacity:.65;font-size:11px;margin-bottom:2px">Titles</div>'+TITLES.map(t=>titles[t[0]]?`<div><b class="${all?'rbw':''}" style="color:#ffe066">${t[1]}</b></div>`:`<div style="opacity:.4">Locked: ${t[2]}</div>`).join('')+(land==='unified'&&slot==='P'&&!F.ukP?`<div style="opacity:.6;font-size:11px">Unified World bosses defeated: ${fmtN(F.ub||0)} / 1,000 (unlocks New Game+)</div>`:'')}
 
 /* Trinity orbs and Fusion All rays */
 let frays=[];
@@ -726,7 +726,7 @@ function drawPStats(){const el=$('pStats');if(!el||!P)return;const pc=v=>`${+(v*
    ['Blk',pc(pBlk())],['Pen',pc(penOf(P))],['AtkSpd',`x${pAtk().toFixed(2)}`],['Zap cooldown',`${shockCd().toFixed(2)}s`],
    ['AttUp',`+${pc(ef('atkB')+tmpB('atk'))}`],['DefUp',`+${pc(ef('defB'))}`],['HpUp',`+${pc(ef('hpB'))}`],['Move',`+${pc(ef('mvB')+tmpB('mv'))}`],
    ['Walk speed',`${Math.round(kSpd())}/s`],['Outfit set',setB()?`+${pc(setB())} (HP +${pc(setB()*1.8)})`:'none'],['Armor',armN],['Stars',`x${SM()}`],
-   ['Fuse/Transmute',FM()>1?`x${+FM().toFixed(2)}`:'off'],['Total levels',fmtN(totLv())],['Shadow',F.shadow?'defeated this run':F.shRef?'fighting':!F.father?'beat the Father first':P.k<1e6?`Host returns at 1M kills`:'ready'],['Enemy Blk / Pen',`${pc(Math.min(.6,.2*ng))} / ${pc(ePen())}`],['New Game+',String(ng)]];
+   ['Fuse/Transmute',FM()>1?`x${+FM().toFixed(2)}`:'off'],['Total levels',fmtN(totLv())],['Shadow',F.shadow?'defeated this run':F.shRef?'fighting':!F.father?'beat the Father first':!hostReady()?`Host returns in ${300-hostN()} kills`:'ready'],['Enemy Blk / Pen',`${pc(Math.min(.6,.2*ng))} / ${pc(ePen())}`],['New Game+',String(ng)]];
   if(infM())for(const r of rows)if(!['Armor','Outfit set','New Game+','Fuse/Transmute'].includes(r[0]))r[1]='∞'+SB;el.innerHTML=rows.map(r=>`<div><span style="opacity:.65">${r[0]}</span> <b>${htmlStars(r[1])}</b></div>`).join('')}
 
 /* new Fuse dark clouds and Transmute (the three Seeds become one) */
@@ -1182,7 +1182,7 @@ const L={
   ['The Masked Host','...I suppose I will have to keep watching a while longer.','#d48bff'],
   ['Kiro','Kyu! (Kiro waves at him. The Host, very slowly, waves back. Then he is gone.)',SP]],
  stayLore:[['','Kiro stays. Without a rebirth, the Father cannot use Kiro\'s remains as the Source to cleanse the world.',NR],
-  ['','Kiro can still hunt powerful monsters to hold evil back... but if he reaches the Gold Star (a million kills) before he is reborn, the balance will break.',NR]],
+  ['','Kiro can still hunt powerful monsters to hold evil back... but every monster he slays without being reborn tips the balance. Three hundred more, and something will come to collect.',NR]],
  fUlt1:[['','The Father rises from one knee. The light around him turns white, absolute and blinding.',NR],['The Father','One percent. That is all you have left me. Do you know how long I laboured to build a world without a single flaw?','#fff6c8'],['The Father','I taught the mountains to bow and the rivers to sing. Every star in the sky is my handwriting. And still you children CHOOSE to be imperfect.','#fff6c8'],['The Father','Envy, sorrow, fear, cruelty... I will burn every last one away. Everyone will be perfect. Everyone will be joyful. Whether they wish it or not.','#fff6c8'],['Aurelith','That is not joy. That is a cage made of gold. I lived inside one for a very long time.',COL.O],['The Father','Then let my light be the last cage anyone will ever need. HARBINGER\'S END!','#fff6c8']],
  fUlt2:[['','The light flickers. For a moment he looks less like a god, and more like a very tired father.',NR],['The Father','Again... you stand up again. Just like him. My other half never stayed down either.','#fff6c8'],['The Father','When I cast out my shadow, I told myself I was cutting away the darkness. I was only cutting away the part of me that knew how to rest, and how to grieve.','#fff6c8'],['Vaelzareth','You miss him.',COL.G],['The Father','Every day since the first dawn. An old teaching says: hatred does not cease by hatred, but only by love; this is the eternal rule. I forgot it. I wrote rules of my own instead.','#fff6c8'],['The Father','Another says that form is emptiness, and emptiness is form. Light without its shadow is only half a truth. Perhaps I was never perfect at all.','#fff6c8'],['The Father','Little spark... if you win, I can finally set this burden down. Once more, with everything I am. HARBINGER\'S END!','#fff6c8'],['Kiro','Kyu... (Kiro does not run. He stands his ground and waits for his father.)',SP]],
  sUlt1:[['','The Shadow laughs, and the sound cracks the sky like black glass.',NR],['The Shadow','One percent. Do you know what remains at one percent? Only the truth. And the truth is pain.','#d48bff'],['The Shadow','He made a world of light and called it perfect. I am everything he refused to look at: every ending, every scream, every goodbye. I carry them ALL, and I carry them better than he ever carried his precious stars.','#d48bff'],['The Shadow','I do not need his warmth. I am magnificent in my darkness. Let the world end, so that I alone am what is real.','#d48bff'],['Dravoryn','HAH! You sound exactly like I did in the oldest age I can remember! I was WRONG, by the way!',COL.D],['The Shadow','Then weep with me. HARBINGER\'S DEMISE!','#d48bff']],
@@ -1852,7 +1852,7 @@ function progress(){
   if(trans||state!=='play'||dlg)return;
   const near=(p,r)=>d2(P,p)<(r+P.r)**2,nb=bossList().length;
   if(F.shRef&&!F.shadow){if(!enemies.some(e=>e.boss==='shadow'&&!e.dead))spawnShadow();return}
-  if(F.father&&!F.shadow&&!F.shRef&&!shAskS&&P.k>=1e6){F.shAsk=true;shAskS=true;const fh=!F.hostR;F.hostR=true;save();if(fh){hostCome();startCine(ACTC.cA5,()=>{})}dialog(fh?L.hostRet.concat(L.evil):L.evil,()=>{state='evil';$('evilOv').hidden=false;$('evilNg').hidden=slot!=='P'||(F.rbN||0)>=2});return}
+  if(F.father&&!F.shadow&&!F.shRef&&!shAskS&&hostReady()){F.shAsk=true;shAskS=true;const fh=!F.hostR;F.hostR=true;save();if(fh){hostCome();startCine(ACTC.cA5,()=>{})}dialog(fh?L.hostRet.concat(L.evil):L.evil,()=>{state='evil';$('evilOv').hidden=false;$('evilNg').hidden=slot!=='P'||(F.rbN||0)>=2});return}
   if((land==='unified'||land==='mortal')&&!(F.god&&!memDone()&&!F.memAsk))return;
   if(land==='meadow'){if(F.st>=50)goLand('sky');return}
   if(land==='sky'){
@@ -2017,7 +2017,7 @@ function update(dt){
   if(slot==='K')updQuest(dt);
   if(land==='unified'&&!enemies.some(e=>e.boss==='shadow'&&!e.dead)){riftT-=dt;const hb=hhB();if(riftT<=0||hb===0){riftT=7;if(hb<8){let n=0;for(let gN=ri(8,20);gN>0&&hhB()<20;gN--){const r3=Math.random(),id=pick(r3<.34?VBF:r3<.67?VBD:VBH),a=rnd(0,TAU),d=rnd(450,950);spawnBoss(id,P.x+Math.cos(a)*d,P.y+Math.sin(a)*d);n++}if(n)toast(`${n} bosses descend on the Unified World!`,'#ff8a8a')}}}
   if(land==='void'){const sen=enemies.some(e=>e.boss==='god'&&!e.dead);
-    riftT-=dt;if(riftT<=0){riftT=7.5;if(!sen)for(let gN=ng>=1?ri(1,4):1;gN>0&&hhB()<(ng>=1?4:2);gN--){const hvDone=F.vb>=VBN&&F.hb<VBN,hlDone=F.hb>=VBN&&F.vb<VBN,id=pick(hvDone?VBD:hlDone?VBH:Math.random()<.5?VBH:VBD),a=rnd(0,TAU),b=spawnBoss(id,P.x+Math.cos(a)*520,P.y+Math.sin(a)*520);toast(`${b.B.n} appears: ${b.B.lore}. (${b.B.cat==='heaven'?'Heaven':'Hell'})`,b.B.cat==='heaven'?'#ffe9a0':'#ff8a8a')}}
+    riftT-=dt;if(riftT<=0){riftT=7.5;if(!sen)for(let gN=15;gN>0&&hhB()<15;gN--){const hvDone=F.vb>=VBN&&F.hb<VBN,hlDone=F.hb>=VBN&&F.vb<VBN,id=pick(hvDone?VBD:hlDone?VBH:Math.random()<.5?VBH:VBD),a=rnd(0,TAU),b=spawnBoss(id,P.x+Math.cos(a)*520,P.y+Math.sin(a)*520);toast(`${b.B.n} appears: ${b.B.lore}. (${b.B.cat==='heaven'?'Heaven':'Hell'})`,b.B.cat==='heaven'?'#ffe9a0':'#ff8a8a')}}
     eventT-=dt;if(eventT<=0){eventT=45;voidEvent()}
     if(meteorT>0){meteorT-=dt;meteorK-=dt;if(meteorK<=0){meteorK=.35;tele.push({k:'c',x:P.x+rnd(-320,320),y:P.y+rnd(-320,320),r:80,t:1.2,T:1.2,dmg:eDmg(P.k+40)*1.2,src:null,c:'#ff7a2a',hitE:1})}}}
   const vr=viewR();
@@ -3519,7 +3519,7 @@ function objective(){
   if(slot==='K')return qObjective();
   if(land==='unified')return b?`Defeat ${b.B.s}`:'The Unified World: hunt evil and fallen angels';
   if(slot==='P'&&F.father&&!F.ngU&&!b)return`Cleanse the world: ${fmtN(F.fk||0)} / ${fmtN(ngNeed(ng))} kills to unlock New Game+`;
-  if(F.father&&!infU&&!b)return`Evil is gathering... the Masked Host is watching (${fmtN(P.k)} / ${fmtN(1e6)} kills)`;
+  if(F.father&&!infU&&!b)return`Evil is gathering... the Masked Host is watching (${hostN()} / 300 kills)`;
   const sdN=(F.o?1:0)+(F.g?1:0)+(F.demon?1:0),sdX=['meadow','sky','dark','blossom','hell'].includes(land)&&sdN<3?` · Seeds ${sdN}/3`:'';
   const obj=(()=>{switch(land){
     case'meadow':return`Defeat 50 creatures to reach the Sky Mountains ${st}`;
@@ -5105,6 +5105,11 @@ function drawEmberGround(){
 {const _dg=drawGround;drawGround=function(){const r=_dg.apply(this,arguments);try{drawEmberGround()}catch(e){}return r}}
 {const _u=update;update=function(dt){_u(dt);try{emberPassTick(dt)}catch(e){console.error(e)}try{uiEmberUlt()}catch(e){}}}
 {const _p=pause;pause=function(){const r=_p.apply(this,arguments);try{uiEmberUlt()}catch(e){}return r}}
+
+/* The Masked Host comes 300 kills after the Father falls */
+function hostN(){if(!F||!P)return 0;if(F.hostK0==null){F.hostK0=P.k}return Math.max(0,Math.min(300,P.k-F.hostK0))}
+function hostReady(){return !!(F&&F.father&&hostN()>=300)}
+{const _u=update;update=function(dt){_u(dt);if(F&&F.father&&F.hostK0==null&&P)F.hostK0=P.k}}
 }
 </script>
 </body>
