@@ -74,6 +74,7 @@ body.nohero #u4O,body.nohero #u4G,body.nohero #u4D,body.nohero #u5O,body.nohero 
     <div class="card bud off" id="budO"><span class="bud-info" id="budOInfo">Aurelith: not found</span><div class="bud-health"><i></i></div></div>
     <div class="card bud off" id="budG"><span class="bud-info" id="budGInfo">Vaelzareth: not found</span><div class="bud-health"><i></i></div></div>
     <div class="card bud off" id="budD"><span class="bud-info" id="budDInfo">Dravoryn: not found</span><div class="bud-health"><i></i></div></div>
+    <div class="card bud off" id="budE"><span class="bud-info" id="budEInfo" style="color:#ffb47a">Ember</span><div class="bud-health"><i></i></div></div>
     <div class="card bud trinity-health hide-hp" id="trinityHealth" hidden><span class="bud-info">Trinity</span><div class="bud-health"><i></i></div></div>
     <div style="display:flex;gap:5px"><button class="pause" id="atlasBtn" aria-label="World atlas" style="width:52px;font-size:12px">ATLAS</button><button class="pause" id="pauseBtn" aria-label="Pause">II</button></div>
   </div>
@@ -4255,7 +4256,7 @@ const _buildOptsParty=buildOpts;buildOpts=function(){_buildOptsParty();addHealth
 for(const id of['fuse','tmuB']){const e=document.getElementById(id);if(e)e.style.cssText+=';width:94px;min-height:38px;border-radius:12px;padding:5px;font-size:11px'}
 const _partyUpdate=update;update=function(dt){const hp0=P&&P.hp;fusionTouch(dt);_partyUpdate(dt);if(sin)sin.trailCd=(sin.trailCd||0)-dt;if(sin&&sin.mode==='spin'&&sin.trailCd<=0){sin.trailCd=.24;sinTrails.push({x:sin.x,y:sin.y,t:3,r:1.15*CM(),tick:0})}for(const tr of sinTrails){tr.t-=dt;tr.tick-=dt;for(const e of enemies){if(e.dead||d2(e,tr)>(tr.r+er(e))**2)continue;e.slow=Math.max(e.slow||0,.35);if(tr.tick<=0){tr.tick=.5;const hit=a2d()*.5;if(!e.boss&&e.hp<=hit+1){e.hp=1;e.sinHoldT=Math.max(e.sinHoldT||0,2.5);e.sinPanicT=Math.max(e.sinPanicT||0,1.5);if(!e.sinScream){e.sinScream=1;texts.push({x:e.x,y:e.y-er(e)-12,v:'🔥',t:1,c:'#ff5a42'})}}else teamHit(e,hit,G)}if((e.sinNext||0)<=time){e.sinNext=time+1;teamHit(e,a2d()*1.5,G)}}}sinTrails=sinTrails.filter(tr=>tr.t>0);omniArms=omniArms.filter(a=>a.t>0);for(const a of omniArms){a.t=Math.max(0,a.t-dt);a.tick-=dt;if(a.tick<=0&&a.hits<3){const e=nearest(a,12*CM());if(e){zap(a.x,a.y-P.r*.4,e.x,e.y,'#a9eaff',4,.16);teamHit(e,pDmg(),P)}a.tick=1;a.hits++}}if(P&&Number.isFinite(hp0)&&P.hp>hp0){const healed=P.hp-hp0;for(const k of['O','G','D'])if(partyAlive(k)){const b={O,G,D}[k];b.hp=Math.min(partyMax(k),b.hp+healed*PARTY_RULES[k].hp)}}partyTick(Math.min(dt,.1));trinityRespawnCd=Math.max(0,trinityRespawnCd-dt);trinityRegenTick(dt);updatePartyBars()};
 const _partyHurt=hurtP;hurtP=function(amt,e){if(tmu&&TB&&TB.hp>0&&e&&!e.friendly){const split=Math.min(.25,amt/Math.max(1,pMax()));const td=amt*split;TB.hp=Math.max(0,TB.hp-td);amt-=td;if(TB.hp<=0){TB.hp=0;const trio=[['O',O],['G',G],['D',D]];for(const [k,b] of trio){if(b.on){b.hp=partyMax(k)*.5;b.reviveT=0;b.hf=0;b.hs=null}}endTmu(true);trinityRespawnCd=15;P.hp=Math.max(1,pMax()*.5);if(!dlg)dialog([['','Trinity’s shared light breaks. The three heroes return to Kiro’s side with half their strength, and the summons needs fifteen seconds to gather again.','#fff6c8']]);return}}
- if(e&&e.id&&!e.dead&&nBud()){const list=['O','G','D'].filter(k=>partyAlive(k));if(list.length){const k=list[Math.floor(Math.random()*list.length)];partyHurt(k,amt*.18);amt*=.82}}_partyHurt(amt,e)};
+ if(e&&e.id&&!e.dead){const list=(typeof heroesHidden==='function'&&heroesHidden())?[]:['O','G','D'].filter(k=>partyAlive(k));if(typeof emberAlive==='function'&&emberAlive())list.push('E');if(list.length){const k=list[Math.floor(Math.random()*list.length)];if(k==='E')emberHurt(amt*.18);else partyHurt(k,amt*.18);amt*=.82}}_partyHurt(amt,e)};
 const _quickTmuParty=quickTmu;quickTmu=function(){if(!tmu&&trinityRespawnCd>0){toast(`Trinity is gathering · ${trinityRespawnCd.toFixed(1)}s`,'#c77dff');return}_quickTmuParty();if(tmu&&TB){const keys=['O','G','D'];TB.atkAvg=keys.reduce((a,k)=>a+(partyAlive(k)?PARTY_RULES[k].atk:0),0)/3;TB.defAvg=keys.reduce((a,k)=>a+(partyAlive(k)?PARTY_RULES[k].def:0),0)/3;TB.regen=TB.maxHp*.05;}}
 const _startTmuParty=startTmu;startTmu=function(){_startTmuParty();if(TB){const keys=['O','G','D'];TB.maxHp=keys.reduce((a,k)=>a+(partyAlive(k)?partyMax(k):0),0);TB.hp=TB.maxHp*trinityPct();TB.regen=TB.maxHp*.05;TB.atkAvg=keys.reduce((a,k)=>a+(partyAlive(k)?PARTY_RULES[k].atk:0),0)/3;TB.defAvg=keys.reduce((a,k)=>a+(partyAlive(k)?PARTY_RULES[k].def:0),0)/3;F.trinityKnown=1;F.trinityHpPct=TB.maxHp?TB.hp/TB.maxHp:1;F.trinityRegenAcc=Math.max(0,+F.trinityRegenAcc||0)}};
 const _updateTrinityParty=updateTrinityJudgment;updateTrinityJudgment=function(dt){if(TB&&tmu&&TB.maxHp){for(const k of['O','G','D'])if(partyAlive(k)){const b={O,G,D}[k];b.hp=Math.min(partyMax(k),b.hp+partyMax(k)*.05*dt)}}_updateTrinityParty(dt)};
@@ -4615,7 +4616,7 @@ function drawEmberCloud(){ctx.save();ctx.globalAlpha=.95;for(const [x,y,r] of[[-
 
 // Ember in the world: follows Dravoryn (or Kiro) and spits bouncing fireballs.
 let EMB=null,emberFB=[];
-const emberOn=()=>!!(F&&F.egg&&P&&state!=='start'&&!(typeof partyShow!=='undefined'&&partyShow==='heroes'));
+const emberOn=()=>!!(F&&F.egg&&P&&state!=='start'&&!(typeof partyShow!=='undefined'&&partyShow==='heroes')&&!(typeof EMH!=='undefined'&&EMH.rev>0));
 function emberTick(dt){if(!emberOn()){EMB=null;emberFB=[];return}
  // baby Ember stays at Kiro's side like the Storm Cloud; adult Ember roams out to hunt like the heroes
  const face=P.face||1;let tx=P.x-52*face,ty=P.y-60+(F.emberRide?-8:0),fol=6;
@@ -4870,7 +4871,8 @@ L.emberAct1=[
  ['Dravoryn','You say that very calmly.',COL.D],
  ['Ember','Someone in this family has to.','#c77dff'],
  ['Storm Cloud','Graves are just doors that only open one way. Unless you knock politely.','#bfe8ff'],
- ['','Ember\'s Act: The Ember Peaks. Defeat 300 creatures in Hell to reach Ashgrim\'s grave.','#d9c9ff']];
+ ['Ember','Then we go to him. Ashgrim\'s Hollow. Everyone hold on to something.','#c77dff'],
+ ['','Ember\'s Act: Ashgrim\'s Hollow.','#d9c9ff']];
 L.emberAct2=[
  ['','At the Ember Peaks, flowers grow out of cracked black stone around an old grave.',NR],
  ['Ember','Here. Something of mine is buried here.','#c77dff'],
@@ -4896,10 +4898,8 @@ L.emberAct2=[
 function emberStoryTick(dt){if(!F||slot!=='P'||state!=='play'||dlg||trans||(typeof bigFight==='function'&&bigFight()))return;
  if(ng>=1&&F.egg&&!F.emberCloak){F.emberCloak=1;emsSet('emberCloak');save();dialog(L.emberCloak);return}
  if(ng>=1&&F.emberCloak&&!F.emberAdult){
-  if(!F.emberAct&&land==='hell'){F.emberAct=1;F.emberActK=0;F.emberActP=P.k;save();dialog(L.emberAct1);return}
-  if(F.emberAct&&land==='hell'){const d=Math.max(0,P.k-(F.emberActP??P.k));F.emberActP=P.k;if(d){const was=Math.floor((F.emberActK||0)/100);F.emberActK=(F.emberActK||0)+d;if(Math.floor(F.emberActK/100)>was&&F.emberActK<300)toast(`Ember's Act: ${F.emberActK}/300 creatures`,'#c77dff')}
-   if(F.emberActK>=300){F.emberAdult=1;F.nimbus=1;emsSet('emberAdult');emsSet('nimbus');save();flash=.6;shake=10;if(EMB)burst(EMB.x,EMB.y,'#ffe08a',50);dialog(L.emberAct2)}}
-  else if(F.emberAct)F.emberActP=P.k}}
+  if(!F.emberAct&&land==='hell'){F.emberAct=1;save();dialog(L.emberAct1,()=>goLandNow('hollow'));return}
+  if(F.emberAct&&land==='hell'&&!HW.sent){HW.sent=true;toast("Ember: The Hollow is calling. Taking us there now.",'#c77dff');setTimeout(()=>{if(land==='hell')goLandNow('hollow')},1500)}}}
 
 // --- Adult Ember powers ---
 let emFx=[],emCd={fe:3,bv:6,kr:5,inh:30};
@@ -5110,6 +5110,171 @@ function drawEmberGround(){
 function hostN(){if(!F||!P)return 0;if(F.hostK0==null){F.hostK0=P.k}return Math.max(0,Math.min(300,P.k-F.hostK0))}
 function hostReady(){return !!(F&&F.father&&hostN()>=300)}
 {const _u=update;update=function(dt){_u(dt);if(F&&F.father&&F.hostK0==null&&P)F.hostK0=P.k}}
+
+/* ===== Ember's health: HP and damage 150% above the heroes' average multiplier (x2.5) ===== */
+var EMH={hp:null,rev:0,hit:0,warned:false};
+const EM_HPM=2.5*(PARTY_RULES.O.hp+PARTY_RULES.G.hp+PARTY_RULES.D.hp)/3,EM_ATKM=2.5*(PARTY_RULES.O.atk+PARTY_RULES.G.atk+PARTY_RULES.D.atk)/3;
+const emberMax=()=>Math.max(1,pMax()*EM_HPM);
+function emberAlive(){return !!(EMB&&emberOn()&&EMH.rev<=0)}
+function emberHurt(amt){if(EMH.rev>0)return;if(EMH.hp==null)EMH.hp=emberMax();EMH.hp-=amt;EMH.hit=.25;
+  if(EMH.hp<=0){EMH.hp=0;EMH.rev=8;if(EMB)burst(EMB.x,EMB.y,'#ff8a3a',24);if(!EMH.warned){EMH.warned=true;toast("Ember: Ow. Rude. Give me eight seconds, and somebody is paying for that.",'#ffb47a')}else toast('Ember is down · back in 8s','#ffb47a')}}
+function emberHpTick(dt){if(!F||!F.egg||!P)return;const mx=emberMax();if(EMH.hp==null||!Number.isFinite(EMH.hp))EMH.hp=mx;
+  if(EMH.rev>0){EMH.rev=Math.max(0,EMH.rev-dt);if(EMH.rev===0){EMH.hp=mx;if(EMB){EMB.x=P.x-52;EMB.y=P.y-60}burst(P.x-52,P.y-60,'#ffb04d',30);toast('Ember is back!','#ffd27a')}return}
+  if(!EMB)return;if(EMH.hit>0)EMH.hit-=dt;EMH.hp=Math.min(mx,EMH.hp+mx*.06*dt)}
+var emDmgCtx=false;
+{const _th=teamHit;teamHit=function(e,amt,src){return _th(e,emDmgCtx?amt*EM_ATKM:amt,src)}}
+{const _ad=addDot;addDot=function(e,a,src,n,iv){return _ad(e,emDmgCtx?a*EM_ATKM:a,src,n,iv)}}
+for(const nm of['emberTick','emberAdultTick','emberPassTick']){try{const f=eval(nm);eval(nm+'=function(){emDmgCtx=true;try{return f.apply(this,arguments)}finally{emDmgCtx=false}}')}catch(e){}}
+{const _u=update;update=function(dt){_u(dt);if(state==='play')try{emberHpTick(dt)}catch(e){}}}
+{const _pb=updatePartyBars;updatePartyBars=function(){_pb();const hh=typeof heroesHidden==='function'&&heroesHidden();
+  if(hh&&!tmu)for(const k of['O','G','D']){const el=document.getElementById('bud'+k);if(el)el.classList.add('off')}
+  const el=document.getElementById('budE');if(!el)return;const show=!!(F&&F.egg&&EMB&&partyShow!=='heroes'&&!tmu);el.classList.toggle('off',!show);el.style.display=show?'':'none';el.classList.toggle('hide-hp',partyBarMode!=='on');
+  const mx=emberMax(),fr=EMH.rev>0?0:clamp((EMH.hp==null?mx:EMH.hp)/mx,0,1);const fl=el.querySelector('.bud-health i');if(fl)fl.style.width=(fr*100).toFixed(1)+'%';
+  const inf=document.getElementById('budEInfo');const t=EMH.rev>0?`Ember · back in ${Math.ceil(EMH.rev)}s`:`Ember · ${emberAdult()?'Dusk Regent':'Hatchling'}`;if(inf&&inf.textContent!==t)inf.textContent=t}}
+
+/* =====================================================================
+   ASHGRIM'S HOLLOW: Ember's act in New Game+
+   Memory Flames (5 braziers) -> Trial of Three Lessons -> Cinder Wyrm ->
+   Ashgrim's Echo ("Are you happy?") -> three flashes each for Ember and Nimbus
+   ===================================================================== */
+BIO.hollow={seed:131,lo:[40,36,34],mid:[60,54,50],hi:[88,82,76],rock:[70,64,60],wat:[255,120,40],bank:[28,22,20],path:[82,74,68],wl:.3,tree:'dead',fog:'200,190,180',grade:'255,140,80',ga:.1,flora:'redcrystal',lava:1};
+LANDS.hollow={n:"Ashgrim's Hollow",g:'#2b2523',o:'#0b0807',oc:['#1a1412','#3a2418'],p:'#3a2f2a',t:'#ff9a4a',d:'graves',e:['wraith','minidragon','hellhound','gargoyle'],ka:54,hm:1.62,dm:1.36,w:[0,0,20,30,30,20]};
+BOSS.wyrm={n:'The Cinder Wyrm, hunger of the Hollow',s:'Cinder Wyrm',art:'wyrm',pal:['#1a1514','#4a3a34','#ff7a2a'],R:125,hx:42,ka:110,km:650,ab:['nova','rain','summon','nova'],sum:'minidragon'};
+BOSS.ashecho={n:"Ashgrim's Echo, the teacher who was eaten",s:"Ashgrim's Echo",art:'ashecho',pal:['#3a3634','#8a8480','#e8f4ff'],R:130,hx:52,ka:120,km:700,ab:['beam','nova','rain','summon'],sum:'wraith'};
+const EMBC='#c77dff',NMB='#bfe8ff';
+const HW_B=[[-.16,-.12],[.15,-.15],[.2,.1],[-.02,.2],[-.21,.12]];
+const hwPos=i=>({x:WORLD/2+HW_B[i][0]*WORLD,y:WORLD/2+HW_B[i][1]*WORLD});
+function hwS(){F.hw=F.hw||{b:0,tr:0,st:'flames'};return F.hw}
+L.hollowArrive=[
+ ['',"Ashgrim's Hollow. A cathedral built from the ribs of something enormous. Ember-moss glows between the bones, and grey ash falls like snow that never lands.",NR],
+ ['','At the centre lies a grave covered in small white flowers. Five cold braziers stand around it in a ring.',NR],
+ ['Dravoryn','...He liked flowers. He said they were the only things in Hell brave enough to grow.',COL.D],
+ ['Ember','Five braziers, Father. Five memories. You are going to watch every one of them.',EMBC],
+ ['Storm Cloud','Ash is just snow that has been through something.',NMB],
+ ['',"Ember's Act: walk to each brazier and light the Memory Flames.",'#d9c9ff']];
+L.hwMem=[
+ [['','THE FIRST LESSON. A small grey dragon kneels beside a tiny red one.',NR],['Ashgrim','Gently. Fire is not a shout. It is a sentence. Breathe it like you mean every word.','#d8d4d0'],['Young Dravoryn','*cough* ...that was a spark.','#ff9a7a'],['Ashgrim','That was a beginning. All great fires start embarrassed.','#d8d4d0']],
+ [['','THE QUESTION. The two of them sit on a cliff over the lava sea.',NR],['Ashgrim','Are you happy, little king?','#d8d4d0'],['Young Dravoryn','I will be, when I am king of all of Hell.','#ff9a7a'],['Ashgrim','That is not an answer. That is a shopping list.','#d8d4d0'],['Ember','...I like him.',EMBC]],
+ [['','THE CROWN. A young Dravoryn tries on a crown of black iron. It is far too big.',NR],['Ashgrim','A crown is a promise you make to everyone beneath it. Not a hat you wear above them.','#d8d4d0'],['Young Dravoryn','Then I promise to be the strongest.','#ff9a7a'],['Ashgrim','*sigh* We will keep working on it.','#d8d4d0'],['Dravoryn','He kept working on it for three hundred years.',COL.D]],
+ [['','THE HUNGER. A famine of fire. Hell goes cold, and the old dragon\'s flame is a flicker.',NR],['Ashgrim','When I am gone, my fire goes to whoever is closest. That is the old law.','#d8d4d0'],['Young Dravoryn','Then stay close to me.','#ff9a7a'],['','The young king says it like a promise. He means it like a hunger.',NR]],
+ [['','THE LAST EMBER. The night the little king ate his teacher.',NR],['Ashgrim','You are going to do it anyway. So listen. Carry it.','#d8d4d0'],['Ashgrim','One day my fire will ask you the question you would not answer. Be kind to it when it does.','#d8d4d0'],['','Then darkness. Then a crown that fits. Then three hundred years of loneliness.',NR],['Dravoryn','...I am sorry. I am so sorry.',COL.D],['Ember','I know, Father. That is why we are here.',EMBC]]];
+L.hwTrials=[
+ 'The Memory Flames burn blue. The grave opens a path, and three lessons wait in the ash.',
+ ["Aurelith's Lesson: a dying flower grows by the grave. Shield it from the fire for 30 seconds.",[['Aurelith','Power that cannot protect one small thing is not power. It is weather.',COL.O],['Ember','Babysitting a plant. This is what my legendary destiny looks like.',EMBC],['Storm Cloud','Plants are just very patient people.',NMB]]],
+ ["Vaelzareth's Lesson: the Hollow goes dark. Only the pulses of the third eye show the enemies. Defeat 40 of them.",[['Vaelzareth','The eye cannot see itself. So stop looking at yourself, Ember. Look at the dark.',COL.G],['Ember','Fine. Mysterious, but fine.',EMBC]]],
+ ["Dravoryn's Lesson: stand inside the ring and hold your ground for 30 seconds.",[['Dravoryn','I ran from everything. Hunger, grief, him. Do not run. Not one step.',COL.D],['Ember','Says the dragon who hid inside a statue for a few centuries.',EMBC],['Dravoryn','...That is fair.',COL.D]]]];
+L.hwWyrm=[['','The ash on the grave stirs. Something below has been eating the Hollow\'s fire for a very long time.',NR],['','The Cinder Wyrm rises: the hunger that was left behind when the little king ate his teacher.',NR],['Ember','Oh good. A metaphor with teeth.',EMBC]];
+L.hwEchoRise=[['','The Cinder Wyrm collapses into ash. The ash does not fall. It stands up.',NR],['','A tall grey dragon with a long white beard looks down at Ember with old, gentle eyes.',NR],["Ashgrim's Echo",'So. My fire finally grew a face. Show me what you have learned, little ember.','#e8f4ff'],['Dravoryn','...Teacher.',COL.D]];
+L.hwEchoAsk=[["Ashgrim's Echo",'Wait. Before I go back to sleep, one question.','#e8f4ff'],["Ashgrim's Echo",'Little ember. Are you happy?','#e8f4ff'],['Ember','That is a very large question to ask in the middle of a fight.',EMBC],["Ashgrim's Echo",'It is the only question I ever asked. He never answered it.','#e8f4ff'],['Ember','Then I will. Yes. I have a father who is trying, a queen\'s feathers, a demon\'s lessons, a brother who throws hammers, and a cloud with opinions.',EMBC],['Ember','I am happy. Now please hold still.',EMBC],["Ashgrim's Echo",'...Good. Then show me what happiness burns like.','#e8f4ff'],['',"Ashgrim's Echo blazes white. Final phase!",'#ffe08a']];
+L.hwEnd=[['',"Ashgrim's Echo kneels. The fire leaves his eyes, and what remains is only kindness.",NR],["Ashgrim's Echo",'Dravoryn. You finally answered me. It just took you a daughter to do it.','#e8f4ff'],['Dravoryn','...Am I forgiven?',COL.D],["Ashgrim's Echo",'You were forgiven the moment you asked. That is how teachers work.','#e8f4ff'],['','The Echo becomes a single warm ember. It drifts into Ember\'s chest and settles there, like it always meant to.',NR]];
+L.hwGrowE=[
+ [['','FLASH. A cracked egg in a forgotten nest. A tiny purple hatchling sneezes her first spark.',NR]],
+ [['','FLASH. A cloak of phoenix feathers. A third eye opening in the dark. An old grave covered in brave white flowers.',NR],['Ember','The queen gave me light. The demon gave me sight. The king gave me a question.',EMBC]],
+ [['','FLASH. The feather cloak blazes with dawn. Ember\'s shadow stretches over the Hollow, and her wings open wider than her father\'s.',NR],['','Ember has grown up: Ember, the Dusk Regent! Ultimate: Feather Eclipse, Blindsight Veil and Last King\'s Roar. Passives: Tiamat\'s Grace, Nidhogg\'s Glare and Bahamut\'s Oath.','#ffe08a']]];
+L.hwGrowN=[
+ [['Storm Cloud','...I too would like to grow up. Is there a form to fill in?',NMB],['','FLASH. A small grey cloud rains on Kiro on his very first day.',NR]],
+ [['','FLASH. A cloud learns to make rainbows by accident, while sneezing.',NR],['Storm Cloud','I have learned that the sky is just the ground, looking up.',NMB]],
+ [['','FLASH. The cloud swells into three great thunderheads, rumbles softly, and grows a magnificent moustache.',NR],['','The Storm Cloud has grown up: Elder Nimbus! New power: Mirage Trio. Passive: healing +25%, debuff resistance and +25% HP for the team.','#ffe08a'],['Dravoryn','WHY DOES THE WEATHER HAVE A MOUSTACHE.',COL.D],['Ember','Do try to keep up, Father.',EMBC]]];
+let HW={flower:null,tr:null,lastPulse:0,pul:[],sent:false,arrived:false,boss:null};
+function hwFlashSeq(list,cb){let i=0;const nx=()=>{HW.finBusy=time;if(i>=list.length){cb&&cb();return}const st=list[i++];flash=.95;shake=Math.max(shake||0,12);if(P)burst(P.x,P.y-40,'#fff6d0',40);setTimeout(()=>dialog(st,nx),380)};nx()}
+function hwSpawn(x,y,n,r0,r1,types){for(let i=0;i<n;i++){const a=rnd(0,TAU),d=rnd(r0,r1);spawnAt(clamp(x+Math.cos(a)*d,80,WORLD-80),clamp(y+Math.sin(a)*d,80,WORLD-80),pick(types||LANDS.hollow.e),rollK())}}
+function hwStartTrial(n){const s=hwS();if(HW.starting===n)return;HW.starting=n;s.tr=n;s.st='trial';save();const T=L.hwTrials[n];
+  dialog(T[1].concat([['',T[0],'#ffe08a']]),()=>{const c={x:WORLD/2,y:WORLD/2};
+    if(n===1){HW.flower={x:c.x,y:c.y+40,hp:100};HW.tr={k:'flower',t:30,sp:0}}
+    else if(n===2){HW.tr={k:'dark',kills:0,need:40,k0:P.k,sp:0}}
+    else{HW.tr={k:'hold',t:30,sp:0,x:c.x,y:c.y-20,R:3*CM()}}
+    for(const e of enemies)if(!e.boss)e.dead=true;HW.starting=0;})}
+function hwTrialDone(){const s=hwS(),n=s.tr;HW.tr=null;HW.flower=null;flash=.5;toast('Lesson learned!','#ffe08a');
+  if(n<3){s.tr=n+1;save()}
+  else{s.st='wyrm';save();dialog(L.hwWyrm)}}
+function hollowTick(dt){if(!F||slot!=='P'||land!=='hollow')return;const s=hwS();
+  if(!HW.arrived&&state==='play'&&!dlg&&!trans){HW.arrived=true;if(s.st==='flames'&&!s.b)dialog(L.hollowArrive)}
+  if(state!=='play'||dlg||trans)return;
+  if(s.st==='flames'){for(let i=0;i<5;i++){if(s.b&(1<<i))continue;const p=hwPos(i);if(d2(P,p)<120*120){s.b|=1<<i;save();flash=.4;burst(p.x,p.y-40,'#9fe8ff',36);const all=s.b===31;dialog(L.hwMem[i],()=>{if(all){s.st='trial';s.tr=1;save();dialog([['',L.hwTrials[0],'#ffe08a']],()=>hwStartTrial(1))}});return}}}
+  else if(s.st==='trial'&&!HW.tr&&s.tr>=1){hwStartTrial(s.tr);return}
+  const T=HW.tr;
+  if(T){T.sp-=dt;
+    if(T.k==='flower'){const f=HW.flower;if(T.sp<=0){T.sp=2.2;hwSpawn(f.x,f.y,4,520,800,['hellhound','minidragon','wraith'])}
+      for(const e of enemies){if(e.dead||e.boss)continue;const dx=f.x-e.x,dy=f.y-e.y,d=Math.hypot(dx,dy)||1;if(d<1300&&d>40){const sp=SPEED*.35*(e.slow>0?.5:1);e.x+=dx/d*sp*dt;e.y+=dy/d*sp*dt}if(d<60)f.hp-=5*dt}
+      if(f.hp<=0){toast('The flower withered. Try again!','#ff8a8a');f.hp=100;T.t=30;for(const e of enemies)if(!e.boss)e.dead=true}
+      T.t-=dt;if(T.t<=0)hwTrialDone()}
+    else if(T.k==='dark'){if(T.sp<=0){T.sp=1.6;if(enemies.filter(e=>!e.dead).length<26)hwSpawn(P.x,P.y,5,420,700)}T.kills=Math.max(0,P.k-T.k0);if(T.kills>=T.need)hwTrialDone()}
+    else if(T.k==='hold'){if(T.sp<=0){T.sp=1.8;hwSpawn(T.x,T.y,5,560,820,['hellhound','gargoyle','minidragon'])}if(d2(P,T)<T.R*T.R)T.t-=dt;if(T.t<=0)hwTrialDone()}}
+  // bosses
+  if(s.st==='wyrm'){const w=enemies.find(e=>e.boss==='wyrm'&&!e.dead);if(!w&&!HW.boss){HW.boss=spawnBoss('wyrm',WORLD/2,WORLD/2-380)}else if(!w&&HW.boss&&HW.boss.dead){HW.boss=null;s.st='echo';save();dialog(L.hwEchoRise)}}
+  else if(s.st==='echo'||s.st==='echo2'){const a=enemies.find(e=>e.boss==='ashecho'&&!e.dead);
+    if(!a&&!HW.boss){HW.boss=spawnBoss('ashecho',WORLD/2,WORLD/2-380);if(s.st==='echo2'){HW.boss.fin=1;HW.boss.dm*=1.35}}
+    else if(a&&s.st==='echo'&&a.hp<a.max*.5){s.st='echo2';save();a.saT=1.2;dialog(L.hwEchoAsk,()=>{a.fin=1;a.dm*=1.35;a.ab=0;flash=.7;shake=14;rings.push({x:a.x,y:a.y,r:0,R:900,t:.8,T:.8,c:'232,244,255'})})}
+    else if(!a&&HW.boss&&HW.boss.dead){HW.boss=null;s.st='grow';save();hwFinale()}}
+  else if(s.st==='grow'){hwFinale()}}
+function hwFinale(){const s=hwS();if(dlg||state!=='play')return;if(HW.finBusy&&time-HW.finBusy<6)return;HW.finBusy=time;
+  if(!s.endSeen){dialog(L.hwEnd,()=>{s.endSeen=1;save();HW.finBusy=0});return}
+  if(!F.emberAdult){hwFlashSeq(L.hwGrowE,()=>{F.emberAdult=1;emsSet('emberAdult');save();if(EMB)burst(EMB.x,EMB.y,'#ffe08a',60);HW.finBusy=0});return}
+  if(!F.nimbus){hwFlashSeq(L.hwGrowN,()=>{F.nimbus=1;emsSet('nimbus');save();HW.finBusy=0});return}
+  s.st='done';save();toast('Ember\'s Act complete! A portal home is opening.','#ffe08a');setTimeout(()=>{if(land==='hollow')goLandNow('unified')},2500)}
+/* ---- drawing ---- */
+function drawBrazier(x,y,lit,i){ctx.save();ctx.translate(x,y);ctx.scale(1.6,1.6);ell(0,46,58,14,'rgba(0,0,0,.35)');
+  const g=ctx.createLinearGradient(-40,0,40,0);g.addColorStop(0,'#2a2422');g.addColorStop(.5,'#6a5e58');g.addColorStop(1,'#231d1b');ctx.fillStyle=g;
+  ctx.beginPath();ctx.moveTo(-14,44);ctx.lineTo(-8,6);ctx.lineTo(8,6);ctx.lineTo(14,44);ctx.closePath();ctx.fill();
+  ctx.beginPath();ctx.ellipse(0,0,40,12,0,0,Math.PI);ctx.lineTo(-40,0);ctx.fill();ctx.fillStyle='#1a1514';ctx.beginPath();ctx.ellipse(0,0,40,10,0,0,TAU);ctx.fill();
+  ctx.strokeStyle='#8a7c74';ctx.lineWidth=2;ctx.beginPath();ctx.ellipse(0,0,40,10,0,0,TAU);ctx.stroke();
+  if(lit){ctx.globalCompositeOperation='lighter';for(let k=0;k<3;k++){const h=70+k*14+Math.sin(time*6+k+i)*10,w=24-k*6;const fg=ctx.createLinearGradient(0,0,0,-h);fg.addColorStop(0,'rgba(150,230,255,.9)');fg.addColorStop(.5,'rgba(90,160,255,.55)');fg.addColorStop(1,'rgba(60,90,255,0)');ctx.fillStyle=fg;ctx.beginPath();ctx.moveTo(-w,0);ctx.quadraticCurveTo(-w*.6+Math.sin(time*5+k)*6,-h*.6,Math.sin(time*4+k)*5,-h);ctx.quadraticCurveTo(w*.6,-h*.5,w,0);ctx.fill()}
+    const hg=ctx.createRadialGradient(0,-30,0,0,-30,120);hg.addColorStop(0,'rgba(140,210,255,.3)');hg.addColorStop(1,'rgba(140,210,255,0)');ctx.fillStyle=hg;ctx.beginPath();ctx.arc(0,-30,120,0,TAU);ctx.fill()}
+  else{ctx.fillStyle='rgba(200,190,180,.25)';for(let k=0;k<4;k++){const u=(time*.4+k*.25)%1;ell(Math.sin(k*3+time)*8,-u*50,3*(1-u),3*(1-u),'rgba(180,170,160,.5)')}
+    ctx.globalAlpha=.6+.4*Math.sin(time*3+i);fillTxt('Light me',0,-34,'#d9c9ff','rgba(0,0,0,.6)')}
+  ctx.restore()}
+function drawHollowGround(){if(land!=='hollow')return;const c={x:WORLD/2,y:WORLD/2};
+  // ribcage cathedral
+  ctx.save();for(let i=0;i<9;i++){const x=c.x-1400+i*350;for(const sd of[-1,1]){ctx.strokeStyle='rgba(215,205,190,.55)';ctx.lineWidth=26;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(x,c.y+sd*900);ctx.quadraticCurveTo(x+sd*30,c.y+sd*360,x+60,c.y+sd*120);ctx.stroke();ctx.strokeStyle='rgba(90,80,70,.5)';ctx.lineWidth=8;ctx.beginPath();ctx.moveTo(x+6,c.y+sd*880);ctx.quadraticCurveTo(x+sd*34,c.y+sd*360,x+62,c.y+sd*130);ctx.stroke()}}
+  ctx.fillStyle='rgba(220,210,195,.5)';ctx.fillRect(c.x-1500,c.y-24,3000,48);ctx.restore();
+  // ember-moss
+  for(let i=0;i<60;i++){const a=i*2.39,d=260+((i*97)%1400);const x=c.x+Math.cos(a)*d,y=c.y+Math.sin(a)*d*.8;ell(x,y,26,10,'rgba(255,110,40,'+(.12+.08*Math.sin(time*2+i))+')');ell(x,y,10,4,'rgba(255,190,90,.35)')}
+}
+function drawHollowProps(){if(land!=='hollow')return;const c={x:WORLD/2,y:WORLD/2};
+  // grave with flowers
+  ctx.save();ctx.translate(c.x,c.y-150);ell(0,40,90,22,'rgba(0,0,0,.4)');ctx.fillStyle='#4a4440';ctx.beginPath();ctx.moveTo(-50,40);ctx.lineTo(-50,-40);ctx.quadraticCurveTo(0,-90,50,-40);ctx.lineTo(50,40);ctx.closePath();ctx.fill();ctx.strokeStyle='#7a706a';ctx.lineWidth=3;ctx.stroke();
+  fillTxt('ASHGRIM',0,-10,'#d8d0c8','rgba(0,0,0,.6)');for(let i=0;i<16;i++){const fx=-80+i*10.5,fy=48+Math.sin(i*1.7)*10;ell(fx,fy,5,5,'#f4f2ea');ell(fx,fy,2,2,'#ffd36b')}ctx.restore();
+  const s=F&&F.hw;for(let i=0;i<5;i++){const p=hwPos(i);drawBrazier(p.x,p.y,!!(s&&(s.b&(1<<i))),i)}
+  if(HW.flower){const f=HW.flower;ctx.save();ctx.translate(f.x,f.y);const pu=.5+.5*Math.sin(time*3);const g=ctx.createRadialGradient(0,-10,0,0,-10,70);g.addColorStop(0,`rgba(255,250,220,${.35+.2*pu})`);g.addColorStop(1,'rgba(255,240,200,0)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(0,-10,70,0,TAU);ctx.fill();
+    ctx.strokeStyle='#4a8a3a';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(0,20);ctx.quadraticCurveTo(4,0,0,-14);ctx.stroke();for(let k=0;k<6;k++){const a=k/6*TAU+time*.3;ell(Math.cos(a)*9,-18+Math.sin(a)*9,7,4,'#fffaf0')}ell(0,-18,5,5,'#ffd36b');
+    ctx.lineWidth=5;ctx.strokeStyle='rgba(0,0,0,.5)';ctx.beginPath();ctx.arc(0,-10,40,0,TAU);ctx.stroke();ctx.strokeStyle=f.hp>40?'#9fff9a':'#ff6a5a';ctx.beginPath();ctx.arc(0,-10,40,-Math.PI/2,-Math.PI/2+TAU*Math.max(0,f.hp)/100);ctx.stroke();ctx.restore()}
+  if(HW.tr&&HW.tr.k==='hold'){const T=HW.tr,inn=d2(P,T)<T.R*T.R;ctx.save();ctx.translate(T.x,T.y);ctx.scale(1,.6);ctx.strokeStyle=inn?'rgba(255,200,90,.9)':'rgba(255,120,80,.6)';ctx.lineWidth=6;ctx.setLineDash([22,12]);ctx.beginPath();ctx.arc(0,0,T.R,time*.3,time*.3+TAU);ctx.stroke();ctx.setLineDash([]);ctx.lineWidth=10;ctx.strokeStyle='rgba(255,230,150,.8)';ctx.beginPath();ctx.arc(0,0,T.R+14,-Math.PI/2,-Math.PI/2+TAU*(1-Math.max(0,T.t)/30));ctx.stroke();ctx.restore()}}
+let hwDarkC=null;
+function drawHollowDark(){if(land!=='hollow'||!HW.tr||HW.tr.k!=='dark'||state==='cine')return;
+  if(!hwDarkC)hwDarkC=document.createElement('canvas');const c=hwDarkC;if(c.width!==VW||c.height!==VH){c.width=VW;c.height=VH}const x=c.getContext('2d');
+  x.globalCompositeOperation='source-over';x.clearRect(0,0,VW,VH);x.fillStyle='rgba(2,0,6,.94)';x.fillRect(0,0,VW,VH);x.globalCompositeOperation='destination-out';
+  const [sx,sy]=scr(P.x,P.y);let g=x.createRadialGradient(sx,sy,20,sx,sy,110);g.addColorStop(0,'rgba(0,0,0,1)');g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.beginPath();x.arc(sx,sy,110,0,TAU);x.fill();
+  if(time-HW.lastPulse>1.6){HW.lastPulse=time;HW.pul.push(time)}HW.pul=HW.pul.filter(t=>time-t<1.3);
+  for(const t of HW.pul){const u=(time-t)/1.3,R=40+u*Math.max(VW,VH)*.75;x.strokeStyle=`rgba(0,0,0,${1-u})`;x.lineWidth=90;x.beginPath();x.arc(sx,sy,R,0,TAU);x.stroke()}
+  ctx.save();ctx.setTransform(DPR,0,0,DPR,0,0);ctx.drawImage(c,0,0,VW,VH);ctx.globalCompositeOperation='lighter';for(const t of HW.pul){const u=(time-t)/1.3,R=40+u*Math.max(VW,VH)*.75;ctx.strokeStyle=`rgba(200,140,255,${.5*(1-u)})`;ctx.lineWidth=3;ctx.beginPath();ctx.arc(sx,sy,R,0,TAU);ctx.stroke()}ctx.restore()}
+function drawCinderWyrm(R0,t){const R=R0*1.55;ctx.save();ctx.translate(-R*.05,-R*.1);{const ag=ctx.createRadialGradient(0,0,R*.2,0,0,R*1.3);ag.addColorStop(0,'rgba(255,120,40,.22)');ag.addColorStop(1,'rgba(255,80,20,0)');ctx.fillStyle=ag;ctx.beginPath();ctx.arc(0,0,R*1.3,0,TAU);ctx.fill()}const N=14,seg=[];for(let i=0;i<=N;i++){const u=i/N;seg.push([-R*1.15+u*R*1.9,R*.35+Math.sin(u*5.5-t*2.2)*R*.16*(1-u*.6)-u*u*R*.55,R*(.08+.2*Math.sin(Math.PI*Math.min(1,u*1.15)))])}
+  ell(0,R*.75,R*1.2,R*.2,'rgba(0,0,0,.35)');
+  for(let i=0;i<seg.length-1;i++){const [x,y,r]=seg[i];ctx.fillStyle='#0d0a09';ctx.beginPath();ctx.moveTo(x-r*.2,y-r*.85);ctx.lineTo(x+r*.25,y-r*1.55);ctx.lineTo(x+r*.6,y-r*.8);ctx.fill();
+    const g=ctx.createRadialGradient(x-r*.3,y-r*.4,r*.1,x,y,r*1.1);g.addColorStop(0,'#8a786e');g.addColorStop(.55,'#463a35');g.addColorStop(1,'#16100e');ctx.fillStyle=g;ctx.beginPath();ctx.ellipse(x,y,r*1.05,r,0,0,TAU);ctx.fill();ctx.strokeStyle='rgba(255,110,40,.55)';ctx.lineWidth=Math.max(1.5,r*.07);ctx.stroke();
+    ctx.fillStyle='rgba(120,100,90,.5)';ctx.beginPath();ctx.ellipse(x,y+r*.55,r*.7,r*.3,0,0,TAU);ctx.fill();
+    ctx.save();ctx.globalCompositeOperation='lighter';ctx.strokeStyle=`rgba(255,${110+40*Math.sin(t*3+i)|0},40,${.55+.3*Math.sin(t*4+i*1.3)})`;ctx.lineWidth=Math.max(1,r*.09);ctx.beginPath();ctx.moveTo(x-r*.6,y-r*.1);ctx.lineTo(x-r*.15,y+r*.15);ctx.lineTo(x+r*.1,y-r*.25);ctx.lineTo(x+r*.55,y+r*.05);ctx.stroke();ctx.restore()}
+  const [hx,hy,hr]=seg[N],jaw=.25+.2*Math.max(0,Math.sin(t*2.4));ctx.save();ctx.translate(hx,hy);ctx.rotate(-.25);const H=R*.42;
+  ctx.fillStyle='#120e0d';for(const s of[-1,1]){ctx.beginPath();ctx.moveTo(-H*.2,-H*.25);ctx.quadraticCurveTo(-H*.7,-H*(.9+.1*s),-H*1.05,-H*(.6+.25*s));ctx.quadraticCurveTo(-H*.6,-H*.45,-H*.05,-H*.1);ctx.fill()}
+  ctx.save();ctx.rotate(jaw);ctx.fillStyle='#231b19';ctx.beginPath();ctx.moveTo(-H*.2,H*.05);ctx.lineTo(H*1.05,H*.12);ctx.lineTo(H*.95,H*.3);ctx.lineTo(-H*.1,H*.35);ctx.fill();ctx.fillStyle='#f0e6d8';for(let k=0;k<5;k++){ctx.beginPath();ctx.moveTo(H*(.2+k*.17),H*.12);ctx.lineTo(H*(.26+k*.17),H*.02);ctx.lineTo(H*(.31+k*.17),H*.13);ctx.fill()}ctx.restore();
+  ctx.save();ctx.globalCompositeOperation='lighter';const fg=ctx.createRadialGradient(H*.4,H*.12,0,H*.4,H*.12,H*.55);fg.addColorStop(0,'rgba(255,230,150,.95)');fg.addColorStop(.5,'rgba(255,110,30,.6)');fg.addColorStop(1,'rgba(255,60,0,0)');ctx.fillStyle=fg;ctx.beginPath();ctx.arc(H*.4,H*.12,H*.55,0,TAU);ctx.fill();ctx.restore();
+  const hg=ctx.createLinearGradient(0,-H*.4,0,H*.1);hg.addColorStop(0,'#5a4c46');hg.addColorStop(1,'#1a1413');ctx.fillStyle=hg;ctx.beginPath();ctx.moveTo(-H*.35,-H*.2);ctx.quadraticCurveTo(H*.2,-H*.45,H*1.1,-H*.05);ctx.lineTo(H*1.05,H*.1);ctx.quadraticCurveTo(H*.3,H*.12,-H*.3,H*.2);ctx.closePath();ctx.fill();
+  ctx.fillStyle='#ffb040';ctx.shadowColor='#ff7a2a';ctx.shadowBlur=H*.25;ctx.beginPath();ctx.ellipse(H*.3,-H*.17,H*.09,H*.045,-.2,0,TAU);ctx.fill();ctx.shadowBlur=0;ctx.restore();
+  ctx.save();for(let k=0;k<10;k++){const u=(t*.25+k*.1)%1;ctx.globalAlpha=(1-u)*.6;ell(Math.sin(k*7.1)*R*.9,R*.4-u*R*1.6,R*.02,R*.02,k%3?'#9a908a':'#ff8a3a')}ctx.restore();ctx.restore()}
+function drawAshEcho(e,R,t){const fin=e.fin;ctx.save();const ag=ctx.createRadialGradient(0,-R*.3,R*.2,0,-R*.3,R*1.6);ag.addColorStop(0,fin?'rgba(255,250,230,.45)':'rgba(200,220,255,.28)');ag.addColorStop(1,'rgba(160,190,255,0)');ctx.fillStyle=ag;ctx.beginPath();ctx.arc(0,-R*.3,R*1.6,0,TAU);ctx.fill();
+  ctx.globalAlpha=.88;ctx.translate(-R*.45,0);const k=R/32*.8;ctx.scale(k,k);drawVymorgath(1,{elder:true,sh:false,lv3:false,fr:false,atk:Math.max(0,Math.sin(t*2))});ctx.restore();
+  ctx.save();for(let i=0;i<14;i++){const u=(t*.3+i*.07)%1;ctx.globalAlpha=(1-u)*.7;ell(Math.sin(i*5.3+t)*R,R*.5-u*R*2,R*.025,R*.025,fin?'#fff6d0':'#cfd8e8')}ctx.restore()}
+{const _dbs=drawBoss;drawBoss=function(e,R){const a=e.B&&e.B.art;if(a==='wyrm'){drawCinderWyrm(R,time+e.ph);return}if(a==='ashecho'){drawAshEcho(e,R,time+e.ph);return}return _dbs(e,R)}}
+{const _dgt=drawGate;drawGate=function(){const r=_dgt.apply(this,arguments);try{drawHollowProps()}catch(err){console.error(err)}return r}}
+{const _dg2=drawGround;drawGround=function(){const r=_dg2.apply(this,arguments);try{drawHollowGround()}catch(err){console.error(err)}return r}}
+{const _dr=draw;draw=function(){_dr.apply(this,arguments);try{drawHollowDark()}catch(err){}}}
+{const _u2=update;update=function(dt){_u2(dt);try{hollowTick(dt)}catch(err){console.error(err)}}}
+{const _sl=setupLand;setupLand=function(l){HW.arrived=false;HW.starting=0;HW.sent=false;HW.finBusy=0;HW.tr=null;HW.flower=null;HW.boss=null;return _sl.apply(this,arguments)}}
+{const _ob=objective;objective=function(){if(land==='hollow'&&F){const s=hwS(),T=HW.tr;
+  if(s.st==='flames'){let n=0;for(let i=0;i<5;i++)if(s.b&(1<<i))n++;return `Light the Memory Flames ${n}/5`}
+  if(T&&T.k==='flower')return `Aurelith's Lesson: protect the flower · ${Math.ceil(T.t)}s · flower ${Math.max(0,Math.ceil(HW.flower.hp))}%`;
+  if(T&&T.k==='dark')return `Vaelzareth's Lesson: defeat enemies in the dark · ${T.kills}/${T.need}`;
+  if(T&&T.k==='hold')return `Dravoryn's Lesson: hold the ring · ${Math.ceil(T.t)}s`+(d2(P,T)<T.R*T.R?'':' (step inside!)');
+  if(s.st==='wyrm')return 'Defeat the Cinder Wyrm';if(s.st==='echo'||s.st==='echo2')return "Defeat Ashgrim's Echo";if(s.st==='done')return "Ember's Act complete";return "Ember's Act: Ashgrim's Hollow"}return _ob.apply(this,arguments)}}
 }
 </script>
 </body>
