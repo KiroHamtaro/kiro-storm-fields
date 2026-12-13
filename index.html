@@ -1803,8 +1803,8 @@ function drawButler(t){const bow=Math.sin(t*1.4)*.04;ctx.save();ctx.rotate(bow);
 function drawMaskedHost(x,y,sc,o){o=o||{};const pr=P.r,sk=skin;P.r=SZ;const r=SZ*sc,L=r*1.05,curl=.5+.5*Math.sin(time*.9),dy=Math.sin(time*.7)*r*.06;
   try{ctx.save();ctx.globalCompositeOperation='lighter';const g=ctx.createRadialGradient(x,y-r*.6,r*.2,x,y-r*.6,r*3);g.addColorStop(0,'rgba(150,60,220,.45)');g.addColorStop(1,'rgba(0,0,0,0)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y-r*.6,r*3,0,TAU);ctx.fill();ctx.restore();
     const yT=y+r*.32+dy;
-    for(const sd of[-1,1])bigArm(x+sd*r*.5,yT,-.05,L,sd<0?'blk':'wht',0,1,sd,false,curl);
-    skin='base';hostDraw=true;try{cineActor0('kiro',x,y,sc,{raw:1,noinf:1})}finally{hostDraw=false}
+    for(const sd of[-1,1]){if(sd<0){ctx.save();ctx.shadowColor='rgba(190,140,255,.75)';ctx.shadowBlur=r*.25}bigArm(x+sd*r*.5,yT,.9+Math.sin(time*1.1+sd)*.07,L,sd<0?'blk':'wht',0,1,sd,false,curl);if(sd<0)ctx.restore()}
+    skin='base';hostDraw=true;try{cineActor0('kiro',x,y,sc,{raw:1,noinf:1,form:'sprout'})}finally{hostDraw=false}
     const hx=x+r*.06,hy=y+(-r*.42+r*.74*.02)*1,mw=r*.62,mh=r*.3;ctx.save();ctx.translate(hx,hy);ctx.shadowColor='rgba(0,0,0,.5)';ctx.shadowBlur=6;
     const mask=()=>{ctx.beginPath();ctx.moveTo(-mw,-mh*.35);ctx.quadraticCurveTo(-mw*.6,-mh*1.25,0,-mh*.8);ctx.quadraticCurveTo(mw*.6,-mh*1.25,mw,-mh*.35);ctx.quadraticCurveTo(mw*.85,mh*.9,mw*.25,mh);ctx.quadraticCurveTo(0,mh*.6,-mw*.25,mh);ctx.quadraticCurveTo(-mw*.85,mh*.9,-mw,-mh*.35);ctx.closePath()};
     mask();ctx.fillStyle='#f4f2f8';ctx.fill();ctx.shadowBlur=0;ctx.save();mask();ctx.clip();ctx.fillStyle='#0c0a12';ctx.fillRect(-mw*1.2,-mh*1.5,mw*1.2,mh*3);ctx.restore();
