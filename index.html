@@ -4611,7 +4611,7 @@ const emberOn=()=>!!(F&&F.egg&&P&&state!=='start');
 function emberTick(dt){if(!emberOn()){EMB=null;emberFB=[];return}
  const withD=D&&D.on&&!fused&&!(D.hf>0)&&Number.isFinite(D.x),face=withD?(D.face||1):(P.face||1),tx=withD?D.x-40*face:P.x-52*face,ty=(withD?D.y-44:P.y-60)+(F.emberRide?-8:0);
  if(!EMB||!Number.isFinite(EMB.x)||Math.hypot(EMB.x-tx,EMB.y-ty)>900)EMB={x:tx,y:ty,cd:1,face:1,puff:0};
- const k=Math.min(1,dt*6);EMB.x+=(tx-EMB.x)*k;EMB.y+=(ty-EMB.y)*k;EMB.puff=Math.max(0,EMB.puff-dt);
+ const k=Math.min(1,dt*6);EMB.x+=(tx-EMB.x)*k;EMB.y+=(ty-EMB.y)*k;EMB.puff=Math.max(0,EMB.puff-dt);if(F&&F.emberAdult&&EMB.puff<=0&&emFx.some(f=>f.k==='kr'))EMB.puff=.25;
  if(state!=='play'||dlg||trans){return}
  EMB.cd-=dt;if(EMB.cd<=0){let best=null,bd=(6.5*CM())**2;for(const e of enemies){if(e.dead||(e.hd1>0&&!F.emberCloak))continue;const d=d2(e,EMB);if(d<bd){bd=d;best=e}}
   if(best){EMB.cd=1.1;EMB.face=best.x<EMB.x?-1:1;EMB.puff=.25;const ad=!!F.emberAdult;if(ad){const ts=enemies.filter(e=>!e.dead&&!(e.hd1>0&&!F.emberCloak)&&d2(e,EMB)<(6.5*CM())**2).sort((a,b)=>d2(a,EMB)-d2(b,EMB)).slice(0,3);while(ts.length<3)ts.push(best);ts.forEach((t,i)=>emberFB.push({x:EMB.x+EMB.face*22,y:EMB.y-92+i*6,t,b:9,n:0,hit:new Set(),tr:[],ad:1}))}else emberFB.push({x:EMB.x+EMB.face*10,y:EMB.y-18,t:best,b:3,n:0,hit:new Set(),tr:[]})}else EMB.cd=.3}
@@ -4624,7 +4624,7 @@ function emberTick(dt){if(!emberOn()){EMB=null;emberFB=[];return}
 function emberNext(f,from){let nx=null,bd=(5*CM())**2;for(const e of enemies){if(e.dead||(e.hd1>0&&!(F&&F.emberCloak))||f.hit.has(e.id))continue;const d=d2(e,from);if(d<bd){bd=d;nx=e}}return nx}
 function drawEmberWorld(){if(!EMB||!emberOn()||state==='cine')return;ctx.save();ctx.setTransform(DPR*cam.s,0,0,DPR*cam.s,DPR*(VW/2-cam.x*cam.s),DPR*(VH/2-cam.y*cam.s));
  for(const f of emberFB){const fs=f.ad?1.8:1;ctx.save();ctx.globalCompositeOperation='lighter';f.tr.forEach((p,i)=>{ctx.globalAlpha=(i+1)/f.tr.length*.45;ell(p[0],p[1],(2+i*.5)*fs,(2+i*.5)*fs,f.ad?'#ff8a3a':'#9a4dff')});ctx.globalAlpha=1;const g=ctx.createRadialGradient(f.x,f.y,0,f.x,f.y,7*fs);g.addColorStop(0,'#fff0ff');g.addColorStop(.45,f.ad?'#ffb04d':'#d48bff');g.addColorStop(1,'rgba(150,60,255,0)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(f.x,f.y,7*fs,0,TAU);ctx.fill();ctx.restore()}
- ctx.translate(EMB.x,EMB.y);if(F.emberAdult){ell(0,40,30,7,'rgba(0,0,0,.25)');ctx.translate(0,40);ctx.scale(.95*EMB.face,.95);drawEmberAdult({});ctx.restore();return}ell(0,F.emberRide?36:33,12,4,'rgba(0,0,0,.22)');ctx.scale(1.7*EMB.face,1.7);if(F.emberRide){ctx.save();ctx.translate(0,3);drawEmberCloud();ctx.restore()}drawEmber({puff:EMB.puff>0,fast:true});ctx.restore()}
+ ctx.translate(EMB.x,EMB.y);if(F.emberAdult){ell(0,40,30,7,'rgba(0,0,0,.25)');ctx.translate(0,40);ctx.scale(.95*EMB.face,.95);drawEmberAdult({atk:Math.min(1,(EMB.puff||0)/.25)+(EMB.claw?1:0)});ctx.restore();return}ell(0,F.emberRide?36:33,12,4,'rgba(0,0,0,.22)');ctx.scale(1.7*EMB.face,1.7);if(F.emberRide){ctx.save();ctx.translate(0,3);drawEmberCloud();ctx.restore()}drawEmber({puff:EMB.puff>0,fast:true});ctx.restore()}
 
 // Egg scene: Ember speaks once she hatches, so the portrait shows her in the cracked egg.
 (function(){const a=L.egg;if(!Array.isArray(a)||a.some(l=>l[0]==='Ember'))return;const i=a.findIndex(l=>/cracks/.test(l[1]||''));a.splice(i>=0?i+1:2,0,['Ember','...You are all staring. It is rude to stare at someone who is still covered in yolk. (The tiny dragon sneezes a puff of purple fire, then looks very pleased with itself.)','#c77dff'])})();
@@ -4645,12 +4645,13 @@ function emberRideTick(){if(!F||!F.egg||F.emberRide||!petU||state!=='play'||dlg|
 
 
 
+
 /* ---- Adult Ember v2, "Dusk Regent": an upright, two-legged dragon. Feet at y=0, ~110 px tall, facing right ---- */
-function drawEmberAdult(o){o=o||{};const t=time,br=Math.sin(t*1.6),fl=Math.sin(t*1.2);ctx.save();ctx.lineJoin='round';ctx.lineCap='round';
+function drawEmberAdult(o){o=o||{};const t=time,br=Math.sin(t*1.6),fl=Math.sin(t*1.9);ctx.save();ctx.scale(1,1+.012*br);ctx.lineJoin='round';ctx.lineCap='round';
  const vein=a=>`rgba(196,120,255,${a*(.7+.3*Math.sin(t*2.6))})`,scaleG=(x0,y0,x1,y1)=>{const g=ctx.createLinearGradient(x0,y0,x1,y1);g.addColorStop(0,'#4a3a5e');g.addColorStop(.5,'#241b30');g.addColorStop(1,'#120d18');return g};
  const feather=(x,y,a,len,w,dk)=>{ctx.save();ctx.translate(x,y);ctx.rotate(a);const g=ctx.createLinearGradient(0,0,0,len);g.addColorStop(0,dk?'#e6d7b0':'#fffbf2');g.addColorStop(.7,dk?'#c9a457':'#f6d47e');g.addColorStop(1,dk?'#a37c2e':'#e0a83a');ctx.fillStyle=g;ctx.strokeStyle=dk?'rgba(120,85,30,.7)':'rgba(160,115,40,.55)';ctx.lineWidth=.5;ctx.beginPath();ctx.moveTo(0,0);ctx.bezierCurveTo(w,len*.25,w*.9,len*.75,0,len);ctx.bezierCurveTo(-w*.9,len*.75,-w,len*.25,0,0);ctx.closePath();ctx.fill();ctx.stroke();ctx.strokeStyle=dk?'rgba(140,100,40,.8)':'rgba(190,150,70,.8)';ctx.lineWidth=.4;ctx.beginPath();ctx.moveTo(0,1);ctx.lineTo(0,len*.9);ctx.stroke();ctx.restore()};
  // ---- wing (far / near). Root at the shoulder blade.
- const wing=(dk)=>{ctx.save();ctx.translate(dk?-6:-2,-74);ctx.rotate(dk?-.25+fl*.05:-.05+fl*.07);if(dk)ctx.scale(.86,.86);
+ const wing=(dk)=>{ctx.save();ctx.translate(dk?-6:-2,-74);ctx.rotate(dk?-.25+fl*.13:-.05+fl*.17);if(dk)ctx.scale(.86,.86);
   const P0=[0,0],E=[-22,-30],H=[-12,-54],F1=[-46,-58],F2=[-60,-40],F3=[-62,-16],F4=[-46,4];
   // membrane panels between the finger bones, each slightly translucent and darker near the bones
   const panels=[[P0,E,H,F4,[-26,-2],[-8,8]],[H,F4,[-50,-6],F3],[H,F3,[-56,-28],F2],[H,F2,[-50,-50],F1]];
@@ -4727,7 +4728,7 @@ function drawEmberAdult(o){o=o||{};const t=time,br=Math.sin(t*1.6),fl=Math.sin(t
  {const ng=ctx.createLinearGradient(4,-96,18,-80);ng.addColorStop(0,'#3a2d4c');ng.addColorStop(1,'#1b1424');ctx.fillStyle=ng;ctx.beginPath();ctx.moveTo(0,-82);ctx.bezierCurveTo(2,-92,6,-100,14,-106);ctx.lineTo(24,-102);ctx.bezierCurveTo(18,-96,14,-88,14,-78);ctx.closePath();ctx.fill();
   ctx.fillStyle='#6f5a8a';ctx.beginPath();ctx.moveTo(12,-80);ctx.bezierCurveTo(14,-90,17,-96,22,-101);ctx.lineTo(24,-100);ctx.bezierCurveTo(19,-94,16,-88,15,-79);ctx.closePath();ctx.fill();
   ctx.strokeStyle=vein(.6);ctx.lineWidth=.8;ctx.beginPath();ctx.moveTo(3,-84);ctx.bezierCurveTo(5,-94,9,-100,15,-104);ctx.stroke()}
- ctx.save();ctx.translate(20,-108+br*.4);
+ ctx.save();ctx.translate(20,-108+br*1.2);ctx.rotate(Math.sin(t*.9)*.05-(o.atk||0)*.08);
  // Vaelzareth's curling goat horns, ridged
  {ctx.save();ctx.lineCap='round';const hp=()=>{ctx.beginPath();ctx.moveTo(-1,-6);ctx.bezierCurveTo(-8,-16,-22,-14,-24,-4);ctx.bezierCurveTo(-25,4,-17,8,-13,3)};
   hp();ctx.strokeStyle='#1d1626';ctx.lineWidth=5.2;ctx.stroke();hp();const hg2=ctx.createLinearGradient(-24,-14,-1,-6);hg2.addColorStop(0,'#cfc6b8');hg2.addColorStop(1,'#4a3e58');ctx.strokeStyle=hg2;ctx.lineWidth=3.6;ctx.stroke();
@@ -4745,11 +4746,23 @@ function drawEmberAdult(o){o=o||{};const t=time,br=Math.sin(t*1.6),fl=Math.sin(t
   // highlight along the front of the horn
   ctx.strokeStyle='rgba(255,250,235,.55)';ctx.lineWidth=.45;ctx.beginPath();ctx.moveTo(...L1[1]);for(let i=2;i<N;i++)ctx.lineTo(...L1[i]);ctx.stroke();
   ctx.fillStyle=dk?'#1a1320':'#241a2c';ctx.beginPath();ctx.ellipse(bx,by+.6,w0*1.05,w0*.55,0,0,TAU);ctx.fill()}
- // head: long, elegant wedge with a defined brow and jaw
+ // head: long, elegant wedge with a defined brow; the lower jaw is separate so it can open
+ const jawA=.05+.06*Math.max(0,Math.sin(t*1.3))+(o.atk||0)*.5;
+ // throat fire, seen when the jaw opens
+ {const g=ctx.createRadialGradient(10,3,0,12,4,12);g.addColorStop(0,'#fff2c0');g.addColorStop(.25,'#ffb347');g.addColorStop(.55,'#b04dff');g.addColorStop(1,'#2a0c1a');ctx.fillStyle=g;ctx.beginPath();ctx.moveTo(3,2.6);ctx.lineTo(23,1.4);ctx.lineTo(3+20*Math.cos(jawA),3.4+20*Math.sin(jawA));ctx.closePath();ctx.fill()}
  const hg=ctx.createLinearGradient(-6,-8,20,6);hg.addColorStop(0,'#46385a');hg.addColorStop(.6,'#231a2e');hg.addColorStop(1,'#140f1a');ctx.fillStyle=hg;
- ctx.beginPath();ctx.moveTo(-7,-2);ctx.bezierCurveTo(-6,-9,2,-10,8,-7);ctx.bezierCurveTo(13,-5,19,-4,23,-1.5);ctx.quadraticCurveTo(25,0,23,1.6);ctx.lineTo(10,3);ctx.bezierCurveTo(4,6,-4,6,-7,-2);ctx.closePath();ctx.fill();
- ctx.fillStyle='#17111d';ctx.beginPath();ctx.moveTo(6,3.2);ctx.lineTo(22,1.8);ctx.quadraticCurveTo(20,5,15,6);ctx.lineTo(5,6.6);ctx.closePath();ctx.fill();
- ctx.fillStyle='#f4ecd8';for(const fx of[9,12.5,16,19]){ctx.beginPath();ctx.moveTo(fx,2.6);ctx.lineTo(fx+.8,4.6);ctx.lineTo(fx+1.5,2.5);ctx.fill()}
+ ctx.beginPath();ctx.moveTo(-7,-2);ctx.bezierCurveTo(-6,-9,2,-10,8,-7);ctx.bezierCurveTo(13,-5,19,-4,23.5,-1.8);ctx.quadraticCurveTo(26.5,-.4,24.5,1.2);ctx.lineTo(23,1.6);ctx.lineTo(4,2.8);ctx.bezierCurveTo(0,4.6,-5,4,-7,-2);ctx.closePath();ctx.fill();
+ // upper teeth: a row with two long fangs
+ ctx.fillStyle='#f6eedb';for(const [fx,fl2] of[[6,1.6],[8.6,1.4],[11,3.4],[13.6,1.5],[16,1.6],[18.4,3],[20.6,1.4]]){ctx.beginPath();ctx.moveTo(fx-.8,2.4);ctx.lineTo(fx,2.4+fl2);ctx.lineTo(fx+.8,2.3);ctx.closePath();ctx.fill()}
+ // lower jaw on a hinge
+ ctx.save();ctx.translate(3,3.4);ctx.rotate(jawA);const jg=ctx.createLinearGradient(0,-1,0,5);jg.addColorStop(0,'#2a2036');jg.addColorStop(1,'#120c17');ctx.fillStyle=jg;
+ ctx.beginPath();ctx.moveTo(-3,-1);ctx.lineTo(19,-1.2);ctx.quadraticCurveTo(20.5,-.4,19.6,.8);ctx.quadraticCurveTo(13,4.4,4,4.6);ctx.quadraticCurveTo(-2,4.2,-3,-1);ctx.closePath();ctx.fill();
+ ctx.fillStyle='#f6eedb';for(const [fx,fl2] of[[5,1.3],[7.6,1.2],[10,2.8],[12.6,1.2],[15,1.3],[17.2,2.4]]){ctx.beginPath();ctx.moveTo(fx-.7,-1.1);ctx.lineTo(fx,-1.1-fl2);ctx.lineTo(fx+.7,-1.1);ctx.closePath();ctx.fill()}
+ ctx.strokeStyle='rgba(200,130,255,.55)';ctx.lineWidth=.45;ctx.beginPath();ctx.moveTo(-2,3.6);ctx.quadraticCurveTo(10,4.6,19,.6);ctx.stroke();
+ for(let k=0;k<4;k++){ctx.fillStyle='rgba(225,200,170,.5)';ctx.beginPath();ctx.moveTo(3+k*3.6,4.4);ctx.lineTo(4+k*3.6,6.2+Math.sin(t*2+k)*.5);ctx.lineTo(5+k*3.6,4.3);ctx.fill()}
+ ctx.restore();
+ // smoke and embers curling out when her mouth is open
+ if(jawA>.12){const op=Math.min(1,(jawA-.12)*4);for(let k=0;k<5;k++){const u=(t*1.4+k*.2)%1,x=24+u*14,y=2-u*8+Math.sin(t*3+k)*1.5;ctx.globalAlpha=op*(1-u)*.8;ctx.fillStyle=k%2?'#c77dff':'#ffcf6b';ctx.beginPath();ctx.arc(x,y,.8+u*1.6,0,TAU);ctx.fill()}ctx.globalAlpha=op*.35;ctx.fillStyle='#8a8296';for(let k=0;k<3;k++){const u=(t*.8+k*.33)%1;ctx.beginPath();ctx.arc(26+u*12,-1-u*10,1.5+u*3,0,TAU);ctx.fill()}ctx.globalAlpha=1}
  ctx.strokeStyle='rgba(150,120,190,.35)';ctx.lineWidth=.6;ctx.beginPath();ctx.moveTo(-2,-6.5);ctx.quadraticCurveTo(8,-7.5,16,-3.6);ctx.stroke();
  ctx.fillStyle='#0c080f';ctx.beginPath();ctx.ellipse(21.6,-1.4,.9,.5,-.3,0,TAU);ctx.fill();
  // glowing eye under a heavy brow
@@ -4760,7 +4773,7 @@ function drawEmberAdult(o){o=o||{};const t=time,br=Math.sin(t*1.6),fl=Math.sin(t
  // small frill of feathers behind the jaw
  for(let i=0;i<3;i++)feather(-5,-1+i*1.6,1.9+i*.25,6,1.8,false);
  ctx.restore();
- arm(3,false);
+ ctx.save();ctx.translate(10,-76);ctx.rotate(Math.sin(t*2)*.09-(o.atk||0)*.35);ctx.translate(-10,76);arm(3,false);ctx.restore();
  // ---- Aurelith's sun mark glowing on her chest
  {ctx.save();ctx.translate(1,-60);ctx.shadowColor='#ffcf5a';ctx.shadowBlur=10;ctx.fillStyle='rgba(255,214,110,.95)';ctx.beginPath();ctx.arc(0,0,2.6,0,TAU);ctx.fill();ctx.strokeStyle='rgba(255,214,110,.9)';ctx.lineWidth=.8;for(let i=0;i<8;i++){const a=i/8*TAU+t*.3;ctx.beginPath();ctx.moveTo(Math.cos(a)*3.6,Math.sin(a)*3.6);ctx.lineTo(Math.cos(a)*(i%2?5.2:6.4),Math.sin(a)*(i%2?5.2:6.4));ctx.stroke()}ctx.restore()}
  for(let i=0;i<3;i++){const a=t*1.8+i*TAU/3,ox=29+Math.cos(a)*6,oy=-52+Math.sin(a)*3.4;ctx.save();const g=ctx.createRadialGradient(ox-.6,oy-.6,.2,ox,oy,2.6);g.addColorStop(0,'#5a1a8a');g.addColorStop(.6,'#1a0828');g.addColorStop(1,'rgba(176,16,42,.9)');ctx.fillStyle=g;ctx.shadowColor='#8a1238';ctx.shadowBlur=6;ctx.beginPath();ctx.arc(ox,oy,2.4,0,TAU);ctx.fill();ctx.restore()}
@@ -4769,21 +4782,18 @@ function drawEmberAdult(o){o=o||{};const t=time,br=Math.sin(t*1.6),fl=Math.sin(t
 
 /* ---- Elder Nimbus v3: a soft, realistic thunderhead with a face in its billows. ~90 px wide ---- */
 const NIMB={};
-function nimbusBody(young){const k=young?'y':'a';if(NIMB[k])return NIMB[k];const SC=4,W=120,H=100,c=document.createElement('canvas');c.width=W*SC;c.height=H*SC;const g=c.getContext('2d');g.scale(SC,SC);g.translate(W/2,H*.62);
- let sd=young?7:3;const rnd2=()=>{sd=(sd*9301+49297)%233280;return sd/233280};const P=[];
- const add=(cx,cy,rx,ry,n,r0,r1)=>{for(let i=0;i<n;i++){const a=rnd2()*TAU,d=Math.sqrt(rnd2());P.push([cx+Math.cos(a)*rx*d,cy+Math.sin(a)*ry*d,r0+rnd2()*(r1-r0)])}};
- if(young){add(0,-6,22,10,14,8,13)}else{add(0,-46,34,6,12,8,12);add(0,-30,22,12,12,11,16);add(0,-8,34,14,18,12,18);add(0,8,40,5,12,9,13)}
- P.sort((a,b)=>a[1]-b[1]);
- // 1) shadowed core, 2) lit billows offset toward the light, 3) soft rims
+function nimbusLobe(seed,young){const k=(young?'y':'a')+seed;if(NIMB[k])return NIMB[k];const SC=4,W=90,H=74,c=document.createElement('canvas');c.width=W*SC;c.height=H*SC;const g=c.getContext('2d');g.scale(SC,SC);g.translate(W/2,H*.6);
+ let sd=seed*7+3;const rnd2=()=>{sd=(sd*9301+49297)%233280;return sd/233280};const P=[];const add=(cx,cy,rx,ry,n,r0,r1)=>{for(let i=0;i<n;i++){const a=rnd2()*TAU,d=Math.sqrt(rnd2());P.push([cx+Math.cos(a)*rx*d,cy+Math.sin(a)*ry*d,r0+rnd2()*(r1-r0)])}};
+ add(0,-18,14,7,7,8,12);add(0,-4,22,9,10,10,14);add(0,8,26,4,8,8,11);P.sort((a,b)=>a[1]-b[1]);
  for(const [x,y,r] of P){const gr=g.createRadialGradient(x+r*.15,y+r*.25,r*.1,x,y,r*1.08);gr.addColorStop(0,'rgba(118,132,160,1)');gr.addColorStop(.8,'rgba(138,152,180,.85)');gr.addColorStop(1,'rgba(138,152,180,0)');g.fillStyle=gr;g.beginPath();g.arc(x,y,r*1.08,0,TAU);g.fill()}
  for(const [x,y,r] of P){const lx=x-r*.3,ly=y-r*.38,gr=g.createRadialGradient(lx,ly,r*.05,lx,ly,r*.9);gr.addColorStop(0,'rgba(255,255,255,1)');gr.addColorStop(.55,'rgba(246,248,252,.92)');gr.addColorStop(1,'rgba(230,236,245,0)');g.fillStyle=gr;g.beginPath();g.arc(lx,ly,r*.9,0,TAU);g.fill()}
- // warm sunlit rim on the upper billows
- g.globalCompositeOperation='source-atop';const sun=g.createLinearGradient(-40,-60,30,20);sun.addColorStop(0,'rgba(255,236,200,.35)');sun.addColorStop(.5,'rgba(255,255,255,0)');g.fillStyle=sun;g.fillRect(-W/2,-H,W,H*1.4);
- // darker, flat storm base
- const base=g.createLinearGradient(0,young?0:4,0,young?10:22);base.addColorStop(0,'rgba(70,82,108,0)');base.addColorStop(1,'rgba(70,82,108,.6)');g.fillStyle=base;g.fillRect(-W/2,-10,W,40);g.globalCompositeOperation='source-over';
+ g.globalCompositeOperation='source-atop';const sun=g.createLinearGradient(-30,-40,20,10);sun.addColorStop(0,'rgba(255,236,200,.32)');sun.addColorStop(.5,'rgba(255,255,255,0)');g.fillStyle=sun;g.fillRect(-W/2,-H,W,H*1.4);
+ const base=g.createLinearGradient(0,4,0,16);base.addColorStop(0,'rgba(70,82,108,0)');base.addColorStop(1,'rgba(70,82,108,.6)');g.fillStyle=base;g.fillRect(-W/2,-10,W,40);g.globalCompositeOperation='source-over';
  NIMB[k]=c;return c}
+const nimbusBody=young=>nimbusLobe(1,young);
 function drawNimbus(o){o=o||{};const t=time,yg=!!o.young,bob=Math.sin(t*1.3)*1.6;ctx.save();ctx.translate(0,bob);
- const c=nimbusBody(yg),W=120,H=100;ctx.drawImage(c,-W/2,-H*.62,W,H);
+ const lobe=(seed,x,y,sc,ph)=>{const c=nimbusLobe(seed,yg),W=90*sc,H=74*sc,dy=Math.sin(t*1.1+ph)*2,dx=Math.sin(t*.7+ph)*1.2,br=1+Math.sin(t*1.5+ph)*.015;ctx.save();ctx.translate(x+dx,y+dy);ctx.scale(br,1/br);ctx.drawImage(c,-W/2,-H*.6,W,H);ctx.restore()};
+ if(yg)lobe(1,0,0,.8,0);else{lobe(2,-32,8,.72,1.3);lobe(3,34,10,.76,2.6);lobe(1,0,-6,1.05,0)}
  if(!yg){
   // lightning flickering deep inside the cloud
   if((t%3.4)<.22){ctx.save();ctx.globalCompositeOperation='lighter';ctx.globalAlpha=.55*(1-(t%3.4)/.22);const g=ctx.createRadialGradient(18,-26,1,18,-26,24);g.addColorStop(0,'rgba(255,244,190,.95)');g.addColorStop(1,'rgba(255,244,190,0)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(18,-26,24,0,TAU);ctx.fill();ctx.restore()}
