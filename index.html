@@ -4972,8 +4972,8 @@ function drawEmberFx(){if(!emFx.length&&!mirage)return;ctx.save();ctx.setTransfo
 {const _upE3=update;update=function(dt){_upE3(dt);try{emberSync();emberStoryTick(dt);emberAdultTick(dt);mirageTick(dt)}catch(e){console.error(e)}};const _drE3=draw;draw=function(){_drE3();try{drawEmberFx()}catch(e){}}}
 
 /* Customisation for Ember and Elder Nimbus */
-const ccFormsFor=id=>id==='E'?(emberAdult()?[['baby','Baby'],['adult','Adult']]:[['baby','Baby']]):id==='C'?(nimbusOn()?[['summoned','Storm Cloud'],['elder','Elder Nimbus']]:CCSUMMON):(id==='F'||id==='T')?CCSUMMON:CCFORMS;
-const ccChars=()=>['K','O','G','D','F','C','T'].concat((F&&F.egg)||EMBS.egg?['E']:[]);
+const ccFormsFor=id=>id==='E'?[['baby','Baby'],['adult','Adult']]:id==='C'?[['summoned','Storm Cloud'],['elder','Elder Nimbus']]:(id==='F'||id==='T')?CCSUMMON:CCFORMS;
+const ccChars=()=>['K','O','G','D','F','C','T','E'];
 function lookDrawId(id,fn){const L=LK(id);const f0=ctx.filter;const lf=lookFilter(id);if(lf)ctx.filter=lf;if(L.bodyColor)tintPass(fn,lookTint(id),lookGlow(id));else fn();ctx.filter=f0}
 
 /* Who appears on the map: Ember + heroes, 3 heroes, or Ember. The heroes also step aside while Trinity is summoned. */
@@ -5328,6 +5328,20 @@ function kTransNow(){try{const lv=Math.floor((P&&P.k||0)/10)+1;return lv>=200&&!
 function kRegen(){return fused?.1:(F&&F.kTrans)?.025:.012}
 function heroAnchor(b){return (fused||(typeof heroesHidden==='function'&&heroesHidden()))?P:b}
 {let kt=0;const _u5=update;update=function(dt){_u5(dt);kt-=dt;if(kt<=0){kt=1;if(F&&P&&!F.kTrans&&kTransNow()){F.kTrans=1;save();toast('Transformed Kiro reached! Kiro now regenerates 2.5% HP per second.','#7fe6ff')}}}}
+
+/* Customisation: Ember, Adult Ember and Elder Nimbus always listed; locked ones show how to unlock them */
+function ccLock(id,form){const egg=!!((F&&F.egg)||(typeof EMBS!=='undefined'&&EMBS.egg));
+  if(id==='E'&&form==='baby'&&!egg)return'Locked: defeat the Shadow of the Father, then find the egg in the Unified World.';
+  if(id==='E'&&form==='adult'&&!emberAdult())return egg?"Locked: in New Game+, complete Ember's Act in Ashgrim's Hollow (enter Hell to begin).":'Locked: hatch Ember first, then complete her Act in New Game+.';
+  if(id==='C'&&form==='elder'&&!nimbusOn())return"Locked: the Storm Cloud grows up at the end of Ember's Act in Ashgrim's Hollow (New Game+).";
+  return''}
+{const _bc=buildCC;buildCC=function(){_bc.apply(this,arguments);try{
+  const fs=ccFormsFor(ccId);$('ccForms').querySelectorAll('button').forEach(b=>{const lk=ccLock(ccId,b.dataset.form);if(lk&&!b.textContent.startsWith('🔒'))b.textContent='🔒 '+b.textContent});
+  const lk=ccLock(ccId,ccForm);let n=document.getElementById('ccLockNote');if(!n){n=document.createElement('p');n.id='ccLockNote';n.style.cssText='margin:6px 4px;font-size:12px;line-height:1.35;color:#ffd27a;text-align:center';$('ccForms').after(n)}
+  n.textContent=lk;n.style.display=lk?'':'none';
+  $('ccGroups').querySelectorAll('button').forEach(b=>{b.disabled=!!lk;b.style.opacity=lk?.4:''});$('ccSlots').querySelectorAll('button').forEach(b=>{b.disabled=!!lk;b.style.opacity=lk?.4:''});
+  const opt=[...$('ccCharacter').options].find(o=>o.value==='E');if(opt&&ccLock('E','baby')&&!opt.textContent.startsWith('🔒'))opt.textContent='🔒 '+opt.textContent;
+}catch(e){console.error(e)}}}
 }
 </script>
 </body>
