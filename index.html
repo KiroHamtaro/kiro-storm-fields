@@ -5111,9 +5111,9 @@ function hostN(){if(!F||!P)return 0;if(F.hostK0==null){F.hostK0=P.k}return Math.
 function hostReady(){return !!(F&&F.father&&hostN()>=300)}
 {const _u=update;update=function(dt){_u(dt);if(F&&F.father&&F.hostK0==null&&P)F.hostK0=P.k}}
 
-/* ===== Ember's health: HP and damage 150% above the heroes' average multiplier (x2.5) ===== */
+/* ===== Ember's health: HP and damage = the heroes' average multiplier x1.5 ===== */
 var EMH={hp:null,rev:0,hit:0,warned:false};
-const EM_HPM=2.5*(PARTY_RULES.O.hp+PARTY_RULES.G.hp+PARTY_RULES.D.hp)/3,EM_ATKM=2.5*(PARTY_RULES.O.atk+PARTY_RULES.G.atk+PARTY_RULES.D.atk)/3;
+const EM_HPM=1.5*(PARTY_RULES.O.hp+PARTY_RULES.G.hp+PARTY_RULES.D.hp)/3,EM_ATKM=1.5*(PARTY_RULES.O.atk+PARTY_RULES.G.atk+PARTY_RULES.D.atk)/3;
 const emberMax=()=>Math.max(1,pMax()*EM_HPM);
 function emberAlive(){return !!(EMB&&emberOn()&&EMH.rev<=0)}
 function emberHurt(amt){if(EMH.rev>0)return;if(EMH.hp==null)EMH.hp=emberMax();EMH.hp-=amt;EMH.hit=.25;
