@@ -5057,7 +5057,8 @@ function uiEmberUlt(){const b=document.getElementById('uE');if(!b)return;
   if(r5){const rr=r5.getBoundingClientRect();if(rr.width)row.style.right=(window.innerWidth-rr.right)+'px'}}
 
 /* ===== Ember passives (adult): Tiamat's Grace, Nidhogg's Glare, Bahamut's Oath; Elder Nimbus passive ===== */
-function emPassOn(){try{return !!(EMB&&emberAdult()&&emberOn()&&state==='play')}catch(e){return false}}function nimPassOn(){try{return !!(nimbusOn()&&P)}catch(e){return false}}
+function emPassOn(){try{return !!(F&&F.egg&&emberAdult()&&P&&state==='play'&&!(typeof EMH!=='undefined'&&EMH.rev>0))}catch(e){return false}}
+function emAuraC(){return (EMB&&emberOn())?{x:EMB.x,y:EMB.y,dy:40}:{x:P.x,y:P.y,dy:P.r*.9}}function nimPassOn(){try{return !!(nimbusOn()&&P)}catch(e){return false}}
 function teamPB(k){let m=1;if((k==='atkB'||k==='defB'||k==='spdB')&&emPassOn())m*=1.25;if(k==='hpB'&&nimPassOn())m*=1.25;return m===1?0:(m-1)*(1+rawB(k))}
 {const _hp=healP;healP=function(f){return _hp(nimPassOn()?f*1.25:f)}}
 {const _db=dbf;dbf=function(){if(nimPassOn()&&Math.random()<.25){texts.push({x:P.x,y:P.y-P.r-18,v:'RESIST',t:.9,c:'#bfe8ff'});return 0}return _db()}}
@@ -5088,17 +5089,17 @@ function mkCrack(x,y,r){for(const c of crk)if((c.x-x)**2+(c.y-y)**2<(r*.6)**2){c
   crk.push({x,y,r,S,cv,t:1.8,T:1.8,rot:Math.random()*TAU})}
 function emberPassTick(dt){
   for(const c of crk)c.t-=dt;if(crk.length)crk=crk.filter(c=>c.t>0);
-  if(!emPassOn()||dlg||trans)return;const R=3.5*CM(),R2=R*R;
+  if(!emPassOn()||dlg||trans)return;const R=3.5*CM(),R2=R*R,AC=emAuraC();
   emPT.g-=dt;emPT.s-=dt;emPT.n-=dt;const gH=emPT.g<=0,sH=emPT.s<=0,nH=emPT.n<=0;if(gH)emPT.g=2;if(sH)emPT.s=1;if(nH)emPT.n=2;
   let shook=false;
-  for(const e of enemies){if(e.dead||d2(e,EMB)>R2)continue;e.ngU=time+.25;
+  for(const e of enemies){if(e.dead||d2(e,AC)>R2)continue;e.ngU=time+.25;
     if(sH&&Math.random()<.25)e.slow=Math.max(e.slow||0,1.05);
     if(nH&&Math.random()<.25){sealE(e,1);texts.push({x:e.x,y:e.y-er(e)-14,v:'CANCEL',t:.6,c:'#c9a2ff'})}
     if(gH){teamHit(e,pDmg(),P);mkCrack(e.x,e.y+er(e)*.55,Math.max(26,er(e)*1.6));shook=true}}
   if(shook)shake=Math.max(shake||0,3)}
 function drawEmberGround(){
   for(const c of crk){const a=Math.min(1,c.t/.5)*Math.min(1,(c.T-c.t)/.08+.3);ctx.save();ctx.globalAlpha=Math.max(0,Math.min(1,a));ctx.translate(c.x,c.y);ctx.scale(1,.55);ctx.rotate(c.rot);ctx.drawImage(c.cv,-c.S/2,-c.S/2,c.S,c.S);ctx.restore()}
-  if(emPassOn()){const R=3.5*CM();ctx.save();ctx.translate(EMB.x,EMB.y+40);ctx.scale(1,.55);
+  if(emPassOn()){const R=3.5*CM(),AC=emAuraC();ctx.save();ctx.translate(AC.x,AC.y+AC.dy);ctx.scale(1,.55);
     const g=ctx.createRadialGradient(0,0,R*.2,0,0,R);g.addColorStop(0,'rgba(40,10,60,0)');g.addColorStop(.78,'rgba(60,20,90,.10)');g.addColorStop(1,'rgba(120,60,200,0)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(0,0,R,0,TAU);ctx.fill();
     ctx.rotate(time*.35);ctx.strokeStyle='rgba(190,140,255,.35)';ctx.lineWidth=2;ctx.setLineDash([R*.12,R*.08]);ctx.beginPath();ctx.arc(0,0,R*.98,0,TAU);ctx.stroke();ctx.setLineDash([]);
     ctx.rotate(-time*.8);ctx.strokeStyle='rgba(255,130,60,.18)';ctx.lineWidth=1.2;for(let i=0;i<3;i++){ctx.beginPath();ctx.arc(0,0,R*(.45+.18*i+.05*Math.sin(time*2+i)),i,i+2.2);ctx.stroke()}ctx.restore()}}
