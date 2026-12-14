@@ -5140,8 +5140,8 @@ var emDmgCtx=false;
 for(const nm of['emberTick','emberAdultTick','emberPassTick']){try{const f=eval(nm);eval(nm+'=function(){emDmgCtx=true;try{return f.apply(this,arguments)}finally{emDmgCtx=false}}')}catch(e){}}
 {const _u=update;update=function(dt){_u(dt);if(state==='play')try{emberHpTick(dt)}catch(e){}}}
 {const _pb=updatePartyBars;updatePartyBars=function(){_pb();const hh=typeof heroesHidden==='function'&&heroesHidden();
-  if(hh&&!tmu)for(const k of['O','G','D']){const el=document.getElementById('bud'+k);if(el)el.classList.add('off')}
-  const el=document.getElementById('budE');if(!el)return;const show=!!(F&&F.egg&&EMB&&partyShow!=='heroes'&&!tmu);el.classList.toggle('off',!show);el.style.display=show?'':'none';el.classList.toggle('hide-hp',partyBarMode!=='on');
+  if(hh)for(const k of['O','G','D']){const el=document.getElementById('bud'+k);if(el)el.classList.add('off')}
+  const el=document.getElementById('budE');if(!el)return;const show=!!(F&&F.egg&&partyShow!=='heroes');el.classList.toggle('off',!show);el.style.display=show?'':'none';el.classList.toggle('hide-hp',partyBarMode!=='on');
   const mx=emberMax(),fr=EMH.rev>0?0:clamp((EMH.hp==null?mx:EMH.hp)/mx,0,1);const fl=el.querySelector('.bud-health i');if(fl)fl.style.width=(fr*100).toFixed(1)+'%';
   const inf=document.getElementById('budEInfo');const t=EMH.rev>0?`Ember · back in ${Math.ceil(EMH.rev)}s`:`Ember · ${emberAdult()?'Dusk Regent':'Hatchling'}`;if(inf&&inf.textContent!==t)inf.textContent=t}}
 
