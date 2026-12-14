@@ -185,7 +185,7 @@ body.cine .u5row,body.cine #pauseBtn,body.cine .hud,body.cine .ctrl,body.cine .u
       <div class="spdrow"><span>Damage numbers</span><div class="seg dnseg"></div></div>
       <div class="spdrow"><span>Auto text (dialogue and scenes move on by themselves)</span><div class="seg autoseg"></div></div>
       <div class="spdrow"><span>Sound effects (level-up chime)</span><div class="seg sfxseg"></div></div>
-      <div class="spdrow ascrow"><span><b style="color:#ffd36b">Ascended Forms</b> · Kiro and his friends stay in their transformed forms, in battle, dialogue and scenes<i class="asclk"> · Locked: earn all 4 titles, or start New Game+ 2</i></span><div class="seg ascseg"></div></div>
+      <div class="spdrow ascrow"><span><b style="color:#ffd36b">Ascended Forms</b> · Auto: your friends transform whenever their transformation is ready and return to True Fruited when it ends. Off: they never ascend on their own<i class="asclk"> · Locked: earn all 4 titles, or start New Game+ 2</i></span><div class="seg ascseg"></div></div>
     <div class="slotc bk"><div class="sh"><b>Backup your saves</b></div>
       <p class="sn" id="cloudSt">Saves live in this browser. Download a backup file to keep it in Google Drive or anywhere you like, or copy a save code.</p>
       <button class="go alt" id="cloudRestore" hidden>Restore cloud save</button>
@@ -237,7 +237,7 @@ body.cine .u5row,body.cine #pauseBtn,body.cine .hud,body.cine .ctrl,body.cine .u
     <canvas id="pShow"></canvas>
     <div id="pTitles" style="margin:6px 2px 2px;font-size:13px;line-height:1.5"></div>
     <div class="wardrow"><span>Wardrobe</span><div class="ward"></div><p class="whint"></p></div>
-    <div class="spdrow ascrow" id="ascRow"><span><b style="color:#ffd36b">Ascended Forms</b> · Kiro and his friends stay in their transformed forms, in battle, dialogue and scenes<i class="asclk"> · Locked: earn all 4 titles, or start New Game+ 2</i></span><div class="seg ascseg"></div></div>
+    <div class="spdrow ascrow" id="ascRow"><span><b style="color:#ffd36b">Ascended Forms</b> · Auto: your friends transform whenever their transformation is ready and return to True Fruited when it ends. Off: they never ascend on their own<i class="asclk"> · Locked: earn all 4 titles, or start New Game+ 2</i></span><div class="seg ascseg"></div></div>
     <div id="pStats" style="display:grid;grid-template-columns:1fr 1fr;gap:3px 12px;text-align:left;font-size:12px;line-height:1.35;margin:6px 2px 10px;padding:8px 10px;border:1px solid var(--line);border-radius:12px;background:rgba(0,0,0,.25)"></div>
     <div class="spdrow"><span>Music</span><div class="seg musseg"></div></div>
     <div class="spdrow"><span>Allies attack (Auto: they attack whenever Kiro attacks)</span><div class="seg allyseg"></div></div>
@@ -971,7 +971,7 @@ function drawHfx(){for(const f of hfx){const a=f.t/f.T,p=1-a;ctx.save();ctx.tran
 function goLandNow(l){if(!trans)trans={t:0,to:l,sw:false}}
 
 /* ---------- feedback ---------- */
-function toast(msg,c){const t=document.createElement('div');t.className='toast';t.style.setProperty('--c',c||'#fff');t.textContent=msg;const box=$('toasts');box.prepend(t);while(box.children.length>2)box.lastChild.remove();setTimeout(()=>t.remove(),2600)}
+function toast(msg,c){const box=$('toasts');for(const o of box.children){if(o.dataset.m===String(msg)){const n=(+o.dataset.n||1)+1;o.dataset.n=n;o.textContent=msg+'  ×'+n;clearTimeout(o._t);o._t=setTimeout(()=>o.remove(),2600);return}}const t=document.createElement('div');t.className='toast';t.style.setProperty('--c',c||'#fff');t.dataset.m=String(msg);t.textContent=msg;box.prepend(t);while(box.children.length>2)box.lastChild.remove();t._t=setTimeout(()=>t.remove(),2600)}
 function burst(x,y,c,n){if(fxLow||FXA<.5)n=Math.ceil(n*.35);const cap=fxLow?160:400;if(parts.length>=cap)return;n=Math.min(n,cap-parts.length);for(let i=0;i<n;i++){const a=rnd(0,TAU),s=rnd(60,260);parts.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,t:rnd(.35,.7),c,r:rnd(2,5)})}}
 const SR='',SB='',fd=(n,u)=>{const v=n/u;return v>=100?String(Math.floor(v)):(Math.floor(v*10)/10).toFixed(1)};
 const fmtM=m=>m>=1e15?(m>=1e17?String(Math.floor(m/1e15)):(Math.floor(m/1e14)/10).toFixed(1))+'Z':m>=1e12?(m>=1e14?String(Math.floor(m/1e12)):(Math.floor(m/1e11)/10).toFixed(1))+'T':m>=1e9?(Math.floor(m/1e8)/10).toFixed(1)+'B':m>=1e6?(Math.floor(m/1e5)/10).toFixed(1)+'M':m>=100?String(Math.floor(m)):(Math.floor(m*10)/10).toFixed(1);
@@ -2695,8 +2695,8 @@ function updHeroes(dt){
   for(const [k,b] of[['O',O],['G',G],['D',D]]){
     if(!heroU(k)||!b.on||b.reviveT>0||fused){if(b.hf>0)endHero(b,k);continue}
     if(tmu&&b.hf>0)continue;
-    if(ascOn()&&!(b.hf>0)){b.hf=45;b.hs=null;b.hcd=.4;b.hsT=1.5;b.sing=0;b.ha=0;b.lat=time}
-    if(b.hf>0){b.hf-=dt;if(ascOn())b.hf=Math.max(b.hf,30);if(b.hf<=0){endHero(b,k);continue}
+    if(ascOn()&&!(b.hf>0)&&!(b.c5>0)&&state==='play'){startHero(k)}
+    if(b.hf>0){b.hf-=dt;if(b.hf<=0){endHero(b,k);continue}
       if(allyAtk){if(k==='O')heroO(dt);else if(k==='G')heroG(dt);else heroD(dt);}}
     else{if(b.c5>0)b.c5-=dt;else if(allyAtk&&visible().length)startHero(k)}}
   heroFx(dt)}
@@ -2952,7 +2952,7 @@ function drawArchmage(b,H){const u=H/80,f=b.face||1,s=b.hs,ascG=false,bob=-7+Mat
 /* ================= KIRO SEED FORM: Trinity Storm & Trinity Fusion ================= */
 let seedWas=false,soulD=[],sflames=[],vcurses=[],tthq=[];
 const seedU=()=>seedDone();
-const seedOn=()=>!!(P&&seedU()&&(fused||O.hf>0||G.hf>0||D.hf>0||tmu||ascOn()));
+const seedOn=()=>!!(P&&seedU()&&(fused||O.hf>0||G.hf>0||D.hf>0||tmu));
 const SDC=['#ffd700','#ff2a4a','#b04dff'];
 function soulHold(e){if(e.dead&&!e.boss&&soulD.length<70){e.dead=false;e.hp=1;e.hd1=.5;e.frz=Math.max(e.frz||0,.6);e.soul=1;soulD.push(e);return true}return false}
 function soulFlames(src,n,dm,heal){const cr=(3*CM())**2;const near=enemies.filter(o=>!o.dead&&o!==src&&!(o.hd1>0)&&d2(o,src)<cr).sort((a,b)=>d2(a,src)-d2(b,src)).slice(0,n);for(const t of near)if(sflames.length<120)sflames.push({x:src.x,y:src.y,sx:src.x,sy:src.y,tg:t,t:0,T:.28,dm,heal})}
@@ -3892,7 +3892,7 @@ function transformedHeroDetail(kind,x,y,H){if(H<36)return;const c=kind==='sol'?'
 function ascActor(kind,x,y,H){const b={x,y,face:1,lat:time,hs:null,ha:0,sing:0,hz:0,vx:0,vy:0,shiny:false,ascended:true},matched=H*(ASC_MATCH[kind]||1)*1.1*(1+.008*Math.sin(time*2.1));if(kind==='sol')drawSongstress(Object.assign({},O,b),matched);else if(kind==='azm')drawArchmage(Object.assign({},G,b),matched);else drawWarriorKing(Object.assign({},D,b),matched);transformedHeroDetail(kind,x,y,matched)}
 function drawEclipseMoon(x,y,s){const pulse=.9+.1*Math.sin(time*2);ctx.save();ctx.translate(x,y);ctx.rotate(time*.8);ctx.globalCompositeOperation='lighter';const gl=ctx.createRadialGradient(0,0,2,0,0,24*s);gl.addColorStop(0,'rgba(255,242,184,.42)');gl.addColorStop(.5,'rgba(183,155,255,.16)');gl.addColorStop(1,'rgba(120,90,210,0)');ctx.fillStyle=gl;ctx.beginPath();ctx.arc(0,0,24*s,0,TAU);ctx.fill();ctx.strokeStyle='rgba(255,232,154,.86)';ctx.shadowColor='#ffe08a';ctx.shadowBlur=8*s;ctx.lineWidth=1.4*s;ctx.beginPath();ctx.ellipse(0,0,18*s,7*s,0,0,TAU);ctx.stroke();ctx.rotate(-time*1.55);ctx.globalCompositeOperation='source-over';const mg=ctx.createRadialGradient(-2*s,-3*s,1*s,0,0,8*s);mg.addColorStop(0,'#fff8d8');mg.addColorStop(.45,'#e7c978');mg.addColorStop(1,'#9571bb');ctx.fillStyle=mg;ctx.shadowColor='#ffe8a0';ctx.shadowBlur=9*s;ctx.beginPath();ctx.arc(0,0,8*s,0,TAU);ctx.fill();ctx.fillStyle='#111323';ctx.shadowBlur=0;ctx.beginPath();ctx.arc(3.1*s,-.5*s,7.35*s,0,TAU);ctx.fill();ctx.strokeStyle='rgba(255,232,154,.95)';ctx.lineWidth=.8*s;ctx.beginPath();ctx.arc(0,0,8*s,-Math.PI*.68,Math.PI*.68);ctx.stroke();const a=time*1.7;ctx.globalCompositeOperation='lighter';ctx.shadowColor='#e9dbff';ctx.shadowBlur=6*s;ell(Math.cos(a)*15*s,Math.sin(a)*5.5*s,1.6*s,1.6*s,'#fff8d6');ctx.restore()}
 function ascCrown(x,y,s){drawEclipseMoon(x,y,s*1.25)}
-function drawActor(kind,x,y,h){if(ascOn()&&(kind==='sol'||kind==='azm'||kind==='vym')){ascActor(kind,x,y+h*.06,h*.42);return}return drawActor0(kind,x,y,h)}
+function drawActor(kind,x,y,h){if(ascOn()&&(kind==='sol'||kind==='azm'||kind==='vym')&&({sol:O,azm:G,vym:D}[kind]||{}).hf>0){ascActor(kind,x,y+h*.06,h*.42);return}return drawActor0(kind,x,y,h)}
 function drawActor0(kind,x,y,h){const s=h/240,pr=P.r;P.r=SZ;try{
   if(kind==='queen'){ctx.save();ctx.filter='saturate(1.1) brightness(1.08)';queenDraw=true;try{ctx.save();ctx.translate(x,y);ctx.scale(2.1*s,2.1*s);drawSoltherion(1,{sh:false,lv3:false,fl:0,form:false,fr:false})}finally{ctx.restore();queenDraw=false}ctx.restore();ctx.save();ctx.translate(x+30*s,y-62*s);ctx.fillStyle='#ffd34d';ctx.shadowColor='#ffe9a0';ctx.shadowBlur=10;ctx.beginPath();ctx.moveTo(-14*s,0);ctx.lineTo(-14*s,-12*s);ctx.lineTo(-7*s,-5*s);ctx.lineTo(0,-16*s);ctx.lineTo(7*s,-5*s);ctx.lineTo(14*s,-12*s);ctx.lineTo(14*s,0);ctx.closePath();ctx.fill();ctx.restore();return}
   if(kind==='voice'||kind==='whisper'){const dk=kind==='whisper';ctx.save();ctx.translate(x,y-10*s);ctx.globalCompositeOperation=dk?'source-over':'lighter';for(let i=0;i<10;i++){const a=i/10*TAU+time*.3,L=95*s*(1+.15*Math.sin(time*2+i));const g=ctx.createLinearGradient(0,0,Math.cos(a)*L,Math.sin(a)*L);g.addColorStop(0,dk?'rgba(120,40,180,.5)':'rgba(255,246,200,.55)');g.addColorStop(1,'rgba(0,0,0,0)');ctx.fillStyle=g;ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(Math.cos(a-.08)*L,Math.sin(a-.08)*L);ctx.lineTo(Math.cos(a+.08)*L,Math.sin(a+.08)*L);ctx.closePath();ctx.fill()}const pu=1+.08*Math.sin(time*2.4),g2=ctx.createRadialGradient(0,0,2,0,0,46*s*pu);g2.addColorStop(0,dk?'#d48bff':'#ffffff');g2.addColorStop(.4,dk?'rgba(90,20,140,.85)':'rgba(255,240,180,.85)');g2.addColorStop(1,'rgba(0,0,0,0)');ctx.fillStyle=g2;ctx.beginPath();ctx.arc(0,0,46*s*pu,0,TAU);ctx.fill();for(let i=0;i<8;i++){const a=time*.8+i/8*TAU,rr=(55+10*Math.sin(time*3+i))*s;ell(Math.cos(a)*rr,Math.sin(a)*rr*.6,2.2*s,2.2*s,dk?'rgba(212,139,255,.8)':'rgba(255,255,255,.9)')}ctx.restore();return}
@@ -4023,7 +4023,7 @@ function drawInfArmor(R){ctx.save();ctx.shadowColor='#b04dff';ctx.shadowBlur=30;
   for(const sg of[-1,1]){ctx.fillStyle='#221830';ctx.beginPath();ctx.ellipse(sg*R*.85,-R*.5,R*.38,R*.24,sg*.3,0,TAU);ctx.fill();ctx.stroke();poly([[sg*R*.95,-R*.68],[sg*R*1.25,-R*1.05],[sg*R*1.05,-R*.55]],'#e8b84a')}
   ctx.strokeStyle='rgba(255,80,60,.8)';ctx.lineWidth=R*.03;ctx.beginPath();ctx.moveTo(-R*.45,-R*.35);ctx.quadraticCurveTo(-R*.2,R*.1,-R*.35,R*.4);ctx.moveTo(R*.45,-R*.35);ctx.quadraticCurveTo(R*.2,R*.1,R*.35,R*.4);ctx.stroke();
   ctx.shadowColor='#ff4fd8';ctx.shadowBlur=25;const pu=1+.12*Math.sin(time*4);ell(0,-R*.05,R*.2*pu,R*.24*pu,'#c05bff');ell(0,-R*.05,R*.09,R*.11,'#fff0ff');ctx.restore()}
-function cineActor(kind,x,y,scl,o){if(ascOn()&&(kind==='sol'||kind==='azm'||kind==='vym')&&!(o&&o.raw)){ctx.save();ctx.globalAlpha*=(o&&o.a!=null)?o.a:1;ascActor(kind,x,y+20*scl,60*scl);ctx.restore();return}const tl={kiro:'K',sol:'O',azm:'G',vym:'D'}[kind],tt=tl&&!tintBusy?lookTint(tl):'';if(tt){tintBusy=true;try{tintPass(()=>cineActor0(kind,x,y,scl,o),tt,lookGlow(tl))}finally{tintBusy=false}return}return cineActor0(kind,x,y,scl,o)}
+function cineActor(kind,x,y,scl,o){if(ascOn()&&(kind==='sol'||kind==='azm'||kind==='vym')&&({sol:O,azm:G,vym:D}[kind]||{}).hf>0&&!(o&&o.raw)){ctx.save();ctx.globalAlpha*=(o&&o.a!=null)?o.a:1;ascActor(kind,x,y+20*scl,60*scl);ctx.restore();return}const tl={kiro:'K',sol:'O',azm:'G',vym:'D'}[kind],tt=tl&&!tintBusy?lookTint(tl):'';if(tt){tintBusy=true;try{tintPass(()=>cineActor0(kind,x,y,scl,o),tt,lookGlow(tl))}finally{tintBusy=false}return}return cineActor0(kind,x,y,scl,o)}
 function cineActor0(kind,x,y,scl,o){const sb={sol:O,azm:G,vym:D}[kind],sf={sol:'o',azm:'g',vym:'it'}[kind];if(sb&&!sb.on&&F&&F[sf]&&typeof soloL==='function'&&soloL()){sb.on=true;try{return cineActor00(kind,x,y,scl,o)}finally{sb.on=false}}return cineActor00(kind,x,y,scl,o)}
 function cineActor00(kind,x,y,scl,o){o=o||{};ctx.save();ctx.translate(x,y);{const lid=hostDraw?null:{kiro:'K',sol:'O',azm:'G',vym:'D'}[kind];if(lid){const lf=(lookFilter(lid)+(tintBusy?'':' '+lookGlow(lid))).trim();if(lf)ctx.filter=lf;scl*=lkSize(lid);const motion=LK(lid).idle,ph=time+(kind==='sol'?1.3:kind==='azm'?2.2:kind==='vym'?3.1:0);if(motion==='Bobbing')ctx.translate(0,Math.sin(ph*2.4)*2.5);else if(motion==='Swaying')ctx.rotate(Math.sin(ph*1.3)*.045);else if(motion==='Hovering')ctx.translate(0,-3.5-2*Math.sin(ph*2));else if(motion==='Pulse'){const p=1+.025*Math.sin(ph*2.8);scl*=p}}}ctx.scale(scl,scl);ctx.globalAlpha=o.a==null?1:Math.max(0,o.a);
   if(kind==='kiro'){const iu=infU,wasFused=fused,wasTmu=tmu;if(o.noinf)infU=false;const sk=skin,pv={...P},prevKForm=visualKFormOverride;visualKFormOverride=o.form||prevKForm;/* Keep the player's selected outfit in every story form. */skin=sk;fused=false;tmu=false;P.r=SZ;P.face=1;P.mv=0;P.hit=0;const ia=idleAct;idleAct=null;try{if(o.glow){ctx.shadowColor='#fff1a0';ctx.shadowBlur=40*o.glow}drawHero()}finally{ctx.shadowBlur=0;idleAct=ia;skin=sk;visualKFormOverride=prevKForm;infU=iu;fused=wasFused;tmu=wasTmu;Object.assign(P,{r:pv.r,face:pv.face,mv:pv.mv,hit:pv.hit})}}
@@ -4101,7 +4101,7 @@ let ascSet=false;try{ascSet=localStorage.getItem('kiroAsc')==='on'}catch(e){}con
 let lblMode='auto',dmgNums=true;try{lblMode=localStorage.getItem('kiroLbl')||'auto';dmgNums=localStorage.getItem('kiroDN')!=='off'}catch(e){}
 function buildOpts(){const mk=(sel,opts,cur,fn)=>document.querySelectorAll(sel).forEach(el=>{el.innerHTML=opts.map(o=>`<button data-v="${o[0]}" class="${cur===o[0]?'on':''}">${o[1]}</button>`).join('');el.querySelectorAll('button').forEach(b=>b.onclick=()=>{fn(b.dataset.v);buildOpts()})});
  mk('.lblseg',[['auto','Auto'],['on','Always'],['off','Off']],lblMode,v=>{lblMode=v;try{localStorage.setItem('kiroLbl',v)}catch(e){}});
-document.querySelectorAll('.ascrow').forEach(r=>r.classList.toggle('locked',!ascU())); mk('.ascseg',[['on','On'],['off','Off']],ascSet?'on':'off',v=>{ascSet=v==='on';try{localStorage.setItem('kiroAsc',v)}catch(e){}if(!ascSet)for(const [k,b] of[['O',O],['G',G],['D',D]])if(b&&b.hf>0)endHero(b,k)});
+document.querySelectorAll('.ascrow').forEach(r=>r.classList.toggle('locked',!ascU())); mk('.ascseg',[['on','Auto'],['off','Off']],ascSet?'on':'off',v=>{ascSet=v==='on';try{localStorage.setItem('kiroAsc',v)}catch(e){}if(!ascSet)for(const [k,b] of[['O',O],['G',G],['D',D]])if(b&&b.hf>0)endHero(b,k)});
  mk('.dnseg',[['on','On'],['off','Off']],dmgNums?'on':'off',v=>{dmgNums=v==='on';try{localStorage.setItem('kiroDN',v)}catch(e){}});
  mk('.autoseg',[['on','On'],['off','Off']],autoTxt?'on':'off',v=>{autoTxt=v==='on';try{localStorage.setItem('kiroAuto',v)}catch(e){}});
  mk('.sfxseg',[['on','On'],['off','Off']],sfxOn?'on':'off',v=>{sfxOn=v==='on';try{localStorage.setItem('kiroSfx',v)}catch(e){}if(sfxOn)sfxLevel()})}
@@ -5389,6 +5389,11 @@ function bfClamp(){const B=P&&P.bf;if(!B)return;if(B.inv>BFCAP.inv)B.inv=BFCAP.i
   if(HW.tr&&HW.tr.k==='flower'&&HW.flower)return[HW.flower,'Protect the flower'];
   if(HW.tr&&HW.tr.k==='hold')return[HW.tr,'Hold the ring'];}
   return _ot.apply(this,arguments)}}
+
+/* Dialogue safety net: the same scene can never be queued twice (a scene that is showing or already waiting is ignored) */
+var dupDlg={};
+function dlgSig(lines){try{return lines.length+'|'+lines.map(l=>(l[0]||'')+':'+String(l[1]||'').slice(0,60)).join('§')}catch(e){return null}}
+{const _dlgSafe=dialog;dialog=function(lines,cb){const s=dlgSig(lines);if(s&&((dlg&&dlgSig(dlg.lines)===s)||dlgQ.some(q=>dlgSig(q[0])===s))){dupDlg[s.slice(0,80)]=(dupDlg[s.slice(0,80)]||0)+1;return}return _dlgSafe.apply(this,arguments)}}
 }
 </script>
 </body>
