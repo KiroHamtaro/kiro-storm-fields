@@ -217,7 +217,9 @@ body.cine .u5row,body.cine #pauseBtn,body.cine .hud,body.cine .ctrl,body.cine .u
       <li><b>Ember's Act</b> (New Game+): enter Hell and follow Ember to Ashgrim's Hollow. Light the five Memory Flames, pass the Trial of Three Lessons (protect the flower, fight in the dark, hold the ring), then defeat the Cinder Wyrm and Ashgrim's Echo. Ember grows into the Dusk Regent and the Storm Cloud into Elder Nimbus.</li>
       <li><b>Evolution: Kiro</b> (level = kills ÷ 10 + 1). Sprouted: level 45 and Aurelith saved. Bloomed: level 90 and all three heroes saved. Fruited: level 150 and all three heroes Fruited. True Fruited: level 200 after reaching the Seneschal. Transformed: True Fruited and all three hero transformations unlocked; it shows while Seed Form is active (Fusion All, Trinity, a hero transformation or Ascended).</li>
       <li><b>Evolution: the heroes.</b> Planted when they join. Sprouted after 30 kills of their own this run. Bloomed: Aurelith after 2 Heaven bosses in the Void, Dravoryn after 2 Hell bosses, Vaelzareth after defeating the Demon Lord. Fruited: Aurelith after 8 Heaven bosses, Dravoryn after 8 Hell bosses, Vaelzareth after 6 of each (or any hero after gaining 1,000 levels in one run). True Fruited: Fruited plus 1,000 levels gained in one run, which also gives their 4th skill. Transformed: beat their memory boss (Aurelith in the Cradle, Vaelzareth in the Abyss, Dravoryn in the Kings' land), then use their Transmutation button. In New Game+ all three start True Fruited and transformed.</li>
-      <li><b>Evolution: Fusion All, Trinity, Storm Cloud and Ember.</b> Fusion All and Trinity Summon appear after you defeat the Shadow of the Father and wear the Infernal Divine Armor. The Storm Cloud joins in New Game+ the first time you enter Seed Form, and grows into Elder Nimbus at the end of Ember's Act. Ember hatches from her egg in the Unified World after the Shadow of the Father, and becomes the Dusk Regent at the end of Ember's Act in Ashgrim's Hollow (New Game+).</li>
+      <li><b>Evolution: Fusion All, Trinity, Storm Cloud and Ember.</b> Fusion All and Trinity Summon appear after you defeat the Shadow of the Father and wear the Infernal Divine Armor. The Storm Cloud joins in New Game+ the first time you enter Seed Form, and grows into Elder Nimbus at the end of Ember's Act. Ember hatches from her egg in the Unified World after the Shadow of the Father, and becomes the Dusk Regent at the end of Ember's Act in Ashgrim's Hollow (New Game+). In New Game+ 2 she becomes Crowned Ember, in human form, at the end of Act 2 of the New Game+ 2 story: +25% HP and damage.</li>
+      <li><b>New Game+ 2 story.</b> Once Ember is grown and the Storm Cloud is Elder Nimbus, defeat 150 enemies in New Game+ 2 and Hades comes to find you. Act 1, The Hollow Crown: find the three mask shards in Ashgrim's Hollow (the arrow points to them), then defeat the Hollow Crown. Act 2, Ember's Choice: the mask chains Ember to the altar; stand inside the ring beside her for 25 seconds. Act 3, Storm Over the Void: the mask swallows the Purge (all the darkness washed away by Kiro's rebirths) and grows a body. For 8 seconds it one-shots everyone and leaves Kiro at 1 HP; then Kiro falls, and the Father, the Shadow and the unmasked Host turn him into <b>Kiro, Heart of the Balance</b> for the rest of the fight. Win to earn the title The Unmasked.</li>
+      <li id="kfHelp"><b>Kiro, Heart of the Balance.</b> Kiro's final form. He takes it in the last battle of the New Game+ 2 story; after that you can switch it on from the pause screen (Heart of the Balance), and then only Ember and the Storm Cloud stay beside him: the three heroes step aside, and Fusion All and Trinity Summon are unavailable. All his stats are x33 (damage dealt x33, damage taken /33). <b>Balance Strike</b> (the Zap button, auto, once a second): Kiro throws a fist wave at his target that rolls on until it leaves the map. Each wave deals 100x damage to everything it passes; an enemy that was already struck by an earlier wave and survives is left at 1 HP. Each strike also unleashes judgement over the whole map (20x damage, twice, half a second apart) and scatters mini explosions around the screen that last 2 seconds and take half of an enemy's remaining HP each second. <b>Fivefold Dawn</b> (the Thunder button, 6 s cooldown): four copies of Kiro for 5 seconds, each throwing its own fist wave in a different direction (only the real Kiro makes the judgement and the explosions), while Kiro heals to full every 0.1 s. <b>Unbroken</b> (passive, 6 s cooldown): at 1 HP he heals to full and is invincible for 5 seconds. The Purge is too vast to be left at 1 HP or halved: on it, mini explosions deal 10x instead.</li>
       <li><b>Late game.</b> In the Unified World, up to 15 bosses fight you at once; in the Void, up to 2. After you defeat the Father, the Masked Host returns 300 kills later. Your first title, Master of Light and Dark, is earned when you are reborn into New Game+; 1,000 Unified World bosses also unlock New Game+.</li></ul>
     <p style="font-size:13px;opacity:.7">Keyboard: WASD or arrows to move, Space to zap, E for Thunder, R for Release, P to pause.</p></details>
       <button class="go" id="setBack" style="margin-top:10px">Back</button>
@@ -650,7 +652,7 @@ function ccLookDraw(fn){const L=LK(ccId);if(L.bodyColor)tintPass(fn,lookTint(ccI
 function kiroLookDraw(fn){const L=LK('K');if(L.bodyColor)tintPass(fn,lookTint('K'),lookGlow('K'));else fn()}
 function cloudLook(fn){const L=LK('C');if(L.bodyColor)tintPass(fn,lookTint('C'),lookGlow('C'));else fn()}
 function drawCC(){onCanvas($('ccPrev'),(w,h)=>{const g=ctx.createRadialGradient(w/2,h*.55,10,w/2,h*.55,h*.8);g.addColorStop(0,'#2a2a44');g.addColorStop(1,'#0c0c18');ctx.fillStyle=g;ctx.fillRect(0,0,w,h);const form=ccForm||'sprout',summon=['F','C','T'].includes(ccId),label=ccFormsFor(ccId).find(f=>f[0]===form)?.[1]||'Sprout';ell(w/2,h*.86,w*.18,h*.04,'rgba(0,0,0,.4)');drawAuraAt(ccId,w/2,h*.55,h*.28*lkSize(ccId));
-  if(ccId==='E'||(ccId==='C'&&form==='elder')){ctx.save();ctx.filter=lookFilter(ccId)||'none';const sz=lkSize(ccId);if(ccId==='E'){if(form==='adult'){ctx.translate(w/2+h*.03,h*.86);ctx.scale(h/275*sz,h/275*sz);ccLookDraw(()=>drawEmberAdult({}))}else{ctx.translate(w/2,h*.8);ctx.scale(h/104*sz,h/104*sz);ccLookDraw(()=>drawEmber({}))}}else{ctx.translate(w/2,h*.6);ctx.scale(h/200*sz,h/200*sz);ccLookDraw(()=>drawNimbus({}))}ctx.restore();ctx.textAlign='center';{ctx.font='600 14px Fredoka,sans-serif';ctx.fillStyle=ccId==='E'?'#ffb47a':'#bfe8ff';ctx.fillText((LK(ccId).name||'').trim()||(ccId==='E'?'Ember':'Storm Cloud'),w/2,h*.07)}ctx.fillStyle='#fff';ctx.font='600 13px Fredoka,sans-serif';ctx.fillText(label+' · Look '+(((LOOKS[ccId]&&LOOKS[ccId].a)||0)+1),w/2,h*.96);return}
+  if(ccId==='E'||(ccId==='C'&&form==='elder')){ctx.save();ctx.filter=lookFilter(ccId)||'none';const sz=lkSize(ccId);if(ccId==='E'){if(form==='adult'||form==='crown'){ctx.translate(w/2+h*.03,h*.86-(form==='crown'?h*.03:0));ctx.scale(h/275*sz,h/275*sz);emFormForce=form;try{ccLookDraw(()=>drawEmberAdult({}))}finally{emFormForce=null}}else{ctx.translate(w/2,h*.8);ctx.scale(h/104*sz,h/104*sz);ccLookDraw(()=>drawEmber({}))}}else{ctx.translate(w/2,h*.6);ctx.scale(h/200*sz,h/200*sz);ccLookDraw(()=>drawNimbus({}))}ctx.restore();ctx.textAlign='center';{ctx.font='600 14px Fredoka,sans-serif';ctx.fillStyle=ccId==='E'?'#ffb47a':'#bfe8ff';ctx.fillText((LK(ccId).name||'').trim()||(ccId==='E'?'Ember':'Storm Cloud'),w/2,h*.07)}ctx.fillStyle='#fff';ctx.font='600 13px Fredoka,sans-serif';ctx.fillText(label+' · Look '+(((LOOKS[ccId]&&LOOKS[ccId].a)||0)+1),w/2,h*.96);return}
   if(summon){const x=w/2,y=h*.57,sc=h/240;ctx.save();ctx.filter=lookFilter(ccId)||'none';if(ccId==='F'){drawFusionCustomPreview(w,h,x,y)}else if(ccId==='C'){const pal=kclPal(KCL[0]);ccLookDraw(()=>{ctx.save();ctx.translate(x,y);drawStormBody(pal,1);ctx.restore();drawClouds([{x,y,ph:1,pal,paci:1,noBody:1}])})}else{const summonT={x,y:y+10,face:1,stance:'bow',hs:null,hz:0,stT:0,sing:0},ts=h*.3993/116*lkSize('O')*lkSize('T')*(1+.012*Math.sin(time*2.2));ctx.save();ctx.translate(x,y);ctx.scale(ts,ts);ctx.translate(-x,-y);ccLookDraw(()=>drawHerald(summonT));drawOrbs(summonT,66);ctx.restore()}ctx.restore();const L=LK(ccId),color=lkCol(L.glowColor||L.glow,LKGLOW[ccId]);ctx.font='700 13px Fredoka,sans-serif';ctx.textAlign='center';ctx.fillStyle=color;ctx.fillText(L.name||LKNAME[ccId],w/2,17);ctx.font='600 11px Fredoka,sans-serif';ctx.fillStyle='#e7dafa';ctx.fillText(`${label} · Look ${(LOOKS[ccId].a||0)+1}`,w/2,h-12);return}
   const fr={K:[.66,.95],O:[.6,1.5],G:[.64,.85],D:[.7,.95]}[ccId],name=LKNAME[ccId],kind=CCK[ccId],rank={sprout:0,sprouted:1,bloomed:2,fruited:3,'true-fruited':4,transformed:5}[form]??0,x=w/2,y=h*(form==='transformed'&&ccId==='K'?.68:fr[0]),sc=fr[1]*h/240;ctx.save();ctx.filter=lookFilter(ccId)||'none';
   if(form==='transformed'&&ccId!=='K')ccLookDraw(()=>ascActor(kind,w/2,h*.68,h*.33*lkSize(ccId)));
@@ -1966,7 +1968,7 @@ function update(dt){
   if(F.pD&&D.on&&allyAtk){dragT-=dt;if(dragT<=0){dragT=4;const nAdd=Math.max(1,Math.min(drags.length,8-drags.length)),DA=heroAnchor(D);for(let q=0;q<nAdd;q++){const k=Math.random()<.5?1:0;if(drags.length<8)drags.push({x:DA.x+rnd(-20,20),y:DA.y+rnd(-20,20),kind:k,hp:2,tg:null,cl:false,hitT:0,ph:rnd(0,TAU),ox:rnd(-.6,.6),oy:rnd(-.6,.6),face:1})}}}
   for(const d of drags){if(!d.tg||d.tg.dead){d.cl=false;let b=null,bd=Infinity;for(const e of enemies){if(e.dead)continue;const n=drags.filter(x=>x.tg===e).length,dd=d2(e,d)*(1+n*2);if(dd<bd){bd=dd;b=e}}d.tg=b}
     if(d.tg){const e=d.tg,tx=e.x+d.ox*er(e),ty=e.y+d.oy*er(e),dx=tx-d.x,dy=ty-d.y,dd=Math.hypot(dx,dy)||1;d.face=dx<0?-1:1;
-      if(dd<8){d.cl=true;d.x=tx;d.y=ty;d.hitT-=dt;if(d.hitT<=0){d.hitT=.5;damage(e,e.max*(e.boss?.005:.025),D,true)}}else{const v=Math.min(kSpd()*1.5*dt,dd);d.x+=dx/dd*v;d.y+=dy/dd*v}}}
+      if(dd<8){d.cl=true;d.x=tx;d.y=ty;d.hitT-=dt;if(d.hitT<=0&&!kfNoHeroes()){d.hitT=.5;damage(e,e.max*(e.boss?.005:.025),D,true)}}else{const v=Math.min(kSpd()*1.5*dt,dd);d.x+=dx/dd*v;d.y+=dy/dd*v}}}
   drags=drags.filter(d=>d.hp>0);
   for(const h of heals){h.t-=dt;if(d2(h,P)<(P.r+22)**2){P.hp=Math.min(mx,P.hp+mx*.3);h.t=0;burst(h.x,h.y,'#ffe08a',20);toast('Manna heals you for 30%!','#ffe9a0')}}
   heals=heals.filter(h=>h.t>0);
@@ -3117,7 +3119,7 @@ function drawVymorgath(face,o){
   for(const [lx,dk] of[[-r*.62,1],[-r*.2,0],[r*.18,1],[r*.52,0]]){ctx.fillStyle=dk?c.k:c.b;ctx.beginPath();ctx.moveTo(lx-r*.15,r*.25);ctx.lineTo(lx+r*.15,r*.25);ctx.lineTo(lx+r*.13,r*.95);ctx.lineTo(lx-r*.13,r*.95);ctx.closePath();ctx.fill();ell(lx,r*.4,r*.17,r*.2,dk?c.k:c.b);
     ell(lx+r*.02,r*.95,r*.17,r*.07,dk?c.k:c.b);if(!st){ctx.save();for(let k=0;k<3;k++){const tx=lx-r*.1+k*r*.1,L=r*(.17+.04*(k===1))*cw*1.3;const tg=ctx.createLinearGradient(tx,r*.93,tx+L*.9,r*.93+L*.5);tg.addColorStop(0,'#2a2226');tg.addColorStop(.6,'#8a8078');tg.addColorStop(1,'#f4ece0');ctx.fillStyle=tg;ctx.beginPath();ctx.moveTo(tx-r*.035,r*.94);ctx.quadraticCurveTo(tx+L*.55,r*.9,tx+L*.85,r*.93+L*.55);ctx.quadraticCurveTo(tx+L*.35,r*.98,tx+r*.035,r*.97);ctx.closePath();ctx.fill()}ctx.fillStyle='#6a6058';ctx.beginPath();ctx.moveTo(lx-r*.15,r*.92);ctx.quadraticCurveTo(lx-r*.24,r*.96,lx-r*.22,r*1.02);ctx.quadraticCurveTo(lx-r*.18,r*.97,lx-r*.12,r*.95);ctx.fill();ctx.restore()}else{ctx.fillStyle=c.go;for(let k=0;k<3;k++)ctx.fillRect(lx-r*.12+k*r*.1,r*.92,r*.05,r*.12)}}
   ctx.strokeStyle=c.b;ctx.lineWidth=r*.44;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(r*.5,-r*.2);ctx.lineTo(r*1.3168,-r*1.1075);ctx.stroke();ctx.lineCap='butt';
-  if(o.fr&&!st){const bt=time*1.4%1,pu=1+(bt<.12?Math.sin(bt/.12*Math.PI)*.25:bt>.22&&bt<.34?Math.sin((bt-.22)/.12*Math.PI)*.18:0),hx=r*.4,k=r*.22*pu,hy=-r*.04;ctx.save();ctx.shadowColor='#ff3a6a';ctx.shadowBlur=22;ctx.fillStyle='#ff2a4a';ctx.beginPath();ctx.moveTo(hx,hy+k);ctx.bezierCurveTo(hx-k*1.6,hy-k*.2,hx-k,hy-k*1.3,hx,hy-k*.4);ctx.bezierCurveTo(hx+k,hy-k*1.3,hx+k*1.6,hy-k*.2,hx,hy+k);ctx.fill();ctx.shadowBlur=0;ell(hx-k*.4,hy-k*.55,k*.25,k*.15,'rgba(255,230,200,.8)');ctx.save();ctx.beginPath();ctx.ellipse(0,0,r*.9,r*.57,0,0,TAU);ctx.clip();ctx.strokeStyle='#ffb040';ctx.lineWidth=1.4;ctx.beginPath();for(const [vx,vy] of[[-1,-.2],[1,-.3],[-.6,.8],[.7,.7]]){ctx.moveTo(hx+vx*k*.8,hy+vy*k*.6);ctx.lineTo(hx+vx*k*1.7,hy+vy*k*1.15)}ctx.stroke();ctx.restore();if(bt<.4){ctx.globalAlpha=(1-bt/.4)*.6;ctx.strokeStyle='#ff5a8a';ctx.lineWidth=2;ctx.beginPath();ctx.arc(hx,hy,k*(1.2+bt*6),0,TAU);ctx.stroke()}ctx.restore()}
+  if(o.fr&&!st){const bt=time*1.4%1,pu=1+(bt<.12?Math.sin(bt/.12*Math.PI)*.25:bt>.22&&bt<.34?Math.sin((bt-.22)/.12*Math.PI)*.18:0),hx=r*.4,k=r*.22*pu,hy=-r*.04;ctx.save();ctx.shadowColor='#ff3a6a';ctx.shadowBlur=22;ctx.fillStyle='#ff2a4a';ctx.beginPath();ctx.moveTo(hx,hy+k);ctx.bezierCurveTo(hx-k*1.6,hy-k*.2,hx-k,hy-k*1.3,hx,hy-k*.4);ctx.bezierCurveTo(hx+k,hy-k*1.3,hx+k*1.6,hy-k*.2,hx,hy+k);ctx.fill();ctx.shadowBlur=0;ell(hx-k*.4,hy-k*.55,k*.25,k*.15,'rgba(255,230,200,.8)');ctx.save();ctx.beginPath();ctx.ellipse(0,0,r*.9,r*.57,0,0,TAU);ctx.clip();ctx.strokeStyle='#ffb040';ctx.lineWidth=1.4;ctx.beginPath();for(const [vx,vy] of[[-1,-.2],[1,-.3],[-.6,.8],[.7,.7]]){ctx.moveTo(hx+vx*k*.8,hy+vy*k*.6);ctx.lineTo(hx+vx*k*1.7,hy+vy*k*1.15)}ctx.stroke();ctx.restore();if(bt>=0&&bt<.4){ctx.globalAlpha=(1-bt/.4)*.6;ctx.strokeStyle='#ff5a8a';ctx.lineWidth=2;ctx.beginPath();ctx.arc(hx,hy,Math.max(.1,k*(1.2+bt*6)),0,TAU);ctx.stroke()}ctx.restore()}
   ctx.save();ctx.translate(r*.3668,-r*.4075);ctx.translate(r*.95,-r*.78);ctx.scale(1.35,1.35);ctx.translate(-r*.95,r*.78);
   const HN=(()=>{const L4=[[r*.86,-r*1.13,r*.18,-r*1.48,1],[r*1.3,-r*1.13,r*.6,-r*1.5,1],[r*.76,-r*1.06,r*.04,-r*1.42,0],[r*1.2,-r*1.06,r*.48,-r*1.46,0]],M=[r*1.03,-r*1.12,r*.35,-r*1.5,0],H2=[[r*.8,-r*1.06,r*.18,-r*1.42,0],[r*1.08,-r*1.14,r*.42,-r*1.5,0]],d=LKd.dhorn;return d==='2'?H2:d==='4'?L4:L4.concat([M])})(),ht=LKd.dhtype;
   const drawHorn=([bx,by,tx,ty,far],mid)=>{const hc=far?(st?'#3a3834':'#2a1418'):c.k;if(ht==='Ram curl'){ctx.strokeStyle=hc;ctx.lineWidth=r*.12;ctx.lineCap='round';ctx.beginPath();ctx.arc(bx-r*.12,by-r*.15,r*.17,.3,Math.PI*1.7);ctx.stroke();ctx.lineCap='butt'}else if(ht==='Branching'){ctx.strokeStyle=hc;ctx.lineWidth=r*.08;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(bx,by);ctx.lineTo(tx,ty);ctx.moveTo((bx+tx)/2,(by+ty)/2);ctx.lineTo((bx+tx)/2-r*.18,(by+ty)/2-r*.15);ctx.stroke();ctx.lineCap='butt';if(!st&&!far)ell(tx,ty,1.6,1.6,c.go)}else if(ht==='Crown'){poly([[bx-r*.06,by],[bx,by-r*.55],[bx+r*.06,by]],hc);if(!st&&!far)ell(bx,by-r*.55,2,2,c.go)}else{const w=mid?r*.12:r*.09,mx=(bx+tx)/2+r*.08,my=(by+ty)/2;const hg=ctx.createLinearGradient(bx,by,tx,ty);hg.addColorStop(0,st?'#aaa69d':far?'#281418':'#512026');hg.addColorStop(.55,st?'#77736b':far?'#13090c':'#251015');hg.addColorStop(1,st?'#d0ccc2':'#a49a86');ctx.fillStyle=hg;ctx.beginPath();ctx.moveTo(bx-w,by+r*.05);ctx.quadraticCurveTo(mx-w*.75,my-r*.05,tx,ty);ctx.quadraticCurveTo(mx+w*.75,my+r*.05,bx+w,by);ctx.closePath();ctx.fill();ctx.strokeStyle=st?'#4d4944':far?'rgba(110,66,61,.65)':'rgba(219,174,142,.72)';ctx.lineWidth=mid?r*.025:r*.018;ctx.stroke();if(!st){ctx.strokeStyle=far?'rgba(95,48,42,.7)':'rgba(235,187,142,.58)';ctx.lineWidth=r*.018;ctx.beginPath();ctx.moveTo(bx-w*.55,by-r*.02);ctx.quadraticCurveTo(mx-w*.25,my-r*.08,tx,ty);ctx.stroke();for(let rib=1;rib<=3;rib++){const u=rib*.16,rx=bx+(tx-bx)*u,ry=by+(ty-by)*u;ctx.strokeStyle='rgba(28,12,14,.5)';ctx.lineWidth=r*.012;ctx.beginPath();ctx.moveTo(rx-w*.72,ry-r*.025);ctx.quadraticCurveTo(rx,ry+r*.045,rx+w*.72,ry+r*.025);ctx.stroke()}}}};
@@ -3434,7 +3436,7 @@ weather=function(){const bk=curBK(),seed=bk.split('').reduce((a,c)=>a+c.charCode
  else if(voidish){for(let i=0;i<n;i++){const x=(hsh(i,1,seed)*VW+time*(3+hsh(i,2,seed)*7))%VW,y=(hsh(i,3,seed)*VH+Math.sin(time*.5+i)*14+VH)%VH,p=.35+.5*Math.abs(Math.sin(time*1.3+i));ctx.globalAlpha=p;ell(x,y,1.2+hsh(i,4,seed)*1.2,1.2,i%2?'#ffe6a2':'#c5aaff')}ctx.globalAlpha=1}
  else if(mist){for(let i=0;i<22;i++){const x=(hsh(i,1,seed)*VW+Math.sin(time*.28+i)*20+VW)%VW,y=(hsh(i,2,seed)*VH+time*(4+hsh(i,3,seed)*7))%(VH+30)-15,p=.2+.28*Math.abs(Math.sin(time*.6+i));ctx.globalAlpha=p;ell(x,y,2+hsh(i,4,seed)*2,3+hsh(i,5,seed)*4,bk==='dark'||bk==='cathedral'?'#c5aaff':'#c2e8d9')}ctx.globalAlpha=1}
  else{for(let i=0;i<20;i++){const x=(hsh(i,1,seed)*VW+Math.sin(time*.7+i)*18+VW)%VW,y=(hsh(i,2,seed)*VH+Math.cos(time*.5+i)*12+VH)%VH;ctx.globalAlpha=.25+.35*Math.abs(Math.sin(time+i));ell(x,y,1.6,1.6,'#e7f5d2')}ctx.globalAlpha=1}};
-function draw(){const hid=fused,sv=[O.on,G.on,D.on];if(hid){O.on=G.on=D.on=false}try{draw0()}finally{if(hid){O.on=sv[0];G.on=sv[1];D.on=sv[2]}}}
+function draw(){const hid=fused||kfNoHeroes(),sv=[O.on,G.on,D.on];if(hid){O.on=G.on=D.on=false}try{draw0()}finally{if(hid){O.on=sv[0];G.on=sv[1];D.on=sv[2]}}}
 function draw0(){
   ctx.setTransform(DPR,0,0,DPR,0,0);
   const shk=shake*(fxLow?.3:1),sx=(Math.random()-.5)*shk,sy=(Math.random()-.5)*shk;
@@ -3454,7 +3456,7 @@ function draw0(){
   if(fused){ctx.save();ctx.globalCompositeOperation='lighter';const gg=ctx.createRadialGradient(P.x,P.y-P.r*.3,2,P.x,P.y-P.r*.3,P.r*2.4);gg.addColorStop(0,tmu?'rgba(200,80,255,.18)':'rgba(255,220,140,.12)');gg.addColorStop(1,'rgba(120,40,200,0)');ctx.fillStyle=gg;ctx.beginPath();ctx.arc(P.x,P.y-P.r*.3,P.r*2.4,0,TAU);ctx.fill();ctx.restore();
     if(tmu&&Math.random()<.5){ctx.strokeStyle='#e0a0ff';ctx.lineWidth=1.6;ctx.beginPath();let x=P.x+rnd(-P.r*1.6,P.r*1.6),y=P.y-P.r*1.8;ctx.moveTo(x,y);for(let i=0;i<4;i++){x+=rnd(-12,12);y+=P.r*.6;ctx.lineTo(x,y)}ctx.stroke()}}
   if(bfOn('inv')){ctx.save();ctx.globalCompositeOperation='lighter';const gi=ctx.createRadialGradient(P.x,P.y-P.r*.3,2,P.x,P.y-P.r*.3,P.r*2.6);gi.addColorStop(0,'rgba(255,245,180,.5)');gi.addColorStop(1,'rgba(255,220,100,0)');ctx.fillStyle=gi;ctx.beginPath();ctx.arc(P.x,P.y-P.r*.3,P.r*2.6,0,TAU);ctx.fill();ctx.restore()}
-  const kfr=ccLookForm('K'),kScale=pwS(P)*lkSize('K')*1.1,hk=fused?SZ*kScale/P.r:kfr==='transformed'?kScale:pwS(P)*lkSize('K')*(['bloomed','fruited','true-fruited'].includes(kfr)?1.1:1),hero=()=>{const fz=fused;softShadow(P.x,P.y+P.r*1.02*hk,P.r*1.1*hk);if(fz){fuseAura(hk);ctx.save();ctx.globalAlpha=.48;drawAuraAt('F',P.x,P.y-P.r*.3,P.r*1.8*lkSize('F'));drawAuraAt('K',P.x,P.y-P.r*.3,P.r*1.75*lkSize('K'));ctx.restore();ctx.save();ctx.translate(P.x,P.y);ctx.scale(hk,hk);fuseWings(P.r);ctx.restore()}const so=soulOn(),lookId='K';litT=so?'':lookTint(lookId);litG=lookGlow(lookId);litF=lookFilter(lookId)+(so?' hue-rotate(170deg) saturate(.5) brightness(1.5)':'');if(so&&!fz)ctx.globalAlpha=.62+.1*Math.sin(time*3);if(fz)seedArms(hk);lit(P.x,P.y-(so?6+Math.sin(time*2)*4:0),P.r*(kfr==='transformed'&&!fz?5:2.6)*hk*(fz?1.04:1),()=>{ctx.scale(hk*(fz?1.04:1),hk*(fz?1.04:1));drawHero()},fz?null:'hero:K');ctx.globalAlpha=1;if(seedOn()){drawSeedAura(hk);seedPolish(hk);fusionPolish(hk)}if(fz){const uu=P.r*hk/22;ctx.save();ctx.translate(P.x,P.y+P.r*hk*.4);ctx.scale(uu,uu);trinityAmb(uu,0);ctx.restore()}};drawSealed();drawGate();drawHoles();drawUlw();drawCurse();drawTB();drawOrbs();drawRays();drawClouds();drawCCirc();drawDust();drawGWaves();drawSpirits();let drew=false;for(const e of list){if(!drew&&e.y>P.y){hero();drew=true}drawEnemy(e)}if(!drew)hero();drawKCloud();
+  const kfr=ccLookForm('K'),kScale=pwS(P)*lkSize('K')*1.1,hk=fused?SZ*kScale/P.r:kfr==='transformed'?kScale:pwS(P)*lkSize('K')*(['bloomed','fruited','true-fruited'].includes(kfr)?1.1:1),hero=()=>{const fz=fused;softShadow(P.x,P.y+P.r*1.02*hk,P.r*1.1*hk);if(fz){fuseAura(hk);ctx.save();ctx.globalAlpha=.48;drawAuraAt('F',P.x,P.y-P.r*.3,P.r*1.8*lkSize('F'));drawAuraAt('K',P.x,P.y-P.r*.3,P.r*1.75*lkSize('K'));ctx.restore();ctx.save();ctx.translate(P.x,P.y);ctx.scale(hk,hk);fuseWings(P.r);ctx.restore()}const so=soulOn(),lookId='K';litT=so?'':lookTint(lookId);litG=lookGlow(lookId);litF=lookFilter(lookId)+(so?' hue-rotate(170deg) saturate(.5) brightness(1.5)':'');if(so&&!fz)ctx.globalAlpha=.62+.1*Math.sin(time*3);if(fz)seedArms(hk);lit(P.x,P.y-(so?6+Math.sin(time*2)*4:0),P.r*(kFinalOn()?11:kfr==='transformed'&&!fz?5:2.6)*hk*(fz?1.04:1),()=>{ctx.scale(hk*(fz?1.04:1),hk*(fz?1.04:1));drawHero()},fz?null:'hero:K');ctx.globalAlpha=1;if(seedOn()){drawSeedAura(hk);seedPolish(hk);fusionPolish(hk)}if(fz){const uu=P.r*hk/22;ctx.save();ctx.translate(P.x,P.y+P.r*hk*.4);ctx.scale(uu,uu);trinityAmb(uu,0);ctx.restore()}};drawSealed();drawGate();drawHoles();drawUlw();drawCurse();drawTB();drawOrbs();drawRays();drawClouds();drawCCirc();drawDust();drawGWaves();drawSpirits();let drew=false;for(const e of list){if(!drew&&e.y>P.y){hero();drew=true}drawEnemy(e)}if(!drew)hero();drawKCloud();
   if(sin)drawSin(sin);
   for(const p2 of pets){ctx.save();ctx.translate(p2.x,p2.y+Math.sin(time*10+p2.ph)*2);ctx.scale(2,2);const g=ctx.createRadialGradient(-3,-3,1,0,0,10);g.addColorStop(0,'#3a2a3a');g.addColorStop(1,'#050205');ctx.fillStyle=g;ctx.beginPath();ctx.arc(0,0,10,0,TAU);ctx.fill();glowEyes([-3,3],-2,2,2,'#ff2a2a');ctx.fillStyle='#fff';for(let i=0;i<3;i++)poly([[-4+i*3,3],[-2.5+i*3,6],[-1+i*3,3]],'#fff');ctx.restore()}
   for(const d of drags){ctx.save();ctx.translate(d.x,d.y);ctx.scale(2*(d.face||1),2);const f=Math.sin(time*18+d.ph),c=d.kind?'#7b2fbf':'#121014',w=d.kind?'#c77dff':'#3a3040',hc=d.kind?'#e8b84a':'#d8d0c8',st=Math.sin(time*16+d.ph)*1.2;
@@ -4650,7 +4652,7 @@ function emberTick(dt){if(!emberOn()){EMB=null;emberFB=[];return}
    // no enemy in reach: keep flying and bounce off the edges of the screen until one shows up
    f.tr.push([f.x,f.y]);if(f.tr.length>6)f.tr.shift();f.x+=f.vx*dt;f.y+=f.vy*dt;const hw=VW/cam.s/2-20,hh=VH/cam.s/2-20;if(f.x<cam.x-hw||f.x>cam.x+hw){f.vx*=-1;f.x=clamp(f.x,cam.x-hw,cam.x+hw)}if(f.y<cam.y-hh||f.y>cam.y+hh){f.vy*=-1;f.y=clamp(f.y,cam.y-hh,cam.y+hh)}continue}
   const ty2=t.y-(typeof er==='function'?er(t)*.4:0),dx=t.x-f.x,dy=ty2-f.y,d=Math.hypot(dx,dy)||1,v=560*dt;f.tr.push([f.x,f.y]);if(f.tr.length>6)f.tr.shift();
-  if(d<=v+8){f.x=t.x;f.y=ty2;const was=t.dead;teamHit(t,f.mir?pDmg()*1.5/(emDmgCtx?EM_ATKM*(EMH.buff>0?2:1):1):pDmg()*1.3*(f.ad?1.5:1.5*Math.pow(.8,f.n)),P);if(f.mir&&!t.dead)addDot(t,pDmg()*.75/(emDmgCtx?EM_ATKM*(EMH.buff>0?2:1):1),P,5,1);if(f.ad){if(!t.dead)addDot(t,pDmg()*1.3,P,5,1);{const R=1.3*CM(),ex=emFx.find(q=>q.k==='pl'&&Math.abs(q.x-t.x)<R*.5&&Math.abs(q.y-t.y)<R*.5);if(ex){ex.t=ex.T}else{let np=0;for(const q of emFx)if(q.k==='pl')np++;if(np>=40){const i=emFx.findIndex(q=>q.k==='pl');if(i>=0)emFx.splice(i,1)}emFx.push({k:'pl',x:t.x,y:t.y,R,t:2.5,T:2.5,tk:1})}}}if(!was&&t.dead&&typeof soulHold==='function')soulHold(t);burst(f.x,f.y,'#c77dff',8);if(rings.length<90)rings.push({x:f.x,y:f.y,r:0,R:.8*CM(),t:.25,T:.25,c:'199,125,255'});
+  if(d<=v+8){f.x=t.x;f.y=ty2;const was=t.dead;teamHit(t,f.mir?pDmg()*1.5/(emDmgCtx?emAtkK():1):pDmg()*1.3*(f.ad?1.5:1.5*Math.pow(.8,f.n)),P);if(f.mir&&!t.dead)addDot(t,pDmg()*.75/(emDmgCtx?emAtkK():1),P,5,1);if(f.ad){if(!t.dead)addDot(t,pDmg()*1.3,P,5,1);{const R=1.3*CM(),ex=emFx.find(q=>q.k==='pl'&&Math.abs(q.x-t.x)<R*.5&&Math.abs(q.y-t.y)<R*.5);if(ex){ex.t=ex.T}else{let np=0;for(const q of emFx)if(q.k==='pl')np++;if(np>=40){const i=emFx.findIndex(q=>q.k==='pl');if(i>=0)emFx.splice(i,1)}emFx.push({k:'pl',x:t.x,y:t.y,R,t:2.5,T:2.5,tk:1})}}}if(!was&&t.dead&&typeof soulHold==='function')soulHold(t);burst(f.x,f.y,'#c77dff',8);if(rings.length<90)rings.push({x:f.x,y:f.y,r:0,R:.8*CM(),t:.25,T:.25,c:'199,125,255'});
    f.hit.add(t.id);f.n++;if(f.n>f.b){if(f.ad){f.fade=.6;f.vx=(f.x-(f.px??f.x))*20;f.vy=(f.y-(f.py??f.y))*20}else f.done=true;continue}const nx=f.ad?emberNext(f,t,true):emberNext(f,t);if(!nx){if(f.ad){f.t=null;const a=Math.random()*TAU;f.vx=Math.cos(a)*320;f.vy=Math.sin(a)*320}else f.done=true;continue}f.t=nx}
   else{f.px=f.x;f.py=f.y;f.x+=dx/d*v;f.y+=dy/d*v;if(f.ad){f.vx=dx/d*320;f.vy=dy/d*320}}}
  emberFB=emberFB.filter(f=>!f.done)}
@@ -4685,7 +4687,7 @@ function drawEmberAdult(o){o=o||{};const t=time,br=Math.sin(t*1.6),fl=Math.sin(t
  const vein=a=>`rgba(196,120,255,${a*(.7+.3*Math.sin(t*2.6))})`,scaleG=(x0,y0,x1,y1)=>{const g=ctx.createLinearGradient(x0,y0,x1,y1);g.addColorStop(0,'#4a3a5e');g.addColorStop(.5,'#241b30');g.addColorStop(1,'#120d18');return g};
  const feather=(x,y,a,len,w,dk)=>{ctx.save();ctx.translate(x,y);ctx.rotate(a);const g=ctx.createLinearGradient(0,0,0,len);g.addColorStop(0,dk?'#e6d7b0':'#fffbf2');g.addColorStop(.7,dk?'#c9a457':'#f6d47e');g.addColorStop(1,dk?'#a37c2e':'#e0a83a');ctx.fillStyle=g;ctx.strokeStyle=dk?'rgba(120,85,30,.7)':'rgba(160,115,40,.55)';ctx.lineWidth=.5;ctx.beginPath();ctx.moveTo(0,0);ctx.bezierCurveTo(w,len*.25,w*.9,len*.75,0,len);ctx.bezierCurveTo(-w*.9,len*.75,-w,len*.25,0,0);ctx.closePath();ctx.fill();ctx.stroke();ctx.strokeStyle=dk?'rgba(140,100,40,.8)':'rgba(190,150,70,.8)';ctx.lineWidth=.4;ctx.beginPath();ctx.moveTo(0,1);ctx.lineTo(0,len*.9);ctx.stroke();ctx.restore()};
  // ---- wing (far / near). Root at the shoulder blade.
- const wing=(dk)=>{ctx.save();ctx.translate(dk?-6:-2,-74);ctx.rotate(dk?-.25+fl*.13:-.05+fl*.17);if(dk)ctx.scale(.86,.86);
+ const wing=(dk)=>{ctx.save();ctx.translate(dk?-6:-2,-74);ctx.rotate(dk?-.25+fl*.13*EMWA:-.05+fl*.17*EMWA);if(dk)ctx.scale(.86,.86);
   const P0=[0,0],E=[-22,-30],H=[-12,-54],F1=[-46,-58],F2=[-60,-40],F3=[-62,-16],F4=[-46,4];
   // membrane panels between the finger bones, each slightly translucent and darker near the bones
   const panels=[[P0,E,H,F4,[-26,-2],[-8,8]],[H,F4,[-50,-6],F3],[H,F3,[-56,-28],F2],[H,F2,[-50,-50],F1]];
@@ -4857,7 +4859,7 @@ function drawNimbus(o){o=o||{};const t=time,yg=!!o.young,bob=Math.sin(t*1.3)*1.6
 // Progress that survives NG+ (F is reset each cycle).
 let EMBS={};try{EMBS=JSON.parse(localStorage.getItem('kiroEmberS')||'{}')}catch(e){EMBS={}}
 function emsSet(k){if(EMBS[k])return;EMBS[k]=1;try{localStorage.setItem('kiroEmberS',JSON.stringify(EMBS))}catch(e){}}
-function emberSync(){if(!F)return;for(const k of['egg','emberRide','emberCloak','emberAdult','nimbus']){if(F[k])emsSet(k);else if(EMBS[k]&&(ng>=1||k==='egg'))F[k]=1}}
+function emberSync(){if(!F)return;for(const k of['egg','emberRide','emberCloak','emberAdult','nimbus','emberCrown']){if(F[k])emsSet(k);else if(EMBS[k]&&(ng>=1||k==='egg'))F[k]=1}}
 const emberAdult=()=>!!(F&&F.emberAdult),nimbusOn=()=>!!(F&&F.nimbus);
 
 // --- Dialogue: Feathers and Shadows (NG+) ---
@@ -5010,7 +5012,7 @@ function drawEmberFx(){if(!emFx.length&&!mirage)return;ctx.save();ctx.setTransfo
 {const _upE3=update;update=function(dt){_upE3(dt);try{emberSync();emberStoryTick(dt);emberAdultTick(dt);mirageTick(dt)}catch(e){console.error(e)}};const _drE3=draw;draw=function(){_drE3();try{drawEmberFx()}catch(e){}}}
 
 /* Customisation for Ember and Elder Nimbus */
-const ccFormsFor=id=>id==='E'?[['baby','Baby'],['adult','Adult']]:id==='C'?[['summoned','Storm Cloud'],['elder','Elder Nimbus']]:(id==='F'||id==='T')?CCSUMMON:CCFORMS;
+const ccFormsFor=id=>id==='E'?[['baby','Baby'],['adult','Adult'],['crown','Crowned']]:id==='C'?[['summoned','Storm Cloud'],['elder','Elder Nimbus']]:(id==='F'||id==='T')?CCSUMMON:CCFORMS;
 const ccChars=()=>['K','O','G','D','T','F','C','E'];
 function lookDrawId(id,fn){const L=LK(id);const f0=ctx.filter;const lf=lookFilter(id);if(lf)ctx.filter=lf;if(L.bodyColor)tintPass(fn,lookTint(id),lookGlow(id));else fn();ctx.filter=f0}
 
@@ -5018,7 +5020,7 @@ function lookDrawId(id,fn){const L=LK(id);const f0=ctx.filter;const lf=lookFilte
 var partyShow='both';try{partyShow=localStorage.getItem('kiroPartyShow')||'both'}catch(e){}
 var partyHideNow=false;
 function buildPartySeg(){document.querySelectorAll('.partyseg').forEach(el=>{const row=el.closest('.spdrow');if(row)row.style.display=(F&&F.egg)?'':'none';el.innerHTML=[['both','Ember + heroes'],['heroes','3 heroes'],['ember','Ember']].map(([v,n])=>`<button data-v="${v}" class="${partyShow===v?'on':''}">${n}</button>`).join('');el.querySelectorAll('button').forEach(b=>b.onclick=()=>{partyShow=b.dataset.v;try{localStorage.setItem('kiroPartyShow',partyShow)}catch(e){}buildPartySeg()})})}
-const heroesHidden=()=>!!tmu,heroesVisHidden=()=>!!tmu||(partyShow==='ember'&&!!(F&&F.egg));
+const heroesHidden=()=>!!tmu||kfNoHeroes(),heroesVisHidden=()=>!!tmu||kfNoHeroes()||(partyShow==='ember'&&!!(F&&F.egg));
 {const _db=drawBuds;drawBuds=function(){if(!heroesVisHidden())return _db.apply(this,arguments);const sv=[O.on,G.on,D.on];O.on=G.on=D.on=false;partyHideNow=true;try{return _db.apply(this,arguments)}finally{partyHideNow=false;O.on=sv[0];G.on=sv[1];D.on=sv[2]}}}
 {const _uh=updHeroes;updHeroes=function(){if(!heroesHidden())return _uh.apply(this,arguments);const sv=[O.on,G.on,D.on];O.on=G.on=D.on=false;partyHideNow=true;try{return _uh.apply(this,arguments)}finally{partyHideNow=false;O.on=sv[0];G.on=sv[1];D.on=sv[2]}}}
 {const _pz=pause;pause=function(){const r=_pz.apply(this,arguments);try{buildPartySeg()}catch(e){}return r}}
@@ -5153,7 +5155,7 @@ function hostReady(){return !!(F&&F.father&&hostN()>=300)}
 /* ===== Ember's health: HP and damage = the heroes' average multiplier x1.5 ===== */
 var EMH={hp:null,rev:0,hit:0,warned:false,buff:0};
 const EM_HPM=1.5*(PARTY_RULES.O.hp+PARTY_RULES.G.hp+PARTY_RULES.D.hp)/3,EM_ATKM=1.5*(PARTY_RULES.O.atk+PARTY_RULES.G.atk+PARTY_RULES.D.atk)/3;
-const emberMax=()=>Math.max(1,pMax()*EM_HPM*(EMH.buff>0?2:1));
+const emberMax=()=>Math.max(1,pMax()*EM_HPM*(EMH.buff>0?2:1)*(emberCrowned()?1.25:1));
 function emberAlive(){return !!(EMB&&emberOn()&&EMH.rev<=0)}
 function emberHurt(amt){if(EMH.rev>0)return;if(EMH.hp==null)EMH.hp=emberMax();EMH.hp-=amt;EMH.hit=.25;
   if(EMH.hp<=0){EMH.hp=0;EMH.rev=8;if(EMB)burst(EMB.x,EMB.y,'#ff8a3a',24);if(!EMH.warned){EMH.warned=true;toast("Ember: Ow. Rude. Give me eight seconds, and somebody is paying for that.",'#ffb47a')}else toast('Ember is down · back in 8s','#ffb47a')}}
@@ -5162,15 +5164,15 @@ function emberHpTick(dt){if(!F||!F.egg||!P)return;const mx=emberMax();if(EMH.hp=
   if(EMH.buff>0){EMH.buff=Math.max(0,EMH.buff-dt);if(EMH.buff===0)EMH.hp=Math.min(EMH.hp,emberMax())}
   if(!EMB)return;if(EMH.hit>0)EMH.hit-=dt;EMH.hp=Math.min(mx,EMH.hp+mx*.06*dt)}
 var emDmgCtx=false;
-{const _th=teamHit;teamHit=function(e,amt,src){return _th(e,emDmgCtx?amt*EM_ATKM*(EMH.buff>0?2:1):amt,src)}}
-{const _ad=addDot;addDot=function(e,a,src,n,iv){return _ad(e,emDmgCtx?a*EM_ATKM*(EMH.buff>0?2:1):a,src,n,iv)}}
+{const _th=teamHit;teamHit=function(e,amt,src){return _th(e,emDmgCtx?amt*emAtkK():amt,src)}}
+{const _ad=addDot;addDot=function(e,a,src,n,iv){return _ad(e,emDmgCtx?a*emAtkK():a,src,n,iv)}}
 for(const nm of['emberTick','emberAdultTick','emberPassTick']){try{const f=eval(nm);eval(nm+'=function(){emDmgCtx=true;try{return f.apply(this,arguments)}finally{emDmgCtx=false}}')}catch(e){}}
 {const _u=update;update=function(dt){_u(dt);if(state==='play')try{emberHpTick(dt)}catch(e){}}}
 {const _pb=updatePartyBars;updatePartyBars=function(){_pb();const hh=typeof heroesHidden==='function'&&heroesHidden();
   if(hh)for(const k of['O','G','D']){const el=document.getElementById('bud'+k);if(el)el.classList.add('off')}
   const el=document.getElementById('budE');if(!el)return;const show=!!(F&&F.egg);el.classList.toggle('off',!show);el.style.display=show?'':'none';el.classList.toggle('hide-hp',partyBarMode!=='on');
   const mx=emberMax(),fr=EMH.rev>0?0:clamp((EMH.hp==null?mx:EMH.hp)/mx,0,1);const fl=el.querySelector('.bud-health i');if(fl)fl.style.width=(fr*100).toFixed(1)+'%';
-  const inf=document.getElementById('budEInfo');const t=EMH.rev>0?`Ember · back in ${Math.ceil(EMH.rev)}s`:`Ember · ${emberAdult()?'Dusk Regent':'Hatchling'}`;if(inf&&inf.textContent!==t)inf.textContent=t}}
+  const inf=document.getElementById('budEInfo');const t=EMH.rev>0?`Ember · back in ${Math.ceil(EMH.rev)}s`:`Ember · ${emberCrowned()?'Crowned':emberAdult()?'Dusk Regent':'Hatchling'}`;if(inf&&inf.textContent!==t)inf.textContent=t}}
 
 /* =====================================================================
    ASHGRIM'S HOLLOW: Ember's act in New Game+
@@ -5371,7 +5373,7 @@ function heroAnchor(b){return (fused||(typeof heroesHidden==='function'&&heroesH
 function ccLock(id,form){const egg=!!((F&&F.egg)||(typeof EMBS!=='undefined'&&EMBS.egg));
   if(id==='E'&&form==='baby'&&!egg)return'Locked: defeat the Shadow of the Father, then find the egg in the Unified World.';
   if(id==='E'&&form==='adult'&&!emberAdult())return egg?"Locked: in New Game+, complete Ember's Act in Ashgrim's Hollow (enter Hell to begin).":'Locked: hatch Ember first, then complete her Act in New Game+.';
-  if(id==='C'&&form==='elder'&&!nimbusOn())return"Locked: the Storm Cloud grows up at the end of Ember's Act in Ashgrim's Hollow (New Game+).";
+  if(id==='E'&&form==='crown'&&!(typeof EMBS!=='undefined'&&EMBS.emberCrown))return"Locked: in New Game+ 2, finish Ember's Choice (Act 2 of the New Game+ 2 story).";   if(id==='C'&&form==='elder'&&!nimbusOn())return"Locked: the Storm Cloud grows up at the end of Ember's Act in Ashgrim's Hollow (New Game+).";
   return''}
 {const _bc=buildCC;buildCC=function(){_bc.apply(this,arguments);try{
   const fs=ccFormsFor(ccId);$('ccForms').querySelectorAll('button').forEach(b=>{const lk=ccLock(ccId,b.dataset.form);if(lk&&!b.textContent.startsWith('🔒'))b.textContent='🔒 '+b.textContent});
@@ -5432,6 +5434,487 @@ function drawStormBody(pal,ph){const c=stormBodySprite(pal),W=118,H=92,t=time,br
 /* Trinity: the three heroes' bars stay hidden with a page-level rule, so nothing can make them blink */
 {const st=document.createElement('style');st.textContent='body.tmuOn #budO,body.tmuOn #budG,body.tmuOn #budD{display:none!important}';document.head.appendChild(st);
  const _u7=update;update=function(dt){_u7(dt);const on=!!tmu;if(document.body.classList.contains('tmuOn')!==on)document.body.classList.toggle('tmuOn',on)}}
+
+/* ===== Crowned Ember: third form (New Game+ 2). Obsidian scales with gold cracks, a broken half-mask crown leaking violet fire, white-gold eyes, three orbiting gift-flames, hovering with slow wing beats. ===== */
+var EMWA=1;
+function emberCrowned(){if(typeof emFormForce!=='undefined'&&emFormForce)return emFormForce==='crown';return !!(F&&F.emberCrown&&F.emberAdult)}
+var emFormForce=null;
+function drawCrownFlame(x,y,s,c0,c1,ph){ctx.save();ctx.translate(x,y);ctx.scale(s,s);const h=12+Math.sin(time*9+ph)*2.2,g=ctx.createLinearGradient(0,3,0,-h);g.addColorStop(0,c0);g.addColorStop(.6,c1);g.addColorStop(1,'rgba(255,250,220,.95)');ctx.fillStyle=g;ctx.shadowColor=c1;ctx.shadowBlur=10;ctx.beginPath();ctx.moveTo(-4.5,3);ctx.bezierCurveTo(-6,-4,-2,-8,Math.sin(time*7+ph)*1.5,-h);ctx.bezierCurveTo(2.5,-8,6,-4,4.5,3);ctx.closePath();ctx.fill();ctx.restore()}
+function drawEmberCrownOver(o){const t=time,br=Math.sin(t*1.6),fl=Math.sin(t*1.9),atk=o&&o.atk?1:0;
+  ctx.save();ctx.lineCap='round';ctx.lineJoin='round';
+  // gold cracks where the mask tried to take hold
+  ctx.globalCompositeOperation='lighter';const pul=.55+.45*Math.sin(t*2.3);ctx.shadowColor='#ffcf5a';ctx.shadowBlur=8;ctx.strokeStyle=`rgba(255,205,90,${.55+.4*pul})`;
+  const cr=(pts,w)=>{ctx.lineWidth=w;ctx.beginPath();ctx.moveTo(pts[0][0],pts[0][1]);for(let i=1;i<pts.length;i++)ctx.lineTo(pts[i][0],pts[i][1]);ctx.stroke()};
+  cr([[12,-100],[16,-92],[13,-86],[18,-79]],1.1);cr([[16,-92],[21,-90]],.7);
+  cr([[-6,-66],[-2,-58],[-7,-50],[-3,-41],[-8,-33]],1.2);cr([[-2,-58],[5,-55]],.7);cr([[-7,-50],[-13,-47]],.7);
+  cr([[4,-44],[8,-36],[5,-28],[9,-20]],1);cr([[-11,-24],[-8,-16],[-12,-8]],.9);
+  cr([[30,-114],[34,-110],[38,-111]],.6);
+  // the tail flame now cycles through the three gifts
+  {const k=Math.floor(t/1.2)%3,C=[['#c98a12','#ffd34d'],['#7b2cff','#d48bff'],['#c8320f','#ff7a3a']][k];drawCrownFlame(-67,-22,1.15,C[0],C[1],0)}
+  ctx.restore();
+  // head: white-gold eye and the broken half-mask crown
+  ctx.save();ctx.translate(20,-108+br*1.2);ctx.rotate(Math.sin(t*.9)*.05-atk*.08);
+  ctx.save();ctx.globalCompositeOperation='lighter';ctx.shadowColor='#fff3b0';ctx.shadowBlur=9;ctx.fillStyle='#fff8dc';ctx.beginPath();ctx.ellipse(7.2,-3.6,2.9,1.35,-.12,0,TAU);ctx.fill();ctx.fillStyle='rgba(255,215,110,.9)';ctx.beginPath();ctx.ellipse(7.6,-3.6,1.1,.9,0,0,TAU);ctx.fill();ctx.restore();
+  ctx.save();ctx.translate(4,-11);ctx.rotate(-.12);
+  // half-mask: porcelain, cracked down the middle; the missing half is open violet fire
+  const mg=ctx.createLinearGradient(-10,-6,12,6);mg.addColorStop(0,'#fbf6ff');mg.addColorStop(1,'#cfc4dc');ctx.fillStyle=mg;ctx.strokeStyle='#3a2a50';ctx.lineWidth=.8;
+  ctx.beginPath();ctx.moveTo(-11,2);ctx.quadraticCurveTo(-11,-7,-1,-8);ctx.lineTo(1,-5);ctx.lineTo(-1,-2);ctx.lineTo(2,1);ctx.lineTo(0,4);ctx.quadraticCurveTo(-8,5,-11,2);ctx.closePath();ctx.fill();ctx.stroke();
+  ctx.fillStyle='#1a0f26';ctx.beginPath();ctx.ellipse(-5,-1.5,2.6,1.4,-.2,0,TAU);ctx.fill();
+  ctx.strokeStyle='#6a4a8a';ctx.lineWidth=.5;ctx.beginPath();ctx.moveTo(-7,-6);ctx.lineTo(-5,-4);ctx.lineTo(-7,-2.5);ctx.stroke();
+  // crown points rising from the mask's brow, gold
+  ctx.fillStyle='#ffd34d';ctx.strokeStyle='#8a5a10';ctx.lineWidth=.5;for(const [x,h] of[[-9,6],[-5,9],[-1,7]]){ctx.beginPath();ctx.moveTo(x-2,-6.5);ctx.lineTo(x,-6.5-h);ctx.lineTo(x+2,-6.5);ctx.closePath();ctx.fill();ctx.stroke()}
+  ctx.fillStyle='#c77dff';ctx.beginPath();ctx.arc(-5,-12.5,1.2,0,TAU);ctx.fill();
+  // violet fire leaking from the crack (flares on attack)
+  ctx.globalCompositeOperation='lighter';for(let k=0;k<3;k++)drawCrownFlame(2+k*1.6,-1-k*2.5,(.45+atk*.35)*(1-k*.15),'#6a1fd0','#d48bff',k*2);
+  ctx.restore();ctx.restore();
+  // three gift-flames orbiting her
+  ctx.save();ctx.globalCompositeOperation='lighter';const G3=[['#c98a12','#ffd34d'],['#7b2cff','#d48bff'],['#c8320f','#ff7a3a']];
+  for(let i=0;i<3;i++){const a=t*1.1+i*TAU/3,x=Math.cos(a)*48,y=-66+Math.sin(a)*14,z=Math.sin(a);ctx.globalAlpha=.55+.45*(z*.5+.5);drawCrownFlame(x,y,.75+.2*z,G3[i][0],G3[i][1],i*2)}
+  ctx.restore()}
+{const _ea=drawEmberAdult;drawEmberAdult=function(o){if(!emberCrowned())return _ea.apply(this,arguments);EMWA=2.6;const hov=-7-4*Math.sin(time*1.5);ctx.save();ctx.translate(0,hov);
+  const f0=ctx.filter;ctx.filter=(f0&&f0!=='none'?f0+' ':'')+'brightness(.62) contrast(1.28) saturate(.75)';try{_ea.apply(this,arguments)}finally{ctx.filter=f0}
+  try{drawEmberCrownOver(o)}catch(e){}ctx.restore();EMWA=1}}
+
+/* ===== New Game+ 2 story: The Hollow Crown, Ember's Choice, Storm Over the Void ===== */
+TITLES.push(['unmasked','The Unmasked','Free the Father from the mask in New Game+ 2']);
+BOSS.hcrown={n:'The Hollow Crown, a mask looking for a face',s:'The Hollow Crown',art:'hcrown',pal:['#2a2430','#8a8090','#d48bff'],R:120,hx:48,ka:115,km:680,ab:['nova','rain','summon','nova'],sum:'wraith'};
+const HDC='#5fffe0',HCC2='#d48bff';
+L.n2Hades=[
+ ['','The ground splits open. Black fire pours out, and a furious figure climbs from the crack, still in his slippers.',NR],
+ ['Hades','YOU. Squirrel. Do you know what came through MY gate last night? A MASK. Floating. Laughing. It did not even knock!',HDC],
+ ['Vaelzareth','The Masked Host is gone. We watched him fall.',COL.G],
+ ['Hades','The HOST is gone. His FACE is not. Masks do not die, demon. They wait for someone new to wear them.',HDC],
+ ['Hades',"It went up the old road to Ashgrim's Hollow, singing. I hate singing.",HDC],
+ ['Dravoryn','My teacher\'s Hollow?! If that thing has touched his grave, I will EAT it.',COL.D],
+ ['Ember','You will not eat a mask, Father. We have talked about this.',EMBC],
+ ['Hades','I do not care who eats what. Get it out of my underworld before it gets bored and picks ME.',HDC],
+ ['',"New Game+ 2, Act 1: The Hollow Crown. Hades opens a road to Ashgrim's Hollow.",'#ffe08a']];
+L.n2Arrive=[
+ ['',"Ashgrim's Hollow. The white flowers on the grave have turned grey. Three cracked pieces of porcelain glow in the ash, humming the same lazy waltz.",NR],
+ ['Storm Cloud','That music is in three-four time. Nothing good has ever happened in three-four time.',NMB],
+ ['Aurelith','Shards of the mask. It is putting itself back together.',COL.O],
+ ['','Act 1: find the three mask shards.','#d9c9ff']];
+L.n2Shard=[
+ [['','The first shard shows a ballroom full of empty chairs. Every chair is for someone who never came.',NR],['Vaelzareth','The Host was lonely. That is all a mask ever is: a lonely thing pretending to be a crowd.',COL.G]],
+ [['','The second shard shows the Father, kneeling after your battle, too tired to stand.',NR],['Aurelith','It watched him. The whole time we fought, it watched him fall.',COL.O],['Kiro',"Kyu... (Kiro's tail goes flat.)",SP]],
+ [['','The third shard shows Ember, small and asleep inside her egg.',NR],['Ember','...Why is it looking at me?',EMBC],['Dravoryn','It does not get to look at you. Nobody gets to look at you. I will build a wall. A wall made of FIRE.',COL.D]]];
+L.n2Crown=[
+ ['','The shards rise and snap together. Ash pours into the mask, and a tall grey figure stands up from the grave, wearing it like a crown.',NR],
+ ['The Hollow Crown','Ahh. Little spark. You took my face away once. Do you know what a mask does without a face?',HCC2],
+ ['The Hollow Crown','It looks for a better one.',HCC2],
+ ['Storm Cloud','I would like it noted that I am a cloud, and I do not have a face to spare.',NMB],
+ ['','Boss: The Hollow Crown!','#ffe08a']];
+L.n2Taken=[
+ ['','The Hollow Crown crumbles into ash. The mask clatters onto the grave, empty... then lifts by itself.',NR],
+ ['The Hollow Crown',"Not you, little spark. You are too stubborn. But her... a queen's light, a demon's sight and a king's fire, all in one small heart.",HCC2],
+ ['','The mask flies at Ember. Violet chains burst from the ground and drag her to the old altar at the top of the Hollow.',NR],
+ ['Dravoryn','EMBER!',COL.D],
+ ['Ember','Father... it is so loud in here. It keeps telling me I would be stronger with a different face.',EMBC],
+ ['Vaelzareth','Do not listen to it! Stand with her, little spark. The chains break if she is not alone.',COL.G],
+ ['',"Act 2: Ember's Choice. Stand beside Ember at the altar for 25 seconds while the mask's thralls attack.",'#ffe08a']];
+L.n2Choice=[
+ ['',"The chains crack. The mask presses against Ember's face, whispering.",NR],
+ ['The Hollow Crown','Wear me, and you will never be small again. Never left in a nest. Never forgotten.',HCC2],
+ ['Ember','I was never forgotten. A squirrel found me. A queen gave me her feathers. A demon gave me her eyes. My father gave me a question.',EMBC],
+ ['Ember','And the answer is no.',EMBC],
+ ['','Ember bites the mask in half.',NR],
+ ['Dravoryn','...THAT IS MY DAUGHTER!',COL.D]];
+L.n2Crowned=[
+ [['',"FLASH. Half of the mask falls into the ash. The other half stays on Ember's brow. It does not control her. She controls it.",NR]],
+ [['','FLASH. Gold light runs through every crack in her scales. Three small flames rise around her: gold, purple and red.',NR],['Aurelith','Our gifts. She is carrying all three at once.',COL.O]],
+ [['','FLASH. Ember rises off the ground and does not come back down.',NR],['','Ember has become Crowned Ember! Her HP and damage rise by 25%.','#ffe08a'],['Ember','The other half of the mask got away. It went up. Toward the Father.',EMBC],['Kiro','Kyu! (Kiro is already running.)',SP]]];
+let N2={boss:null,sent:0,arr:0,tr:null,busy:0};
+const N2P=[[-.18,-.08],[.18,-.1],[.02,.2]],n2Pos=i=>({x:WORLD/2+N2P[i][0]*WORLD,y:WORLD/2+N2P[i][1]*WORLD}),n2Alt=()=>({x:WORLD/2,y:WORLD/2-.26*WORLD});
+function n2S(){return F&&F.n2}
+function n2Hold(){const s=n2S();return !!(s&&s.st==='rescue'&&land==='hollow')}
+function n2Go(l){if(F){F.hw=Object.assign(F.hw||{},{st:'done',b:31,endSeen:1})}N2.arr=0;goLandNow(l)}
+function n2Tick(dt){if(!F||slot!=='P'||ng<2||!P)return;if(!F.emberAdult||!F.nimbus)return;
+  if(!F.n2){F.n2={st:'wait',k0:P.k};save()}const s=F.n2;if(s.st==='done')return;
+  if(state!=='play'||dlg||trans||(typeof gate!=='undefined'&&gate))return;
+  if(s.st==='wait'){if(P.k-s.k0>=150&&!['hollow','void'].includes(land)&&!(typeof soloL==='function'&&soloL())&&!(typeof MEML!=='undefined'&&MEML[land])){s.st='hades';save();dialog(L.n2Hades,()=>{s.st='go1';save();n2Go('hollow')})}return}
+  if(s.st==='hades'){s.st='go1';save();return}
+  const inH=land==='hollow',inV=land==='void';
+  if(['go1','shards','crown','taken','rescue'].includes(s.st)&&!inH){if(time-N2.sent>8){N2.sent=time;toast("The mask's waltz is coming from Ashgrim's Hollow. Taking you there now.",'#d48bff');n2Go('hollow')}return}
+  if(['void','purge','fall','final','final2','end'].includes(s.st)&&!inV){if(time-N2.sent>8){N2.sent=time;toast('The other half of the mask has gone to the Void. Taking you there now.','#d48bff');N2.arr=0;goLandNow('void')}return}
+  if(s.st==='go1'){s.st='shards';s.b=0;save();dialog(L.n2Arrive);return}
+  if(s.st==='shards'){for(let i=0;i<3;i++){if(s.b&(1<<i))continue;const p=n2Pos(i);if(d2(P,p)<130*130){s.b|=1<<i;save();flash=.4;burst(p.x,p.y-30,'#d48bff',40);const all=s.b===7;dialog(L.n2Shard[i],()=>{hwSpawn(p.x,p.y,8,420,720,['wraith','gargoyle','hellhound']);if(all){s.st='crown';save();dialog(L.n2Crown)}});return}}return}
+  if(s.st==='crown'){const b=enemies.find(e=>e.boss==='hcrown'&&!e.dead);if(!b&&!N2.boss){N2.boss=spawnBoss('hcrown',WORLD/2,WORLD/2-380)}else if(!b&&N2.boss&&N2.boss.dead){N2.boss=null;s.st='taken';save();dialog(L.n2Taken,()=>{s.st='rescue';s.t=25;save()})}return}
+  if(s.st==='taken'){s.st='rescue';s.t=s.t||25;save();return}
+  if(s.st==='rescue'){const A=n2Alt(),R=3*CM();N2.sp=(N2.sp||0)-dt;if(N2.sp<=0){N2.sp=1.8;if(enemies.filter(e=>!e.dead).length<34)hwSpawn(A.x,A.y,5,520,800,['wraith','gargoyle','hellhound','minidragon'])}
+    if(d2(P,A)<R*R){s.t-=dt;N2.saveT=(N2.saveT||0)+dt;if(N2.saveT>2){N2.saveT=0;save()}}
+    if(s.t<=0){s.st='crowned';save();for(const e of enemies)if(!e.boss)e.dead=true;dialog(L.n2Choice,()=>hwFlashSeq(L.n2Crowned,()=>{F.emberCrown=1;emsSet('emberCrown');HW.finBusy=0;if(EMB)burst(EMB.x,EMB.y,'#ffd34d',70);s.st='void';save();setTimeout(()=>{if(land==='hollow'){N2.arr=0;goLandNow('void')}},2200)}))}return}
+  if(s.st==='crowned'){if(time-(HW.finBusy||0)>12){F.emberCrown=1;emsSet('emberCrown');s.st='void';save()}return}
+  if(n2Act3(dt))return}
+{const _u=update;update=function(dt){_u(dt);try{n2Tick(dt)}catch(e){console.error(e)}}}
+// while the story runs in the Void, the Void's usual story triggers wait
+{const _pr=progress;progress=function(){const s=n2S();if(s&&land==='void'&&['void','purge','fall','final','final2','end'].includes(s.st))return;if(s&&land==='hollow'&&!['wait','done'].includes(s.st))return;return _pr.apply(this,arguments)}}
+// Ember is chained to the altar during her choice
+{const _t=emberTick;emberTick=function(dt){const r=_t.apply(this,arguments);if(n2Hold()&&EMB){const A=n2Alt();EMB.x=A.x;EMB.y=A.y;emberFB.length=0}return r}}
+{const _t=emberAdultTick;emberAdultTick=function(){if(n2Hold())return;return _t.apply(this,arguments)}}
+{const _t=emberPassTick;emberPassTick=function(){if(n2Hold())return;return _t.apply(this,arguments)}}
+{const _t=emberUlt;emberUlt=function(m){if(n2Hold()){if(m)toast('Ember is chained by the mask! Stand beside her to break the chains.','#d48bff');return false}return _t.apply(this,arguments)}}
+// guide arrow
+{const _ot=objTarget;objTarget=function(){const s=n2S();if(s&&!gate){
+    if(land==='hollow'&&s.st==='shards'){let b=null,bd=Infinity,n=0;for(let i=0;i<3;i++){if(s.b&(1<<i)){n++;continue}const p=n2Pos(i),d=d2(p,P);if(d<bd){bd=d;b=p}}if(b)return[b,`Mask shard ${n+1}/3`]}
+    if(land==='hollow'&&s.st==='rescue')return[n2Alt(),'Stand beside Ember'];
+    if(N2.boss&&!N2.boss.dead)return[N2.boss,N2.boss.B.s+(F.n2.st==='purge'&&N2.pT!=null?` (${Math.max(0,Math.ceil(N2.pT))} s)`:'')]}
+  return _ot.apply(this,arguments)}}
+// boss looks: the Hollow Crown is the Host's mask worn by a body of ash
+{const _db=drawBoss;drawBoss=function(e,R){
+  if(e.boss==='hcrown'){ctx.save();const f0=ctx.filter;ctx.filter='grayscale(.75) sepia(.25) brightness(.8) contrast(1.15)';try{drawMaskedHost(0,0,Math.max(2.25,R/SZ*.78),{crack:true})}finally{ctx.filter=f0}
+    ctx.globalCompositeOperation='lighter';for(let k=0;k<10;k++){const u=(time*.35+k*.1)%1;ell(Math.sin(k*2.3+time)*R*.5,-R*1.5+u*R*1.6,2.5*(1-u)+1,2.5*(1-u)+1,`rgba(200,190,180,${.5*(1-u)})`)}ctx.restore();return}
+  const r=_db.apply(this,arguments);
+
+  return r}}
+// world markers: shards, the altar ring and Ember's chains
+function drawN2World(){const s=n2S();if(!s||land!=='hollow'||!['shards','rescue','crown','taken'].includes(s.st))return;ctx.save();ctx.setTransform(DPR*cam.s,0,0,DPR*cam.s,DPR*(VW/2-cam.x*cam.s),DPR*(VH/2-cam.y*cam.s));
+  if(s.st==='shards'){for(let i=0;i<3;i++){if(s.b&(1<<i))continue;const p=n2Pos(i),b=Math.sin(time*2+i)*6;ctx.save();ctx.translate(p.x,p.y-40+b);ell(0,46-b,26,8,'rgba(0,0,0,.3)');ctx.globalCompositeOperation='lighter';const g=ctx.createRadialGradient(0,0,0,0,0,70);g.addColorStop(0,'rgba(212,139,255,.55)');g.addColorStop(1,'rgba(212,139,255,0)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(0,0,70,0,TAU);ctx.fill();ctx.globalCompositeOperation='source-over';
+    ctx.rotate(Math.sin(time+i)*.3);ctx.fillStyle='#f4eefa';ctx.strokeStyle='#4a3466';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(-16,-18);ctx.lineTo(10,-22);ctx.lineTo(18,-4);ctx.lineTo(6,6);ctx.lineTo(12,20);ctx.lineTo(-12,16);ctx.lineTo(-20,0);ctx.closePath();ctx.fill();ctx.stroke();ctx.fillStyle='#1a0f26';ctx.beginPath();ctx.ellipse(-4,-4,6,3.5,-.2,0,TAU);ctx.fill();ctx.restore();
+    ctx.globalAlpha=.6+.4*Math.sin(time*3+i);fillTxt('Mask shard',p.x,p.y-96,'#e6c2ff','rgba(0,0,0,.6)');ctx.globalAlpha=1}}
+  if(s.st==='rescue'||s.st==='taken'){const A=n2Alt(),R=3*CM(),inR=d2(P,A)<R*R;ctx.strokeStyle=inR?'rgba(255,215,110,.85)':'rgba(212,139,255,.7)';ctx.lineWidth=5;ctx.setLineDash([16,12]);ctx.lineDashOffset=-time*30;ctx.beginPath();ctx.ellipse(A.x,A.y+30,R,R*.6,0,0,TAU);ctx.stroke();ctx.setLineDash([]);
+    if(EMB){ctx.lineWidth=4;for(let k=0;k<4;k++){const a=k*TAU/4+.4,gx=A.x+Math.cos(a)*170,gy=A.y+30+Math.sin(a)*90;ctx.strokeStyle=`rgba(160,80,240,${.65+.25*Math.sin(time*4+k)})`;ctx.beginPath();ctx.moveTo(gx,gy);const n=9;for(let j=1;j<=n;j++){const u=j/n;ctx.lineTo(gx+(EMB.x-gx)*u+Math.sin(time*6+j+k)*4,gy+(EMB.y-60-gy)*u+Math.sin(u*Math.PI)*-30)}ctx.stroke();ell(gx,gy,9,5,'#3a2050')}}
+    if(s.st==='rescue'){fillTxt(`Stand with Ember: ${Math.max(0,Math.ceil(s.t))} s`,A.x,A.y-200,'#ffe08a','rgba(0,0,0,.6)')}}
+  ctx.restore()}
+{const _dw=drawEmberWorld;drawEmberWorld=function(){const r=_dw.apply(this,arguments);try{drawN2World()}catch(e){}return r}}
+// Crowned Ember is stronger: +25% HP and damage
+function emAtkK(){return EM_ATKM*(EMH.buff>0?2:1)*(emberCrowned()?1.25:1)}
+
+/* ===== Crowned Ember, human form: keeps her horns, wings, phoenix tail, crown-mask, gold cracks, sun mark, cape and the three gift-flames ===== */
+function emHumanFeather(x,y,a,l,w,col){ctx.save();ctx.translate(x,y);ctx.rotate(a);const g=ctx.createLinearGradient(0,0,0,l);g.addColorStop(0,col[0]);g.addColorStop(1,col[1]);ctx.fillStyle=g;ctx.beginPath();ctx.moveTo(0,0);ctx.quadraticCurveTo(w,l*.45,0,l);ctx.quadraticCurveTo(-w,l*.45,0,0);ctx.fill();ctx.strokeStyle='rgba(120,70,10,.45)';ctx.lineWidth=.35;ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(0,l*.95);ctx.stroke();ctx.restore()}
+function drawEmberHuman(o){o=o||{};const t=time,atk=o.atk?Math.min(1,o.atk):0,br=Math.sin(t*1.6),fl=Math.sin(t*1.9),sw=Math.sin(t*1.1);
+  ctx.save();ctx.lineJoin='round';ctx.lineCap='round';
+  const G3=[['#c98a12','#ffd34d'],['#7b2cff','#d48bff'],['#c8320f','#ff7a3a']];
+  const orbit=front=>{ctx.save();ctx.globalCompositeOperation='lighter';for(let i=0;i<3;i++){const a=t*1.1+i*TAU/3,z=Math.sin(a);if((z>0)!==front)continue;ctx.globalAlpha=.55+.45*(z*.5+.5);drawCrownFlame(Math.cos(a)*44,-62+z*12,.7+.18*z,G3[i][0],G3[i][1],i*2)}ctx.restore()};
+  orbit(false);
+  const skin='#e4d6ee',skinS='#b9a6cc',dress1='#1c1028',dress2='#3a1f55';
+  // ---- wings: dark violet membranes with Aurelith's gold feathers along the edge
+  const wing=(far)=>{ctx.save();ctx.translate(far?-8:-5,-80);ctx.rotate((far?.32:.48)+fl*(far?.12:.16));ctx.scale(far?.52:.6,far?.52:.6);
+    const T=[[-62,-58],[-82,-26],[-74,6],[-48,22]],K=[-30,-34];
+    const mg=ctx.createLinearGradient(0,0,-80,0);mg.addColorStop(0,far?'#2a1640':'#3c1f5e');mg.addColorStop(1,far?'#160b22':'#1f0f33');ctx.fillStyle=mg;
+    ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(K[0],K[1]);ctx.lineTo(T[0][0],T[0][1]);for(let i=1;i<T.length;i++){const p=T[i-1],q=T[i];ctx.quadraticCurveTo((p[0]+q[0])*.36+K[0]*.28,(p[1]+q[1])*.36+K[1]*.28,q[0],q[1])}ctx.quadraticCurveTo(-26,4,0,4);ctx.closePath();ctx.fill();
+    ctx.strokeStyle=far?'#140a1e':'#22122f';ctx.lineWidth=2.4;ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(K[0],K[1]);ctx.lineTo(T[0][0],T[0][1]);ctx.stroke();ctx.lineWidth=1.3;for(const q of T.slice(1)){ctx.beginPath();ctx.moveTo(K[0],K[1]);ctx.lineTo(q[0],q[1]);ctx.stroke()}
+    ctx.strokeStyle=far?'rgba(140,70,170,.25)':'rgba(200,120,230,.3)';ctx.lineWidth=.5;for(const q of T){ctx.beginPath();ctx.moveTo(K[0]*.6,K[1]*.6);ctx.quadraticCurveTo((K[0]+q[0])/2,(K[1]+q[1])/2+6,q[0]*.85,q[1]*.85);ctx.stroke()}
+    const gold=far?['#a8812e','#6a4a14']:['#ffe9a0','#d39a2a'];for(let i=0;i<T.length;i++){const q=T[i],d=Math.hypot(q[0]-K[0],q[1]-K[1]),a=Math.atan2(-(q[0]-K[0])/d,(q[1]-K[1])/d);emHumanFeather(q[0],q[1],a+Math.sin(t*1.4+i)*.05,i===0?20:16,3.6,gold)}
+    for(let k=0;k<6;k++){const u=k/6,x=K[0]+(T[0][0]-K[0])*u,y=K[1]+(T[0][1]-K[1])*u;emHumanFeather(x,y,-2.2+u*.4,9-u*2,2.6,gold)}
+    ctx.restore()};
+  wing(true);
+  // ---- tail with phoenix plumes; its flame cycles through the three gifts
+  {const tw=Math.sin(t*1.3)*3;ctx.save();const tg=ctx.createLinearGradient(-4,-46,-62,-14);tg.addColorStop(0,'#2e2340');tg.addColorStop(1,'#120d18');ctx.fillStyle=tg;
+    ctx.beginPath();ctx.moveTo(-6,-52);ctx.bezierCurveTo(-26,-40,-40,-6+tw,-62,-10+tw);ctx.bezierCurveTo(-68,-11+tw,-70,-17+tw,-66,-21+tw);ctx.bezierCurveTo(-56,-15+tw,-38,-20,-10,-40);ctx.closePath();ctx.fill();
+    ctx.fillStyle='#e8d6a8';for(let i=0;i<4;i++){const x=-16-i*10,y=-40+i*6+tw*i/4;ctx.beginPath();ctx.moveTo(x-2,y);ctx.lineTo(x,y-4);ctx.lineTo(x+2,y);ctx.fill()}
+    for(let p=0;p<3;p++){const ex=-92-p*4,ey=-26+p*14+Math.sin(t*1.3+p)*2.5,cx=-80,cy=-22+p*6;ctx.strokeStyle='#e9d9b8';ctx.lineWidth=1.1;ctx.beginPath();ctx.moveTo(-64,-14+tw);ctx.quadraticCurveTo(cx,cy,ex,ey);ctx.stroke();
+      for(let i=1;i<=12;i++){const u=i/12,x=-64+(ex+64)*u,y=-14+tw+(ey+14-tw)*u+Math.sin(u*Math.PI)*-4;ctx.strokeStyle=`rgba(255,${190-i*4},90,.6)`;ctx.lineWidth=.6;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+2,y-3-u*3);ctx.moveTo(x,y);ctx.lineTo(x+2,y+3+u*3);ctx.stroke()}
+      ell(ex+5,ey,3.4,2.2,'#ff9a2a');ell(ex+5,ey,1.8,1.2,'#3a1f6a');ctx.save();ctx.globalCompositeOperation='lighter';drawCrownFlame(ex-1,ey+2,.45,'#7b2cff','#d48bff',p);ctx.restore()}
+    const k=Math.floor(t/1.2)%3;ctx.globalCompositeOperation='lighter';drawCrownFlame(-68,-22+tw,.8,G3[k][0],G3[k][1],0);ctx.restore()}
+  // ---- crimson cape
+  {const cw=Math.sin(t*1.7)*3;const cg=ctx.createLinearGradient(0,-86,0,-8);cg.addColorStop(0,'#8a1028');cg.addColorStop(1,'#4a0614');ctx.fillStyle=cg;ctx.beginPath();ctx.moveTo(-8,-84);ctx.quadraticCurveTo(-26,-50,-30+cw,-8);ctx.lineTo(-6,-6);ctx.quadraticCurveTo(-4,-40,2,-82);ctx.closePath();ctx.fill()}
+  // ---- long hair, back layer
+  {const hg=ctx.createLinearGradient(0,-116,-14,-50);hg.addColorStop(0,'#3a2060');hg.addColorStop(1,'#1a0c2a');ctx.fillStyle=hg;ctx.beginPath();ctx.moveTo(6,-115);ctx.bezierCurveTo(-8,-118,-18,-110,-18,-96);ctx.bezierCurveTo(-19,-80,-24,-66,-28+sw*2,-50);ctx.quadraticCurveTo(-18,-54,-12,-50+sw);ctx.quadraticCurveTo(-8,-62,-6,-74);ctx.quadraticCurveTo(-2,-88,10,-100);ctx.closePath();ctx.fill();ctx.strokeStyle='rgba(170,110,230,.35)';ctx.lineWidth=.7;for(let i=0;i<3;i++){ctx.beginPath();ctx.moveTo(-4-i*4,-110+i*2);ctx.quadraticCurveTo(-14-i*3,-86,-18-i*3+sw*2,-56);ctx.stroke()}}
+  // ---- legs (hovering; toes point down)
+  for(const [ox,c] of[[-2,'#120a1a'],[4,'#1c1026']]){ctx.fillStyle=c;ctx.beginPath();ctx.moveTo(ox-3,-30);ctx.lineTo(ox+3,-30);ctx.lineTo(ox+2.4,-6+(ox>0?br:0));ctx.lineTo(ox+4,1+(ox>0?br:0));ctx.lineTo(ox-.5,0+(ox>0?br:0));ctx.lineTo(ox-2.2,-6);ctx.closePath();ctx.fill()}
+  // ---- gown: obsidian with gold cracks, a slit at the front
+  {const dg=ctx.createLinearGradient(-20,-60,20,-10);dg.addColorStop(0,dress2);dg.addColorStop(1,dress1);ctx.fillStyle=dg;ctx.beginPath();ctx.moveTo(-9,-58);ctx.lineTo(9,-58);ctx.quadraticCurveTo(16,-36,22+sw*1.5,-12);ctx.quadraticCurveTo(10,-8,6,-14);ctx.lineTo(4,-30);ctx.lineTo(0,-12);ctx.quadraticCurveTo(-12,-6,-20+sw,-12);ctx.quadraticCurveTo(-14,-36,-9,-58);ctx.closePath();ctx.fill()}
+  // ---- bodice, collar and Aurelith's sun mark
+  {const bg=ctx.createLinearGradient(-10,-90,10,-56);bg.addColorStop(0,'#2a1840');bg.addColorStop(1,'#140b20');ctx.fillStyle=bg;ctx.beginPath();ctx.moveTo(-9,-84);ctx.quadraticCurveTo(0,-88,10,-84);ctx.lineTo(8,-58);ctx.lineTo(-8,-58);ctx.closePath();ctx.fill();
+    ctx.fillStyle='#d9a63a';ctx.fillRect(-9,-60,18,2.4);ctx.fillStyle='#b3122e';ctx.beginPath();ctx.arc(0,-58.8,1.6,0,TAU);ctx.fill();
+    ctx.strokeStyle='#d9a63a';ctx.lineWidth=1.4;ctx.beginPath();ctx.moveTo(-9,-84);ctx.quadraticCurveTo(0,-80,10,-84);ctx.stroke();
+    ctx.save();ctx.translate(1,-72);ctx.shadowColor='#ffcf5a';ctx.shadowBlur=8;ctx.fillStyle='#ffd34d';ctx.beginPath();ctx.arc(0,0,2.4,0,TAU);ctx.fill();ctx.strokeStyle='#ffd34d';ctx.lineWidth=.8;for(let i=0;i<8;i++){const a=i*TAU/8+t*.3;ctx.beginPath();ctx.moveTo(Math.cos(a)*3.4,Math.sin(a)*3.4);ctx.lineTo(Math.cos(a)*5.4,Math.sin(a)*5.4);ctx.stroke()}ctx.restore()}
+  // ---- arms (pale, with gold cracks); the near hand holds violet fire, thrust forward on attack
+  const arm=(sx,sy,a1,a2,near)=>{ctx.save();ctx.translate(sx,sy);ctx.rotate(a1);ctx.fillStyle=near?skin:skinS;ctx.beginPath();ctx.moveTo(-2.2,0);ctx.lineTo(2.2,0);ctx.lineTo(1.8,15);ctx.lineTo(-1.8,15);ctx.closePath();ctx.fill();ctx.translate(0,15);ctx.rotate(a2);ctx.beginPath();ctx.moveTo(-1.8,0);ctx.lineTo(1.8,0);ctx.lineTo(1.4,14);ctx.lineTo(-1.4,14);ctx.closePath();ctx.fill();ell(0,15.5,2.2,2.6,near?skin:skinS);
+    ctx.strokeStyle='rgba(255,205,90,.85)';ctx.lineWidth=.5;ctx.beginPath();ctx.moveTo(0,2);ctx.lineTo(.8,6);ctx.lineTo(-.4,10);ctx.stroke();
+    if(near){ctx.save();ctx.globalCompositeOperation='lighter';drawCrownFlame(0,15,.55+atk*.5,'#6a1fd0','#d48bff',3);ctx.restore()}ctx.restore()};
+  arm(-6,-82,.15+sw*.04,.1,false);
+  // ---- neck and head
+  ctx.fillStyle=skin;ctx.fillRect(1,-92,5,8);
+  ctx.save();ctx.translate(4,-101+br*.6);ctx.rotate(Math.sin(t*.9)*.04-atk*.06);
+  ctx.fillStyle=skin;ctx.beginPath();ctx.moveTo(-7,-6);ctx.quadraticCurveTo(-8,6,0,9);ctx.quadraticCurveTo(6,8,8,2);ctx.lineTo(8.5,-2);ctx.quadraticCurveTo(8,-10,0,-11);ctx.quadraticCurveTo(-6,-10,-7,-6);ctx.closePath();ctx.fill();
+  ctx.strokeStyle='rgba(255,205,90,.8)';ctx.lineWidth=.45;ctx.beginPath();ctx.moveTo(-5,3);ctx.lineTo(-3,5);ctx.lineTo(-4,7.5);ctx.stroke();
+  // white-gold eyes
+  ctx.save();ctx.globalCompositeOperation='lighter';ctx.shadowColor='#fff3b0';ctx.shadowBlur=7;ctx.fillStyle='#fff8dc';ctx.beginPath();ctx.ellipse(4.6,-1,2.1,1.1,-.1,0,TAU);ctx.fill();ctx.fillStyle='rgba(255,210,100,.95)';ctx.beginPath();ctx.arc(5,-1,.8,0,TAU);ctx.fill();ctx.restore();
+  ctx.strokeStyle='#2a1838';ctx.lineWidth=.5;ctx.beginPath();ctx.moveTo(2.4,-2.2);ctx.quadraticCurveTo(4.8,-3.4,7,-2.4);ctx.stroke();ctx.lineWidth=.35;ctx.beginPath();ctx.moveTo(3,-4.6);ctx.quadraticCurveTo(5,-5.4,7.2,-4.6);ctx.stroke();ell(6.6,3,1.4,.8,'rgba(230,120,170,.35)');
+  ctx.strokeStyle='#7a3a6a';ctx.lineWidth=.7;ctx.beginPath();ctx.moveTo(4,5);ctx.quadraticCurveTo(5.6,5.8,7,4.6);ctx.stroke();
+  // hair: front fringe and flowing strands
+  ctx.fillStyle='#2e1848';ctx.beginPath();ctx.moveTo(-9,2);ctx.quadraticCurveTo(-11,-14,0,-14.5);ctx.quadraticCurveTo(10,-14,10,-4);ctx.quadraticCurveTo(8,-7,6,-6);ctx.lineTo(7,-2);ctx.quadraticCurveTo(4,-6,1,-6.5);ctx.quadraticCurveTo(-2,-8,-4,-5);ctx.quadraticCurveTo(-6,3,-5,12);ctx.quadraticCurveTo(-9,8,-9,2);ctx.closePath();ctx.fill();
+  ctx.strokeStyle='rgba(170,110,230,.55)';ctx.lineWidth=.6;ctx.beginPath();ctx.moveTo(-4,-12);ctx.quadraticCurveTo(-8,-4,-7,6);ctx.stroke();
+  // Vaelzareth's curling horns, ridged
+  for(const [hx,far] of[[-4,true],[2,false]]){ctx.save();ctx.translate(hx,-11);if(far)ctx.scale(.85,.85);const hg=ctx.createLinearGradient(-10,-14,6,0);hg.addColorStop(0,far?'#5a5658':'#8e8a8c');hg.addColorStop(1,far?'#2e2a2c':'#4a4648');ctx.fillStyle=hg;ctx.beginPath();ctx.moveTo(-2,0);ctx.bezierCurveTo(-10,-10,-20,-8,-19,0);ctx.bezierCurveTo(-18,6,-11,7,-10,2);ctx.bezierCurveTo(-13,3,-15,0,-13,-3);ctx.bezierCurveTo(-10,-5,-5,-2,3,0);ctx.closePath();ctx.fill();ctx.strokeStyle='rgba(30,26,28,.6)';ctx.lineWidth=.5;for(let i=0;i<4;i++){ctx.beginPath();ctx.arc(-11,-1,3+i*1.8,-2.6,-1.2);ctx.stroke()}ctx.restore()}
+  // the broken half-mask crown
+  ctx.save();ctx.translate(-1,-12);ctx.rotate(-.1);
+  const mg=ctx.createLinearGradient(-8,-5,9,5);mg.addColorStop(0,'#fbf6ff');mg.addColorStop(1,'#cfc4dc');ctx.fillStyle=mg;ctx.strokeStyle='#3a2a50';ctx.lineWidth=.6;
+  ctx.beginPath();ctx.moveTo(-8,3);ctx.quadraticCurveTo(-8.5,-4,0,-5);ctx.lineTo(1.5,-2.5);ctx.lineTo(0,0);ctx.lineTo(2,2.5);ctx.lineTo(0,4);ctx.quadraticCurveTo(-6,5,-8,3);ctx.closePath();ctx.fill();ctx.stroke();
+  ctx.fillStyle='#ffd34d';ctx.strokeStyle='#8a5a10';ctx.lineWidth=.4;for(const [x,h] of[[-6,5],[-3,7.5],[0,5.5]]){ctx.beginPath();ctx.moveTo(x-1.6,-4.4);ctx.lineTo(x,-4.4-h);ctx.lineTo(x+1.6,-4.4);ctx.closePath();ctx.fill();ctx.stroke()}
+  ctx.fillStyle='#c77dff';ctx.beginPath();ctx.arc(-3,-10.5,1,0,TAU);ctx.fill();
+  ctx.globalCompositeOperation='lighter';for(let k=0;k<3;k++)drawCrownFlame(2+k*1.2,-1-k*2,(.35+atk*.3)*(1-k*.15),'#6a1fd0','#d48bff',k*2);
+  ctx.restore();ctx.restore();
+  // hair strands falling over the near shoulder
+  ctx.fillStyle='#2a1640';ctx.beginPath();ctx.moveTo(-4,-104);ctx.quadraticCurveTo(-10,-86,-6+sw*1.5,-70);ctx.lineTo(-2,-72);ctx.quadraticCurveTo(-4,-88,0,-102);ctx.closePath();ctx.fill();
+  arm(7,-82,-.25-atk*1.1+sw*.03,-.5+atk*.4,true);
+  wing(false);
+  // gold cracks on the gown
+  ctx.save();ctx.globalCompositeOperation='lighter';ctx.shadowColor='#ffcf5a';ctx.shadowBlur=6;ctx.strokeStyle=`rgba(255,205,90,${.6+.35*Math.sin(t*2.3)})`;ctx.lineWidth=.8;
+  for(const L of[[[-4,-54],[-1,-46],[-5,-38],[-2,-30]],[[6,-50],[9,-40],[7,-32],[12,-22]],[[-10,-30],[-8,-22],[-13,-14]]]){ctx.beginPath();ctx.moveTo(L[0][0],L[0][1]);for(const p of L.slice(1))ctx.lineTo(p[0],p[1]);ctx.stroke()}ctx.restore();
+  // violet fire below her hovering feet
+  ctx.save();ctx.globalCompositeOperation='lighter';drawCrownFlame(1,6,.6,'#3a0f8a','#9a4dff',1);ctx.restore();
+  orbit(true);
+  ctx.restore()}
+// Crowned Ember now uses her human form
+{const _ea=drawEmberAdult;drawEmberAdult=function(o){if(!emberCrowned())return _ea.apply(this,arguments);const hov=-8-4*Math.sin(time*1.5);ctx.save();ctx.translate(0,hov);ctx.scale(1.12,1.12);try{drawEmberHuman(o)}finally{ctx.restore()}}}
+
+/* ===== Act 3 rework: the Purge. And Kiro's final form, Heart of the Balance ===== */
+BOSS.purged={n:'The Purge, the mask made flesh',s:'The Purge',art:'purged',pal:['#0a0614','#2a0a4a','#c77dff'],R:100,hx:90,ka:150,km:900,ab:['nova','rain','summon','nova'],sum:'wraith'};
+const SHC='#b08bff',HOC='#f2e6ff';
+L.n2Void=[
+ ['','The Void. Below the stars lies a black sea that was never there before: every drop of darkness washed out of the world, each time Kiro was reborn.',NR],
+ ['The Mask','Do you know how many times you have been reborn, little spark? I do. I counted every one. Every time, the Father poured the world\'s darkness away... and I was waiting at the bottom of the drain.',HCC2],
+ ['The Mask','I wanted the dragon girl to carry it all for me. She said no. Rude. So I will carry it myself.',HCC2],
+ ['','The black sea rises and pours into the mask. It grows a body: a shadow full of galaxies, swelling bigger with every heartbeat.',NR],
+ ['Vaelzareth','It is newborn, and it is still growing. Strike now, before it becomes bigger than everything!',COL.G],
+ ['','Act 3: Storm Over the Void. The Purge one-shots anything it touches. Hit it with everything for 8 seconds!','#ffe08a']];
+L.n2Fall=[
+ ['','The Purge swells past the stars. One sweep of its hand, and the whole team falls.',NR],
+ ['','Kiro falls too. Everything goes quiet.',NR]];
+L.n2Gift=[
+ ['','In the quiet, three figures kneel beside the little squirrel: a white light, a black shadow, and a pale figure with no mask at all.',NR],
+ ['The Father','My child. I washed the world clean so many times, and never once looked where the darkness went. This is my mistake to mend as well.','#fff6c8'],
+ ['The Shadow','I kept the balance for ages. I know how heavy it is. Take my half.',SHC],
+ ['The Host','...Without the mask, I remember what I was: the first light that ever fell. I am sorry, little spark. Take my light back. It was always meant to shine.',HOC],
+ ['','Light, shadow and the fallen light pour into Kiro. He rises, no longer small: a hero with six pairs of arms, wrapped in a glittering gold cloak hung with orbs of every element.',NR],
+ ['','Kiro has become Kiro, Heart of the Balance! Every stat x33. Balance Strike: a fist wave that rolls on to the edge of the world, then judgement over the whole map and explosions that linger. Fivefold Dawn (the Thunder button): four copies of Kiro throw their waves the other ways. Unbroken: at 1 HP he heals to full and is invincible for 5 seconds.','#ffe08a'],
+ ['The Shadow','It does not hate. It does not hurry. It simply happens, the way the tide happens.',SHC],
+ ['Kiro','Kyu! (Even his voice is the same.)',SP],
+ ['Dravoryn','THE SQUIRREL HAS ARMS. SO MANY ARMS.',COL.D],
+ ['Ember','Twelve, Father. Do try to keep up.',EMBC]];
+L.n2Half=[
+ ['','The Purge cracks down the middle. Through the crack, the mask is screaming.',NR],
+ ['The Mask','I am bigger than everything! I am bigger than EVERYTHING!',HCC2],
+ ['Storm Cloud','Being big is not the same as being right. I am very big, and frequently wrong.',NMB],
+ ['Ember','Mask. I already said no once.',EMBC],
+ ['','Final phase!','#ffe08a']];
+L.n2End=[
+ ['','The Purge bursts into a rain of stars. The black sea is gone, and the mask falls, small and cracked, into Kiro\'s hands.',NR],
+ ['The Host','Let me hold it. It was mine first.',HOC],
+ ['','The Host closes his hand around the broken mask, and it turns into light.',NR],
+ ['The Father','From now on, the darkness I wash away will not sink into a hole. The Shadow and I will carry it together.','#fff6c8'],
+ ['The Shadow','Balance is easier with company.',SHC],
+ ['Dravoryn','...Is the squirrel going to stay this tall? I do not enjoy being looked down on.',COL.D],
+ ['Kiro','Kyu! (The light fades, and Kiro is small again. He seems relieved.)',SP],
+ ['Ember','Thank you, everyone. Especially me.',EMBC],
+ ['','New Game+ 2 complete! New title: The Unmasked.','#ffe08a']];
+L.n2Crowned[2][2]=['Ember','The other half of the mask got away. It dived into the Void, where all the washed-away darkness is kept.',EMBC];
+L.n2Shard[1]=[['','The second shard shows the Void: a black sea, deep and still, where every drop of darkness washed out of the world has been sinking for ages.',NR],['Aurelith','Every time Kiro was reborn, the Father washed the world clean. We never asked where it all went.',COL.O],['Kiro',"Kyu... (Kiro's tail goes flat.)",SP]];
+L.n2Taken[1]=['The Hollow Crown',"Not you, little spark. You are too stubborn. But her... a queen's light, a demon's sight and a king's fire, all in one heart. Strong enough to hold everything I have been saving.",HCC2];
+
+const PURGE_ST=['purge','fall','final','final2'];
+function n2Fight(){const s=n2S();return !!(s&&land==='void'&&PURGE_ST.includes(s.st))}
+function kFinalOn(){const s=n2S();return !!(s&&land==='void'&&['final','final2','end'].includes(s.st))}
+let KF={cd:0,pul:[],ccd:0,cT:0,hT:0,clones:[],inv:0,pcd:0,atk:0,lash:3};
+// The Purge's one-shot: heroes and Ember fall, Kiro is left at 1 HP
+function purgeLash(b){flash=Math.max(flash,.45);shake=Math.max(shake,16);rings.push({x:b.x,y:b.y,r:0,R:1600,t:.9,T:.9,c:'150,70,255'});
+  for(const k of['O','G','D'])try{partyHurt(k,partyMax(k)*1e3)}catch(e){}
+  try{if(EMB&&EMH.rev<=0)emberHurt(emberMax()*1e3)}catch(e){}
+  if(!(KF.inv>0)){P.hp=1;P.hit=.3;texts.push({x:P.x,y:P.y-P.r-20,v:'1 HP',t:.9,c:'#ff6b6b'})}}
+{const _pd=playerDown;playerDown=function(){if(n2Fight()){P.hp=1;return}return _pd.apply(this,arguments)}}
+{const _hp=hurtP;hurtP=function(amt,e){if(kFinalOn()&&KF.inv>0)return;const r=_hp.apply(this,arguments);if(n2Fight()&&P.hp<1&&state==='play')P.hp=1;return r}}
+{const _ph=partyHurt;partyHurt=function(k,amt){if(n2Fight()){const b={O,G,D}[k];if(b&&b.on&&!(b.reviveT>0))amt=Math.max(amt,partyMax(k)*1e3*(PARTY_RULES[k].def||1))}return _ph.call(this,k,amt)}}
+{const _eh=emberHurt;emberHurt=function(amt){if(n2Fight())amt=Math.max(amt,emberMax()*1e3);return _eh.call(this,amt)}}
+{const _tf=toggleFuse;toggleFuse=function(){if(kFinalOn()){toast('Kiro is already whole. Heart of the Balance cannot fuse.','#ffe08a');return}return _tf.apply(this,arguments)}}
+{const _qt=quickTmu;quickTmu=function(){if(kFinalOn()){toast('Kiro is already whole. Heart of the Balance cannot summon Trinity.','#ffe08a');return}return _qt.apply(this,arguments)}}
+function n2PurgeHp(b,k){b.max=pDmg()*PURGE_K;b.hp=b.max*k}
+var PURGE_K=20000000;
+function n2Act3(dt){const s=n2S();
+  if(s.st==='void'){if(!N2.arr){N2.arr=1;dialog(L.n2Void,()=>{s.st='purge';save();N2.pT=8})}return true}
+  let b=enemies.find(e=>e.boss==='purged'&&!e.dead);
+  if(s.st==='purge'){if(N2.pT==null)N2.pT=8;if(!b&&!N2.boss){N2.boss=b=spawnBoss('purged',P.x+260,P.y-300);b.grow=0;b.baseR=b.R}
+    if(b){b.hp=b.max;b.grow=(b.grow||0)+dt;N2.pT-=dt;KF.lash-=dt;if(KF.lash<=0){KF.lash=2;purgeLash(b)}
+      if(N2.pT<=0){s.st='fall';save();purgeLash(b);for(const e of enemies)if(!e.boss)e.dead=true}}
+    return true}
+  if(s.st==='fall'){if(dlg)return true;if(time-(N2.busy||0)<4)return true;N2.busy=time;P.hp=0;flash=1;shake=20;if(P)burst(P.x,P.y-20,'#ffffff',60);
+    dialog(L.n2Fall,()=>{flash=1;dialog(L.n2Gift,()=>{try{if(tmu)endTmu();if(fused)unfuse(true)}catch(e){}s.st='final';save();N2.busy=0;emsSet('kFinal');P.hp=pMax();KF.cd=0;KF.ccd=0;KF.pcd=0;KF.inv=3;KF.lash=4;rings.push({x:P.x,y:P.y,r:0,R:900,t:1,T:1,c:'255,225,140'});burst(P.x,P.y-40,'#ffe08a',90);const bb=enemies.find(e=>e.boss==='purged'&&!e.dead);if(bb)n2PurgeHp(bb,1)})});return true}
+  if(s.st==='final'||s.st==='final2'){if(!b&&!N2.boss){N2.boss=b=spawnBoss('purged',P.x+260,P.y-340);b.grow=8;b.baseR=b.R;n2PurgeHp(b,s.st==='final2'?.5:1)}
+    if(b){b.grow=(b.grow||0)+dt;b.dm*=1+dt*.02;KF.lash-=dt;if(KF.lash<=0){KF.lash=Math.max(2.5,4.5-b.grow*.01);purgeLash(b)}
+      if(s.st==='final'&&b.hp<b.max*.5){s.st='final2';save();dialog(L.n2Half,()=>{b.fin=1;flash=.7;shake=14})}}
+    else if(N2.boss&&N2.boss.dead){N2.boss=null;s.st='end';save()}
+    return true}
+  if(s.st==='end'){if(time-N2.busy<6)return true;N2.busy=time;dialog(L.n2End,()=>{s.st='done';save();grantTitle('unmasked');toast('New Game+ 2 story complete! A portal home is opening.','#ffe08a');setTimeout(()=>{if(land==='void')goLandNow('unified')},2500)});return true}
+  return false}
+// growth: the Purge keeps getting bigger
+{const _u=update;update=function(dt){_u(dt);try{for(const e of enemies){if(e.boss!=='purged'||e.dead)continue;const g=Math.min(2.4,(e.grow||0)*.06+((e.grow||0)>8?.3:0));e.R=e.fr=(e.baseR||100)*(1+g)}}catch(err){}}}
+// ---- Heart of the Balance: Balance Strike, Fivefold Dawn, Unbroken ----
+function kfFrontHit(x,y,face,mul,src){const R=7*CM(),W=3.2*CM();let n=0;for(const e of enemies){if(e.dead)continue;const dx=(e.x-x)*face,dy=e.y-y;if(dx>-40&&dx<R+er(e)&&Math.abs(dy)<W+er(e)){teamHit(e,pDmg()*mul,src);n++}}
+  KF.fx.push({x,y,face,t:.32,T:.32});return n}
+KF.fx=[];
+function kfPulse(){const hw=VW/2/cam.s,hh=VH/2/cam.s;for(const e of enemies){if(e.dead)continue;if(Math.abs(e.x-cam.x)<hw+er(e)&&Math.abs(e.y-cam.y)<hh+er(e))teamHit(e,pDmg()*20,P)}rings.push({x:P.x,y:P.y,r:0,R:Math.max(hw,hh)*1.3,t:.45,T:.45,c:'255,225,140'})}
+function kfFace(c){let bd=Infinity,t=null;for(const e of enemies){if(e.dead)continue;const d=d2(e,c);if(d<bd){bd=d;t=e}}return t?(t.x<c.x?-1:1):(c.face||1)}
+function kfTick(dt){if(!kFinalOn()){if(document.body.classList.contains('kfinal'))document.body.classList.remove('kfinal');KF.clones=[];KF.cT=0;return}
+  document.body.classList.add('kfinal');P.cd=Math.max(P.cd,.5);
+  for(const f of KF.fx)f.t-=dt;KF.fx=KF.fx.filter(f=>f.t>0);
+  if(state!=='play'||dlg)return;
+  KF.cd-=dt;KF.ccd-=dt;KF.pcd-=dt;KF.inv-=dt;KF.atk=Math.max(0,KF.atk-dt);
+  for(const p of KF.pul)p.t-=dt;while(KF.pul.length&&KF.pul[0].t<=0){KF.pul.shift();kfPulse()}
+  const want=auto||shockHeld||keys.Space||keys.KeyJ,any=enemies.some(e=>!e.dead&&d2(e,P)<(9*CM())**2);
+  
+  // Fivefold Dawn
+  const cast=thunderWant||(auto&&any);thunderWant=false;
+  if(cast&&KF.ccd<=0){KF.ccd=6;KF.cT=5;KF.hT=0;KF.clones=[0,1,2,3].map(i=>({a:i*TAU/4+.4,x:P.x,y:P.y,cd:.2+i*.15,face:1,atk:0}));burst(P.x,P.y-40,'#ffe08a',50);toast('Fivefold Dawn!','#ffe08a')}
+  if(KF.cT>0){KF.cT-=dt;KF.hT-=dt;if(KF.hT<=0){KF.hT=.1;P.hp=pMax()}
+    for(const c of KF.clones){c.a+=dt*.8;const R=2.6*CM(),tx=P.x+Math.cos(c.a)*R,ty=P.y+Math.sin(c.a)*R*.55;c.x+=(tx-c.x)*Math.min(1,dt*6);c.y+=(ty-c.y)*Math.min(1,dt*6);c.cd-=dt;c.atk=Math.max(0,c.atk-dt);}
+    if(KF.cT<=0){for(const c of KF.clones)burst(c.x,c.y-30,'#ffe08a',14);KF.clones=[]}}
+  // Unbroken
+  if(P.hp<=1.0001&&KF.pcd<=0){P.hp=pMax();KF.inv=5;KF.pcd=6;rings.push({x:P.x,y:P.y,r:0,R:260,t:.6,T:.6,c:'255,240,180'});texts.push({x:P.x,y:P.y-P.r-40,v:'UNBROKEN!',t:1.1,c:'#fff3a0'})}}
+{const _u=update;update=function(dt){_u(dt);try{kfTick(dt)}catch(e){console.error(e)}}}
+// buttons: Thunder becomes Fivefold Dawn, Zap becomes Balance Strike
+{const st=document.createElement('style');st.textContent=`body.kfinal #rel,body.kfinal #fuse,body.kfinal #tmuB,body.kfinal #swap{display:none!important}
+ body.kfinal #thunderTxt,body.kfinal #shockTxt{display:none}body.kfinal #thunder::after{content:attr(data-kf);white-space:pre-line}body.kfinal #shock::after{content:'Balance\\AStrike';white-space:pre-line}
+ body.kfinal #shock.cool{filter:none}body.kfinal #shock{opacity:1!important}body.kfinal #thunder,body.kfinal #shock{background:radial-gradient(circle at 40% 35%,#fff6c8,#e0a92a 70%,#8a5a10);color:#3a2408;border-color:#ffe08a}`;document.head.appendChild(st)}
+{const _u=update;update=function(dt){_u(dt);if(kFinalOn()){const b=$('thunder');if(b){const v=KF.cT>0?`Fivefold\nDawn ${Math.ceil(KF.cT)}s`:KF.ccd>0?`Fivefold\nDawn (${Math.ceil(KF.ccd)}s)`:'Fivefold\nDawn';if(b.dataset.kf!==v)b.dataset.kf=v}}}}
+// ---- drawing: Kiro, Heart of the Balance (a human hero with six pairs of arms and a glittering gold cloak of element orbs) ----
+const KF_ORBS=[['#ff5a2a','#ffd0a0'],['#3a8cff','#c8e4ff'],['#8ff0ff','#ffffff'],['#4fdc84','#d8ffe4'],['#c08a3a','#ffe2b0'],['#ffe14a','#fffbe0'],['#ffffff','#fff8dc'],['#9a4dff','#e8d0ff']];
+function kfOrb(x,y,r,c,ph){ctx.save();ctx.globalCompositeOperation='lighter';const g=ctx.createRadialGradient(x,y,0,x,y,r*2.4);g.addColorStop(0,c[0]+'aa');g.addColorStop(1,c[0]+'00');ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,r*2.4,0,TAU);ctx.fill();ctx.restore();
+  const g2=ctx.createRadialGradient(x-r*.35,y-r*.35,0,x,y,r);g2.addColorStop(0,c[1]);g2.addColorStop(.55,c[0]);g2.addColorStop(1,'rgba(0,0,0,.35)');ctx.fillStyle=g2;ctx.beginPath();ctx.arc(x,y,r,0,TAU);ctx.fill();ctx.strokeStyle='#ffe08a';ctx.lineWidth=r*.18;ctx.stroke();
+  ctx.fillStyle='rgba(255,255,255,.85)';ctx.beginPath();ctx.arc(x-r*.35,y-r*.38,r*.22,0,TAU);ctx.fill()}
+function kfArm(sx,sy,a,b2,L,w,col,hand,orb){const ex=sx+Math.cos(a)*L,ey=sy+Math.sin(a)*L,hx=ex+Math.cos(a+b2)*L*.9,hy=ey+Math.sin(a+b2)*L*.9;
+  ctx.strokeStyle=col;ctx.lineWidth=w;ctx.beginPath();ctx.moveTo(sx,sy);ctx.lineTo(ex,ey);ctx.stroke();ctx.lineWidth=w*.8;ctx.beginPath();ctx.moveTo(ex,ey);ctx.lineTo(hx,hy);ctx.stroke();
+  ctx.fillStyle='#ffd34d';ctx.beginPath();ctx.arc(hx-Math.cos(a+b2)*w*.9,hy-Math.sin(a+b2)*w*.9,w*.62,0,TAU);ctx.fill();
+  ell(hx,hy,w*.7,w*.7,hand);if(orb)kfOrb(hx+Math.cos(a+b2)*w*1.6,hy+Math.sin(a+b2)*w*1.6,w*.95,orb,0);return[hx,hy]}
+function drawKiroFinal(o){o=o||{};const t=time,atk=o.atk||0,br=Math.sin(t*1.8),mv=o.mv?1:0,step=Math.sin(t*8)*mv,ghost=o.ghost;
+  ctx.save();ctx.lineCap='round';ctx.lineJoin='round';
+  if(!ghost){ctx.save();ctx.globalCompositeOperation='lighter';const g=ctx.createRadialGradient(0,-70,6,0,-70,110);g.addColorStop(0,'rgba(255,225,140,.35)');g.addColorStop(1,'rgba(255,225,140,0)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(0,-70,110,0,TAU);ctx.fill();ctx.restore()}
+  const SX=0,SY=-86+br*.8;
+  // five pairs of radiant arms in a halo behind him
+  ctx.save();ctx.globalAlpha=ghost?.5:.92;
+  for(let i=0;i<5;i++)for(const sd of[-1,1]){const a0=-Math.PI/2+sd*(.55+i*.42)+Math.sin(t*1.3+i*1.7+sd)*.07-(atk>0&&sd>0?atk*.4:0),bend=sd*(-.6+Math.sin(t*1.7+i)*.12);
+    const col=`rgba(255,${214-i*10},${120+i*20},.9)`;kfArm(SX+sd*5,SY+i*2,a0,bend,15+i*1.2,4.2,col,'#ffe9c0',KF_ORBS[(i*2+(sd>0?1:0))%8])}
+  ctx.restore();
+  // the gold cloak, glittering, hung with element orbs
+  {const cw=Math.sin(t*1.6)*4,cg=ctx.createLinearGradient(-40,-90,20,0);cg.addColorStop(0,'#fff0b0');cg.addColorStop(.45,'#e6b43a');cg.addColorStop(1,'#9a6a14');ctx.save();ctx.globalAlpha=ghost?.55:1;ctx.fillStyle=cg;
+    ctx.beginPath();ctx.moveTo(-12,-90);ctx.quadraticCurveTo(-40,-50,-46+cw,2);ctx.quadraticCurveTo(-24,8,-4,2);ctx.quadraticCurveTo(10,-30,12,-90);ctx.closePath();ctx.fill();
+    ctx.save();ctx.clip();for(let k=0;k<46;k++){const x=-46+hsh(k,1,77)*58,y=-90+hsh(k,2,77)*92,tw=.5+.5*Math.sin(t*4+k*1.3);ctx.fillStyle=`rgba(255,255,240,${.25+.75*tw})`;ctx.beginPath();ctx.arc(x,y,.5+tw*1.1,0,TAU);ctx.fill()}ctx.restore();
+    ctx.strokeStyle='#fff3c0';ctx.lineWidth=1.2;ctx.beginPath();ctx.moveTo(-46+cw,2);ctx.quadraticCurveTo(-24,8,-4,2);ctx.stroke();
+    const OP=[[-38,-4],[-28,0],[-17,1],[-34,-26],[-22,-30],[-26,-56],[-14,-62],[-8,-24]];for(let i=0;i<8;i++){const[x,y]=OP[i];kfOrb(x+cw*(y+90)/92,y+Math.sin(t*2+i)*.8,3.1,KF_ORBS[i],i)}
+    ctx.restore()}
+  // legs
+  for(const [ox,c,ph] of[[-3,'#1e2a52',0],[4,'#2a3a6a',Math.PI]]){const sw=Math.sin(t*8+ph)*mv*5;ctx.save();ctx.translate(ox,-34);ctx.rotate(sw*.04);ctx.fillStyle=c;ctx.beginPath();ctx.moveTo(-3.6,0);ctx.lineTo(3.6,0);ctx.lineTo(3,30);ctx.lineTo(-3,30);ctx.closePath();ctx.fill();ctx.fillStyle='#e0a92a';ctx.beginPath();ctx.moveTo(-3.4,26);ctx.lineTo(3.4,26);ctx.lineTo(7,34);ctx.lineTo(-3.6,34);ctx.closePath();ctx.fill();ctx.restore()}
+  // tunic, belt, pauldrons and the storm emblem
+  {ctx.save();ctx.globalAlpha=ghost?.6:1;const tg=ctx.createLinearGradient(-12,-92,12,-30);tg.addColorStop(0,'#ffffff');tg.addColorStop(1,'#c8d8ff');ctx.fillStyle=tg;ctx.beginPath();ctx.moveTo(-11,-90);ctx.lineTo(11,-90);ctx.lineTo(13,-30);ctx.lineTo(-13,-30);ctx.closePath();ctx.fill();
+    ctx.fillStyle='#24346a';ctx.beginPath();ctx.moveTo(-13,-44);ctx.lineTo(13,-44);ctx.lineTo(15,-28);ctx.lineTo(-15,-28);ctx.closePath();ctx.fill();ctx.fillStyle='#e0a92a';ctx.fillRect(-12,-47,24,3.4);ctx.fillStyle='#5fe6ff';ctx.beginPath();ctx.arc(0,-45.3,2.2,0,TAU);ctx.fill();
+    ctx.save();ctx.shadowColor='#5fe6ff';ctx.shadowBlur=8;ctx.fillStyle='#5fe6ff';ctx.beginPath();ctx.moveTo(1,-80);ctx.lineTo(-4,-68);ctx.lineTo(0,-68);ctx.lineTo(-2,-58);ctx.lineTo(5,-71);ctx.lineTo(1,-71);ctx.lineTo(3,-80);ctx.closePath();ctx.fill();ctx.restore();
+    for(const sd of[-1,1]){ctx.fillStyle='#e6b43a';ctx.beginPath();ctx.ellipse(sd*11,-88,6.5,4,sd*.3,0,TAU);ctx.fill();ctx.strokeStyle='#8a5a10';ctx.lineWidth=.6;ctx.stroke()}ctx.restore()}
+  // neck and head: a young hero with Kiro's storm-blue hair, squirrel-ear tufts and big bright eyes
+  ctx.fillStyle='#f6d6bc';ctx.fillRect(-3,-97,6,8);
+  ctx.save();ctx.translate(1,-106+br*.6);
+  ctx.fillStyle='#ffe2cc';ctx.beginPath();ctx.ellipse(0,0,9.5,11,0,0,TAU);ctx.fill();
+  ctx.fillStyle='#fff';for(const ex of[-3.6,4.4]){ctx.beginPath();ctx.ellipse(ex,0,2.8,3.4,0,0,TAU);ctx.fill()}
+  for(const ex of[-3.2,4.8]){ctx.fillStyle='#1aa6d8';ctx.beginPath();ctx.arc(ex,.4,2,0,TAU);ctx.fill();ctx.fillStyle='#0a2a44';ctx.beginPath();ctx.arc(ex,.5,1.05,0,TAU);ctx.fill();ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(ex-.6,-.5,.6,0,TAU);ctx.fill()}
+  ctx.strokeStyle='#b85a4a';ctx.lineWidth=.8;ctx.beginPath();ctx.moveTo(-1.6,5.4);ctx.quadraticCurveTo(.8,7.4,3,5.2);ctx.stroke();ell(-6,4,1.6,.9,'rgba(255,140,150,.4)');ell(7.4,4,1.6,.9,'rgba(255,140,150,.4)');
+  // hair: spiky storm-blue with white tips
+  const hg=ctx.createLinearGradient(0,-20,0,-2);hg.addColorStop(0,'#ffffff');hg.addColorStop(.4,'#bfe8ff');hg.addColorStop(1,'#5aa8e8');ctx.fillStyle=hg;
+  ctx.beginPath();ctx.moveTo(-10,-1);const SP2=[[-12,-9],[-9,-13],[-11,-19],[-5,-15],[-3,-22],[1,-15],[5,-21],[6,-14],[11,-17],[9,-9],[12,-5]];ctx.lineTo(-11,-6);for(const p of SP2)ctx.lineTo(p[0],p[1]+Math.sin(t*3+p[0])*.5);ctx.lineTo(10,-1);ctx.quadraticCurveTo(5,-7,0,-6);ctx.quadraticCurveTo(-6,-7,-10,-1);ctx.closePath();ctx.fill();
+  // squirrel-ear tufts
+  for(const [x,r] of[[-7,-.35],[7,.35]]){ctx.save();ctx.translate(x,-14);ctx.rotate(r+Math.sin(t*2.4+x)*.05);ctx.fillStyle='#8cc8f0';ctx.beginPath();ctx.moveTo(-3.4,2);ctx.quadraticCurveTo(-3,-8,0,-11);ctx.quadraticCurveTo(3,-8,3.4,2);ctx.closePath();ctx.fill();ctx.fillStyle='#ffd8e4';ctx.beginPath();ctx.moveTo(-1.6,1);ctx.quadraticCurveTo(-1.2,-5,0,-7);ctx.quadraticCurveTo(1.2,-5,1.6,1);ctx.closePath();ctx.fill();ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(0,-11,1.2,0,TAU);ctx.fill();ctx.restore()}
+  // golden circlet with a storm gem
+  ctx.strokeStyle='#e0a92a';ctx.lineWidth=1.6;ctx.beginPath();ctx.arc(0,3,11.4,-2.55,-.6);ctx.stroke();ctx.save();ctx.shadowColor='#5fe6ff';ctx.shadowBlur=6;ctx.fillStyle='#5fe6ff';ctx.beginPath();ctx.moveTo(0,-10.5);ctx.lineTo(1.6,-8.4);ctx.lineTo(0,-6.4);ctx.lineTo(-1.6,-8.4);ctx.closePath();ctx.fill();ctx.restore();
+  ctx.restore();
+  // the front pair of arms: the near one strikes forward
+  ctx.save();ctx.globalAlpha=ghost?.7:1;
+  kfArm(SX-9,SY+2,Math.PI/2+.25+Math.sin(t*1.5)*.05,-.3,15,4.6,'#ffe2cc','#ffe2cc',null);
+  const hp=kfArm(SX+9,SY+2,Math.PI/2-.35-atk*2.2,-.6+atk*.9,15,4.6,'#ffe2cc','#ffe2cc',null);
+  ctx.save();ctx.globalCompositeOperation='lighter';ctx.shadowColor='#bff6ff';ctx.shadowBlur=10;ctx.strokeStyle='rgba(200,246,255,.9)';ctx.lineWidth=1.2;for(let k=0;k<3;k++){ctx.beginPath();ctx.moveTo(hp[0],hp[1]);let x=hp[0],y=hp[1];for(let j=0;j<4;j++){x+=rnd(-5,7);y+=rnd(-6,6);ctx.lineTo(x,y)}ctx.stroke()}ctx.restore();
+  ctx.restore();
+  ctx.restore()}
+// draw Kiro as the hero in the world (the copies too)
+{const _dh=drawHero;drawHero=function(){if(!kFinalOn())return _dh.apply(this,arguments);const q=P.r/SZ;ctx.save();ctx.scale(q*1.3,q*1.3);ctx.translate(0,16);ctx.scale(P.face||1,1);if(KF.inv>0){ctx.shadowColor='#fff3a0';ctx.shadowBlur=18}drawKiroFinal({atk:KF.atk>0?Math.sin(Math.min(1,(.35-KF.atk)/.12)*Math.PI/2):0,mv:P.mv});ctx.restore()}}
+function drawKFWorld(){if(!kFinalOn())return;ctx.save();ctx.setTransform(DPR*cam.s,0,0,DPR*cam.s,DPR*(VW/2-cam.x*cam.s),DPR*(VH/2-cam.y*cam.s));const q=P.r/SZ;
+  for(const c of KF.clones){ctx.save();ctx.translate(c.x,c.y);ctx.globalAlpha=.75;ctx.scale(q*1.3,q*1.3);ctx.translate(0,16);ctx.scale(c.face||1,1);drawKiroFinal({ghost:1,atk:c.atk>0?Math.sin(Math.min(1,(.35-c.atk)/.12)*Math.PI/2):0});ctx.restore()}
+  // Balance Strike: a golden crescent sweep in front
+  ctx.globalCompositeOperation='lighter';for(const f of KF.fx){const u=1-f.t/f.T,R=7*CM();ctx.save();ctx.translate(f.x,f.y);ctx.scale(f.face,1);ctx.globalAlpha=(1-u)*.9;const g=ctx.createLinearGradient(0,0,R,0);g.addColorStop(0,'rgba(255,240,190,.95)');g.addColorStop(1,'rgba(255,190,70,0)');ctx.fillStyle=g;ctx.beginPath();ctx.ellipse(R*.15+R*.45*u,0,R*(.35+.3*u),3.2*CM()*(.8+.2*u),0,-Math.PI/2,Math.PI/2);ctx.ellipse(R*.05+R*.45*u,0,R*(.2+.3*u),2.4*CM()*(.8+.2*u),0,Math.PI/2,-Math.PI/2,true);ctx.fill();ctx.restore()}
+  ctx.restore()}
+{const _dw=drawEmberWorld;drawEmberWorld=function(){const r=_dw.apply(this,arguments);try{drawKFWorld()}catch(e){}return r}}
+// the Purge: a shadow full of galaxies wearing the broken mask
+function drawPurged(e,R){const t=time+e.ph;ctx.save();
+  const body=()=>{ctx.beginPath();ctx.moveTo(-R*.9,R*.55);ctx.bezierCurveTo(-R*1.1,R*.1,-R*1.2,-R*.6,-R*.75,-R*.95);ctx.bezierCurveTo(-R*.6,-R*1.1,-R*.38,-R*1.05,-R*.32,-R*1.2);ctx.bezierCurveTo(-R*.42,-R*1.65,R*.42,-R*1.65,R*.32,-R*1.2);ctx.bezierCurveTo(R*.38,-R*1.05,R*.6,-R*1.1,R*.75,-R*.95);ctx.bezierCurveTo(R*1.2,-R*.6,R*1.1,R*.1,R*.9,R*.55);
+    for(let k=0;k<7;k++){const x=R*.9-k*R*.3,w=Math.sin(t*2+k)*R*.06;ctx.quadraticCurveTo(x-R*.1,R*(.75+.1*(k%2))+w,x-R*.3,R*.55)}ctx.closePath()};
+  // arms: long tendrils that sweep
+  for(const sd of[-1,1]){const sw=Math.sin(t*1.2+sd)*.25;ctx.strokeStyle='#0e0620';ctx.lineWidth=R*.2;ctx.beginPath();ctx.moveTo(sd*R*.7,-R*.85);ctx.quadraticCurveTo(sd*R*(1.5+sw*.3),-R*(.6+sw),sd*R*(1.35+sw*.4),R*.2);ctx.stroke();ctx.lineWidth=R*.08;ctx.strokeStyle='rgba(199,125,255,.45)';ctx.stroke()}
+  ctx.save();ctx.shadowColor='#9a4dff';ctx.shadowBlur=R*.25;const g=ctx.createLinearGradient(0,-R*1.6,0,R*.7);g.addColorStop(0,'#1a0a33');g.addColorStop(1,'#05030a');ctx.fillStyle=g;body();ctx.fill();ctx.restore();
+  // galaxy inside the body
+  ctx.save();body();ctx.clip();ctx.globalCompositeOperation='lighter';
+  for(const [x,y,r,c] of[[-.3,-.6,.7,'120,60,255'],[.35,-.2,.6,'255,80,200'],[0,.2,.8,'60,120,255'],[-.2,-1.1,.4,'200,140,255']]){const rg=ctx.createRadialGradient(x*R,y*R,0,x*R,y*R,r*R);rg.addColorStop(0,`rgba(${c},.45)`);rg.addColorStop(1,`rgba(${c},0)`);ctx.fillStyle=rg;ctx.beginPath();ctx.arc(x*R,y*R,r*R,0,TAU);ctx.fill()}
+  ctx.save();ctx.translate(0,-R*.4);ctx.rotate(t*.15);for(let k=0;k<120;k++){const a=hsh(k,1,9)*TAU+hsh(k,3,9)*4,d=Math.pow(hsh(k,2,9),.6)*R*1.4,x=Math.cos(a+d/R*1.6)*d,y=Math.sin(a+d/R*1.6)*d*.7,tw=.5+.5*Math.sin(t*3+k);ctx.fillStyle=`rgba(255,${230+k%25},255,${.3+.7*tw})`;ctx.beginPath();ctx.arc(x,y,R*.006+tw*R*.01,0,TAU);ctx.fill()}ctx.restore();
+  ctx.restore();
+  // the half-mask
+  ctx.save();ctx.translate(0,-R*1.28);const m=R*.3;const mg=ctx.createLinearGradient(-m,-m,m*.2,m);mg.addColorStop(0,'#fbf6ff');mg.addColorStop(1,'#bdb2cc');ctx.fillStyle=mg;ctx.strokeStyle='#2a1a40';ctx.lineWidth=R*.012;
+  ctx.beginPath();ctx.moveTo(0,-m);ctx.bezierCurveTo(-m*.6,-m,-m*1.02,-m*.55,-m*1.02,0);ctx.bezierCurveTo(-m*1.02,m*.6,-m*.55,m,0,m);ctx.lineTo(m*.08,m*.55);ctx.lineTo(-m*.06,m*.2);ctx.lineTo(m*.1,-m*.15);ctx.lineTo(-m*.04,-m*.5);ctx.closePath();ctx.fill();ctx.stroke();
+  ctx.fillStyle='#14081f';ctx.beginPath();ctx.ellipse(-m*.42,-m*.08,m*.24,m*.16,-.15,0,TAU);ctx.fill();ctx.fillStyle=`rgba(212,139,255,${.7+.3*Math.sin(t*5)})`;ctx.beginPath();ctx.arc(-m*.42,-m*.08,m*.08,0,TAU);ctx.fill();
+  ctx.globalCompositeOperation='lighter';ctx.fillStyle='rgba(255,255,255,.95)';ctx.shadowColor='#c77dff';ctx.shadowBlur=R*.1;ctx.beginPath();ctx.ellipse(m*.45,-m*.08,m*.14,m*.08,0,0,TAU);ctx.fill();
+  for(let k=0;k<4;k++){const y=-m*.6+k*m*.38,h=m*(.22+.08*Math.sin(t*8+k))*(1+(e.fin?.6:0)),gg=ctx.createLinearGradient(0,y,0,y-h);gg.addColorStop(0,'rgba(120,40,220,.9)');gg.addColorStop(1,'rgba(230,190,255,0)');ctx.fillStyle=gg;ctx.beginPath();ctx.moveTo(m*.02-m*.08,y);ctx.quadraticCurveTo(m*.02,y-h*1.2,m*.02+m*.08,y);ctx.fill()}
+  ctx.restore();ctx.restore()}
+{const _db=drawBoss;drawBoss=function(e,R){if(e.boss==='purged'||(e.B&&e.B.art==='purged')){drawPurged(e,R);return}return _db.apply(this,arguments)}}
+
+/* ===== Heart of the Balance v2: perpetual fist waves, full-map judgement, lingering mini explosions, x33 stats ===== */
+const KF_MUL=33,KD=()=>pDmg()*KF_MUL;
+KF.waves=[];KF.minis=[];KF.booms=[];KF.an=0;
+function kfNear(c){let bd=Infinity,t=null;for(const e of enemies){if(e.dead)continue;const d=d2(e,c);if(d<bd){bd=d;t=e}}return t}
+function kfWave(x,y,an,real){if(KF.waves.length>60)KF.waves.shift();KF.waves.push({x,y,an,ca:Math.cos(an),sa:Math.sin(an),sp:real?1150:1000,W:(real?3.6:3)*CM(),hit:new Set(),age:0,real})}
+function kfWaveHit(e){const was=e.kfW||0;e.kfW=was+1;teamHit(e,KD()*100,P);if(!e.dead&&was>=1&&e.boss!=='purged'&&e.hp>1)e.hp=1}
+function kfMinis(){const hw=VW/2/cam.s,hh=VH/2/cam.s,vis=enemies.filter(e=>!e.dead&&Math.abs(e.x-cam.x)<hw*1.2&&Math.abs(e.y-cam.y)<hh*1.2);
+  const pts=[];for(let i=0;i<14;i++)pts.push([cam.x+rnd(-hw,hw)*1.15,cam.y+rnd(-hh,hh)*1.15]);for(let i=0;i<Math.min(10,vis.length);i++){const e=vis[(Math.random()*vis.length)|0];pts.push([e.x+rnd(-20,20),e.y+rnd(-20,20)])}
+  for(const [x,y] of pts){if(KF.minis.length>70)KF.minis.shift();KF.minis.push({x,y,r:2.4*CM(),t:2,T:2,tk:.5,c:pick(KF_ORBS)[0],ph:Math.random()*9})}}
+function kfFullMap(){for(const e of enemies){if(e.dead)continue;teamHit(e,KD()*20,P)}KF.booms.push({x:P.x,y:P.y-30,t:.7,T:.7});flash=Math.max(flash,.28);shake=Math.max(shake,8)}
+function kfTick2(dt){if(!kFinalOn()){KF.waves=[];KF.minis=[];KF.booms=[];return}
+  for(const b of KF.booms)b.t-=dt;KF.booms=KF.booms.filter(b=>b.t>0);
+  if(state!=='play'||dlg)return;
+  // waves travel on until they leave the map
+  for(const w of KF.waves){w.age+=dt;w.x+=w.ca*w.sp*dt;w.y+=w.sa*w.sp*dt;
+    for(const e of enemies){if(e.dead||w.hit.has(e.id))continue;const dx=e.x-w.x,dy=e.y-w.y,al=dx*w.ca+dy*w.sa,pp=-dx*w.sa+dy*w.ca,r=er(e);if(Math.abs(al)<60+r&&Math.abs(pp)<w.W+r){w.hit.add(e.id);kfWaveHit(e)}}}
+  KF.waves=KF.waves.filter(w=>w.x>-400&&w.y>-400&&w.x<WORLD+400&&w.y<WORLD+400);
+  // mini explosions: half of what is left, every second, for 2 seconds
+  for(const m of KF.minis){m.t-=dt;m.tk-=dt;if(m.tk<=0){m.tk=1;const R2=m.r*m.r;for(const e of enemies){if(e.dead)continue;if(d2(e,m)<(m.r+er(e))**2){if(e.boss==='purged')teamHit(e,KD()*10,P);else damage(e,Math.max(1,e.hp*.5),P,true)}}}}
+  KF.minis=KF.minis.filter(m=>m.t>0)}
+// replace the old front hit: the real Kiro throws a wave at his target; the copies throw theirs the other ways
+kfFrontHit=function(x,y,face,mul,src){return 0};
+{const _kt=kfTick;kfTick=function(dt){
+  if(kFinalOn()&&state==='play'&&!dlg){const want=auto||shockHeld||keys.Space||keys.KeyJ,any=enemies.some(e=>!e.dead&&d2(e,P)<(14*CM())**2);
+    if(want&&KF.cd<=dt&&any){const tg=kfNear(P);KF.an=tg?Math.atan2(tg.y-(P.y-20),tg.x-P.x):(P.face>0?0:Math.PI);P.face=Math.cos(KF.an)<0?-1:1;kfWave(P.x,P.y-20,KF.an,true);kfMinis();KF.pul.length=0;KF.pul.push({t:0},{t:.5});KF.atk=.35;KF.cd=1+1e-6;KF._skip=1}
+    for(const c of KF.clones){if(c.cd<=dt){c.i=c.i||0;const an=KF.an+(KF.clones.indexOf(c)+1)*TAU/5;c.face=Math.cos(an)<0?-1:1;kfWave(c.x,c.y-20,an,false);c.atk=.35;c.cd=1+1e-6}}}
+  // the original tick still runs cooldowns, Fivefold Dawn, healing and Unbroken (its own front hit is now empty)
+  const r=_kt.apply(this,arguments);kfTick2(dt);return r}}
+// screen-wide pulses become full-map judgement
+kfPulse=function(){kfFullMap()};
+// x33 stats: damage (above) and damage taken
+{const _hp=hurtP;hurtP=function(amt,e){if(kFinalOn())amt/=KF_MUL;return _hp.call(this,amt,e)}}
+// ---- drawing ----
+function kfFist(s,a){ctx.save();ctx.globalAlpha=a;ctx.fillStyle='#fffbe8';ctx.strokeStyle='rgba(255,200,90,.9)';ctx.lineWidth=s*.08;ctx.beginPath();ctx.moveTo(-s*.6,-s*.5);ctx.lineTo(s*.25,-s*.5);for(let k=0;k<4;k++){const y=-s*.5+k*s*.25;ctx.arc(s*.32,y+s*.125,s*.13,-Math.PI/2,Math.PI/2)}ctx.lineTo(-s*.6,s*.5);ctx.quadraticCurveTo(-s*.8,0,-s*.6,-s*.5);ctx.closePath();ctx.fill();ctx.stroke();ctx.strokeStyle='rgba(200,140,40,.6)';ctx.lineWidth=s*.05;for(let k=1;k<4;k++){ctx.beginPath();ctx.moveTo(s*.05,-s*.5+k*s*.25);ctx.lineTo(s*.3,-s*.5+k*s*.25);ctx.stroke()}ctx.restore()}
+function drawKF2(){if(!kFinalOn())return;ctx.save();ctx.setTransform(DPR*cam.s,0,0,DPR*cam.s,DPR*(VW/2-cam.x*cam.s),DPR*(VH/2-cam.y*cam.s));ctx.globalCompositeOperation='lighter';const t=time;
+  // lingering mini explosions
+  for(const m of KF.minis){const u=1-m.t/m.T,a=Math.min(1,m.t/.3)*(.7+.3*Math.sin(t*14+m.ph)),R=m.r*(.55+.45*Math.min(1,u*4));const g=ctx.createRadialGradient(m.x,m.y,0,m.x,m.y,R);g.addColorStop(0,`rgba(255,255,240,${.9*a})`);g.addColorStop(.35,m.c+'cc');g.addColorStop(1,m.c+'00');ctx.fillStyle=g;ctx.beginPath();ctx.arc(m.x,m.y,R,0,TAU);ctx.fill();
+    ctx.strokeStyle=`rgba(255,235,170,${.7*a})`;ctx.lineWidth=3;ctx.beginPath();ctx.arc(m.x,m.y,R*(.7+.3*Math.sin(t*6+m.ph)),0,TAU);ctx.stroke();ctx.lineWidth=2;for(let k=0;k<6;k++){const an=k*TAU/6+t*2+m.ph;ctx.beginPath();ctx.moveTo(m.x+Math.cos(an)*R*.3,m.y+Math.sin(an)*R*.3);ctx.lineTo(m.x+Math.cos(an)*R*1.15,m.y+Math.sin(an)*R*1.15);ctx.stroke()}}
+  // fist waves: a wall of gold light with a fist at its heart, rolling on to the edge of the world
+  for(const w of KF.waves){ctx.save();ctx.translate(w.x,w.y);ctx.rotate(w.an);const W=w.W,a=w.real?1:.75,fl=Math.min(1,w.age*6);
+    const tr=ctx.createLinearGradient(-W*3,0,0,0);tr.addColorStop(0,'rgba(255,200,90,0)');tr.addColorStop(1,`rgba(255,225,150,${.45*a})`);ctx.fillStyle=tr;ctx.beginPath();ctx.moveTo(-W*3,-W*.55);ctx.lineTo(0,-W);ctx.lineTo(0,W);ctx.lineTo(-W*3,W*.55);ctx.closePath();ctx.fill();
+    for(let k=0;k<3;k++){const off=-k*W*.18;ctx.strokeStyle=k===0?`rgba(255,255,245,${.95*a})`:k===1?`rgba(255,210,110,${.8*a})`:`rgba(190,140,255,${.6*a})`;ctx.lineWidth=W*(k===0?.16:.11);ctx.beginPath();ctx.ellipse(off-W*.35,0,W*.55,W*(1.02-k*.04)*fl,0,-Math.PI/2,Math.PI/2);ctx.stroke()}
+    for(let k=0;k<6;k++){const y=(hsh(k,3,7)-.5)*W*1.8,L=W*(1+hsh(k,4,7)*1.6);ctx.strokeStyle=`rgba(255,240,200,${.35*a})`;ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(-W*.3,y);ctx.lineTo(-W*.3-L,y);ctx.stroke()}
+    ctx.shadowColor='#ffe08a';ctx.shadowBlur=W*.3;kfFist(W*.75,a);ctx.restore()}
+  // full-map judgement: rings of law sweeping out over everything
+  for(const b of KF.booms){const u=1-b.t/b.T,R=Math.max(VW,VH)/cam.s*(.15+u*1.1);ctx.save();ctx.globalAlpha=(1-u)*.85;ctx.strokeStyle='#fff3c0';ctx.lineWidth=10*(1-u)+2;ctx.beginPath();ctx.arc(b.x,b.y,R,0,TAU);ctx.stroke();ctx.strokeStyle='rgba(199,125,255,.8)';ctx.lineWidth=4;ctx.beginPath();ctx.arc(b.x,b.y,R*.82,0,TAU);ctx.stroke();
+    ctx.translate(b.x,b.y);ctx.rotate(u*1.2);ctx.strokeStyle='rgba(255,225,140,.75)';ctx.lineWidth=2.5;for(let k=0;k<12;k++){ctx.rotate(TAU/12);ctx.beginPath();ctx.moveTo(R*.5,0);ctx.lineTo(R*.62,-R*.04);ctx.lineTo(R*.74,0);ctx.lineTo(R*.62,R*.04);ctx.closePath();ctx.stroke()}ctx.restore()}
+  ctx.restore()}
+{const _dw=drawEmberWorld;drawEmberWorld=function(){const r=_dw.apply(this,arguments);try{drawKF2()}catch(e){}return r}}
+// the Fivefold Dawn copies no longer strike in front of themselves; they throw their own waves the other ways
+
+/* ===== Heart of the Balance from the pause screen: once unlocked, Kiro can stay in his final form; only Ember and the Storm Cloud stay with him ===== */
+var kfMode='off';try{kfMode=localStorage.getItem('kiroKF')||'off'}catch(e){}
+function kfUnlocked(){return !!(typeof EMBS!=='undefined'&&EMBS.kFinal)}
+function kfStory(){const s=F&&F.n2;return !!(s&&land==='void'&&['final','final2','end'].includes(s.st))}
+kFinalOn=function(){if(!F||!P||slot!=='P')return false;if(kfStory())return true;return kfMode==='on'&&kfUnlocked()&&!(typeof soloL==='function'&&soloL())&&state!=='start'};
+function kfNoHeroes(){try{return kFinalOn()}catch(e){return false}}
+function buildKfSeg(){const el=document.querySelector('.kfseg');if(!el)return;const row=el.closest('.spdrow');if(row)row.style.display=kfUnlocked()?'':'none';
+  el.innerHTML=[['on','On'],['off','Off']].map(([v,n])=>`<button data-v="${v}" class="${kfMode===v?'on':''}">${n}</button>`).join('');
+  el.querySelectorAll('button').forEach(b=>b.onclick=()=>{kfMode=b.dataset.v;try{localStorage.setItem('kiroKF',kfMode)}catch(e){}buildKfSeg();toast(kfMode==='on'?'Kiro becomes the Heart of the Balance. The three heroes step aside; Ember and the Storm Cloud stay.':'Kiro returns to his usual form, and the heroes return.','#ffe08a')})}
+{const pr=document.getElementById('partyRow');if(pr){const d=document.createElement('div');d.className='spdrow';d.id='kfRow';d.innerHTML='<span>Heart of the Balance (Kiro\'s final form; the heroes step aside, and Fusion All and Trinity are unavailable)</span><div class="seg kfseg"></div>';pr.parentNode.insertBefore(d,pr.nextSibling)}}
+{const _pz=pause;pause=function(){const r=_pz.apply(this,arguments);try{buildKfSeg()}catch(e){}return r}}
+// leaving Fusion All or Trinity when the form is on
+{const _u=update;update=function(dt){_u(dt);try{if(kFinalOn()&&state==='play'){if(tmu)endTmu(true);if(fused)unfuse(true)}}catch(e){}}}
+{const st=document.createElement('style');st.textContent='body.kfinal #budO,body.kfinal #budG,body.kfinal #budD{display:none!important}body.kfinal #u4O,body.kfinal #u4G,body.kfinal #u4D,body.kfinal #u5O,body.kfinal #u5G,body.kfinal #u5D{visibility:hidden!important;pointer-events:none!important}';document.head.appendChild(st)}
 }
 </script>
 </body>
