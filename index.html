@@ -4635,8 +4635,11 @@ const emberOn=()=>!!(F&&F.egg&&P&&state!=='start'&&!(typeof EMH!=='undefined'&&E
 function emberTick(dt){if(!emberOn()){EMB=null;emberFB=[];return}
  // baby Ember stays at Kiro's side like the Storm Cloud; adult Ember roams out to hunt like the heroes
  const face=P.face||1;let tx=P.x-52*face,ty=P.y-60+(F.emberRide&&cloudNine?-8:0),fol=6;
- if(F.emberAdult&&state==='play'){let t=null,bd=(9*CM())**2;for(const e of enemies){if(e.dead||e.hd1>0)continue;const d=d2(e,P);if(d<bd){bd=d;t=e}}if(t){const sd=EMB&&EMB.x<t.x?-1:1;tx=t.x+sd*2.6*CM();ty=t.y-20}else{tx=P.x-80*face;ty=P.y-20}fol=2.4}
- if(!EMB||!Number.isFinite(EMB.x)||Math.hypot(EMB.x-P.x,EMB.y-P.y)>14*CM())EMB={x:tx,y:ty,cd:EMB?EMB.cd:1,face:1,puff:0,rot:EMB&&EMB.rot,claw:EMB&&EMB.claw};
+ let emLim=14*CM();if(F.emberAdult&&state==='play'){const LL=EMB?leashLim(EMB,dt):[1*CM(),3*CM()],mx=Math.max(LL[1],9*CM());emLim=mx+8*CM();let t=null,bd=mx*mx;for(const e of enemies){if(e.dead||e.hd1>0)continue;const d=d2(e,P);if(d<bd){bd=d;t=e}}
+  if(t){const sd=EMB&&EMB.x<t.x?-1:1;tx=t.x+sd*2.6*CM();ty=t.y-20}
+  else if(EMB){EMB.wT=(EMB.wT||0)-dt;if(EMB.wT<=0||EMB.wx==null){EMB.wT=rnd(2.2,4.5);const a=rnd(0,TAU),r=rnd(LL[0],LL[1]);EMB.wx=Math.cos(a)*r;EMB.wy=Math.sin(a)*r*.7}tx=P.x+EMB.wx;ty=P.y+EMB.wy-20}
+  else{tx=P.x-80*face;ty=P.y-20}fol=2.4}
+ if(!EMB||!Number.isFinite(EMB.x)||Math.hypot(EMB.x-P.x,EMB.y-P.y)>emLim)EMB={x:tx,y:ty,cd:EMB?EMB.cd:1,face:1,puff:0,rot:EMB&&EMB.rot,claw:EMB&&EMB.claw};
  const k=Math.min(1,dt*fol);EMB.x+=(tx-EMB.x)*k;EMB.y+=(ty-EMB.y)*k;EMB.puff=Math.max(0,EMB.puff-dt);if(F&&F.emberAdult&&EMB.puff<=0&&emFx.some(f=>f.k==='kr'))EMB.puff=.25;
  if(state!=='play'||dlg||trans){return}
  EMB.cd-=dt;if(EMB.cd<=0){let best=null,bd=(6.5*CM())**2;for(const e of enemies){if(e.dead||(e.hd1>0&&!F.emberCloak))continue;const d=d2(e,EMB);if(d<bd){bd=d;best=e}}
