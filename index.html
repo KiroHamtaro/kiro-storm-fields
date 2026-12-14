@@ -5940,7 +5940,7 @@ function afFace(o){const t=time,fem=o.fem,blink=o.blink,sk=o.skin;
   ctx.strokeStyle=o.brow;ctx.lineCap='round';ctx.lineWidth=fem?.85:1.5;ctx.beginPath();if(fem){ctx.moveTo(-10.5,-7.2);ctx.quadraticCurveTo(-6,-9.6,-2.2,-8.2);ctx.moveTo(4.2,-8.8);ctx.quadraticCurveTo(9.4,-10.6,14,-8.2)}else{ctx.moveTo(-11,-7.6);ctx.quadraticCurveTo(-6.4,-8.4,-2,-6.8);ctx.moveTo(3.6,-7.2);ctx.quadraticCurveTo(9,-9.4,14.4,-8.6)}ctx.stroke();
   // eyes
   const ew=fem?[3.9,5.1]:[3.9,5.2],eh=fem?[5.8,6.6]:[4.8,5.4];
-  afEye(-6.2,1,ew[0],eh[0],blink,o.iris,fem,.4);afEye(8.4,1.2,ew[1],eh[1],blink,o.iris,fem,.4);
+  afEye(-6.6,1.2,ew[1],eh[1],blink,o.iris,fem,.4);afEye(8.8,1,ew[0],eh[0],blink,o.iris,fem,.4);
   // nose
   ctx.strokeStyle='rgba(170,90,90,.55)';ctx.lineWidth=.55;ctx.beginPath();ctx.moveTo(3.6,8.2);ctx.quadraticCurveTo(4.6,10.4,3.2,10.8);ctx.stroke();ctx.fillStyle='rgba(255,255,255,.55)';ctx.beginPath();ctx.ellipse(4.4,7.6,.5,1,0,0,TAU);ctx.fill();
   // mouth
