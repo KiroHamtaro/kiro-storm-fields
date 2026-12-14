@@ -214,6 +214,9 @@ body.cine .u5row,body.cine #pauseBtn,body.cine .hud,body.cine .ctrl,body.cine .u
       <li><b>Ember's passives</b> (adult): Tiamat's Grace, a 3.5 cm gravity aura that deals 1x damage every 2 seconds, cracks the floor and has a 25% chance per second to halve enemy speed. Nidhogg's Glare, in the same aura: a 25% chance every 2 seconds to cancel an enemy's skills, and enemies lose 20% Block and penetration. Bahamut's Oath: the whole team gets x1.25 defense, attack and attack speed. If Ember is hidden from the map, the aura surrounds Kiro.</li>
       <li><b>Storm Cloud</b>: follows Kiro and strikes enemies with lightning. In its gold mood its strikes leave golden circles that heal Kiro 5% every half second while he stands inside. Kiro can ride it (Cloud Nine, +50% speed). <b>Elder Nimbus</b>, its grown-up form: Mirage Trio makes three copies of it for 20 s (30 s cooldown). Passives: healing +25%, a 25% extra chance to shake off each debuff, and +25% HP for the team. <i>We Take the Damage!</i>: when Kiro reaches 0 HP he holds at 1 HP for 8 seconds, and hits taken at 1 HP are shared, 25% to each teammate on the map (30 s cooldown). <i>Tutto Passa</i>: anyone below 60% HP regenerates twice as fast, and below 30% four times as fast; while Kiro is below 50% HP, all skill cooldowns run 4 times faster.</li>
       <li><b>Ember's Act</b> (New Game+): enter Hell and follow Ember to Ashgrim's Hollow. Light the five Memory Flames, pass the Trial of Three Lessons (protect the flower, fight in the dark, hold the ring), then defeat the Cinder Wyrm and Ashgrim's Echo. Ember grows into the Dusk Regent and the Storm Cloud into Elder Nimbus.</li>
+      <li><b>Evolution: Kiro</b> (level = kills ÷ 10 + 1). Sprouted: level 45 and Aurelith saved. Bloomed: level 90 and all three heroes saved. Fruited: level 150 and all three heroes Fruited. True Fruited: level 200 after reaching the Seneschal. Transformed: True Fruited and all three hero transformations unlocked; it shows while Seed Form is active (Fusion All, Trinity, a hero transformation or Ascended).</li>
+      <li><b>Evolution: the heroes.</b> Planted when they join. Sprouted after 30 kills of their own this run. Bloomed: Aurelith after 2 Heaven bosses in the Void, Dravoryn after 2 Hell bosses, Vaelzareth after defeating the Demon Lord. Fruited: Aurelith after 8 Heaven bosses, Dravoryn after 8 Hell bosses, Vaelzareth after 6 of each (or any hero after gaining 1,000 levels in one run). True Fruited: Fruited plus 1,000 levels gained in one run, which also gives their 4th skill. Transformed: beat their memory boss (Aurelith in the Cradle, Vaelzareth in the Abyss, Dravoryn in the Kings' land), then use their Transmutation button. In New Game+ all three start True Fruited and transformed.</li>
+      <li><b>Evolution: Fusion All, Trinity, Storm Cloud and Ember.</b> Fusion All and Trinity Summon appear after you defeat the Shadow of the Father and wear the Infernal Divine Armor. The Storm Cloud joins in New Game+ the first time you enter Seed Form, and grows into Elder Nimbus at the end of Ember's Act. Ember hatches from her egg in the Unified World after the Shadow of the Father, and becomes the Dusk Regent at the end of Ember's Act in Ashgrim's Hollow (New Game+).</li>
       <li><b>Late game.</b> In the Unified World, up to 15 bosses fight you at once; in the Void, up to 2. After you defeat the Father, the Masked Host returns 300 kills later. Your first title, Master of Light and Dark, is earned when you are reborn into New Game+; 1,000 Unified World bosses also unlock New Game+.</li></ul>
     <p style="font-size:13px;opacity:.7">Keyboard: WASD or arrows to move, Space to zap, E for Thunder, R for Release, P to pause.</p></details>
       <button class="go" id="setBack" style="margin-top:10px">Back</button>
@@ -436,7 +439,7 @@ const nbF=()=>P?Math.min(1,P.k/300):1,shockCd=()=>clamp((1+2*nbF())/pAtk()/aspd/
 const bCd=()=>clamp(5/pAtk()/aspd/AM()/bM()*cdrF(),.05,10);
 const baseScale=()=>clamp(Math.min(VW,VH)/480,.65,1.4),tScale=()=>baseScale()*clamp(1-P.k*.0006,.75,1);
 let car=null;const ngM=()=>Math.pow(1.5,ng),ngH=()=>ng>=2?ng:1,ngNeed=n=>n<=0?1e5:1e6;
-const VBN=8,VBL=4,aLv3=()=>F.vb>=VBL||!!(car&&ng>=1),dLv3=()=>F.hb>=VBL||!!(car&&ng>=1),uL3=()=>F.demon||!!(car&&ng>=1&&G.on);
+const VBN=8,VBL=2,aLv3=()=>F.vb>=VBL||!!(car&&ng>=1),dLv3=()=>F.hb>=VBL||!!(car&&ng>=1),uL3=()=>F.demon||!!(car&&ng>=1&&G.on);
 function restore(b,k){if(car&&car[k]){b.k=Math.max(b.k,car[k].k||0);if(car[k].s&&ng>=1)b.shiny=true}}
 const runK=b=>{const key=b===O?'O':b===G?'G':'D';return b.k-((F.tb&&F.tb[key])||0)};
 const bossList=()=>enemies.filter(e=>e.boss&&!e.dead);
@@ -1068,12 +1071,12 @@ const L={
  demonDown1:[['Demon Lord','Impossible... how are you all so strong?!','#ff5a3a'],['Vaelzareth','Your power and your sins. Mine again.',COL.G],['','The hellfire flies home into Dravoryn, and all his old power returns with it.','#ff7a1f'],
   ['Dravoryn','HAHAHA! My fire, and my memories of fighting beside you! I KNEW I liked you, little spark!',COL.D],['','The Seed of the Eternal Heart hums back to life in Dravoryn\'s heart.',NR],['','Dravoryn rejoined with all his powers! Defeat 50 more creatures and the Void will open.',NR]],
  demonDown3:[['Demon Lord','Every time! Every single time!','#ff5a3a'],['Dravoryn','Off my throne, thief! HA! Some things never get old, and I would know!',COL.D],['','Defeat 50 more creatures and the Void will open.',NR]],
- ignisL3:[['','Four lords of hell lie broken. Deep inside Dravoryn, the Seed of the Eternal Heart blooms, and its quiet hum swells into the roar of hell itself.','#b06bff'],
+ ignisL3:[['','Two lords of hell lie broken. Deep inside Dravoryn, the Seed of the Eternal Heart blooms, and its quiet hum swells into the roar of hell itself.','#b06bff'],
   ['Dravoryn','I FEEL them! Every flame in Hell Land is calling my name! Every lava river, every ember, every scream of the furnace! They remember their KING!',COL.D],
   ['Dravoryn','And my crown! My CROWN has come home! It spins with the fire of every age I survived! Bow, Void! BOW!',COL.D],
   ['Aurelith','He is twice your size now, Kiro. And somehow, twice as loud.',COL.O],
   ['','Dravoryn reached Awakening III: Bloomed! It grows to twice your size, with a spinning hell crown and a purple aura. New skill, Hell Reigns: every 10 seconds Dravoryn releases six little black orbs that race across the field and bite enemies.','#b06bff']],
- aerixL3:[['','Four servants of heaven have fallen. Behind Aurelith\'s eyes, the Seed of Discernment blooms into a flower of pure sunlight.','#ffd36b'],
+ aerixL3:[['','Two servants of heaven have fallen. Behind Aurelith\'s eyes, the Seed of Discernment blooms into a flower of pure sunlight.','#ffd36b'],
   ['Aurelith','Now I see everything that was hidden. The Seneschal\'s lies. The shape of time itself, folding like silk.',COL.O],
   ['Aurelith','And you, Kiro. I see you most clearly of all... and you are vast. Larger than the sky I have watched for hundreds of thousands of years.',COL.O],
   ['Aurelith','My eyes are finally open. Let the rings of holy light follow wherever I fly.',COL.O],
@@ -3383,7 +3386,7 @@ function label(x,y,txt,col,hpf,big){
   ctx.font=`700 ${big?14:12}px Fredoka,sans-serif`;const w=Math.max(30,ctx.measureText(String(txt).replace(/[\uE010\uE011]/g,'★')).width+14),h=big?20:17;
   ctx.fillStyle='rgba(10,14,18,.8)';rr(sx-w/2,sy-h-6,w,h,6);ctx.fill();ctx.strokeStyle=col;ctx.lineWidth=1.5;ctx.stroke();
   ctx.textAlign='center';ctx.textBaseline='middle';fillTxt(txt,sx,sy-h/2-6,col);
-  if(hpf!=null){ctx.fillStyle='rgba(0,0,0,.6)';ctx.fillRect(sx-w/2,sy-3,w,4);ctx.fillStyle='#f02f43';ctx.fillRect(sx-w/2,sy-3,w*clamp(hpf,0,1),4)}
+  if(hpf!=null){ctx.fillStyle='rgba(0,0,0,.6)';ctx.fillRect(sx-w/2,sy-3,w,4);ctx.fillStyle=big?'#3ddc6a':'#f02f43';ctx.fillRect(sx-w/2,sy-3,w*clamp(hpf,0,1),4)}
 }
 
 /* ---- objective guide: edge arrow with name and distance, a pointer beside Kiro, a marker over the target, and a glowing trail through mazes ---- */
@@ -3878,7 +3881,7 @@ function qArrow(){const t=qTarget();if(!t)return;const [sx,sy]=scr(t.x,t.y),m=46
 /* ---------- dialogue portraits + pause showcase ---------- */
 const VILR={Tamsin:'#8a6a3a',Pip:'#d86a8a',Aeri:'#4a7ab0',Morrow:'#4a6a3a',Sora:'#e08a2a',Varn:'#6a3a2a',Elric:'#cfe8ff'};
 const PBOSS={'Demon Lord':'demon','Guardian Angel':'angel','Evil Slime King':'slimeking','Seneschal':'god','Echo of Aurelith':'echoO','Echo of Vaelzareth':'echoG','Echo of Dravoryn':'echoD'};
-function portraitKind(n){if(!n)return null;{const X={'The Skeleton Gate':'gate','Door Guard':'guard','The Door Butler':'guard','The Masked Host':'host','A Voice':'voice','A whisper from the dark':'whisper','Queen Auralis':'queen','Young Aurelith':'solY','Ember Duke Cindrel':'cindrel','Young Cindrel':'cindrel','The Queen of Vengeance':'boss:memO','Young Dravoryn':'vymY','Hades':'boss:memD','Belial, the Black-Winged':'boss:memG','Elion, the Last Light Savior':'lightSavior','Elowen, the Lantern Hero':'elowen','Pip':'pip','Young Vaelzareth':'azmY','Ashgrim, the Old Dragon':'ashgrim','Ashgrim':'ashgrim',"Ashgrim's Echo":'ashgrim','Ember':'ember','Ember, the Dusk Regent':'ember'}[n];if(X)return X}if(n==='Kiro')return'kiro';if(n==='Aurelith'||n==='Soltherion')return'sol';if(n==='Vaelzareth'||n==='Azmodrath')return'azm';if(n==='Dravoryn'||n==='Vymorgath')return'vym';if(n==='The Father')return'father';if(n==='The Shadow')return'shadow';if(n==='A voice of light and shadow')return'iarmor';if(VILR[n])return'npc:'+n;if(PBOSS[n])return'boss:'+PBOSS[n];return null}
+function portraitKind(n){if(!n)return null;{const X={'The Skeleton Gate':'gate','Door Guard':'guard','The Door Butler':'guard','The Masked Host':'host','A Voice':'voice','A whisper from the dark':'whisper','Queen Auralis':'queen','Young Aurelith':'solY','Ember Duke Cindrel':'cindrel','Young Cindrel':'cindrel','The Queen of Vengeance':'boss:memO','Young Dravoryn':'vymY','Hades':'hadesSin','Belial, the Black-Winged':'boss:memG','Elion, the Last Light Savior':'lightSavior','Elowen, the Lantern Hero':'elowen','Pip':'pip','Young Vaelzareth':'azmY','Ashgrim, the Old Dragon':'ashgrim','Ashgrim':'ashgrim',"Ashgrim's Echo":'ashgrim','Ember':'ember','Ember, the Dusk Regent':'ember'}[n];if(X)return X}if(n==='Kiro')return'kiro';if(n==='Aurelith'||n==='Soltherion')return'sol';if(n==='Vaelzareth'||n==='Azmodrath')return'azm';if(n==='Dravoryn'||n==='Vymorgath')return'vym';if(n==='The Father')return'father';if(n==='The Shadow')return'shadow';if(n==='A voice of light and shadow')return'iarmor';if(VILR[n])return'npc:'+n;if(PBOSS[n])return'boss:'+PBOSS[n];return null}
 function onCanvas(cv,fn){const w=cv.clientWidth,h=cv.clientHeight;if(!w||!h)return;const W=Math.round(w*DPR),H=Math.round(h*DPR);if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H}const g=cv.getContext('2d'),old=ctx;ctx=g;
   try{g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,W,H);g.setTransform(DPR,0,0,DPR,0,0);fn(w,h)}catch(e){}finally{ctx=old;ctx.globalAlpha=1}}
 function transformedHeroDetail(kind,x,y,H){if(H<36)return;const c=kind==='sol'?'#fff0b0':kind==='azm'?'#ff536b':'#d4a2ff',w=Math.max(.65,H*.009);ctx.save();ctx.globalCompositeOperation='lighter';ctx.globalAlpha=.48+.12*Math.sin(time*2.4);ctx.strokeStyle=c;ctx.shadowColor=c;ctx.shadowBlur=H*.035;ctx.lineWidth=w;ctx.lineCap='round';if(kind==='sol'){for(const sd of[-1,1])for(let i=0;i<4;i++){ctx.beginPath();ctx.moveTo(x+sd*H*.08,y-H*.16);ctx.quadraticCurveTo(x+sd*H*(.22+i*.025),y-H*(.28+i*.035),x+sd*H*(.42+i*.025),y-H*(.18-i*.025));ctx.stroke()}}else if(kind==='azm'){for(const sd of[-1,1]){ctx.beginPath();ctx.moveTo(x+sd*H*.09,y-H*.19);ctx.quadraticCurveTo(x+sd*H*.2,y-H*.02,x+sd*H*.12,y+H*.18);ctx.stroke();ctx.beginPath();ctx.moveTo(x+sd*H*.17,y-H*.02);ctx.lineTo(x+sd*H*.23,y+H*.08);ctx.stroke()}}else{for(const sd of[-1,1])for(let i=0;i<4;i++){ctx.beginPath();ctx.moveTo(x+sd*H*.08,y-H*.17);ctx.quadraticCurveTo(x+sd*H*(.25+i*.03),y-H*(.22-i*.02),x+sd*H*(.44+i*.025),y-H*(.3-i*.035));ctx.stroke()}}for(let i=0;i<3;i++){const a=time*.65+i*TAU/3,px=x+Math.cos(a)*H*.48,py=y-H*.15+Math.sin(a)*H*.3;ctx.globalAlpha=.65;ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(px,py,Math.max(1,H*.012),0,TAU);ctx.fill()}ctx.restore()}
@@ -4975,7 +4978,7 @@ function drawEmberFx(){if(!emFx.length&&!mirage)return;ctx.save();ctx.setTransfo
 
 // Storm Cloud portrait: young cloud, or Elder Nimbus once grown.
 {const _pk=portraitKind;portraitKind=function(n){if(n==='Storm Cloud'||n==='Elder Nimbus')return'cloud';return _pk(n)}}
-{const _da=drawActor0;drawActor0=function(kind,x,y,h){if(kind==='cloud'){const s=h/240;ctx.save();ctx.translate(x,y-4*s);ctx.scale(2*s,2*s);drawNimbus({young:!nimbusOn()});ctx.restore();return}if(kind==='ember'&&emberAdult()){const s=h/240;ctx.save();ctx.translate(x+6*s,y+84*s);ctx.scale(1.55*s,1.55*s);drawEmberAdult({});ctx.restore();return}return _da(kind,x,y,h)}}
+{const _da=drawActor0;drawActor0=function(kind,x,y,h){if(kind==='hadesSin'){const s=h/240;ctx.save();ctx.translate(x,y+28*s);ctx.scale(1.05*s,1.05*s);ctx.filter='hue-rotate(-78deg) saturate(1.2) brightness(.48) contrast(1.35)';drawSin({x:0,y:0,t:10,face:1,mode:'idle',sc:1});ctx.filter='none';ctx.restore();return}if(kind==='cloud'){const s=h/240;ctx.save();ctx.translate(x,y-4*s);ctx.scale(2*s,2*s);drawNimbus({young:!nimbusOn()});ctx.restore();return}if(kind==='ember'&&emberAdult()){const s=h/240;ctx.save();ctx.translate(x+6*s,y+84*s);ctx.scale(1.55*s,1.55*s);drawEmberAdult({});ctx.restore();return}return _da(kind,x,y,h)}}
 
 {const _upE3=update;update=function(dt){_upE3(dt);try{emberSync();emberStoryTick(dt);emberAdultTick(dt);mirageTick(dt)}catch(e){console.error(e)}};const _drE3=draw;draw=function(){_drE3();try{drawEmberFx()}catch(e){}}}
 
@@ -5350,6 +5353,18 @@ function ccLock(id,form){const egg=!!((F&&F.egg)||(typeof EMBS!=='undefined'&&EM
   $('ccGroups').querySelectorAll('button').forEach(b=>{b.disabled=!!lk;b.style.opacity=lk?.4:''});$('ccSlots').querySelectorAll('button').forEach(b=>{b.disabled=!!lk;b.style.opacity=lk?.4:''});
   const opt=[...$('ccCharacter').options].find(o=>o.value==='E');if(opt&&ccLock('E','baby')&&!opt.textContent.startsWith('🔒'))opt.textContent='🔒 '+opt.textContent;
 }catch(e){console.error(e)}}}
+
+/* Input reliability: the joystick never gets stuck on a lost finger; Settings and Map respond on touch-down */
+function joyReset(){if(joy.id===null)return;joy.id=null;joy.vx=joy.vy=0;try{joyEndT=performance.now()}catch(e){}const b=document.getElementById('jb');if(b)b.style.display='none';const k=document.getElementById('jk');if(k)k.style.transform=''}
+{const jzE=document.getElementById('joyZone');jzE.addEventListener('lostpointercapture',e=>{if(e.pointerId===joy.id)joyReset()});
+ for(const n of['pointerup','pointercancel'])window.addEventListener(n,e=>{if(e.pointerId===joy.id)joyReset()},true);
+ window.addEventListener('blur',joyReset);document.addEventListener('visibilitychange',()=>{if(document.hidden)joyReset()});
+ jzE.addEventListener('pointerdown',e=>{if(joy.id!==null&&joy.id!==e.pointerId&&performance.now()-(joy.mv||0)>800){joyReset()}},true);
+ jzE.addEventListener('pointermove',e=>{if(e.pointerId===joy.id)joy.mv=performance.now()},true)}
+{const _dl=dialog;dialog=function(){joyReset();return _dl.apply(this,arguments)}}
+{const _sc=startCine;startCine=function(){joyReset();return _sc.apply(this,arguments)}}
+{let lastTap=0;const fast=(id,fn)=>{const b=document.getElementById(id);if(!b)return;const oc=b.onclick;b.onclick=null;b.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();lastTap=performance.now();fn()});b.addEventListener('click',e=>{if(performance.now()-lastTap<700)return;fn()})};
+ fast('pauseBtn',()=>{if(state==='play'||state==='pause')pause(state==='play')});fast('atlasBtn',()=>openAtlas())}
 }
 </script>
 </body>
