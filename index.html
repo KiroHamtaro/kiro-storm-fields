@@ -4655,7 +4655,7 @@ function emberNext(f,from,wide){let nx=null,bd=(wide?9:5)*CM();bd*=bd;for(const 
 function drawEmberWorld(){if(!EMB||!emberOn()||state==='cine')return;ctx.save();ctx.setTransform(DPR*cam.s,0,0,DPR*cam.s,DPR*(VW/2-cam.x*cam.s),DPR*(VH/2-cam.y*cam.s));
  for(const f of emberFB){const fs=f.ad?1.8:1;ctx.save();if(f.fade!=null)ctx.globalAlpha=Math.max(0,f.fade/.6);ctx.globalCompositeOperation='lighter';const fa=f.fade!=null?Math.max(0,f.fade/.6):1;f.tr.forEach((p,i)=>{ctx.globalAlpha=(i+1)/f.tr.length*.45*fa;ell(p[0],p[1],(2+i*.5)*fs,(2+i*.5)*fs,f.ad?'#ff8a3a':'#9a4dff')});ctx.globalAlpha=fa;const g=ctx.createRadialGradient(f.x,f.y,0,f.x,f.y,7*fs);g.addColorStop(0,'#fff0ff');g.addColorStop(.45,f.ad?'#ffb04d':'#d48bff');g.addColorStop(1,'rgba(150,60,255,0)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(f.x,f.y,7*fs,0,TAU);ctx.fill();ctx.restore()}
  if(typeof partyShow!=='undefined'&&partyShow==='heroes'){ctx.restore();return}
- ctx.translate(EMB.x,EMB.y);if(F.emberAdult){ell(0,40,30,7,'rgba(0,0,0,.25)');ctx.translate(0,40);{const z=lkSize('E');ctx.scale(.95*EMB.face*z,.95*z)}lookDrawId('E',()=>drawEmberAdult({atk:Math.min(1,(EMB.puff||0)/.25)+(EMB.claw?1:0)}));ctx.restore();return}ell(0,F.emberRide&&cloudNine?36:33,12,4,'rgba(0,0,0,.22)');{const z=lkSize('E');ctx.scale(1.7*EMB.face*z,1.7*z)}if(F.emberRide&&cloudNine){ctx.save();ctx.translate(0,3);drawEmberCloud();ctx.restore()}lookDrawId('E',()=>drawEmber({puff:EMB.puff>0,fast:true}));ctx.restore()}
+ ctx.translate(EMB.x,EMB.y);if(F.emberAdult){const AS=emAdultSc();ell(0,40,30*AS/.95,7*AS/.95,'rgba(0,0,0,.25)');ctx.translate(0,40);{const z=lkSize('E');ctx.scale(AS*EMB.face*z,AS*z)}lookDrawId('E',()=>drawEmberAdult({atk:Math.min(1,(EMB.puff||0)/.25)+(EMB.claw?1:0)}));ctx.restore();return}ell(0,F.emberRide&&cloudNine?36:33,12,4,'rgba(0,0,0,.22)');{const z=lkSize('E');ctx.scale(1.7*EMB.face*z,1.7*z)}if(F.emberRide&&cloudNine){ctx.save();ctx.translate(0,3);drawEmberCloud();ctx.restore()}lookDrawId('E',()=>drawEmber({puff:EMB.puff>0,fast:true}));ctx.restore()}
 
 // Egg scene: Ember speaks once she hatches, so the portrait shows her in the cracked egg.
 (function(){const a=L.egg;if(!Array.isArray(a)||a.some(l=>l[0]==='Ember'))return;const i=a.findIndex(l=>/cracks/.test(l[1]||''));a.splice(i>=0?i+1:2,0,['Ember','...You are all staring. It is rude to stare at someone who is still covered in yolk. (The tiny dragon sneezes a puff of purple fire, then looks very pleased with herself.)','#c77dff'])})();
@@ -5394,6 +5394,9 @@ function bfClamp(){const B=P&&P.bf;if(!B)return;if(B.inv>BFCAP.inv)B.inv=BFCAP.i
 var dupDlg={};
 function dlgSig(lines){try{return lines.length+'|'+lines.map(l=>(l[0]||'')+':'+String(l[1]||'').slice(0,60)).join('§')}catch(e){return null}}
 {const _dlgSafe=dialog;dialog=function(lines,cb){const s=dlgSig(lines);if(s&&((dlg&&dlgSig(dlg.lines)===s)||dlgQ.some(q=>dlgSig(q[0])===s))){dupDlg[s.slice(0,80)]=(dupDlg[s.slice(0,80)]||0)+1;return}return _dlgSafe.apply(this,arguments)}}
+
+/* Adult Ember stands 20% taller than the transformed heroes (their drawn height is about 1.65x hH) */
+function emAdultSc(){try{const h=(hH('O',O)+hH('G',G)+hH('D',D))/3;return Math.max(.95,1.2*1.65*h/138)}catch(e){return 1.6}}
 }
 </script>
 </body>
