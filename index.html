@@ -217,7 +217,7 @@ body.cine .u5row,body.cine #pauseBtn,body.cine .hud,body.cine .ctrl,body.cine .u
       <li><b>Ember's Act</b> (New Game+): enter Hell and follow Ember to Ashgrim's Hollow. Light the five Memory Flames, pass the Trial of Three Lessons (protect the flower, fight in the dark, hold the ring), then defeat the Cinder Wyrm and Ashgrim's Echo. Ember grows into the Dusk Regent and the Storm Cloud into Elder Nimbus.</li>
       <li><b>Evolution: Kiro</b> (level = kills ÷ 10 + 1). Sprouted: level 45 and Aurelith saved. Bloomed: level 90 and all three heroes saved. Fruited: level 150 and all three heroes Fruited. True Fruited: level 200 after reaching the Seneschal. Transformed: True Fruited and all three hero transformations unlocked; it shows while Seed Form is active (Fusion All, Trinity, a hero transformation or Ascended).</li>
       <li><b>Evolution: the heroes.</b> Planted when they join. Sprouted after 30 kills of their own this run. Bloomed: Aurelith after 2 Heaven bosses in the Void, Dravoryn after 2 Hell bosses, Vaelzareth after defeating the Demon Lord. Fruited: Aurelith after 8 Heaven bosses, Dravoryn after 8 Hell bosses, Vaelzareth after 6 of each (or any hero after gaining 1,000 levels in one run). True Fruited: Fruited plus 1,000 levels gained in one run, which also gives their 4th skill. Transformed: beat their memory boss (Aurelith in the Cradle, Vaelzareth in the Abyss, Dravoryn in the Kings' land), then use their Transmutation button. In New Game+ all three start True Fruited and transformed.</li>
-      <li><b>Evolution: Fusion All, Trinity, Storm Cloud and Ember.</b> Fusion All and Trinity Summon appear after you defeat the Shadow of the Father and wear the Infernal Divine Armor. The Storm Cloud joins in New Game+ the first time you enter Seed Form, and grows into Elder Nimbus at the end of Ember's Act. Ember hatches from her egg in the Unified World after the Shadow of the Father, and becomes the Dusk Regent at the end of Ember's Act in Ashgrim's Hollow (New Game+). In New Game+ 2 she becomes Crowned Ember, in human form, at the end of Act 2 of the New Game+ 2 story: +25% HP and damage.</li>
+      <li><b>Evolution: Fusion All, Trinity, Storm Cloud and Ember.</b> Fusion All and Trinity Summon appear after you defeat the Shadow of the Father and wear the Infernal Divine Armor. The Storm Cloud joins in New Game+ the first time you enter Seed Form, and grows into Elder Nimbus at the end of Ember's Act. Ember hatches from her egg in the Unified World after the Shadow of the Father, and becomes the Dusk Regent at the end of Ember's Act in Ashgrim's Hollow (New Game+). In New Game+ 2 she unlocks Crowned Ember, her transformed form, at the end of Act 2 of the New Game+ 2 story. It works like the heroes' transformed forms and follows the Ascended Forms setting: 45 seconds, then a 90-second cooldown (On keeps her crowned, Off never crowns her). While crowned she is as tall as the transformed heroes and has +25% HP and damage.</li>
       <li><b>New Game+ 2 story.</b> Once Ember is grown and the Storm Cloud is Elder Nimbus, defeat 150 enemies in New Game+ 2 and Hades comes to find you. Act 1, The Hollow Crown: find the three mask shards in Ashgrim's Hollow (the arrow points to them), then defeat the Hollow Crown. Act 2, Ember's Choice: the mask chains Ember to the altar; stand inside the ring beside her for 25 seconds. Act 3, Storm Over the Void: the mask swallows the Purge (all the darkness washed away by Kiro's rebirths) and grows a body. For 8 seconds it one-shots everyone and leaves Kiro at 1 HP; then Kiro falls, and the Father, the Shadow and the unmasked Host turn him into <b>Kiro, Heart of the Balance</b> for the rest of the fight. Win to earn the title The Unmasked.</li>
       <li id="kfHelp"><b>Kiro, Heart of the Balance.</b> Kiro's final form. He takes it in the last battle of the New Game+ 2 story; after that you can switch it on from the pause screen (Heart of the Balance), and then only Ember and the Storm Cloud stay beside him: the three heroes step aside, and Fusion All and Trinity Summon are unavailable. All his stats are x33 (damage dealt x33, damage taken /33). <b>Balance Strike</b> (the Zap button, auto, once a second): Kiro throws a fist wave at his target that rolls on until it leaves the map. Each wave deals 100x damage to everything it passes; an enemy that was already struck by an earlier wave and survives is left at 1 HP. Each strike also unleashes judgement over the whole map (20x damage, twice, half a second apart) and scatters mini explosions around the screen that last 2 seconds and take half of an enemy's remaining HP each second. <b>Fivefold Dawn</b> (the Thunder button, 6 s cooldown): four copies of Kiro for 5 seconds, each throwing its own fist wave in a different direction (only the real Kiro makes the judgement and the explosions), while Kiro heals to full every 0.1 s. <b>Unbroken</b> (passive, 6 s cooldown): at 1 HP he heals to full and is invincible for 5 seconds. The Purge is too vast to be left at 1 HP or halved: on it, mini explosions deal 10x instead.</li>
       <li><b>Late game.</b> In the Unified World, up to 15 bosses fight you at once; in the Void, up to 2. After you defeat the Father, the Masked Host returns 300 kills later. Your first title, Master of Light and Dark, is earned when you are reborn into New Game+; 1,000 Unified World bosses also unlock New Game+.</li></ul>
@@ -5437,7 +5437,7 @@ function drawStormBody(pal,ph){const c=stormBodySprite(pal),W=118,H=92,t=time,br
 
 /* ===== Crowned Ember: third form (New Game+ 2). Obsidian scales with gold cracks, a broken half-mask crown leaking violet fire, white-gold eyes, three orbiting gift-flames, hovering with slow wing beats. ===== */
 var EMWA=1;
-function emberCrowned(){if(typeof emFormForce!=='undefined'&&emFormForce)return emFormForce==='crown';return !!(F&&F.emberCrown&&F.emberAdult)}
+function emberCrowned(){if(typeof emFormForce!=='undefined'&&emFormForce)return emFormForce==='crown';if(!(F&&F.emberCrown&&F.emberAdult))return false;return (typeof EMT!=='undefined'&&EMT.hf>0)||(typeof ascMode!=='undefined'&&ascMode==='on'&&ascOn())}
 var emFormForce=null;
 function drawCrownFlame(x,y,s,c0,c1,ph){ctx.save();ctx.translate(x,y);ctx.scale(s,s);const h=12+Math.sin(time*9+ph)*2.2,g=ctx.createLinearGradient(0,3,0,-h);g.addColorStop(0,c0);g.addColorStop(.6,c1);g.addColorStop(1,'rgba(255,250,220,.95)');ctx.fillStyle=g;ctx.shadowColor=c1;ctx.shadowBlur=10;ctx.beginPath();ctx.moveTo(-4.5,3);ctx.bezierCurveTo(-6,-4,-2,-8,Math.sin(time*7+ph)*1.5,-h);ctx.bezierCurveTo(2.5,-8,6,-4,4.5,3);ctx.closePath();ctx.fill();ctx.restore()}
 function drawEmberCrownOver(o){const t=time,br=Math.sin(t*1.6),fl=Math.sin(t*1.9),atk=o&&o.atk?1:0;
@@ -5542,7 +5542,7 @@ function n2Tick(dt){if(!F||slot!=='P'||ng<2||!P)return;if(!F.emberAdult||!F.nimb
   if(s.st==='taken'){s.st='rescue';s.t=s.t||25;save();return}
   if(s.st==='rescue'){const A=n2Alt(),R=3*CM();N2.sp=(N2.sp||0)-dt;if(N2.sp<=0){N2.sp=1.8;if(enemies.filter(e=>!e.dead).length<34)hwSpawn(A.x,A.y,5,520,800,['wraith','gargoyle','hellhound','minidragon'])}
     if(d2(P,A)<R*R){s.t-=dt;N2.saveT=(N2.saveT||0)+dt;if(N2.saveT>2){N2.saveT=0;save()}}
-    if(s.t<=0){s.st='crowned';save();for(const e of enemies)if(!e.boss)e.dead=true;dialog(L.n2Choice,()=>hwFlashSeq(L.n2Crowned,()=>{F.emberCrown=1;emsSet('emberCrown');HW.finBusy=0;if(EMB)burst(EMB.x,EMB.y,'#ffd34d',70);s.st='void';save();setTimeout(()=>{if(land==='hollow'){N2.arr=0;goLandNow('void')}},2200)}))}return}
+    if(s.t<=0){s.st='crowned';save();for(const e of enemies)if(!e.boss)e.dead=true;dialog(L.n2Choice,()=>hwFlashSeq(L.n2Crowned,()=>{F.emberCrown=1;emsSet('emberCrown');HW.finBusy=0;try{if(ascOn())emCrownStart();else EMT.hf=45}catch(e){}if(EMB)burst(EMB.x,EMB.y,'#ffd34d',70);s.st='void';save();setTimeout(()=>{if(land==='hollow'){N2.arr=0;goLandNow('void')}},2200)}))}return}
   if(s.st==='crowned'){if(time-(HW.finBusy||0)>12){F.emberCrown=1;emsSet('emberCrown');s.st='void';save()}return}
   if(n2Act3(dt))return}
 {const _u=update;update=function(dt){_u(dt);try{n2Tick(dt)}catch(e){console.error(e)}}}
@@ -5580,15 +5580,16 @@ function drawN2World(){const s=n2S();if(!s||land!=='hollow'||!['shards','rescue'
 function emAtkK(){return EM_ATKM*(EMH.buff>0?2:1)*(emberCrowned()?1.25:1)}
 
 /* ===== Crowned Ember, human form: keeps her horns, wings, phoenix tail, crown-mask, gold cracks, sun mark, cape and the three gift-flames ===== */
+function emBlink(t){const q=(t%4.1+4.1)%4.1;return q<.12?Math.abs(q-.06)/.06:1}
 function emHumanFeather(x,y,a,l,w,col){ctx.save();ctx.translate(x,y);ctx.rotate(a);const g=ctx.createLinearGradient(0,0,0,l);g.addColorStop(0,col[0]);g.addColorStop(1,col[1]);ctx.fillStyle=g;ctx.beginPath();ctx.moveTo(0,0);ctx.quadraticCurveTo(w,l*.45,0,l);ctx.quadraticCurveTo(-w,l*.45,0,0);ctx.fill();ctx.strokeStyle='rgba(120,70,10,.45)';ctx.lineWidth=.35;ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(0,l*.95);ctx.stroke();ctx.restore()}
 function drawEmberHuman(o){o=o||{};const t=time,atk=o.atk?Math.min(1,o.atk):0,br=Math.sin(t*1.6),fl=Math.sin(t*1.9),sw=Math.sin(t*1.1);
   ctx.save();ctx.lineJoin='round';ctx.lineCap='round';
   const G3=[['#c98a12','#ffd34d'],['#7b2cff','#d48bff'],['#c8320f','#ff7a3a']];
   const orbit=front=>{ctx.save();ctx.globalCompositeOperation='lighter';for(let i=0;i<3;i++){const a=t*1.1+i*TAU/3,z=Math.sin(a);if((z>0)!==front)continue;ctx.globalAlpha=.55+.45*(z*.5+.5);drawCrownFlame(Math.cos(a)*44,-62+z*12,.7+.18*z,G3[i][0],G3[i][1],i*2)}ctx.restore()};
   orbit(false);
-  const skin='#e4d6ee',skinS='#b9a6cc',dress1='#1c1028',dress2='#3a1f55';
+  const skin='#fbe6e2',skinS='#e6c8c6',dress1='#1c1028',dress2='#3a1f55';
   // ---- wings: dark violet membranes with Aurelith's gold feathers along the edge
-  const wing=(far)=>{ctx.save();ctx.translate(far?-8:-5,-80);ctx.rotate((far?.32:.48)+fl*(far?.12:.16));ctx.scale(far?.52:.6,far?.52:.6);
+  const wing=(far)=>{ctx.save();ctx.translate(far?-8:-5,-80);ctx.rotate((far?.32:.48)+fl*(far?.14:.2));ctx.scale(far?.7:.8,far?.7:.8);
     const T=[[-62,-58],[-82,-26],[-74,6],[-48,22]],K=[-30,-34];
     const mg=ctx.createLinearGradient(0,0,-80,0);mg.addColorStop(0,far?'#2a1640':'#3c1f5e');mg.addColorStop(1,far?'#160b22':'#1f0f33');ctx.fillStyle=mg;
     ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(K[0],K[1]);ctx.lineTo(T[0][0],T[0][1]);for(let i=1;i<T.length;i++){const p=T[i-1],q=T[i];ctx.quadraticCurveTo((p[0]+q[0])*.36+K[0]*.28,(p[1]+q[1])*.36+K[1]*.28,q[0],q[1])}ctx.quadraticCurveTo(-26,4,0,4);ctx.closePath();ctx.fill();
@@ -5624,28 +5625,43 @@ function drawEmberHuman(o){o=o||{};const t=time,atk=o.atk?Math.min(1,o.atk):0,br
     ctx.strokeStyle='rgba(255,205,90,.85)';ctx.lineWidth=.5;ctx.beginPath();ctx.moveTo(0,2);ctx.lineTo(.8,6);ctx.lineTo(-.4,10);ctx.stroke();
     if(near){ctx.save();ctx.globalCompositeOperation='lighter';drawCrownFlame(0,15,.55+atk*.5,'#6a1fd0','#d48bff',3);ctx.restore()}ctx.restore()};
   arm(-6,-82,.15+sw*.04,.1,false);
-  // ---- neck and head
-  ctx.fillStyle=skin;ctx.fillRect(1,-92,5,8);
-  ctx.save();ctx.translate(4,-101+br*.6);ctx.rotate(Math.sin(t*.9)*.04-atk*.06);
-  ctx.fillStyle=skin;ctx.beginPath();ctx.moveTo(-7,-6);ctx.quadraticCurveTo(-8,6,0,9);ctx.quadraticCurveTo(6,8,8,2);ctx.lineTo(8.5,-2);ctx.quadraticCurveTo(8,-10,0,-11);ctx.quadraticCurveTo(-6,-10,-7,-6);ctx.closePath();ctx.fill();
-  ctx.strokeStyle='rgba(255,205,90,.8)';ctx.lineWidth=.45;ctx.beginPath();ctx.moveTo(-5,3);ctx.lineTo(-3,5);ctx.lineTo(-4,7.5);ctx.stroke();
-  // white-gold eyes
-  ctx.save();ctx.globalCompositeOperation='lighter';ctx.shadowColor='#fff3b0';ctx.shadowBlur=7;ctx.fillStyle='#fff8dc';ctx.beginPath();ctx.ellipse(4.6,-1,2.1,1.1,-.1,0,TAU);ctx.fill();ctx.fillStyle='rgba(255,210,100,.95)';ctx.beginPath();ctx.arc(5,-1,.8,0,TAU);ctx.fill();ctx.restore();
-  ctx.strokeStyle='#2a1838';ctx.lineWidth=.5;ctx.beginPath();ctx.moveTo(2.4,-2.2);ctx.quadraticCurveTo(4.8,-3.4,7,-2.4);ctx.stroke();ctx.lineWidth=.35;ctx.beginPath();ctx.moveTo(3,-4.6);ctx.quadraticCurveTo(5,-5.4,7.2,-4.6);ctx.stroke();ell(6.6,3,1.4,.8,'rgba(230,120,170,.35)');
-  ctx.strokeStyle='#7a3a6a';ctx.lineWidth=.7;ctx.beginPath();ctx.moveTo(4,5);ctx.quadraticCurveTo(5.6,5.8,7,4.6);ctx.stroke();
-  // hair: front fringe and flowing strands
-  ctx.fillStyle='#2e1848';ctx.beginPath();ctx.moveTo(-9,2);ctx.quadraticCurveTo(-11,-14,0,-14.5);ctx.quadraticCurveTo(10,-14,10,-4);ctx.quadraticCurveTo(8,-7,6,-6);ctx.lineTo(7,-2);ctx.quadraticCurveTo(4,-6,1,-6.5);ctx.quadraticCurveTo(-2,-8,-4,-5);ctx.quadraticCurveTo(-6,3,-5,12);ctx.quadraticCurveTo(-9,8,-9,2);ctx.closePath();ctx.fill();
-  ctx.strokeStyle='rgba(170,110,230,.55)';ctx.lineWidth=.6;ctx.beginPath();ctx.moveTo(-4,-12);ctx.quadraticCurveTo(-8,-4,-7,6);ctx.stroke();
-  // Vaelzareth's curling horns, ridged
-  for(const [hx,far] of[[-4,true],[2,false]]){ctx.save();ctx.translate(hx,-11);if(far)ctx.scale(.85,.85);const hg=ctx.createLinearGradient(-10,-14,6,0);hg.addColorStop(0,far?'#5a5658':'#8e8a8c');hg.addColorStop(1,far?'#2e2a2c':'#4a4648');ctx.fillStyle=hg;ctx.beginPath();ctx.moveTo(-2,0);ctx.bezierCurveTo(-10,-10,-20,-8,-19,0);ctx.bezierCurveTo(-18,6,-11,7,-10,2);ctx.bezierCurveTo(-13,3,-15,0,-13,-3);ctx.bezierCurveTo(-10,-5,-5,-2,3,0);ctx.closePath();ctx.fill();ctx.strokeStyle='rgba(30,26,28,.6)';ctx.lineWidth=.5;for(let i=0;i<4;i++){ctx.beginPath();ctx.arc(-11,-1,3+i*1.8,-2.6,-1.2);ctx.stroke()}ctx.restore()}
-  // the broken half-mask crown
-  ctx.save();ctx.translate(-1,-12);ctx.rotate(-.1);
-  const mg=ctx.createLinearGradient(-8,-5,9,5);mg.addColorStop(0,'#fbf6ff');mg.addColorStop(1,'#cfc4dc');ctx.fillStyle=mg;ctx.strokeStyle='#3a2a50';ctx.lineWidth=.6;
+  // ---- neck and head: a sweet, soft face
+  ctx.fillStyle=skinS;ctx.beginPath();ctx.moveTo(1,-93);ctx.lineTo(7,-93);ctx.lineTo(6.5,-84);ctx.lineTo(1.5,-84);ctx.closePath();ctx.fill();
+  {const blink=emBlink(t),hs=Math.sin(t*1.3);ctx.save();ctx.translate(4,-103+br*.6);ctx.rotate(Math.sin(t*.9)*.035-atk*.05+Math.sin(t*.37)*.03);ctx.scale(1.22,1.22);
+  // horns first (behind the fringe)
+  for(const [hx,far] of[[-4.5,true],[1.5,false]]){ctx.save();ctx.translate(hx,-9.5);ctx.scale(far?.6:.7,far?.6:.7);const hg=ctx.createLinearGradient(-10,-14,6,0);hg.addColorStop(0,far?'#6a6468':'#a9a2a6');hg.addColorStop(1,far?'#36302f':'#5a5456');ctx.fillStyle=hg;ctx.beginPath();ctx.moveTo(-2,0);ctx.bezierCurveTo(-10,-10,-20,-8,-19,0);ctx.bezierCurveTo(-18,6,-11,7,-10,2);ctx.bezierCurveTo(-13,3,-15,0,-13,-3);ctx.bezierCurveTo(-10,-5,-5,-2,3,0);ctx.closePath();ctx.fill();ctx.strokeStyle='rgba(40,34,36,.45)';ctx.lineWidth=.5;for(let i=0;i<4;i++){ctx.beginPath();ctx.arc(-11,-1,3+i*1.8,-2.6,-1.2);ctx.stroke()}ctx.restore()}
+  // face
+  const fg=ctx.createLinearGradient(-6,-8,8,8);fg.addColorStop(0,'#fff1ec');fg.addColorStop(1,'#f4d8d4');ctx.fillStyle=fg;
+  ctx.beginPath();ctx.moveTo(-7.2,-4);ctx.bezierCurveTo(-7.6,-10.5,6,-11.5,7.6,-4.5);ctx.bezierCurveTo(8.6,0,8.4,4,6.4,6.6);ctx.bezierCurveTo(4.6,8.8,2,9.6,.4,9.4);ctx.bezierCurveTo(-3.4,9,-6.6,5,-7.2,-4);ctx.closePath();ctx.fill();
+  ctx.strokeStyle='rgba(150,110,160,.35)';ctx.lineWidth=.35;ctx.stroke();
+  // blush
+  ell(-2.6,3.4,2,1.05,'rgba(255,140,170,.32)');ell(6.2,3.2,1.6,.95,'rgba(255,140,170,.32)');
+  // eyes: big, warm gold with soft highlights; they blink
+  const eye=(x,w,h)=>{ctx.save();ctx.translate(x,.2);ctx.scale(1,Math.max(.08,blink));ctx.fillStyle='#fff';ctx.beginPath();ctx.ellipse(0,0,w,h,0,0,TAU);ctx.fill();
+    ctx.save();ctx.beginPath();ctx.ellipse(0,0,w,h,0,0,TAU);ctx.clip();const ig=ctx.createRadialGradient(.2,.3,0,.2,.2,h*.95);ig.addColorStop(0,'#fff6c8');ig.addColorStop(.45,'#f2c14a');ig.addColorStop(1,'#9a5a18');ctx.fillStyle=ig;ctx.beginPath();ctx.ellipse(.35,.25,w*.72,h*.9,0,0,TAU);ctx.fill();ctx.fillStyle='#4a2410';ctx.beginPath();ctx.ellipse(.4,.35,w*.3,h*.42,0,0,TAU);ctx.fill();ctx.restore();
+    ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(-.35,-.7,h*.26,0,TAU);ctx.fill();ctx.globalAlpha=.8;ctx.beginPath();ctx.arc(.9,.8,h*.13,0,TAU);ctx.fill();ctx.globalAlpha=1;ctx.restore();
+    ctx.strokeStyle='#3a2048';ctx.lineWidth=.6;ctx.beginPath();ctx.moveTo(x-w*1.02,-h*blink*.3);ctx.quadraticCurveTo(x,-h*blink*1.12,x+w*1.05,-h*blink*.42);ctx.stroke();ctx.lineWidth=.45;ctx.beginPath();ctx.moveTo(x+w*.9,-h*blink*.5);ctx.lineTo(x+w*1.3,-h*blink*.75);ctx.stroke();
+    ctx.strokeStyle='rgba(90,50,90,.45)';ctx.lineWidth=.3;ctx.beginPath();ctx.moveTo(x-w*.7,h*.85);ctx.quadraticCurveTo(x,h*1.05,x+w*.8,h*.75);ctx.stroke()};
+  eye(-1.4,1.9,2.3);eye(4.6,2.3,2.6);
+  // soft brows
+  ctx.strokeStyle='rgba(90,50,110,.55)';ctx.lineWidth=.32;ctx.beginPath();ctx.moveTo(-3,-5);ctx.quadraticCurveTo(-1.4,-5.7,.1,-5.3);ctx.stroke();ctx.beginPath();ctx.moveTo(3,-5.6);ctx.quadraticCurveTo(4.8,-6.4,6.7,-5.7);ctx.stroke();
+  // nose and a sweet smile
+  ctx.strokeStyle='rgba(160,110,140,.6)';ctx.lineWidth=.35;ctx.beginPath();ctx.moveTo(7,2.2);ctx.lineTo(7.4,3.3);ctx.lineTo(6.8,3.5);ctx.stroke();
+  ctx.fillStyle='#c85a7a';ctx.beginPath();ctx.moveTo(3.4,5.6);ctx.quadraticCurveTo(5,7.4+atk*.6,6.7,5.4);ctx.quadraticCurveTo(5,6.2,3.4,5.6);ctx.closePath();ctx.fill();
+  ctx.strokeStyle='#9a3a5a';ctx.lineWidth=.35;ctx.beginPath();ctx.moveTo(3.2,5.5);ctx.quadraticCurveTo(5,6.4,6.9,5.2);ctx.stroke();
+  // fringe and side locks, swaying
+  const hg2=ctx.createLinearGradient(0,-13,0,6);hg2.addColorStop(0,'#4a2a72');hg2.addColorStop(1,'#26143c');ctx.fillStyle=hg2;
+  ctx.beginPath();ctx.moveTo(-8.4,4);ctx.bezierCurveTo(-10,-8,-4,-13.6,1,-13.2);ctx.bezierCurveTo(7,-13,10,-8.5,9,-3.6);ctx.quadraticCurveTo(7.6,-8.4,6.6,-8.6);ctx.quadraticCurveTo(6.2,-7,4.8,-6.6);ctx.quadraticCurveTo(4.6,-8.6,3,-9.2);ctx.quadraticCurveTo(1.6,-7.4,-.2,-7);ctx.quadraticCurveTo(-.2,-8.8,-1.8,-9.4);ctx.quadraticCurveTo(-3.6,-7.4,-5.4,-6);ctx.quadraticCurveTo(-6.2,4,-5.4+hs*.4,11);ctx.quadraticCurveTo(-8.6,9,-8.4,4);ctx.closePath();ctx.fill();
+  ctx.beginPath();ctx.moveTo(8.6,-3.6);ctx.quadraticCurveTo(9.8,2,9+hs*.5,8.4);ctx.quadraticCurveTo(8.2,4,7.4,-1.6);ctx.closePath();ctx.fill();
+  ctx.strokeStyle='rgba(190,140,255,.55)';ctx.lineWidth=.45;ctx.beginPath();ctx.moveTo(-5,-11);ctx.quadraticCurveTo(-1,-12.6,3,-11.8);ctx.stroke();ctx.beginPath();ctx.moveTo(-6.4,-6);ctx.quadraticCurveTo(-7.4,1,-6.6+hs*.4,8);ctx.stroke();
+  // the crown: the broken half-mask now worn at the side like a tiara, a little violet flame at its crack
+  ctx.save();ctx.translate(-3,-12.6);ctx.rotate(-.32);ctx.scale(.62,.62);
+  const mg=ctx.createLinearGradient(-8,-5,9,5);mg.addColorStop(0,'#fffaff');mg.addColorStop(1,'#d8cce6');ctx.fillStyle=mg;ctx.strokeStyle='#5a4478';ctx.lineWidth=.6;
   ctx.beginPath();ctx.moveTo(-8,3);ctx.quadraticCurveTo(-8.5,-4,0,-5);ctx.lineTo(1.5,-2.5);ctx.lineTo(0,0);ctx.lineTo(2,2.5);ctx.lineTo(0,4);ctx.quadraticCurveTo(-6,5,-8,3);ctx.closePath();ctx.fill();ctx.stroke();
-  ctx.fillStyle='#ffd34d';ctx.strokeStyle='#8a5a10';ctx.lineWidth=.4;for(const [x,h] of[[-6,5],[-3,7.5],[0,5.5]]){ctx.beginPath();ctx.moveTo(x-1.6,-4.4);ctx.lineTo(x,-4.4-h);ctx.lineTo(x+1.6,-4.4);ctx.closePath();ctx.fill();ctx.stroke()}
-  ctx.fillStyle='#c77dff';ctx.beginPath();ctx.arc(-3,-10.5,1,0,TAU);ctx.fill();
-  ctx.globalCompositeOperation='lighter';for(let k=0;k<3;k++)drawCrownFlame(2+k*1.2,-1-k*2,(.35+atk*.3)*(1-k*.15),'#6a1fd0','#d48bff',k*2);
-  ctx.restore();ctx.restore();
+  ctx.fillStyle='#ffd34d';ctx.strokeStyle='#a87418';ctx.lineWidth=.4;for(const [x,h] of[[-6,5],[-3,7.5],[0,5.5]]){ctx.beginPath();ctx.moveTo(x-1.6,-4.4);ctx.lineTo(x,-4.4-h);ctx.lineTo(x+1.6,-4.4);ctx.closePath();ctx.fill();ctx.stroke()}
+  ctx.fillStyle='#c77dff';ctx.beginPath();ctx.arc(-3,-10.5,1.1,0,TAU);ctx.fill();ctx.fillStyle='rgba(255,255,255,.8)';ctx.beginPath();ctx.arc(-3.3,-10.9,.35,0,TAU);ctx.fill();
+  ctx.globalCompositeOperation='lighter';drawCrownFlame(1.6,-1,.32+atk*.25,'#6a1fd0','#d48bff',2);
+  ctx.restore();ctx.restore()}
   // hair strands falling over the near shoulder
   ctx.fillStyle='#2a1640';ctx.beginPath();ctx.moveTo(-4,-104);ctx.quadraticCurveTo(-10,-86,-6+sw*1.5,-70);ctx.lineTo(-2,-72);ctx.quadraticCurveTo(-4,-88,0,-102);ctx.closePath();ctx.fill();
   arm(7,-82,-.25-atk*1.1+sw*.03,-.5+atk*.4,true);
@@ -5658,7 +5674,7 @@ function drawEmberHuman(o){o=o||{};const t=time,atk=o.atk?Math.min(1,o.atk):0,br
   orbit(true);
   ctx.restore()}
 // Crowned Ember now uses her human form
-{const _ea=drawEmberAdult;drawEmberAdult=function(o){if(!emberCrowned())return _ea.apply(this,arguments);const hov=-8-4*Math.sin(time*1.5);ctx.save();ctx.translate(0,hov);ctx.scale(1.12,1.12);try{drawEmberHuman(o)}finally{ctx.restore()}}}
+{const _ea=drawEmberAdult;drawEmberAdult=function(o){if(!emberCrowned())return _ea.apply(this,arguments);const hov=-8-4*Math.sin(time*1.5),k=emWorldDraw?emCrownWorldK():1.12;ctx.save();ctx.translate(0,hov);ctx.scale(k,k);try{drawEmberHuman(o)}finally{ctx.restore()}}}
 
 /* ===== Act 3 rework: the Purge. And Kiro's final form, Heart of the Balance ===== */
 BOSS.purged={n:'The Purge, the mask made flesh',s:'The Purge',art:'purged',pal:['#0a0614','#2a0a4a','#c77dff'],R:100,hx:90,ka:150,km:900,ab:['nova','rain','summon','nova'],sum:'wraith'};
@@ -5799,21 +5815,33 @@ function drawKiroFinal(o){o=o||{};const t=time,atk=o.atk||0,br=Math.sin(t*1.8),m
     ctx.fillStyle='#24346a';ctx.beginPath();ctx.moveTo(-13,-44);ctx.lineTo(13,-44);ctx.lineTo(15,-28);ctx.lineTo(-15,-28);ctx.closePath();ctx.fill();ctx.fillStyle='#e0a92a';ctx.fillRect(-12,-47,24,3.4);ctx.fillStyle='#5fe6ff';ctx.beginPath();ctx.arc(0,-45.3,2.2,0,TAU);ctx.fill();
     ctx.save();ctx.shadowColor='#5fe6ff';ctx.shadowBlur=8;ctx.fillStyle='#5fe6ff';ctx.beginPath();ctx.moveTo(1,-80);ctx.lineTo(-4,-68);ctx.lineTo(0,-68);ctx.lineTo(-2,-58);ctx.lineTo(5,-71);ctx.lineTo(1,-71);ctx.lineTo(3,-80);ctx.closePath();ctx.fill();ctx.restore();
     for(const sd of[-1,1]){ctx.fillStyle='#e6b43a';ctx.beginPath();ctx.ellipse(sd*11,-88,6.5,4,sd*.3,0,TAU);ctx.fill();ctx.strokeStyle='#8a5a10';ctx.lineWidth=.6;ctx.stroke()}ctx.restore()}
-  // neck and head: a young hero with Kiro's storm-blue hair, squirrel-ear tufts and big bright eyes
-  ctx.fillStyle='#f6d6bc';ctx.fillRect(-3,-97,6,8);
-  ctx.save();ctx.translate(1,-106+br*.6);
-  ctx.fillStyle='#ffe2cc';ctx.beginPath();ctx.ellipse(0,0,9.5,11,0,0,TAU);ctx.fill();
-  ctx.fillStyle='#fff';for(const ex of[-3.6,4.4]){ctx.beginPath();ctx.ellipse(ex,0,2.8,3.4,0,0,TAU);ctx.fill()}
-  for(const ex of[-3.2,4.8]){ctx.fillStyle='#1aa6d8';ctx.beginPath();ctx.arc(ex,.4,2,0,TAU);ctx.fill();ctx.fillStyle='#0a2a44';ctx.beginPath();ctx.arc(ex,.5,1.05,0,TAU);ctx.fill();ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(ex-.6,-.5,.6,0,TAU);ctx.fill()}
-  ctx.strokeStyle='#b85a4a';ctx.lineWidth=.8;ctx.beginPath();ctx.moveTo(-1.6,5.4);ctx.quadraticCurveTo(.8,7.4,3,5.2);ctx.stroke();ell(-6,4,1.6,.9,'rgba(255,140,150,.4)');ell(7.4,4,1.6,.9,'rgba(255,140,150,.4)');
-  // hair: spiky storm-blue with white tips
-  const hg=ctx.createLinearGradient(0,-20,0,-2);hg.addColorStop(0,'#ffffff');hg.addColorStop(.4,'#bfe8ff');hg.addColorStop(1,'#5aa8e8');ctx.fillStyle=hg;
-  ctx.beginPath();ctx.moveTo(-10,-1);const SP2=[[-12,-9],[-9,-13],[-11,-19],[-5,-15],[-3,-22],[1,-15],[5,-21],[6,-14],[11,-17],[9,-9],[12,-5]];ctx.lineTo(-11,-6);for(const p of SP2)ctx.lineTo(p[0],p[1]+Math.sin(t*3+p[0])*.5);ctx.lineTo(10,-1);ctx.quadraticCurveTo(5,-7,0,-6);ctx.quadraticCurveTo(-6,-7,-10,-1);ctx.closePath();ctx.fill();
-  // squirrel-ear tufts
-  for(const [x,r] of[[-7,-.35],[7,.35]]){ctx.save();ctx.translate(x,-14);ctx.rotate(r+Math.sin(t*2.4+x)*.05);ctx.fillStyle='#8cc8f0';ctx.beginPath();ctx.moveTo(-3.4,2);ctx.quadraticCurveTo(-3,-8,0,-11);ctx.quadraticCurveTo(3,-8,3.4,2);ctx.closePath();ctx.fill();ctx.fillStyle='#ffd8e4';ctx.beginPath();ctx.moveTo(-1.6,1);ctx.quadraticCurveTo(-1.2,-5,0,-7);ctx.quadraticCurveTo(1.2,-5,1.6,1);ctx.closePath();ctx.fill();ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(0,-11,1.2,0,TAU);ctx.fill();ctx.restore()}
+  // neck and head: a handsome young hero with Kiro's storm-blue hair
+  ctx.fillStyle='#e8c2a6';ctx.beginPath();ctx.moveTo(-3.4,-97);ctx.lineTo(3.4,-97);ctx.lineTo(4,-88);ctx.lineTo(-4,-88);ctx.closePath();ctx.fill();
+  {const blink=emBlink(t+1.7),hs=Math.sin(t*1.6);ctx.save();ctx.translate(1,-106+br*.6);ctx.rotate(Math.sin(t*.8)*.025);
+  // face: longer, with a defined jaw
+  const fg=ctx.createLinearGradient(-8,-10,8,10);fg.addColorStop(0,'#ffe6d2');fg.addColorStop(1,'#efc8aa');ctx.fillStyle=fg;
+  ctx.beginPath();ctx.moveTo(-8.6,-4);ctx.bezierCurveTo(-9,-12,8.4,-12.4,8.8,-4);ctx.bezierCurveTo(9,1.6,8.4,5,6.2,7.6);ctx.lineTo(2.6,10);ctx.quadraticCurveTo(.8,10.8,-1,9.9);ctx.lineTo(-5.6,7.4);ctx.bezierCurveTo(-8,5,-8.4,1,-8.6,-4);ctx.closePath();ctx.fill();
+  ctx.strokeStyle='rgba(150,100,80,.35)';ctx.lineWidth=.35;ctx.stroke();
+  ell(-8.4,1,1.6,2.6,'#efc8aa');ell(-8.3,1,.8,1.5,'rgba(190,120,100,.45)');
+  // eyes: almond-shaped, bright storm-cyan
+  const eye=(x,w,h)=>{ctx.save();ctx.translate(x,0);ctx.scale(1,Math.max(.08,blink));ctx.fillStyle='#fff';ctx.beginPath();ctx.moveTo(-w,0);ctx.quadraticCurveTo(0,-h*1.25,w,-h*.15);ctx.quadraticCurveTo(0,h*.95,-w,0);ctx.closePath();ctx.fill();
+    ctx.save();ctx.clip();const ig=ctx.createRadialGradient(.3,0,0,.3,0,h*1.05);ig.addColorStop(0,'#e8ffff');ig.addColorStop(.4,'#38c8f0');ig.addColorStop(1,'#0a4a7a');ctx.fillStyle=ig;ctx.beginPath();ctx.arc(.4,-.1,h*.95,0,TAU);ctx.fill();ctx.fillStyle='#062238';ctx.beginPath();ctx.arc(.45,-.05,h*.42,0,TAU);ctx.fill();ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(-.2,-.6,h*.24,0,TAU);ctx.fill();ctx.restore();
+    ctx.strokeStyle='#1a2030';ctx.lineWidth=.8;ctx.beginPath();ctx.moveTo(-w*1.05,.1);ctx.quadraticCurveTo(0,-h*1.3,w*1.08,-h*.2);ctx.stroke();ctx.restore()};
+  eye(-2.6,2.7,2.6);eye(4.9,3,2.8);
+  // confident brows
+  ctx.fillStyle='#3e6e9e';ctx.beginPath();ctx.moveTo(-5.4,-5.6);ctx.lineTo(-.6,-4.6);ctx.lineTo(-.6,-3.9);ctx.lineTo(-5.2,-4.8);ctx.closePath();ctx.fill();ctx.beginPath();ctx.moveTo(2.4,-4.6);ctx.lineTo(7.8,-5.8);ctx.lineTo(7.8,-5);ctx.lineTo(2.4,-3.9);ctx.closePath();ctx.fill();
+  // nose and a half-smile
+  ctx.strokeStyle='rgba(170,110,90,.7)';ctx.lineWidth=.45;ctx.beginPath();ctx.moveTo(3.2,1);ctx.quadraticCurveTo(3.7,2.8,2.6,3.5);ctx.lineTo(1.5,3.3);ctx.stroke();
+  ctx.strokeStyle='#a0504a';ctx.lineWidth=.55;ctx.beginPath();ctx.moveTo(-.6,6);ctx.quadraticCurveTo(2.2,7,4.8,5.2);ctx.stroke();ctx.lineWidth=.35;ctx.beginPath();ctx.moveTo(4.8,5.2);ctx.lineTo(5.4,4.6);ctx.stroke();
+  // hair: layered, swept storm-blue with white tips; small fur-tufts in place of squirrel ears
+  const hg=ctx.createLinearGradient(0,-22,0,0);hg.addColorStop(0,'#f4fbff');hg.addColorStop(.35,'#a8dcff');hg.addColorStop(1,'#3a86c8');ctx.fillStyle=hg;
+  ctx.beginPath();ctx.moveTo(-9.6,3);ctx.bezierCurveTo(-12,-6,-9,-14,-3,-15.4);const SP=[[-10,-17],[-4,-15.6],[-2,-20.5],[1.6,-15.8],[5,-19.5],[6.4,-14.6],[11.4,-16.2],[9.6,-10.4],[13,-8.6],[9.4,-6.2]];for(const p of SP)ctx.lineTo(p[0]+Math.sin(t*2.2+p[0])*.35+hs*.2,p[1]);
+  ctx.quadraticCurveTo(8,-7.6,6.4,-6);ctx.lineTo(5.8,-8.4);ctx.quadraticCurveTo(3.4,-6.4,1.2,-5.8);ctx.lineTo(.8,-8.6);ctx.quadraticCurveTo(-2.4,-6.4,-4.6,-5.4);ctx.quadraticCurveTo(-7,-2,-7.2,4);ctx.closePath();ctx.fill();
+  ctx.strokeStyle='rgba(255,255,255,.7)';ctx.lineWidth=.5;ctx.beginPath();ctx.moveTo(-6,-12);ctx.quadraticCurveTo(-1,-15,4,-13);ctx.stroke();ctx.strokeStyle='rgba(30,80,140,.45)';ctx.beginPath();ctx.moveTo(-3,-8);ctx.lineTo(-1,-13);ctx.moveTo(3,-8.6);ctx.lineTo(4.4,-13);ctx.stroke();
+  for(const [x,r] of[[-6.6,-.45],[5.4,.35]]){ctx.save();ctx.translate(x,-15.2);ctx.rotate(r+Math.sin(t*2.4+x)*.05);ctx.fillStyle='#8cc8f0';ctx.beginPath();ctx.moveTo(-2,1.4);ctx.quadraticCurveTo(-1.6,-4.4,0,-6.2);ctx.quadraticCurveTo(1.6,-4.4,2,1.4);ctx.closePath();ctx.fill();ctx.restore()}
   // golden circlet with a storm gem
-  ctx.strokeStyle='#e0a92a';ctx.lineWidth=1.6;ctx.beginPath();ctx.arc(0,3,11.4,-2.55,-.6);ctx.stroke();ctx.save();ctx.shadowColor='#5fe6ff';ctx.shadowBlur=6;ctx.fillStyle='#5fe6ff';ctx.beginPath();ctx.moveTo(0,-10.5);ctx.lineTo(1.6,-8.4);ctx.lineTo(0,-6.4);ctx.lineTo(-1.6,-8.4);ctx.closePath();ctx.fill();ctx.restore();
-  ctx.restore();
+  ctx.strokeStyle='#e0a92a';ctx.lineWidth=1.1;ctx.beginPath();ctx.moveTo(-8.6,-6.4);ctx.quadraticCurveTo(0,-10.4,9,-7.2);ctx.stroke();ctx.save();ctx.shadowColor='#5fe6ff';ctx.shadowBlur=6;ctx.fillStyle='#5fe6ff';ctx.beginPath();ctx.moveTo(.6,-10.6);ctx.lineTo(2,-8.8);ctx.lineTo(.6,-7);ctx.lineTo(-.8,-8.8);ctx.closePath();ctx.fill();ctx.restore();
+  ctx.restore()}
   // the front pair of arms: the near one strikes forward
   ctx.save();ctx.globalAlpha=ghost?.7:1;
   kfArm(SX-9,SY+2,Math.PI/2+.25+Math.sin(t*1.5)*.05,-.3,15,4.6,'#ffe2cc','#ffe2cc',null);
@@ -5915,6 +5943,21 @@ function buildKfSeg(){const el=document.querySelector('.kfseg');if(!el)return;co
 // leaving Fusion All or Trinity when the form is on
 {const _u=update;update=function(dt){_u(dt);try{if(kFinalOn()&&state==='play'){if(tmu)endTmu(true);if(fused)unfuse(true)}}catch(e){}}}
 {const st=document.createElement('style');st.textContent='body.kfinal #budO,body.kfinal #budG,body.kfinal #budD{display:none!important}body.kfinal #u4O,body.kfinal #u4G,body.kfinal #u4D,body.kfinal #u5O,body.kfinal #u5G,body.kfinal #u5D{visibility:hidden!important;pointer-events:none!important}';document.head.appendChild(st)}
+
+/* ===== Crowned Ember is Ember's transformed form: same 45 s form time and 90 s cooldown as the heroes, following the Ascended Forms setting ===== */
+var EMT={hf:0,c5:0},emWorldDraw=false;
+function emCrownUnlocked(){return !!(F&&F.emberCrown&&F.emberAdult)}
+function emCrownStart(){EMT.hf=45;EMT.c5=90*cdM()*(infOn()?.2:1);if(EMB){burst(EMB.x,EMB.y-60,'#ffd34d',60);htr&&htr.push({x:EMB.x,y:EMB.y,t:1.1,T:1.1,c:'#ffd34d',k:1})}shake=Math.max(shake,6);toast('Ember becomes Crowned Ember!','#ffd34d')}
+function emCrownEnd(){EMT.hf=0;if(EMB)burst(EMB.x,EMB.y-60,'#c77dff',30)}
+function emCrownTick(dt){if(!emCrownUnlocked()||state!=='play')return;
+  if(!EMB||EMH.rev>0){if(EMT.hf>0)emCrownEnd();return}
+  if(!ascOn()){if(EMT.hf>0)emCrownEnd();if(EMT.c5>0)EMT.c5-=dt;return}
+  if(!(EMT.hf>0)&&(ascMode==='on'||!(EMT.c5>0)))emCrownStart();
+  if(EMT.hf>0){EMT.hf-=dt;if(ascMode==='on')EMT.hf=Math.max(EMT.hf,30);if(EMT.hf<=0)emCrownEnd()}
+  else if(EMT.c5>0)EMT.c5-=dt}
+{const _u=update;update=function(dt){_u(dt);try{emCrownTick(dt)}catch(e){console.error(e)}}}
+function emCrownWorldK(){try{return 1.45*hH('O',O)/(132*emAdultSc()*(lkSize('E')||1))}catch(e){return 1.12}}
+{const _dw=drawEmberWorld;drawEmberWorld=function(){emWorldDraw=true;try{return _dw.apply(this,arguments)}finally{emWorldDraw=false}}}
 }
 </script>
 </body>
