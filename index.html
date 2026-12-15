@@ -2243,13 +2243,14 @@ function tree(x,y,B,s2,k){const t=B.tree,R=22*s2;ell(x+R*.6,y+R*.5,R*1.1,R*.45,'
   else if(t==='spire'){ctx.shadowColor='#9b5cff';ctx.shadowBlur=12;poly([[x-R*.25,y],[x,y-R*1.6],[x+R*.25,y]],'#3a2a6a');poly([[x,y],[x+R*.12,y-R*1.1],[x+R*.25,y]],'#6a4ab0');ctx.shadowBlur=0}
   else{ctx.fillStyle='#f4eedc';ctx.fillRect(x-R*.08,y-R*.3,R*.16,R*.6);ctx.shadowColor='#fff1b0';ctx.shadowBlur=14;ell(x,y-R*.75,R*.6,R*.5,'rgba(255,246,210,.85)');ctx.shadowBlur=0}}
 function getChunk(cx,cy){const kk=cx+','+cy;let c=chunks.get(kk);if(c){chunks.delete(kk);chunks.set(kk,c);return c}if(!chunkQ.includes(kk))chunkQ.push(kk);return null}
-function pumpChunks(){if(chunkLand!==land){chunks.clear();chunkQ=[];chunkLand=land}const t0=performance.now();while(chunkQ.length&&performance.now()-t0<9){const kk=chunkQ.shift();const [a,b]=kk.split(',').map(Number);chunks.set(kk,bakeChunk(a,b));while(chunks.size>36)chunks.delete(chunks.keys().next().value)}}
+var chunkNeed=0;
+function pumpChunks(){if(chunkLand!==land){chunks.clear();chunkQ=[];chunkLand=land}const t0=performance.now();while(chunkQ.length&&performance.now()-t0<9){const kk=chunkQ.shift();const [a,b]=kk.split(',').map(Number);chunks.set(kk,bakeChunk(a,b));while(chunks.size>Math.max(36,chunkNeed+10))chunks.delete(chunks.keys().next().value)}}
 function drawGround(){
   const Lg=LANDS[land],B=curB(),s=cam.s,hw=VW/2/s+90,hh=VH/2/s+90,Cc=160;
   ctx.fillStyle=Lg.o;ctx.fillRect(cam.x-hw,cam.y-hh,hw*2,hh*2);
   const bc=B.mid;ctx.fillStyle=`rgb(${bc[0]},${bc[1]},${bc[2]})`;ctx.fillRect(0,0,WORLD,WORLD);
   pumpChunks();
-  const c0=Math.floor((cam.x-hw)/CH),c1=Math.floor((cam.x+hw)/CH),r0=Math.floor((cam.y-hh)/CH),r1=Math.floor((cam.y+hh)/CH),vis=[];
+  const c0=Math.floor((cam.x-hw)/CH),c1=Math.floor((cam.x+hw)/CH),r0=Math.floor((cam.y-hh)/CH),r1=Math.floor((cam.y+hh)/CH),vis=[];chunkNeed=(c1-c0+1)*(r1-r0+1);
   for(let cx=Math.max(0,c0);cx<=Math.min(Math.floor((WORLD-1)/CH),c1);cx++)for(let cy=Math.max(0,r0);cy<=Math.min(Math.floor((WORLD-1)/CH),r1);cy++){const ch=getChunk(cx,cy);if(ch){ctx.drawImage(ch.cv,cx*CH,cy*CH,CH+1,CH+1);vis.push(ch)}}
   // animated water shimmer + glows
   for(const ch of vis){const w=ch.info.water;for(let i=0;i<w.length;i+=3){const [x,y]=w[i],ph=(time*.6+hsh(x|0,y|0,5))%1;if(ph>.5)continue;ctx.strokeStyle=ch.info.lava?`rgba(255,220,120,${.5-ph})`:`rgba(255,255,255,${(.5-ph)*.7})`;ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(x-6+ph*10,y);ctx.lineTo(x+4+ph*10,y);ctx.stroke()}
