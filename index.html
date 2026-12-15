@@ -6086,8 +6086,8 @@ function cePassCenters(){const L=[];if(EMB)L.push({x:EMB.x,y:EMB.y,R:4.5*CM()});
 function drawCE(){if(!CE.whirls.length&&!CE.copies.length&&!CE.pillars.length&&!CE.shots.length)return;ctx.save();ctx.setTransform(DPR*cam.s,0,0,DPR*cam.s,DPR*(VW/2-cam.x*cam.s),DPR*(VH/2-cam.y*cam.s));const t=time;
   // umbral whirlwinds
   for(const w of CE.whirls){const a=Math.min(1,w.t/.4,(w.T-w.t)/.25+.2);ctx.save();ctx.translate(w.x,w.y);ctx.globalAlpha=a;
-    ctx.save();ctx.scale(1,.55);const g=ctx.createRadialGradient(0,0,0,0,0,w.R);g.addColorStop(0,'rgba(20,0,40,.75)');g.addColorStop(.6,'rgba(70,20,130,.35)');g.addColorStop(1,'rgba(90,30,160,0)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(0,0,w.R,0,TAU);ctx.fill();
-    for(let k=0;k<5;k++){ctx.rotate(TAU/5);ctx.strokeStyle=k%2?'rgba(190,130,255,.65)':'rgba(60,10,110,.8)';ctx.lineWidth=k%2?3:5;ctx.beginPath();for(let i=0;i<=24;i++){const u=i/24,r=w.R*(.1+u*.9),an=u*3.2+t*-6+w.ph;i?ctx.lineTo(Math.cos(an)*r,Math.sin(an)*r):ctx.moveTo(Math.cos(an)*r,Math.sin(an)*r)}ctx.stroke()}ctx.restore();
+    ctx.save();ctx.scale(1,.55);const g=ctx.createRadialGradient(0,0,0,0,0,w.R);g.addColorStop(0,'rgba(20,0,40,.42)');g.addColorStop(.6,'rgba(70,20,130,.2)');g.addColorStop(1,'rgba(90,30,160,0)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(0,0,w.R,0,TAU);ctx.fill();
+    for(let k=0;k<5;k++){ctx.rotate(TAU/5);ctx.strokeStyle=k%2?'rgba(190,130,255,.5)':'rgba(60,10,110,.45)';ctx.lineWidth=k%2?3:5;ctx.beginPath();for(let i=0;i<=24;i++){const u=i/24,r=w.R*(.1+u*.9),an=u*3.2+t*-6+w.ph;i?ctx.lineTo(Math.cos(an)*r,Math.sin(an)*r):ctx.moveTo(Math.cos(an)*r,Math.sin(an)*r)}ctx.stroke()}ctx.restore();
     // funnel rising
     for(let k=0;k<7;k++){const u=k/7,y=-u*w.R*1.4,rr=w.R*(.25+u*.55),an=t*7+k;ctx.strokeStyle=`rgba(${120+k*12},70,230,${.55*(1-u*.6)})`;ctx.lineWidth=2.5;ctx.beginPath();ctx.ellipse(0,y,rr,rr*.28,0,an%TAU,an%TAU+4.2);ctx.stroke()}
     ctx.restore()}
@@ -6137,11 +6137,11 @@ function ceTemTick(dt){CE.tcd=Math.max(0,CE.tcd-(ceOn()?dt:dt));const w=CE.tem;
 function drawTempest(){const w=CE.tem;if(!w&&!CE.dfb.length)return;ctx.save();ctx.setTransform(DPR*cam.s,0,0,DPR*cam.s,DPR*(VW/2-cam.x*cam.s),DPR*(VH/2-cam.y*cam.s));const t=time;
   if(w){const a=Math.min(1,w.t/.6,(w.T-w.t)/.4+.2),R=w.R;ctx.save();ctx.translate(w.x,w.y);ctx.globalAlpha=a;
     // pull field on the ground
-    ctx.save();ctx.scale(1,.5);const pg=ctx.createRadialGradient(0,0,R*.5,0,0,w.pull);pg.addColorStop(0,'rgba(30,0,50,.45)');pg.addColorStop(1,'rgba(30,0,50,0)');ctx.fillStyle=pg;ctx.beginPath();ctx.arc(0,0,w.pull,0,TAU);ctx.fill();
+    ctx.save();ctx.scale(1,.5);const pg=ctx.createRadialGradient(0,0,R*.5,0,0,w.pull);pg.addColorStop(0,'rgba(30,0,50,.25)');pg.addColorStop(1,'rgba(30,0,50,0)');ctx.fillStyle=pg;ctx.beginPath();ctx.arc(0,0,w.pull,0,TAU);ctx.fill();
     for(let k=0;k<4;k++){ctx.rotate(TAU/4);ctx.strokeStyle='rgba(120,60,200,.35)';ctx.lineWidth=3;ctx.beginPath();for(let i=0;i<=30;i++){const u=i/30,r=w.pull*(1-u*.85),an=u*5-t*3+w.ph;i?ctx.lineTo(Math.cos(an)*r,Math.sin(an)*r):ctx.moveTo(Math.cos(an)*r,Math.sin(an)*r)}ctx.stroke()}ctx.restore();
     // the funnel: black, towering, laced with violet lightning
     const H=R*4.2,sway=u=>Math.sin(t*2.2+u*4)*R*.25,rad=u=>R*(.35+u*1.15);ctx.beginPath();ctx.moveTo(sway(0)-rad(0),0);for(let i=1;i<=20;i++){const u=i/20;ctx.lineTo(sway(u)-rad(u),-u*H)}ctx.quadraticCurveTo(sway(1),-H-rad(1)*.35,sway(1)+rad(1),-H);for(let i=20;i>=0;i--){const u=i/20;ctx.lineTo(sway(u)+rad(u),-u*H)}ctx.quadraticCurveTo(0,rad(0)*.3,sway(0)-rad(0),0);ctx.closePath();
-    const fg=ctx.createLinearGradient(-R*1.6,0,R*1.6,0);fg.addColorStop(0,'rgba(8,0,16,.35)');fg.addColorStop(.3,'rgba(12,2,24,.92)');fg.addColorStop(.6,'rgba(30,8,52,.92)');fg.addColorStop(1,'rgba(8,0,16,.35)');ctx.fillStyle=fg;ctx.shadowColor='#5a1aa0';ctx.shadowBlur=R*.3;ctx.fill();ctx.shadowBlur=0;
+    const fg=ctx.createLinearGradient(-R*1.6,0,R*1.6,0);fg.addColorStop(0,'rgba(8,0,16,.12)');fg.addColorStop(.3,'rgba(12,2,24,.48)');fg.addColorStop(.6,'rgba(30,8,52,.48)');fg.addColorStop(1,'rgba(8,0,16,.12)');ctx.fillStyle=fg;ctx.shadowColor='#5a1aa0';ctx.shadowBlur=R*.3;ctx.fill();ctx.shadowBlur=0;
     ctx.save();ctx.clip();for(let k=0;k<14;k++){const u=k/13,y=-u*H,rr=rad(u),off=sway(u),an=(t*8+k*.7)%TAU;ctx.strokeStyle=`rgba(${140+k*6},80,255,${.3+.25*Math.sin(t*9+k)})`;ctx.lineWidth=1.8;ctx.beginPath();ctx.ellipse(off,y,rr,rr*.26,0,an,an+2.4);ctx.stroke()}ctx.restore();
     ctx.globalCompositeOperation='lighter';const q=Math.floor(t*12);ctx.strokeStyle='rgba(200,150,255,.85)';ctx.lineWidth=1.4;for(let i=0;i<3;i++){let x=(hsh(q,i,4)-.5)*R*1.4,y=-hsh(q,i+3,4)*H;ctx.beginPath();ctx.moveTo(x,y);for(let k=0;k<4;k++){x+=(hsh(q,i*5+k,6)-.5)*R*.6;y+=R*.35;ctx.lineTo(x,y)}ctx.stroke()}
     for(let k=0;k<10;k++){const an=t*4+k*.63,u=(k%5)/5,rr=R*(.5+u*1.2);ell(Math.cos(an)*rr,-u*H*.9+Math.sin(an)*rr*.2,3,3,'rgba(190,140,255,.6)')}
