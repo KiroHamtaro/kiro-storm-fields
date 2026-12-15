@@ -1342,7 +1342,12 @@ const ARR={
  hell:[['','The ground splits open, and you descend into Hell Land. Kiro has had one mouthful of sacred water every day. He is still exactly the same size.',NR],['Aurelith','Somewhere here stands a dragon of stone. The oldest stories remember him as the last king of this realm, successor to Hades.',COL.O]],
  origin:[['','The Origin: a land of white light, where everything began.',NR],['Aurelith','Those shapes in the light... they are us. Kiro, I think we must face ourselves before we can face him.',COL.O]],
  void:[['','The ground gives way beneath your paws. Below it, heaven and hell grind together in an endless Void.',NR],['Dravoryn','THE VOID! Every god, angel and demon that ever crawled out of a story ends up here, fighting for scraps!',COL.D],
-  ['Dravoryn','Five from hell gets me my crown back. Five from heaven and the bird gets reborn. Dying here costs nothing, so go WILD!',COL.D],['Aurelith','They are only echoes of old stories. Break enough of them, and the Seneschal will have to come out and answer Kiro\'s question.',COL.O]]
+  ['Dravoryn','Listen, fluff-ball! Every lord of HELL we break feeds my fire. Two of them, and I BLOOM and get my crown back. Eight, and I am FRUITED: a king at full power!',COL.D],
+  ['Aurelith','Heaven\'s archangels do the same for me. Two, and my seed blooms. Eight, and it ripens into fruit.',COL.O],
+  ['Vaelzareth','I need both sides. Six lords of heaven and six of hell, and my seed will ripen too.',COL.G],
+  ['Aurelith','But the Seneschal is no echo, Kiro. Against him, blooming is not enough. He will not even show himself until all three of us are fruited: eight from heaven and eight from hell.',COL.O],
+  ['Kiro','Kyu! (Kiro counts on his paws. Eight and eight. He is going to need more paws.)',SP],
+  ['Dravoryn','HA! Then we break them ALL. Dying here costs nothing, so go WILD!',COL.D]]
 };
 function dialog(lines,cb){if(dlg||state==='cine'){dlgQ.push([lines,cb]);return}dlg={lines,i:0,cb};state='dlg';showDlg()}
 let autoTxt=false;try{autoTxt=localStorage.getItem('kiroAuto')==='on'}catch(e){}let dTok=0;function dAuto(){if(!autoTxt||!dlg)return;const tk=++dTok,d0=dlg,i0=dlg.i;setTimeout(()=>{if(tk===dTok&&dlg===d0&&dlg.i===i0&&state==='dlg')nextDlg()},1500+dlg.full.length*30)}
