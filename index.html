@@ -727,7 +727,7 @@ function fuseWings(r){const fl=Math.sin(time*5)*.12;ctx.save();
   ctx.restore()}
 let fusionPreviewCanvas=null;
 function fusionMiniArms(){const r=SZ,L=r*2.35*.97*.98,gap=L*.42,center=r*.12+Math.sin(time*.5)*r*.12+r*1.0,yS=center,yF=yS-gap,yB=yF-gap,curl=armCurl();for(const sd of[-1,1])bigArm(sd*r*.62,yB,-.08,L,sd<0?'blk':'wht',0,1,sd,false,curl);for(const sd of[-1,1])bigArm(sd*r*.62,yS,-.08,L,true,0,1,sd,true,curl);for(const sd of[-1,1])bigArm(sd*r*.62,yF,-.08,L,false,0,1,sd,false,curl)}
-function drawFusionCustomPreview(w,h,x,y){const W=Math.round(w*DPR),H=Math.round(h*DPR);if(!fusionPreviewCanvas)fusionPreviewCanvas=document.createElement('canvas');if(fusionPreviewCanvas.width!==W||fusionPreviewCanvas.height!==H){fusionPreviewCanvas.width=W;fusionPreviewCanvas.height=H}const main=ctx,layer=fusionPreviewCanvas.getContext('2d');layer.setTransform(DPR,0,0,DPR,0,0);layer.clearRect(0,0,w,h);layer.filter=lookFilter('F')||'none';ctx=layer;try{ctx.save();ctx.translate(x,y);ctx.scale(h/240*1.21,h/240*1.21);fuseWings(27.5);fusionMiniArms();ctx.save();ctx.scale(1.04,1.04);const prevArmSkip=suppressKiroTransformedArms;suppressKiroTransformedArms=true;try{kiroLookDraw(()=>cineActor('kiro',0,0,1,{raw:1,form:'transformed'}))}finally{suppressKiroTransformedArms=prevArmSkip}ctx.restore();ctx.globalCompositeOperation='lighter';const q=.8+.2*Math.sin(time*3);ctx.shadowColor='#fff0a0';ctx.shadowBlur=10;ctx.strokeStyle=`rgba(255,236,170,${.42*q})`;ctx.lineWidth=2.5;ctx.beginPath();ctx.ellipse(0,-18,43,34,time*.12,0,TAU);ctx.stroke();ctx.restore()}finally{ctx=main;main.drawImage(fusionPreviewCanvas,0,0,w,h)}}
+function drawFusionCustomPreview(w,h,x,y){const W=Math.round(w*DPR),H=Math.round(h*DPR);if(!fusionPreviewCanvas)fusionPreviewCanvas=document.createElement('canvas');if(fusionPreviewCanvas.width!==W||fusionPreviewCanvas.height!==H){fusionPreviewCanvas.width=W;fusionPreviewCanvas.height=H}const main=ctx,layer=fusionPreviewCanvas.getContext('2d');layer.setTransform(DPR,0,0,DPR,0,0);layer.clearRect(0,0,w,h);layer.filter=lookFilter('F')||'none';ctx=layer;try{ctx.save();ctx.translate(x,h*.68);ctx.scale(h/240*1.005,h/240*1.005);fuseWings(27.5);fusionMiniArms();ctx.save();ctx.scale(1.04,1.04);const prevArmSkip=suppressKiroTransformedArms;suppressKiroTransformedArms=true;try{kiroLookDraw(()=>cineActor('kiro',0,0,1,{raw:1,form:'transformed'}))}finally{suppressKiroTransformedArms=prevArmSkip}ctx.restore();ctx.globalCompositeOperation='lighter';const q=.8+.2*Math.sin(time*3);ctx.shadowColor='#fff0a0';ctx.shadowBlur=10;ctx.strokeStyle=`rgba(255,236,170,${.42*q})`;ctx.lineWidth=2.5;ctx.beginPath();ctx.ellipse(0,-18,43,34,time*.12,0,TAU);ctx.stroke();ctx.restore()}finally{ctx=main;main.drawImage(fusionPreviewCanvas,0,0,w,h)}}
 function fuseTint(){const r=P.r;ctx.save();ctx.globalCompositeOperation='source-atop';
   const gL=ctx.createLinearGradient(-r*1.2,0,0,0);gL.addColorStop(0,'rgba(255,248,215,.62)');gL.addColorStop(1,'rgba(255,236,170,.45)');ctx.fillStyle=gL;ctx.fillRect(-r*4,-r*4,r*4,r*8);
   const gR=ctx.createLinearGradient(0,0,r*1.2,0);gR.addColorStop(0,'rgba(60,10,80,.5)');gR.addColorStop(1,'rgba(18,2,28,.66)');ctx.fillStyle=gR;ctx.fillRect(0,-r*4,r*4,r*8);
@@ -3945,7 +3945,7 @@ function drawPortrait(){const sp=dlg&&dlg.lines[dlg.i]?dlg.lines[dlg.i][0]:'',ki
     ctx.globalAlpha=ap;const t0=time,kv=[kwS,kwN,azS,azN];time=pn;try{ctx.save();ctx.translate(w/2,h*.92);ctx.scale(1+Math.sin(pn*1.6)*.012,1+Math.sin(pn*1.6)*.02+talk*.004);ctx.rotate(Math.sin(pn*.9)*.02);ctx.translate(-w/2,-h*.92);drawActor(kind,w/2,h*.66+bob-talk+(1-ap)*20,h);ctx.restore()}finally{time=t0;[kwS,kwN,azS,azN]=kv}})}
 function drawShowcase(){const oldTime=time;time=performance.now()/1000;try{onCanvas(psc,(w,h)=>{const list=[['kiro','Kiro',SP,true]];const K=slot==='K';
   if(F&&(F.o||K))list.push(['sol','Aurelith',COL.O,K?F.bud==='O':O.on]);if(F&&(F.g||K))list.push(['azm','Vaelzareth',COL.G,K?F.bud==='G':G.on]);if(F&&(F.it||K))list.push(['vym','Dravoryn',COL.D,K?F.bud==='D':D.on]);
-  const n=list.length,bob=performance.now()/450;list.forEach((it,i)=>{const x=w*(i+.5)/n,y=h*.62+Math.sin(bob+i)*(it[0]==='vym'?.6:2.5);ctx.globalAlpha=it[3]?1:.45;drawActor(it[0],x,y,h*.55*(it[0]==='vym'?1.2:it[0]==='kiro'?.9:1));ctx.globalAlpha=1;
+  const n=list.length,bob=performance.now()/450;list.forEach((it,i)=>{const x=w*(i+.5)/n+(it[0]==='kiro'?w*.035:0),y=h*.62+Math.sin(bob+i)*(it[0]==='vym'?.6:2.5);ctx.globalAlpha=it[3]?1:.45;drawActor(it[0],x,y,h*.55*(it[0]==='vym'?1.2:it[0]==='kiro'?1.15:1));ctx.globalAlpha=1;
     ctx.font='700 12px Fredoka,sans-serif';ctx.textAlign='center';ctx.fillStyle=it[2];ctx.fillText(it[1],x,h-8)})})}finally{time=oldTime}}
 /* ---------- music (generated live, no files) ---------- */
 let sfxOn=true;try{sfxOn=localStorage.getItem('kiroSfx')!=='off'}catch(e){}let sfxOut=null,AC=null,mOut=null,mBus=null,mTheme='',mStep=0,mNext=0,mNoise=null,musVol=.5;try{const v=localStorage.getItem('kiroVol');musVol=v==null?.5:+v}catch(e){}
@@ -5030,7 +5030,7 @@ function drawEmberFx(){if(!emFx.length&&!mirage)return;ctx.save();ctx.setTransfo
 {const _upE3=update;update=function(dt){_upE3(dt);try{emberSync();emberStoryTick(dt);emberAdultTick(dt);mirageTick(dt)}catch(e){console.error(e)}};const _drE3=draw;draw=function(){_drE3();try{drawEmberFx()}catch(e){}}}
 
 /* Customisation for Ember and Elder Nimbus */
-const ccFormsFor=id=>id==='E'?[['baby','Baby'],['adult','Adult'],['crown','Crowned']]:id==='C'?[['summoned','Storm Cloud'],['elder','Elder Nimbus']]:id==='F'?[['summoned','Summoned'],['heart','Heart of the Balance']]:id==='T'?CCSUMMON:CCFORMS;
+const ccFormsFor=id=>id==='E'?[['baby','Baby'],['adult','Adult'],['crown','Crowned']]:id==='C'?[['summoned','Storm Cloud'],['elder','Elder Nimbus']]:id==='F'?[['summoned','Fused Kiro'],['heart','Heart of the Balance']]:id==='T'?CCSUMMON:CCFORMS;
 const ccChars=()=>['K','O','G','D','T','F','C','E'];
 function lookDrawId(id,fn){const L=LK(id);const f0=ctx.filter;const lf=lookFilter(id);if(lf)ctx.filter=lf;if(L.bodyColor)tintPass(fn,lookTint(id),lookGlow(id));else fn();ctx.filter=f0}
 
@@ -6303,6 +6303,28 @@ if(L.n3&&L.n3.a8live&&L.n3.a8live[2])L.n3.a8live[2]=['',"Seasons pass. The ballr
 
 /* ===== Storm Cloud is late game: only in New Game+ saves ===== */
 {const _cl=ccLock;ccLock=function(id,form){const r=_cl(id,form);if(r)return r;if(id==='C'&&!petHave())return"Locked: in New Game+, the Storm Cloud joins Kiro once he first reaches Seed Form.";return''}}
+
+/* ===== Customisation: characters and forms stay locked until reached ===== */
+const CCORD=['sprout','sprouted','bloomed','fruited','true-fruited','transformed'];
+function ccReach(id){try{
+  if(id==='K'){const lv=Math.floor((P&&P.k||0)/10)+1,ph=!!(F&&F.o),all=!!(F&&F.o&&F.g&&F.it),fr=!!(F&&F.pO&&F.pG&&F.pD),tr=heroU('O')&&heroU('G')&&heroU('D'),tf=lv>=200&&!!(F&&(F.seneschalReached||F.god));
+    if(tf&&seedU()&&tr)return 5;if(tf)return 4;if(lv>=150&&fr)return 3;if(lv>=90&&all)return 2;if(lv>=45&&ph)return 1;return 0}
+  const b={O,G,D}[id];if(!b)return 0;if(heroU(id))return 5;return Math.max(0,Math.min(4,lvOf(b)-1))}catch(e){return 0}}
+function ccCharLock(id){const f=(typeof F!=='undefined'&&F)||{},armor=(typeof infU!=='undefined'&&infU);
+  if(id==='O'&&!f.o)return'Locked: free Aurelith from her golden cage in the Sky Mountains.';
+  if(id==='G'&&!f.g)return'Locked: read the Book of Unbinding to free Vaelzareth in the Dark Land.';
+  if(id==='D'&&!f.it)return'Locked: cure the stone dragon in Hell and defeat the Demon Lord.';
+  if(id==='F'&&!armor)return'Locked: defeat the Shadow of the Father and wear the Infernal Divine Armor. Then Kiro can fuse with all three heroes.';
+  if(id==='T'&&!armor)return'Locked: defeat the Shadow of the Father and wear the Infernal Divine Armor. Then Trinity can be summoned from Fusion All.';
+  if(id==='E'&&!((f.egg)||(typeof EMBS!=='undefined'&&EMBS.egg)))return'Locked: defeat the Shadow of the Father, then find the egg in the Unified World.';
+  if(id==='C'&&!(typeof petHave==='function'&&petHave()))return"Locked: in New Game+, the Storm Cloud joins Kiro once he first reaches Seed Form.";
+  return''}
+{const _cl=ccLock;ccLock=function(id,form){const c=ccCharLock(id);if(c)return c;const r=_cl(id,form);if(r)return r;
+  const i=CCORD.indexOf(form);if(i>0&&(id==='K'||id==='O'||id==='G'||id==='D')&&i>ccReach(id)){
+    const nm={K:'Kiro',O:'Aurelith',G:'Vaelzareth',D:'Dravoryn'}[id],lab={sprouted:'Sprouted',bloomed:'Bloomed',fruited:'Fruited','true-fruited':'True Fruited',transformed:'Transformed'}[form];
+    return form==='transformed'?`Locked: ${nm}'s Transformed form unlocks later in the story.`:`Locked: ${nm} has not reached the ${lab} form yet. Keep growing!`}
+  return''}}
+{const _bc=buildCC;buildCC=function(){_bc.apply(this,arguments);try{const sel=$('ccCharacter');for(const o of sel.options){if(ccCharLock(o.value)&&!o.textContent.startsWith('🔒'))o.textContent='🔒 '+o.textContent}}catch(e){}}}
 }
 </script>
 </body>
