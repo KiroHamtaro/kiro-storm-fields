@@ -2792,7 +2792,7 @@ function drawHeroHfx(){for(const f of hfxL){const p=f.t/f.T,R=Math.max(f.k==='Sk
  else if(f.k==='Skull Bite'){const sc=R*(.8+p*.35)/14,jaw=Math.sin(Math.min(1,p*1.6)*Math.PI)*6;ctx.globalAlpha=Math.min(1,a*1.6);ctx.scale(sc,sc);ctx.fillStyle='#efe6d6';ctx.beginPath();ctx.ellipse(0,-3,11,10,0,Math.PI*.95,Math.PI*2.05);ctx.lineTo(7,4);ctx.lineTo(-7,4);ctx.closePath();ctx.fill();
   ctx.save();ctx.shadowColor='#ff2a2a';ctx.shadowBlur=8;ell(-4.2,-3,2.8,3.2,'#1a0606');ell(4.2,-3,2.8,3.2,'#1a0606');ell(-4.2,-3,1.1,1.1,'#ff3a3a');ell(4.2,-3,1.1,1.1,'#ff3a3a');ctx.restore();poly([[0,0],[-1.4,2.6],[1.4,2.6]],'#1a0606');
   ctx.fillStyle='#fff';for(let i=-3;i<=3;i++)ctx.fillRect(i*1.9-.7,4,1.4,2.2);ctx.fillStyle='#1a0606';ctx.fillRect(-7,6.2,14,jaw);ctx.fillStyle='#efe6d6';ctx.beginPath();ctx.moveTo(-7,6.2+jaw);ctx.lineTo(7,6.2+jaw);ctx.lineTo(5,10+jaw);ctx.lineTo(-5,10+jaw);ctx.closePath();ctx.fill();ctx.fillStyle='#fff';for(let i=-3;i<=3;i++)ctx.fillRect(i*1.9-.7,6.2+jaw-2,1.4,2.2)}
- else if(f.k==='Glow Sparkle'){ctx.globalCompositeOperation='lighter';if(p<.45){const q=p/.45,g=ctx.createRadialGradient(0,0,0,0,0,R*(.6+q*.6));g.addColorStop(0,`rgba(255,250,220,${1-q*.3})`);g.addColorStop(.5,`rgba(255,210,120,${.6*(1-q*.4)})`);g.addColorStop(1,'rgba(255,180,90,0)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(0,0,R*(.6+q*.6),0,TAU);ctx.fill()}
+ else if(f.k==='Glow Sparkle'){ctx.globalCompositeOperation='lighter';if(p>=0&&p<.45){const q=p/.45,g=ctx.createRadialGradient(0,0,0,0,0,Math.max(.1,R*(.6+q*.6)));g.addColorStop(0,`rgba(255,250,220,${1-q*.3})`);g.addColorStop(.5,`rgba(255,210,120,${.6*(1-q*.4)})`);g.addColorStop(1,'rgba(255,180,90,0)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(0,0,R*(.6+q*.6),0,TAU);ctx.fill()}
   else{const q=(p-.45)/.55;for(let i=0;i<7;i++){const an=f.s+i/7*TAU,d=R*(.3+q*1.1),z=R*.22*(1-q);ctx.save();ctx.translate(Math.cos(an)*d,Math.sin(an)*d);ctx.rotate(q*3);ctx.globalAlpha=1-q;ctx.fillStyle=i%2?'#fff6c8':'#ffd34d';ctx.beginPath();for(let k=0;k<8;k++){const rr=k%2?z*.3:z,aa=k/8*TAU;ctx.lineTo(Math.cos(aa)*rr,Math.sin(aa)*rr)}ctx.closePath();ctx.fill();ctx.restore()}}}
  else if(f.k==='Feather Burst'){for(let i=0;i<6;i++){const an=f.s+i/6*TAU,d=R*(.2+p*1.2);ctx.save();ctx.translate(Math.cos(an)*d,Math.sin(an)*d+p*R*.4);ctx.rotate(an+p*2);ctx.globalAlpha=a;ctx.fillStyle=i%2?'#ffffff':'#ffd9a0';ctx.beginPath();ctx.ellipse(0,0,R*.32,R*.1,0,0,TAU);ctx.fill();ctx.strokeStyle='rgba(200,150,90,.8)';ctx.lineWidth=.8;ctx.beginPath();ctx.moveTo(-R*.32,0);ctx.lineTo(R*.32,0);ctx.stroke();ctx.restore()}}
  else if(f.k==='Ice Shatter'){for(let i=0;i<8;i++){const an=f.s+i/8*TAU,d=R*(.1+p*1.1);ctx.save();ctx.translate(Math.cos(an)*d,Math.sin(an)*d);ctx.rotate(an);ctx.globalAlpha=a;poly([[R*.28,0],[0,-R*.09],[-R*.12,0],[0,R*.09]],i%2?'#dff8ff':'#7fdcff');ctx.restore()}ctx.globalAlpha=a*.5;ctx.strokeStyle='#bff0ff';ctx.lineWidth=1.5;ctx.beginPath();ctx.arc(0,0,R*(.4+p*.6),0,TAU);ctx.stroke()}
@@ -3459,7 +3459,7 @@ function draw0(){
   if(fused){ctx.save();ctx.globalCompositeOperation='lighter';const gg=ctx.createRadialGradient(P.x,P.y-P.r*.3,2,P.x,P.y-P.r*.3,P.r*2.4);gg.addColorStop(0,tmu?'rgba(200,80,255,.18)':'rgba(255,220,140,.12)');gg.addColorStop(1,'rgba(120,40,200,0)');ctx.fillStyle=gg;ctx.beginPath();ctx.arc(P.x,P.y-P.r*.3,P.r*2.4,0,TAU);ctx.fill();ctx.restore();
     if(tmu&&Math.random()<.5){ctx.strokeStyle='#e0a0ff';ctx.lineWidth=1.6;ctx.beginPath();let x=P.x+rnd(-P.r*1.6,P.r*1.6),y=P.y-P.r*1.8;ctx.moveTo(x,y);for(let i=0;i<4;i++){x+=rnd(-12,12);y+=P.r*.6;ctx.lineTo(x,y)}ctx.stroke()}}
   if(bfOn('inv')){ctx.save();ctx.globalCompositeOperation='lighter';const gi=ctx.createRadialGradient(P.x,P.y-P.r*.3,2,P.x,P.y-P.r*.3,P.r*2.6);gi.addColorStop(0,'rgba(255,245,180,.5)');gi.addColorStop(1,'rgba(255,220,100,0)');ctx.fillStyle=gi;ctx.beginPath();ctx.arc(P.x,P.y-P.r*.3,P.r*2.6,0,TAU);ctx.fill();ctx.restore()}
-  const kfr=ccLookForm('K'),kScale=pwS(P)*lkSize('K')*1.1,hk=fused?SZ*kScale/P.r:kfr==='transformed'?kScale:pwS(P)*lkSize('K')*(['bloomed','fruited','true-fruited'].includes(kfr)?1.1:1),hero=()=>{const fz=fused;softShadow(P.x,P.y+P.r*1.02*hk,P.r*1.1*hk);if(fz){fuseAura(hk);ctx.save();ctx.globalAlpha=.48;drawAuraAt('F',P.x,P.y-P.r*.3,P.r*1.8*lkSize('F'));drawAuraAt('K',P.x,P.y-P.r*.3,P.r*1.75*lkSize('K'));ctx.restore();ctx.save();ctx.translate(P.x,P.y);ctx.scale(hk,hk);fuseWings(P.r);ctx.restore()}const so=soulOn(),lookId='K';litT=so?'':lookTint(lookId);litG=lookGlow(lookId);litF=lookFilter(lookId)+(so?' hue-rotate(170deg) saturate(.5) brightness(1.5)':'');if(so&&!fz)ctx.globalAlpha=.62+.1*Math.sin(time*3);if(fz)seedArms(hk);lit(P.x,P.y-(so?6+Math.sin(time*2)*4:0),P.r*(kFinalOn()?11:kfr==='transformed'&&!fz?5:2.6)*hk*(fz?1.04:1),()=>{ctx.scale(hk*(fz?1.04:1),hk*(fz?1.04:1));drawHero()},fz?null:'hero:K');ctx.globalAlpha=1;if(seedOn()){drawSeedAura(hk);seedPolish(hk);fusionPolish(hk)}if(fz){const uu=P.r*hk/22;ctx.save();ctx.translate(P.x,P.y+P.r*hk*.4);ctx.scale(uu,uu);trinityAmb(uu,0);ctx.restore()}};drawSealed();drawGate();drawHoles();drawUlw();drawCurse();drawTB();drawOrbs();drawRays();drawClouds();drawCCirc();drawDust();drawGWaves();drawSpirits();let drew=false;for(const e of list){if(!drew&&e.y>P.y){hero();drew=true}drawEnemy(e)}if(!drew)hero();drawKCloud();
+  const kfr=ccLookForm('K'),kScale=pwS(P)*lkSize('K')*1.1,hk=fused?SZ*kScale/P.r:kfr==='transformed'?kScale:pwS(P)*lkSize('K')*(['bloomed','fruited','true-fruited'].includes(kfr)?1.1:1),hero=()=>{const fz=fused;softShadow(P.x,P.y+P.r*1.02*hk,P.r*1.1*hk);if(fz){fuseAura(hk);ctx.save();ctx.globalAlpha=.48;drawAuraAt('F',P.x,P.y-P.r*.3,P.r*1.8*lkSize('F'));drawAuraAt('K',P.x,P.y-P.r*.3,P.r*1.75*lkSize('K'));ctx.restore();ctx.save();ctx.translate(P.x,P.y);ctx.scale(hk,hk);fuseWings(P.r);ctx.restore()}const so=soulOn(),lookId='K';litT=so?'':lookTint(lookId);litG=lookGlow(lookId);litF=lookFilter(lookId)+(so?' hue-rotate(170deg) saturate(.5) brightness(1.5)':'');if(so&&!fz)ctx.globalAlpha=.62+.1*Math.sin(time*3);if(fz)seedArms(hk);if(kFinalOn()&&!fz){ctx.save();ctx.translate(P.x,P.y);KF.hkv=hk;ctx.scale(hk,hk);drawHero();ctx.restore()}else lit(P.x,P.y-(so?6+Math.sin(time*2)*4:0),(kFinalOn()?Math.max(P.r*11,2.1*hH('O',O)/hk):P.r*(kfr==='transformed'&&!fz?5:2.6))*hk*(fz?1.04:1),()=>{KF.hkv=hk;ctx.scale(hk*(fz?1.04:1),hk*(fz?1.04:1));drawHero()},fz?null:'hero:K');ctx.globalAlpha=1;if(seedOn()){drawSeedAura(hk);seedPolish(hk);fusionPolish(hk)}if(fz){const uu=P.r*hk/22;ctx.save();ctx.translate(P.x,P.y+P.r*hk*.4);ctx.scale(uu,uu);trinityAmb(uu,0);ctx.restore()}};drawSealed();drawGate();drawHoles();drawUlw();drawCurse();drawTB();drawOrbs();drawRays();drawClouds();drawCCirc();drawDust();drawGWaves();drawSpirits();let drew=false;for(const e of list){if(!drew&&e.y>P.y){hero();drew=true}drawEnemy(e)}if(!drew)hero();drawKCloud();
   if(sin)drawSin(sin);
   for(const p2 of pets){ctx.save();ctx.translate(p2.x,p2.y+Math.sin(time*10+p2.ph)*2);ctx.scale(2,2);const g=ctx.createRadialGradient(-3,-3,1,0,0,10);g.addColorStop(0,'#3a2a3a');g.addColorStop(1,'#050205');ctx.fillStyle=g;ctx.beginPath();ctx.arc(0,0,10,0,TAU);ctx.fill();glowEyes([-3,3],-2,2,2,'#ff2a2a');ctx.fillStyle='#fff';for(let i=0;i<3;i++)poly([[-4+i*3,3],[-2.5+i*3,6],[-1+i*3,3]],'#fff');ctx.restore()}
   for(const d of drags){ctx.save();ctx.translate(d.x,d.y);ctx.scale(2*(d.face||1),2);const f=Math.sin(time*18+d.ph),c=d.kind?'#7b2fbf':'#121014',w=d.kind?'#c77dff':'#3a3040',hc=d.kind?'#e8b84a':'#d8d0c8',st=Math.sin(time*16+d.ph)*1.2;
@@ -5589,7 +5589,7 @@ function drawEmberHuman(o){o=o||{};const t=time,atk=o.atk?Math.min(1,o.atk):0,br
   ctx.save();ctx.lineJoin='round';ctx.lineCap='round';
   const G3=[['#c98a12','#ffd34d'],['#7b2cff','#d48bff'],['#c8320f','#ff7a3a']];
   const orbit=front=>{ctx.save();ctx.globalCompositeOperation='lighter';for(let i=0;i<3;i++){const a=t*1.1+i*TAU/3,z=Math.sin(a);if((z>0)!==front)continue;ctx.globalAlpha=.55+.45*(z*.5+.5);drawCrownFlame(Math.cos(a)*44,-62+z*12,.7+.18*z,G3[i][0],G3[i][1],i*2)}ctx.restore()};
-  kfEclipseOrbit(0,-70,56,false,.7);
+  kfEclipseOrbit(0,-70,56,false,.7);orbRing(0,-66,66,7,false,'dark');
   orbit(false);
   const skin='#fbe6e2',skinS='#e6c8c6',dress1='#1c1028',dress2='#3a1f55';
   // ---- wings: dark violet membranes with Aurelith's gold feathers along the edge
@@ -5650,10 +5650,10 @@ function drawEmberHuman(o){o=o||{};const t=time,atk=o.atk?Math.min(1,o.atk):0,br
   // violet fire below her hovering feet
   ctx.save();ctx.globalCompositeOperation='lighter';drawCrownFlame(1,6,.6,'#3a0f8a','#9a4dff',1);ctx.restore();
   orbit(true);
-  kfEclipseOrbit(0,-70,56,true,.7);
+  kfEclipseOrbit(0,-70,56,true,.7);orbRing(0,-66,66,7,true,'dark');
   ctx.restore()}
 // Crowned Ember now uses her human form
-{const _ea=drawEmberAdult;drawEmberAdult=function(o){if(!emberCrowned())return _ea.apply(this,arguments);const hov=-8-4*Math.sin(time*1.5),k=emWorldDraw?emCrownWorldK():1.12;ctx.save();ctx.translate(0,hov);ctx.scale(k,k);try{drawEmberHuman(o)}finally{ctx.restore()}}}
+{const _ea=drawEmberAdult;drawEmberAdult=function(o){if(!emberCrowned())return _ea.apply(this,arguments);const hov=-8-4*Math.sin(time*1.5),k=emWorldDraw?emCrownWorldK():1.12;ctx.save();ctx.translate(0,hov);ctx.scale(k,k);try{olDraw('emH'+(o&&o.atk?1:0),-118,-165,222,200,()=>drawEmberHuman(o))}finally{ctx.restore()}}}
 
 /* ===== Act 3 rework: the Purge. And Kiro's final form, Heart of the Balance ===== */
 BOSS.purged={n:'The Purge, the mask made flesh',s:'The Purge',art:'purged',pal:['#0a0614','#2a0a4a','#c77dff'],R:100,hx:90,ka:150,km:900,ab:['nova','rain','summon','nova'],sum:'wraith'};
@@ -5773,8 +5773,8 @@ function kfArm(sx,sy,a,b2,L,w,col,hand,orb){const ex=sx+Math.cos(a)*L,ey=sy+Math
   ell(hx,hy,w*.7,w*.7,hand);if(orb)kfOrb(hx+Math.cos(a+b2)*w*1.6,hy+Math.sin(a+b2)*w*1.6,w*.95,orb,0);return[hx,hy]}
 function drawKiroFinal(o){o=o||{};const t=time,atk=o.atk||0,br=Math.sin(t*1.8),mv=o.mv?1:0,step=Math.sin(t*8)*mv,ghost=o.ghost;
   ctx.save();ctx.lineCap='round';ctx.lineJoin='round';
-  if(!ghost){ctx.save();ctx.globalCompositeOperation='lighter';const g=ctx.createRadialGradient(0,-70,6,0,-70,110);g.addColorStop(0,'rgba(255,225,140,.35)');g.addColorStop(1,'rgba(255,225,140,0)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(0,-70,110,0,TAU);ctx.fill();ctx.restore()}
-  kfEclipseOrbit(0,-74,62,false,.75);
+  if(!ghost&&!o.noAura){ctx.save();ctx.globalCompositeOperation='lighter';const g=ctx.createRadialGradient(0,-70,6,0,-70,110);g.addColorStop(0,'rgba(255,225,140,.35)');g.addColorStop(1,'rgba(255,225,140,0)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(0,-70,110,0,TAU);ctx.fill();ctx.restore()}
+  kfEclipseOrbit(0,-74,62,false,.75);orbRing(0,-70,74,8,false,'color');
   const SX=0,SY=-86+br*.8;
   // five pairs of radiant arms in a halo behind him
   ctx.save();ctx.globalAlpha=ghost?.5:.92;
@@ -5806,13 +5806,13 @@ function drawKiroFinal(o){o=o||{};const t=time,atk=o.atk||0,br=Math.sin(t*1.8),m
   const swing=o.sw!=null&&o.sw>=0?o.sw:-1,san=swing>=0?-2.4+3.4*swing:-.75+Math.sin(t*1.3)*.05;
   const hp=kfArm(SX+9,SY+2,swing>=0?san+.35:Math.PI/2-.55,swing>=0?-.2:-1.2,15,4.6,'#ffe2cc','#ffe2cc',null);
   kfKatana(hp[0],hp[1],san,swing);
-  if(!ghost)kfLightning(0,-74,58,10,31,'#7fe6ff');kfEclipseOrbit(0,-74,62,true,.75);
+  if(!ghost)kfLightning(0,-74,58,10,31,'#7fe6ff');kfEclipseOrbit(0,-74,62,true,.75);orbRing(0,-70,74,8,true,'color');
   ctx.restore();
   ctx.restore()}
 // draw Kiro as the hero in the world (the copies too)
-{const _dh=drawHero;drawHero=function(){if(!kFinalOn())return _dh.apply(this,arguments);const q=P.r/SZ;ctx.save();ctx.scale(q*1.3,q*1.3);ctx.translate(0,16);ctx.scale(P.face||1,1);if(KF.inv>0){ctx.shadowColor='#fff3a0';ctx.shadowBlur=18}drawKiroFinal({atk:0,sw:KF.atk>0?Math.min(1,(.35-KF.atk)/.18):-1,mv:P.mv});ctx.restore()}}
-function drawKFWorld(){if(!kFinalOn())return;ctx.save();ctx.setTransform(DPR*cam.s,0,0,DPR*cam.s,DPR*(VW/2-cam.x*cam.s),DPR*(VH/2-cam.y*cam.s));const q=P.r/SZ;
-  for(const c of KF.clones){ctx.save();ctx.translate(c.x,c.y);ctx.globalAlpha=.75;ctx.scale(q*1.3,q*1.3);ctx.translate(0,16);ctx.scale(c.face||1,1);drawKiroFinal({ghost:1,atk:0,sw:c.atk>0?Math.min(1,(.35-c.atk)/.18):-1});ctx.restore()}
+{const _dh=drawHero;drawHero=function(){if(!kFinalOn())return _dh.apply(this,arguments);const q=P.r/SZ;ctx.save();let kk=q*1.3;try{if(KF.hkv>0)kk=1.45*hH('O',O)/(140*KF.hkv)}catch(e){}ctx.scale(kk,kk);ctx.translate(0,16);ctx.scale(P.face||1,1);const _o={atk:0,sw:KF.atk>0?Math.min(1,(.35-KF.atk)/.18):-1,mv:P.mv,noAura:1};{ctx.save();ctx.globalCompositeOperation='lighter';const g=ctx.createRadialGradient(0,-70,6,0,-70,110);g.addColorStop(0,'rgba(255,225,140,.35)');g.addColorStop(1,'rgba(255,225,140,0)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(0,-70,110,0,TAU);ctx.fill();ctx.restore()}olDraw('kfH'+(_o.sw>=0?1:0),-100,-205,200,250,()=>drawKiroFinal(_o));if(0)drawKiroFinal({atk:0,sw:KF.atk>0?Math.min(1,(.35-KF.atk)/.18):-1,mv:P.mv});ctx.restore()}}
+function drawKFWorld(){if(!kFinalOn())return;ctx.save();ctx.setTransform(DPR*cam.s,0,0,DPR*cam.s,DPR*(VW/2-cam.x*cam.s),DPR*(VH/2-cam.y*cam.s));const q=P.r/SZ,kq=(1.45*hH('O',O)/140);
+  for(const c of KF.clones){ctx.save();ctx.translate(c.x,c.y);ctx.globalAlpha=.75;ctx.scale(kq,kq);ctx.translate(0,16);ctx.scale(c.face||1,1);drawKiroFinal({ghost:1,atk:0,sw:c.atk>0?Math.min(1,(.35-c.atk)/.18):-1});ctx.restore()}
   // Balance Strike: a golden crescent sweep in front
   ctx.globalCompositeOperation='lighter';for(const f of KF.fx){const u=1-f.t/f.T,R=7*CM();ctx.save();ctx.translate(f.x,f.y);ctx.scale(f.face,1);ctx.globalAlpha=(1-u)*.9;const g=ctx.createLinearGradient(0,0,R,0);g.addColorStop(0,'rgba(255,240,190,.95)');g.addColorStop(1,'rgba(255,190,70,0)');ctx.fillStyle=g;ctx.beginPath();ctx.ellipse(R*.15+R*.45*u,0,R*(.35+.3*u),3.2*CM()*(.8+.2*u),0,-Math.PI/2,Math.PI/2);ctx.ellipse(R*.05+R*.45*u,0,R*(.2+.3*u),2.4*CM()*(.8+.2*u),0,Math.PI/2,-Math.PI/2,true);ctx.fill();ctx.restore()}
   ctx.restore()}
@@ -6183,6 +6183,23 @@ function drawNgShard(){const s=F&&F.ngE&&F.ngE[land];if(!s||s.got||ng<1)return;c
   ctx.rotate(Math.sin(time)*.3);ctx.fillStyle='#f4eefa';ctx.strokeStyle='#4a3466';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(-14,-16);ctx.lineTo(9,-19);ctx.lineTo(16,-3);ctx.lineTo(5,5);ctx.lineTo(10,18);ctx.lineTo(-10,14);ctx.lineTo(-17,0);ctx.closePath();ctx.fill();ctx.stroke();ctx.strokeStyle='#7a5a9a';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(-4,-17);ctx.lineTo(0,-6);ctx.lineTo(-5,4);ctx.stroke();
   ctx.rotate(-Math.sin(time)*.3);ctx.globalAlpha=.6+.4*Math.sin(time*3);fillTxt('Grey shard',0,-58,'#e6c2ff','rgba(0,0,0,.6)');ctx.restore()}
 {const _dw=drawEmberWorld;drawEmberWorld=function(){const r=_dw.apply(this,arguments);try{drawNgShard()}catch(e){}return r}}
+
+/* ===== Crisp outlines for the human forms (Crowned Ember, Heart of the Balance) so their lines and colours stay distinct ===== */
+const OLC={};
+function olDraw(key,x0,y0,w,h,fn,col){const m=ctx.getTransform(),sx=Math.hypot(m.a,m.b),sy=Math.hypot(m.c,m.d);if(!(sx>0&&sy>0)||sx*w>4000||sy*h>4000){fn();return}
+  const P4=4,W=Math.ceil(w*sx)+P4*2,H=Math.ceil(h*sy)+P4*2;let c=OLC[key];
+  if(!c){c=OLC[key]={cv:document.createElement('canvas'),sil:document.createElement('canvas'),t:-9,sx:0,sy:0}}
+  if(time-c.t>1/24||Math.abs(c.sx-sx)/sx>.03||Math.abs(c.sy-sy)/sy>.03||c.cv.width!==W||c.cv.height!==H){
+    c.t=time;c.sx=sx;c.sy=sy;if(c.cv.width!==W||c.cv.height!==H){c.cv.width=c.sil.width=W;c.cv.height=c.sil.height=H}
+    const g=c.cv.getContext('2d');g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,W,H);g.setTransform(sx,0,0,sy,-x0*sx+P4,-y0*sy+P4);const o=ctx;ctx=g;try{fn()}finally{ctx=o}
+    const s=c.sil.getContext('2d');s.setTransform(1,0,0,1,0,0);s.clearRect(0,0,W,H);try{const id=g.getImageData(0,0,W,H),d=id.data;for(let i=3;i<d.length;i+=4){if(d[i]>150){d[i-3]=18;d[i-2]=8;d[i-1]=24;d[i]=235}else d[i]=0}s.putImageData(id,0,0)}catch(e){s.drawImage(c.cv,0,0);s.globalCompositeOperation='source-in';s.fillStyle=col||'#120818';s.fillRect(0,0,W,H);s.globalCompositeOperation='source-over'}}
+  ctx.save();ctx.translate(x0,y0);ctx.scale(1/sx,1/sy);ctx.translate(-P4,-P4);const d=1.7;for(const [dx,dy] of[[-d,0],[d,0],[0,-d],[0,d],[-d*.7,-d*.7],[d*.7,-d*.7],[-d*.7,d*.7],[d*.7,d*.7]])ctx.drawImage(c.sil,dx,dy);ctx.drawImage(c.cv,0,0);ctx.restore()}
+
+// a ring of orbs orbiting the character: dark ovals for Crowned Ember, element colours for the Heart of the Balance
+function orbRing(cx,cy,R,n,front,kind){const t=time;for(let i=0;i<n;i++){const a=t*(kind==='dark'?1.3:1.6)+i*TAU/n,z=Math.sin(a);if((z>0)!==front)continue;const x=cx+Math.cos(a)*R,y=cy+z*R*.3+Math.sin(t*2+i)*2,s=.78+.22*(z*.5+.5);
+  if(kind==='dark'){ctx.save();ctx.translate(x,y);ctx.scale(s,s);ctx.save();ctx.globalCompositeOperation='lighter';const gl=ctx.createRadialGradient(0,0,2,0,0,11);gl.addColorStop(0,'rgba(150,70,255,.45)');gl.addColorStop(1,'rgba(150,70,255,0)');ctx.fillStyle=gl;ctx.beginPath();ctx.arc(0,0,11,0,TAU);ctx.fill();ctx.restore();
+    const g=ctx.createRadialGradient(-1.4,-2,0,0,0,7);g.addColorStop(0,'#3a2060');g.addColorStop(.6,'#140822');g.addColorStop(1,'#05020a');ctx.fillStyle=g;ctx.beginPath();ctx.ellipse(0,0,4.6,6.2,Math.sin(t+i)*.3,0,TAU);ctx.fill();ctx.strokeStyle='rgba(200,140,255,.85)';ctx.lineWidth=.7;ctx.stroke();ctx.fillStyle='rgba(255,255,255,.55)';ctx.beginPath();ctx.ellipse(-1.4,-2.4,1,1.5,-.4,0,TAU);ctx.fill();ctx.restore()}
+  else kfOrb(x,y,3.6*s,KF_ORBS[i%KF_ORBS.length],i)}}
 }
 </script>
 </body>
