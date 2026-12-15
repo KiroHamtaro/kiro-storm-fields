@@ -1615,7 +1615,7 @@ function drawDust(){if(!dustL.length)return;const hot=land==='hell'||land==='hga
 /* ---- thunder impact flash ---- */
 function thImp(e,cm,c){if(rings.length<90)rings.push({x:e.x,y:e.y,r:0,R:cm*CM(),t:.32,T:.32,c})}
 /* ---- Storm Cloud pet: follows Kiro in Seed Form or higher ---- */
-let kcl=null,ccirc=[],petU=false;try{petU=localStorage.getItem('kiroPet')==='1'}catch(e){}
+let kcl=null,ccirc=[],petU=false;function petHave(){try{return !!(petU&&F&&(ng>=1||F.hostPet))}catch(e){return false}}try{petU=localStorage.getItem('kiroPet')==='1'}catch(e){}
 const KCL=[{k:'white',pi:1,iv:.8,sp:1,rc:'255,255,255'},{k:'gold',pi:0,iv:2,sp:1,rc:'255,215,80'},{k:'red',pi:3,iv:1,sp:1.5,rc:'255,60,80'},{k:'purple',pi:2,iv:1.2,sp:1.5,rc:'190,110,255'},{k:'black',pi:4,iv:5,sp:2,rc:'150,110,210'},{k:'rainbow',pi:5,iv:1.5,sp:1.5,rc:'255,255,255'}];
 const KPURP={n:'Sorrow',a:'rgba(92,36,160,.92)',b:'rgba(120,58,192,.94)',c:'rgba(150,92,218,.96)',g:'#b04dff',z:'#d8a8ff',f:'sad'};
 const RBWF=['joy','happy','sad','angry','void'],RBWC=['#ff4a5a','#ffd34d','#5fe66a','#5fb4ff','#c77dff'];
@@ -1654,7 +1654,8 @@ function kclMood(cur){const hp=P.hp/pMax(),pick=w=>{let t=0;for(const v of w)t+=
 function updKCloud(dt){hostArmTick();
   for(const q of ccirc){q.t-=dt;q.k-=dt;if(q.k<=0){q.k=.5;if(d2(P,q)<q.R*q.R){const h=healP(.05);if(h>0&&texts.length<45)texts.push({x:P.x,y:P.y-P.r-18,v:'+5%',t:.7,c:'#ffe680'})}}}ccirc=ccirc.filter(q=>q.t>0);
   if(!petU&&P&&ng>=1&&slot==='P'&&seedDone()&&seedOn()&&state==='play'&&!dlg&&!trans&&!bigFight()){petU=true;try{localStorage.setItem('kiroPet','1')}catch(e){}startCine(CLDC,()=>{toast('The Storm Cloud joins Kiro! It follows him in Seed Form and higher.','#bfe8ff')});return}
-  if(!P||!petU||(!seedOn()&&!cloudNine)){if(kcl){burst(kcl.x,kcl.y,'#ffffff',14);kcl=null}return}
+  if(P&&cloudNine&&!petHave())cloudNine=false;
+  if(!P||!petHave()||(!seedOn()&&!cloudNine)){if(kcl){burst(kcl.x,kcl.y,'#ffffff',14);kcl=null}return}
   if(!kcl){const tm=LK('C').temper||'Auto',ci=tm==='Auto'?ri(0,5):Math.max(0,KCL.findIndex(q=>q.k===tm.toLowerCase()));kcl={x:P.x,y:cloudNine?P.y+P.r*.62:P.y-P.r-80-.4*CM(),ci,sw:5,k:.6,pf:0,ph:rnd(0,9)};burst(kcl.x,kcl.y,kclPal(KCL[kcl.ci]).z,18)}
   const c=kcl;c.sw-=dt;if(c.sw<=0){const tm=LK('C').temper||'Auto',[autoN,hold]=kclMood(c.ci),n=tm==='Auto'?autoN:Math.max(0,KCL.findIndex(q=>q.k===tm.toLowerCase()));c.sw=hold;if(n!==c.ci){c.ci=n;c.k=Math.min(c.k,.5);c.pf=.4;burst(c.x,c.y,kclPal(KCL[n]).z,16)}}
   const T=KCL[c.ci];c.pf=Math.max(0,c.pf-dt);
@@ -4267,8 +4268,8 @@ const _downHost=playerDown;playerDown=function(){if(F&&F.hostActive){F.hostDeath
 
 
 // Cloud Nine mount: ride the unlocked Storm Cloud for sustained overland travel.
-function toggleCloudNine(){if(!petU){toast('The Storm Cloud must join you before Cloud Nine can be used.','#bfe8ff');return}cloudNine=!cloudNine;if(!cloudNine&&kcl&&!seedOn()){burst(kcl.x,kcl.y,'#ffffff',10);kcl=null}toast(cloudNine?'Cloud Nine · Kiro rides the Storm Cloud. Movement speed +50%.':'Kiro hops down from Cloud Nine.','#bfe8ff')}
-(function(){const b=document.createElement('button');b.id='cloudNineButton';b.type='button';b.className='btn';b.textContent='Cloud Nine';b.title='Ride the Storm Cloud for 50% faster movement';b.style.cssText='position:relative;z-index:6;width:94px;min-height:38px;border:2px solid #9edfff;border-radius:12px;padding:5px;background:linear-gradient(135deg,rgba(70,125,175,.94),rgba(42,65,105,.94));color:#f2fbff;font:700 11px Fredoka,sans-serif;display:none;box-shadow:0 0 12px rgba(150,220,255,.32)';b.addEventListener('pointerdown',e=>{e.preventDefault();toggleCloudNine()});document.querySelector('.spc').appendChild(b);const oldHud=hud;hud=function(dt){oldHud(dt);b.style.display=petU?'block':'none';b.textContent=cloudNine?'Dismount':'Cloud Nine';b.title=cloudNine?'Dismount from the Storm Cloud':'Ride the Storm Cloud for 50% faster movement'}})();
+function toggleCloudNine(){if(!petHave()){toast('The Storm Cloud must join you before Cloud Nine can be used.','#bfe8ff');return}cloudNine=!cloudNine;if(!cloudNine&&kcl&&!seedOn()){burst(kcl.x,kcl.y,'#ffffff',10);kcl=null}toast(cloudNine?'Cloud Nine · Kiro rides the Storm Cloud. Movement speed +50%.':'Kiro hops down from Cloud Nine.','#bfe8ff')}
+(function(){const b=document.createElement('button');b.id='cloudNineButton';b.type='button';b.className='btn';b.textContent='Cloud Nine';b.title='Ride the Storm Cloud for 50% faster movement';b.style.cssText='position:relative;z-index:6;width:94px;min-height:38px;border:2px solid #9edfff;border-radius:12px;padding:5px;background:linear-gradient(135deg,rgba(70,125,175,.94),rgba(42,65,105,.94));color:#f2fbff;font:700 11px Fredoka,sans-serif;display:none;box-shadow:0 0 12px rgba(150,220,255,.32)';b.addEventListener('pointerdown',e=>{e.preventDefault();toggleCloudNine()});document.querySelector('.spc').appendChild(b);const oldHud=hud;hud=function(dt){oldHud(dt);b.style.display=petHave()?'block':'none';b.textContent=cloudNine?'Dismount':'Cloud Nine';b.title=cloudNine?'Dismount from the Storm Cloud':'Ride the Storm Cloud for 50% faster movement'}})();
 
 /* ---------- Party vitality, lore continuity and presentation pass ---------- */
 const PARTY_RULES={O:{hp:1.3,def:1.1,atk:1,speed:1.1,revive:3,regen:.10,name:'Aurelith',color:'#65bfff'},G:{hp:1,def:.95,atk:1.2,speed:1,revive:5,regen:.06,name:'Vaelzareth',color:'#65bfff'},D:{hp:1.5,def:1.3,atk:1.1,speed:.9,revive:10,regen:.04,name:'Dravoryn',color:'#65bfff'}};
@@ -4692,7 +4693,7 @@ L.emberRide=[
  ['Kiro','Kyu...! (Kiro looks at Ember. Then at the big Storm Cloud. His tail starts to wag.)',SP],
  ['Aurelith','Oh dear. He is getting ideas.',COL.O],
  ['','Kiro hops onto the Storm Cloud! Cloud Nine: +50% movement speed, and the cloud keeps attacking in its rainbow form. Tap Cloud Nine to hop on or off.','#bfe8ff']];
-function emberRideTick(){if(!F||!F.egg||F.emberRide||!petU||state!=='play'||dlg||trans||slot!=='P'||(typeof bigFight==='function'&&bigFight()))return;F.emberRide=1;save();dialog(L.emberRide,()=>{if(!cloudNine)toggleCloudNine();const b=document.getElementById('cloudNineButton');if(b)b.style.display=''})}
+function emberRideTick(){if(!F||!F.egg||F.emberRide||!petHave()||state!=='play'||dlg||trans||slot!=='P'||(typeof bigFight==='function'&&bigFight()))return;F.emberRide=1;save();dialog(L.emberRide,()=>{if(!cloudNine)toggleCloudNine();const b=document.getElementById('cloudNineButton');if(b)b.style.display=''})}
 {const _upE=update;update=function(dt){_upE(dt);try{emberTick(dt);emberRideTick()}catch(e){}};const _drE=draw;draw=function(){_drE();try{drawEmberWorld()}catch(e){}}}
 
 
@@ -6299,6 +6300,9 @@ ins('father','I made you because I was lonely',[["The Father","You came looking 
 ins('evil','The balance is breaking',[["Aurelith","The sacred spring... it did not run dry by chance. The world has been scrubbing itself as hard as it can, and running out.",COL.O]]);
 ins('memK1','he gives one of them twice',[["Kiro","Kyu... (Kiro realises he has not thought about being small for days.)",SP]]);
 if(L.n3&&L.n3.a8live&&L.n3.a8live[2])L.n3.a8live[2]=['',"Seasons pass. The ballroom fills with music. Ember visits Heaven and Hell, and always comes home. A golden cloud follows a squirrel who never grows any taller... but at last, truly, grows up.",NR];}
+
+/* ===== Storm Cloud is late game: only in New Game+ saves ===== */
+{const _cl=ccLock;ccLock=function(id,form){const r=_cl(id,form);if(r)return r;if(id==='C'&&!petHave())return"Locked: in New Game+, the Storm Cloud joins Kiro once he first reaches Seed Form.";return''}}
 }
 </script>
 </body>
