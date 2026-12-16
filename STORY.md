@@ -14,3 +14,15 @@ Kiro is the smallest squirrel. He feels that his size is tied to the height of t
 8. **Evil rising.** The spring did not dry by chance; the world has been scrubbing itself as hard as it can, and running out.
 9. **The Father.** Height was never Kiro's size: it is how much of the world he is connected to, which is all of it. He is born small each rebirth so he can grow up with his friends again. The Father leads him to fight and be reborn, purging evil as in his million reincarnations.
 10. **Act 8 epilogue.** "A squirrel who never grows any taller... but at last, truly, grows up."
+
+
+## Trinity, the Undivided Heart (New Game+)
+
+- **First summoning:** time stops; the three seeds leave the heroes ("See what is true." / "Understand it." / "And love it ANYWAY!") and fold into one white seed. Trinity steps out: gold and black wings, a split halo, and a voice Kiro somehow knows ("You still sleep with your tail over your nose, little spark.").
+- **Backstory:** in the first days the Father made one heart to keep the infant world company. It saw, understood and loved everything, and was too strong. On the Father's orders the Seneschal cut it into sight (Aurelith's Seed of Discernment), understanding (Vaelzareth's Boundless Knowledge) and love (Dravoryn's seed).
+- **Act "The Undivided Heart":** Trinity flickers apart; the Seneschal confesses in his Void archive; each hero faces the moment of the cut in their land (Sky, Dark Land, Hell or the Hollow); the Masked Host tries to take the whole heart; Kiro lets the seeds stay with his friends. Trinity: "I was never meant to replace them. Only to remember them."
+- **Reward:** title "Keeper of the Undivided Heart"; Trinity gets 50% more health, returns twice as fast, and gains the ultimate Undivided Light.
+
+## New Game+ rebirth
+
+Kiro wakes with no memory and a pacifier. Three lights (gold, violet, red) bring back Aurelith, Vaelzareth and Dravoryn, then all his past lives. Later he gives the pacifier to the untamed Storm Cloud.

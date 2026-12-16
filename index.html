@@ -3177,15 +3177,35 @@ function drawHerald(T){const H=116,u=H/80,f=T.face||1,st=T.stance||'bow',s=T.hs,
    else{ctx.globalAlpha=1-i*.13;const wg=ctx.createLinearGradient(sx0,sy0,tip[0],tip[1]);wg.addColorStop(0,'#030205');wg.addColorStop(1,'#24182e');ctx.fillStyle=wg;ctx.beginPath();ctx.moveTo(sx0,sy0+2);ctx.lineTo(eb[0],eb[1]);ctx.lineTo(tip[0],tip[1]);
     for(let k=1;k<=3;k++){const q=P2(a-.18*k,L*(1-.17*k)),m=P2(a-.18*k+.09,L*(1-.17*k)*.82);ctx.quadraticCurveTo(m[0],m[1],q[0],q[1])}ctx.lineTo(sx0+2,sy0+10);ctx.closePath();ctx.fill();ctx.strokeStyle='#5e4a72';ctx.lineWidth=1.3;ctx.beginPath();ctx.moveTo(sx0,sy0);ctx.lineTo(eb[0],eb[1]);ctx.lineTo(tip[0],tip[1]);for(let k=1;k<=3;k++){const q=P2(a-.18*k,L*(1-.17*k));ctx.moveTo(eb[0],eb[1]);ctx.lineTo(q[0],q[1])}ctx.stroke()}
    ctx.restore()}
-  {ctx.save();ctx.beginPath();ctx.rect(-40,-80,40,130);ctx.clip();const lg=ctx.createLinearGradient(0,-38,0,32);lg.addColorStop(0,'#fffaf0');lg.addColorStop(1,'#e8c87a');ctx.fillStyle=lg;robe();ctx.restore();ctx.save();ctx.beginPath();ctx.rect(0,-80,40,130);ctx.clip();const dg=ctx.createLinearGradient(0,-38,0,32);dg.addColorStop(0,'#2a1640');dg.addColorStop(1,'#0e0818');ctx.fillStyle=dg;robe();ctx.restore();ctx.strokeStyle='#ffe9a0';ctx.lineWidth=1.2;ctx.beginPath();ctx.moveTo(0,-38);ctx.lineTo(sw,32);ctx.stroke();
-   function robe(){ctx.beginPath();ctx.moveTo(-9,-38);ctx.lineTo(9,-38);ctx.quadraticCurveTo(14+sw*2,0,17+sw*3,32);for(let i=0;i<=8;i++)ctx.lineTo(17+sw*3-i*(34+sw)/8,32+(i%2?3:0));ctx.quadraticCurveTo(-14+sw*2,0,-9,-38);ctx.closePath();ctx.fill()}}
+  {ctx.save();ctx.beginPath();ctx.rect(-40,-80,40,130);ctx.clip();const lg=ctx.createLinearGradient(0,-38,0,32);lg.addColorStop(0,'#fffaf0');lg.addColorStop(1,'#e8c87a');ctx.fillStyle=lg;robe();ctx.restore();ctx.save();ctx.beginPath();ctx.rect(0,-80,40,130);ctx.clip();const dg=ctx.createLinearGradient(0,-38,0,32);dg.addColorStop(0,'#2a1640');dg.addColorStop(1,'#0e0818');ctx.fillStyle=dg;robe();ctx.restore();{const t=time;ctx.save();robePath();ctx.clip();
+    for(let k=0;k<7;k++){const fx=-11+k*3.8+sw*(1+k*.25);ctx.strokeStyle=k%2?'rgba(120,90,150,.28)':'rgba(255,255,255,.45)';ctx.lineWidth=k%2?1.2:.6;ctx.beginPath();ctx.moveTo(fx*.35,-20);ctx.quadraticCurveTo(fx*.85,6,fx*1.1+Math.sin(t*1.8+k)*.9,36);ctx.stroke()}
+    for(let k=0;k<9;k++){const x=2+((k*37)%13),y=-14+((k*53)%44);ctx.globalAlpha=.4+.6*Math.abs(Math.sin(t*2+k));ell(x+sw*(y+20)/50,y,.35,.35,'#f4e6ff')}ctx.globalAlpha=1;
+    const sh=ctx.createLinearGradient(-16,0,18,0);sh.addColorStop(0,'rgba(255,255,255,.0)');sh.addColorStop(.42,'rgba(255,255,255,.18)');sh.addColorStop(.58,'rgba(200,170,255,.12)');sh.addColorStop(1,'rgba(0,0,0,.25)');ctx.fillStyle=sh;ctx.fillRect(-22,-40,44,80);ctx.restore();
+    // sheer overskirt drifting like mist
+    ctx.save();ctx.globalCompositeOperation='lighter';for(let L2=0;L2<2;L2++){const wv=Math.sin(t*1.3+L2*1.7)*2.5;const vg=ctx.createLinearGradient(0,-20,0,40);vg.addColorStop(0,'rgba(255,246,220,0)');vg.addColorStop(.5,L2?'rgba(200,160,255,.14)':'rgba(255,240,200,.16)');vg.addColorStop(1,'rgba(255,255,255,.04)');ctx.fillStyle=vg;ctx.beginPath();ctx.moveTo(-6,-20);ctx.quadraticCurveTo(-18-L2*3+wv,8,-21-L2*2+wv*1.4,38+L2*2);for(let q=0;q<=6;q++){const hx=-21-L2*2+wv*1.4+q*(42+L2*4)/6;ctx.quadraticCurveTo(hx-3.5,40+L2*2+(q%2?3:-1),hx,38+L2*2)}ctx.quadraticCurveTo(18+L2*3+wv,8,6,-20);ctx.closePath();ctx.fill()}ctx.restore();
+    // bodice detail: a gold sash at the waist and a star clasp
+    ctx.strokeStyle='#e8b84a';ctx.lineWidth=1.3;ctx.beginPath();ctx.moveTo(-6.6,-20.5);ctx.quadraticCurveTo(0,-18.6,6.6,-20.5);ctx.stroke();ctx.strokeStyle='rgba(255,233,160,.7)';ctx.lineWidth=.5;ctx.beginPath();ctx.moveTo(-.6,-19.6);ctx.quadraticCurveTo(-1.6+sw,-10,-1+sw*1.5,-4);ctx.moveTo(.6,-19.6);ctx.quadraticCurveTo(1.8+sw,-11,1.6+sw*1.5,-6);ctx.stroke();
+    ctx.save();ctx.shadowColor='#fff6c8';ctx.shadowBlur=6;ctx.fillStyle='#fff6c8';ctx.beginPath();for(let q=0;q<8;q++){const a=q/8*TAU,rr=q%2?.6:1.8;ctx.lineTo(Math.cos(a)*rr,-19.6+Math.sin(a)*rr)}ctx.closePath();ctx.fill();ctx.restore();
+    ctx.strokeStyle='rgba(255,233,160,.6)';ctx.lineWidth=.5;ctx.beginPath();ctx.moveTo(-8.5,-38);ctx.quadraticCurveTo(0,-33.6,8.5,-38);ctx.stroke();ctx.strokeStyle='rgba(255,233,160,.8)';ctx.lineWidth=.8;ctx.beginPath();ctx.moveTo(0,-36);ctx.lineTo(sw*.5,-20.5);ctx.stroke()}
+   function robePath(){ctx.beginPath();ctx.moveTo(-8.5,-38);ctx.lineTo(8.5,-38);ctx.quadraticCurveTo(7.6,-29,6.3,-20.5);ctx.quadraticCurveTo(14+sw*2,6,17+sw*3,32);for(let i=0;i<8;i++){const x0=17+sw*3-i*(34+sw)/8,x1=17+sw*3-(i+1)*(34+sw)/8;ctx.quadraticCurveTo((x0+x1)/2,34.6,x1,32)}ctx.quadraticCurveTo(-14+sw*2,6,-6.3,-20.5);ctx.quadraticCurveTo(-7.6,-29,-8.5,-38);ctx.closePath()}
+   function robe(){robePath();ctx.fill()}}
   if(!T.kiroAscended){
   for(const sx of[-11,11]){ell(sx,-36,6,5,sx<0?'#e8c87a':'#3a1a5a')}
-  ctx.save();ctx.translate(0,-48);ctx.save();ctx.beginPath();ctx.rect(-10,-12,10,24);ctx.clip();ell(0,0,7,8,'#f6e2c8');ctx.restore();ctx.save();ctx.beginPath();ctx.rect(0,-12,10,24);ctx.clip();ell(0,0,7,8,'#4a3a5a');ctx.restore();
-  ctx.save();ctx.shadowColor='#fff6c8';ctx.shadowBlur=8;ell(-2.6,-.5,1.3,Math.max(.12,1.5*(1-.92*EB)),'#fff6c8');ctx.shadowColor='#ff4fd8';ell(3.2,-.5,1.3,Math.max(.12,1.5*(1-.92*EB)),'#ff4fd8');ctx.restore();ctx.lineCap='round';ctx.lineWidth=.8;ctx.strokeStyle='#8a4a3a';ctx.beginPath();ctx.moveTo(-4.2,3);ctx.quadraticCurveTo(-2.2,5.4,-.2,3.9);ctx.stroke();ctx.strokeStyle='#ff4fd8';ctx.beginPath();ctx.moveTo(.2,3.9);ctx.quadraticCurveTo(2.2,2.4,4.2,4.4);ctx.stroke();
-  ctx.fillStyle='#ffe08a';ctx.beginPath();ctx.moveTo(-7,-5);ctx.quadraticCurveTo(-8,-11,0,-11);ctx.lineTo(0,-6);ctx.closePath();ctx.fill();ctx.fillStyle='#1a0a2a';ctx.beginPath();ctx.moveTo(7,-5);ctx.quadraticCurveTo(8,-11,0,-11);ctx.lineTo(0,-6);ctx.closePath();ctx.fill();
-  for(const [hx,ht,ha] of[[-6,9,-.6],[-3,12,-.25],[0,14,0],[3,12,.25],[6,9,.6]]){ctx.save();ctx.translate(hx,-7);ctx.rotate(ha);poly([[-1.4,0],[0,-ht],[1.4,0]],'#0a0808');ctx.restore()}ctx.fillStyle='#e8b84a';ctx.beginPath();ctx.moveTo(-7,-7);for(let q=0;q<=6;q++){ctx.lineTo(-7+q*14/6,q%2?-11:-7)}ctx.lineTo(7,-5);ctx.lineTo(-7,-5);ctx.closePath();ctx.fill();
-  ctx.save();ctx.fillStyle='#571322';ctx.strokeStyle='#210912';ctx.lineWidth=1.2;ctx.beginPath();ctx.moveTo(-8,-5);ctx.quadraticCurveTo(-11,-15,-4,-17);ctx.quadraticCurveTo(0,-22,5,-16);ctx.quadraticCurveTo(12,-14,8,-4);ctx.lineTo(5,-8);ctx.quadraticCurveTo(1,-12,-2,-8);ctx.lineTo(-5,-2);ctx.closePath();ctx.fill();ctx.stroke();ctx.lineCap='round';ctx.strokeStyle='#16070d';ctx.lineWidth=1.05;for(const [sx,sy,ex,ey] of[[-6,-12,-8,-2],[-2,-16,-1,-8],[3,-15,1,-7],[7,-12,5,-3]]){ctx.beginPath();ctx.moveTo(sx,sy);ctx.quadraticCurveTo((sx+ex)/2-1,(sy+ey)/2-2,ex,ey);ctx.stroke()}ctx.restore();ctx.restore();
+  ctx.save();ctx.translate(0,-48);ctx.save();{const t=time,hs=Math.sin(t*1.6)*.8;
+  // long hair, gold on her light side and black on her dark side, falling past her shoulders
+  for(const sd of[-1,1]){const g=ctx.createLinearGradient(0,-12,0,22);g.addColorStop(0,sd<0?'#fff0b0':'#1a1024');g.addColorStop(1,sd<0?'#d9a63a':'#05030a');ctx.fillStyle=g;ctx.beginPath();ctx.moveTo(0,-11.5);ctx.quadraticCurveTo(sd*10.5,-10,sd*10,2);ctx.quadraticCurveTo(sd*(11.5+hs*.3),14,sd*(8+hs),22);ctx.quadraticCurveTo(sd*5.5,16,sd*5.8,6);ctx.lineTo(0,4);ctx.closePath();ctx.fill();
+   ctx.strokeStyle=sd<0?'rgba(255,255,230,.55)':'rgba(170,130,220,.35)';ctx.lineWidth=.35;for(let k=0;k<3;k++){ctx.beginPath();ctx.moveTo(sd*(3+k*2),-9);ctx.quadraticCurveTo(sd*(9.6+k*.4),2,sd*(7.6+k*.8+hs*.6),19-k*2);ctx.stroke()}}
+  // her face: soft, three-quarter, with pearl-violet eyes
+  ctx.save();ctx.translate(.4,.4);ctx.scale(.33,.33);ctx.translate(-1,0);afFace({fem:1,blink:typeof emBlink==='function'?emBlink(t+.4):0,skin:['#fff6f2','#ecd2dc'],iris:['#4a1e6a','#c99bff','#fff2c8'],brow:'#7a5a40'});ctx.restore();
+  // split fringe
+  ctx.fillStyle='#ffe9a0';ctx.beginPath();ctx.moveTo(.2,-11.6);ctx.quadraticCurveTo(-6.8,-11.4,-7.6,-3.4);ctx.quadraticCurveTo(-5,-7,-3.2,-6.4);ctx.quadraticCurveTo(-2,-8.6,.2,-7.4);ctx.closePath();ctx.fill();
+  ctx.fillStyle='#120a1a';ctx.beginPath();ctx.moveTo(.2,-11.6);ctx.quadraticCurveTo(7.2,-11.2,7.8,-2.6);ctx.quadraticCurveTo(5.4,-6.6,3.4,-6.2);ctx.quadraticCurveTo(2,-8.6,.2,-7.4);ctx.closePath();ctx.fill();
+  ctx.strokeStyle='rgba(255,255,255,.5)';ctx.lineWidth=.35;ctx.beginPath();ctx.moveTo(-1,-11);ctx.quadraticCurveTo(-4.6,-10.4,-6.4,-6);ctx.stroke();
+  // a fine circlet with five thin rays, half gold and half shadow
+  ctx.strokeStyle='#e8b84a';ctx.lineWidth=.6;ctx.beginPath();ctx.moveTo(-7.4,-8.4);ctx.quadraticCurveTo(0,-11.6,7.4,-8.4);ctx.stroke();
+  for(const [rx,rh,ra] of[[-5,4.4,-.5],[-2.6,6,-.22],[0,7.6,0],[2.6,6,.22],[5,4.4,.5]]){ctx.save();ctx.translate(rx,-10.2+Math.abs(rx)*.18);ctx.rotate(ra);ctx.shadowColor=rx<0?'#fff1a0':'#b04dff';ctx.shadowBlur=5;poly([[-.45,0],[0,-rh],[.45,0]],rx<0?'#ffe08a':rx>0?'#2a1440':'#ffffff');ctx.restore()}
+  fhPrism(.2,-8.6,1.9,'tri')}
+  ctx.restore();ctx.restore();
   }else{
   // Solid black hair and a calm, human hero face.
   ctx.save();ctx.translate(0,-48);
@@ -3200,7 +3220,7 @@ function drawHerald(T){const H=116,u=H/80,f=T.face||1,st=T.stance||'bow',s=T.hs,
   const pop=T.stT>0?1+T.stT:1;ctx.save();if(T.stT>0){ctx.shadowColor=HSC[st];ctx.shadowBlur=20}
   if(wAway(T)&&!s&&!(T.sing>0)){}else if(s&&s.k==='scy'){const sa=-1.6+((s.t%.15)/.15)*3.6*(s.n%2?-1:1);ctx.translate(hx,hy);ctx.rotate(sa);ctx.strokeStyle='#3a2a4a';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(0,40);ctx.lineTo(0,-150);ctx.stroke();ctx.translate(0,-150);ctx.shadowColor='#a855f7';ctx.shadowBlur=18;ctx.fillStyle='#e8e0f0';ctx.beginPath();ctx.moveTo(0,0);ctx.quadraticCurveTo(46,-20,76,16);ctx.quadraticCurveTo(40,-2,0,12);ctx.closePath();ctx.fill()}
   else if(st==='sword'){let ang=.5+Math.sin(time*2)*.05;if(s&&s.k==='slam'){const J=.35,t=s.t;ang=t<J?-2.3:t<J+.1?-2.3+((t-J)/.1)*3:.7+Math.sin(t*14)*1.2}else if(s&&s.k==='bash')ang=-.3;ctx.translate(hx,hy);ctx.rotate(ang);ctx.fillStyle='#ffd34d';ctx.fillRect(-7,-1.5,14,3);const L=s&&s.k==='slam'?176:110;const g=ctx.createLinearGradient(0,0,0,L);g.addColorStop(0,'#fff6e0');g.addColorStop(.5,'#c8b0ff');g.addColorStop(1,'#2a0a3a');ctx.fillStyle=g;ctx.shadowColor='#ffb070';ctx.shadowBlur=12;ctx.beginPath();ctx.moveTo(-5,1.5);ctx.lineTo(5,1.5);ctx.lineTo(4,L*.86);ctx.lineTo(0,L);ctx.lineTo(-4,L*.86);ctx.closePath();ctx.fill()}
-  else if(st==='book'){const cast=s&&s.k==='cast',el=cast?EL3[s.sp][1]:'#ffe9a0';ctx.translate(46,-18+Math.sin(time*2.4)*2);ctx.rotate(-.1);ctx.scale(pop*.85,pop*.85);if(cast){ctx.shadowColor=el;ctx.shadowBlur=22}const BW=56,BH=44;ctx.fillStyle='#3a1a2a';ctx.fillRect(-BW/2-2,-BH/2-2,BW+4,BH+4);ctx.fillStyle='#f6ecd2';ctx.fillRect(-BW/2,-BH/2,BW/2,BH);ctx.fillStyle='#2a1a3a';ctx.fillRect(0,-BH/2,BW/2,BH);ctx.strokeStyle=cast?el:'#c8a0ff';ctx.lineWidth=.9;for(let i=0;i<5;i++){ctx.beginPath();ctx.moveTo(-BW/2+3,-BH/2+6+i*BH/6);ctx.lineTo(-3,-BH/2+6+i*BH/6);ctx.moveTo(3,-BH/2+6+i*BH/6);ctx.lineTo(BW/2-3,-BH/2+6+i*BH/6);ctx.stroke()}}
+  else if(st==='book'){const cast=s&&s.k==='cast',el=cast?EL3[s.sp][1]:'#ffe9a0';ctx.translate(46,-18+Math.sin(time*2.4)*2);ctx.rotate(-.1);ctx.scale(pop*.85,pop*.85);if(cast){ctx.shadowColor=el;ctx.shadowBlur=22}const BW=56,BH=44;ctx.fillStyle='#3a1a2a';ctx.fillRect(-BW/2-2,-BH/2-2,BW+4,BH+4);ctx.fillStyle='#f6ecd2';ctx.fillRect(-BW/2,-BH/2,BW/2,BH);ctx.fillStyle='#2a1a3a';ctx.fillRect(0,-BH/2,BW/2,BH);{const GL='ᚠᚢᚦᚨᚱᚲᚷᚹᚺᚾᛁᛃᛇᛈᛉᛊᛏᛒᛖᛗᛚᛜᛞᛟ',fs=BH/8.5;ctx.shadowBlur=0;ctx.font=`${fs}px serif`;ctx.textBaseline='middle';for(const sd of[-1,1]){ctx.save();const x0=sd<0?-BW/2+2.5:2.5,pw=BW/2-5;ctx.beginPath();ctx.rect(x0,-BH/2+2,pw,BH-4);ctx.clip();ctx.fillStyle=cast?el:(sd<0?'#6a4a2a':'#d8b8ff');for(let i=0;i<6;i++){const y=-BH/2+4.6+i*BH/6.6;let x=x0,k=(i*5+(sd>0?11:0))%GL.length;while(x<x0+pw){const ch=GL[k%GL.length];ctx.globalAlpha=cast?.85+.15*Math.sin(time*6+k):.85;ctx.fillText(ch,x,y);x+=ctx.measureText(ch).width+fs*.18;k+=3}}ctx.globalAlpha=1;ctx.restore()}ctx.textBaseline='alphabetic'}}
   else{const dr=T.ha>0?Math.sin(Math.min(1,(.25-T.ha)/.1)*Math.PI/2):0;ctx.translate(hx,hy);ctx.scale(pop,pop);const bg=ctx.createLinearGradient(0,-55,0,55);['#ffffff','#ffe95c','#ff9a3a','#c070ff','#5fc8ff','#1a0a2a'].forEach((c,i)=>bg.addColorStop(i/5,c));ctx.strokeStyle=bg;ctx.shadowColor='#fff';ctx.shadowBlur=10;ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(-1,-55);ctx.quadraticCurveTo(16,-26,5,0);ctx.quadraticCurveTo(16,26,-1,55);ctx.stroke();ctx.shadowBlur=0;ctx.strokeStyle='rgba(255,255,255,.85)';ctx.lineWidth=.7;ctx.beginPath();ctx.moveTo(-1,-55);ctx.lineTo(-18*dr-2,0);ctx.lineTo(-1,55);ctx.stroke();if(dr>0){ctx.strokeStyle='#fff';ctx.lineWidth=1.6;ctx.beginPath();ctx.moveTo(-18*dr-2,0);ctx.lineTo(20,0);ctx.stroke()}}
   }trinityAmb(u,bob);heraldPolish();ctx.restore();
   if(T.sing>0){for(const n of hnotes){if(!n.hz)continue;const uu=1-n.t/n.T,rr=n.r*CM()*(0.5+uu*.8),an=n.a+uu*1.2;ctx.save();ctx.globalAlpha=Math.min(1,n.t*2,(n.T-n.t)*4);ctx.font=`700 ${Math.round(34*n.w)}px serif`;ctx.textAlign='center';ctx.fillStyle=`hsl(${(n.h+time*90)%360},100%,75%)`;ctx.shadowColor=ctx.fillStyle;ctx.shadowBlur=12;ctx.fillText(n.g,T.x+Math.cos(an)*rr,T.y-50+Math.sin(an)*rr*.6-uu*30);ctx.restore()}}
@@ -6554,6 +6574,75 @@ function hwBeat(s,key,need,msg){let w=s[key];if(w&&w.done)return true;if(!w){w=s
   if(time-(w.lt||0)>1.4){w.lt=time;try{if(enemies.filter(e=>!e.dead).length<26)hwSpawn(P.x,P.y,6,420,720)}catch(e){}}
   const k=Math.max(0,P.k-w.k0),st=Math.floor(k/10);if(st>w.shown&&k<need){w.shown=st;toast(`${k} / ${need}`,'#ffe08a')}
   if(k>=need){w.done=1;for(const e of enemies)if(!e.boss)e.dead=true;toast('Cleared!','#ffe08a');save();return true}return false}
+
+/* ===== Trinity: her first summoning, and the New Game+ act "The Undivided Heart" ===== */
+TITLES.push(['undivided','Keeper of the Undivided Heart','Close the three wounds and let the heart rest with your friends']);
+const TRC='#f2e6ff',SNC='#ffe9a0';
+L.triIntro=[['','Time stops. The three seeds slip out of Aurelith, Vaelzareth and Dravoryn, and circle Kiro as three lights: gold, violet and red.',NR],
+ ['Aurelith','See what is true.',COL.O],['Vaelzareth','Understand it.',COL.G],['Dravoryn','And love it ANYWAY!',COL.D],
+ ['','The three lights fold into one white seed. It cracks open like a sunrise. Something steps out: wings of gold and black, a calm face, a halo broken cleanly in two.',NR],
+ ['Kiro','Kyu...? (Kiro has never seen her before. So why do his ears go flat? Why does her voice feel like something he heard before he was ever born?)',SP],
+ ['Trinity','You still sleep with your tail over your nose, little spark.',TRC],
+ ['Kiro','Kyu?! (How does she know that?!)',SP],
+ ['Trinity','Later. For now, I am the Herald of Balance, and I fight beside you. Whatever was given up to make me, I will not waste it.',TRC],
+ ['Vaelzareth','...Her heartbeat is the three of ours, beating as one. I have never heard anything like it.',COL.G],
+ ['Dravoryn','HA! I like her already. She has my temper, I can tell.',COL.D]];
+L.uhStart=[['','Trinity raises her hand to strike... and flickers. For one heartbeat she comes apart into three lights again.',NR],
+ ['Trinity','I cannot... hold... I was never meant to be pieced together like this. Something was cut, long ago, and the wound is opening.',TRC],
+ ['Aurelith','Cut? Who would cut a heart?',COL.O],['Trinity','Ask the one who keeps the records of heaven.',TRC],
+ ['','She dissolves back into the seeds. The heroes look at each other, then up at the sky.',NR],
+ ['Kiro','Kyu! (To the Void, then. To the Seneschal.)',SP]];
+L.uhArchive=[['','Deep in the Void, behind a door the Seneschal hoped no one would ever find, is an archive made of light. On its highest shelf rests a single scroll, sealed in gold.',NR],
+ ['Seneschal','You again. ...You have come about the Herald. I knew this day would come.',SNC],
+ ['Seneschal','I did not only hide the seeds. I am the one who cut them. In the first days, the Father made one heart to keep the infant world company. It saw everything, understood everything, and loved everything. It was too strong. Whole worlds bent towards it like flowers to the sun.',SNC],
+ ['Seneschal','So the Father ordered it divided: sight, understanding and love, scattered so no single hand could ever hold all three. I held the blade. I have served creation every day since, and I have never once forgotten the sound it made.',SNC],
+ ['Aurelith','Sight... the Seed of Discernment. Mine.',COL.O],['Vaelzareth','Understanding. Boundless Knowledge.',COL.G],['Dravoryn','And love... that leaves me. HA. Of course it does.',COL.D],
+ ['Seneschal','Each of you must face the moment your seed was cut away from the others. Your old lands still remember it. Only then can the wound close.',SNC],
+ ['Kiro','Kyu. (He nods. The Sky Mountains, the Dark Land, and Hell.)',SP]];
+const UHT={O:{land:'sky',name:'Sky Land',c:'#ffd34d',
+  a:[['','The Sky Mountains go quiet. Shadows of the moment the heart was cut flicker across the clouds.',NR],['Aurelith','I remember now. When the blade fell, I could suddenly see everything true... and nothing kind. That is why I was so cold for a thousand years.',COL.O],['Aurelith','Stand with me, Kiro. Let me see clearly AND kindly this time.',COL.O]],
+  b:[['Aurelith','There. The truth, and someone holding my hand while I look at it. That is the half I was missing.',COL.O]]},
+ G:{land:'dark',name:'Dark Land',c:'#b04dff',
+  a:[['','The ruins of the Dark Land whisper. Every scripture Kiro once read is open to the same page.',NR],['Vaelzareth','When we were cut, I kept the understanding and lost what to do with it. I knew why every creature suffered, and I could not feel any of it. That is how a demon lord is made.',COL.G],['Vaelzareth','Help me feel it again, little spark.',COL.G]],
+  b:[['Vaelzareth','...It hurts. Good. It means the wound is closing.',COL.G]]},
+ D:{land:'hell',alt:'hollow',name:'Hell (or the Hollow)',c:'#ff3a2a',
+  a:[['','Hell\'s fires lean in to listen.',NR],['Dravoryn','Love without sight or understanding: that was ME! I loved my people so blindly that I ate their fire to keep them safe. The little king of the Hollow...',COL.D],['Dravoryn','No more blind love. This time I keep my eyes OPEN. Fight beside me, fluff-ball!',COL.D]],
+  b:[['Dravoryn','HA... HAHA! It is lighter! Love is so much lighter when you can see where you are putting it!',COL.D]]}};
+L.uhHost=[['','The sky over the Unified World splits like a curtain. A figure in a mask, half black and half white, applauds slowly.',NR],
+ ['Masked Host','Bravo. Three wounds closed, one heart almost whole. Do you know what that heart could do, little spark? Whoever holds it could write the next world from scratch.',HOC],
+ ['Masked Host','I only want to borrow it. For a while. Forever.',HOC],['Dravoryn','Over my DEAD body. Again!',COL.D],['Kiro','Kyu!! (Kiro steps in front of his friends.)',SP]];
+L.uhEnd=[['','The Host drops to one knee, his mask cracking. The white seed rises between them, whole at last, and Trinity steps out of it, steady and bright.',NR],
+ ['Trinity','Kiro. The heart is whole. You could keep it like this forever: one seed, one Herald, nothing ever cut again. Or...',TRC],
+ ['Trinity','...or you could let it rest inside your friends, where it learned how to be kind.',TRC],
+ ['Kiro','Kyu. (Kiro looks at Aurelith, Vaelzareth and Dravoryn. He does not have to think about it.)',SP],
+ ['Kiro','Kyu kyu. (Their seeds stay with them. And when he needs her, he will call Trinity, not as a weapon, but as family.)',SP],
+ ['Trinity','Thank you. I was never meant to replace them. Only to remember them.',TRC],
+ ['Masked Host','Hmph. Sentimental. ...I suppose that is why I keep losing to you.',HOC],
+ ['','The Host bows and fades away. Trinity\'s light settles, stronger than before.',NR]];
+function uhS(){return F&&F.uh}
+function uhToast(){const u=uhS();if(!u||u.st==='done')return;const m={archive:'Undivided Heart: go to the Void and find the Seneschal\'s archive.',trials:'Undivided Heart: face the three wounds in '+['O','G','D'].filter(k=>!u.t[k]).map(k=>UHT[k].name).join(', ')+'.',host:'Undivided Heart: return to the Unified World.'}[u.st];if(m)toast(m,'#e8dcff')}
+{const _st=startTmu;startTmu=function(){_st.apply(this,arguments);try{F.triCount=(F.triCount||0)+1;
+  if(!EMBS.triIntro){emsSet('triIntro');uhWhenFree(()=>dialog(L.triIntro),700);return}
+  if(ng>=1&&!F.uh&&!F.uhQ&&F.triCount>=2&&!(F.n2&&F.n2.st&&F.n2.st!=='done'&&F.n2.st!=='final')){F.uhQ=1;uhWhenFree(()=>dialog(L.uhStart,()=>{try{if(tmu)endTmu(true)}catch(e){}F.uh={st:'archive',t:{}};F.uhQ=0;save();uhToast()}),3500)}}catch(e){}}}
+function uhWhenFree(fn,delay){let n=0;const tryIt=()=>{n++;try{if(!dlg&&!trans&&state==='play'){fn();return}}catch(e){return}if(n<120)setTimeout(tryIt,500);else if(F)F.uhQ=0};setTimeout(tryIt,delay||0)}
+let UH={land:null,busy:0,boss:null,tk:null};
+{const _u=updHfx;updHfx=function(dt){_u.apply(this,arguments);try{const u=uhS();if(!u||u.st==='done'||state!=='play'||dlg||trans||!P)return;
+  if(UH.land!==land){UH.land=land;UH.tk=null;setTimeout(uhToast,1200)}
+  if(u.st==='archive'&&land==='void'&&!UH.busy){UH.busy=1;dialog(L.uhArchive,()=>{u.st='trials';save();UH.busy=0;uhToast()});return}
+  if(u.st==='trials'){const k=['O','G','D'].find(q=>!u.t[q]&&(UHT[q].land===land||UHT[q].alt===land));if(!k)return;const T=UHT[k];
+    if(!UH.tk||UH.tk.k!==k){if(UH.busy)return;UH.busy=1;dialog(T.a,()=>{UH.tk={k,k0:P.k,lt:0,sh:0};UH.busy=0;toast('Defeat 40 shadows of the Severing!',T.c)});return}
+    const w=UH.tk;if(time-w.lt>1.5){w.lt=time;if(enemies.filter(e=>!e.dead).length<24)try{hwSpawn(P.x,P.y,6,420,720,LANDS[land].e)}catch(e){}}
+    const n=P.k-w.k0,st=Math.floor(n/10);if(st>w.sh&&n<40){w.sh=st;toast(n+' / 40',T.c)}
+    if(n>=40&&!UH.busy){UH.busy=1;for(const e of enemies)if(!e.boss)e.dead=true;burst(P.x,P.y,T.c,60);flash=.5;dialog(T.b,()=>{u.t[k]=1;UH.tk=null;UH.busy=0;if(u.t.O&&u.t.G&&u.t.D){u.st='host';toast('The three wounds are closed. Something stirs in the Unified World...','#e8dcff')}else uhToast();save()})}return}
+  if(u.st==='host'&&land==='unified'){if(!UH.boss&&!UH.busy){UH.busy=1;dialog(L.uhHost,()=>{const e=spawnBoss('host',clamp(P.x+220,80,WORLD-80),clamp(P.y-160,80,WORLD-80));e.max=e.hp=Math.max(e.max||1,pDmg()*1200);e.dm=Math.min(e.dm||1,1.2);e.uh=1;UH.boss=e;UH.busy=0})}
+    else if(UH.boss&&UH.boss.dead&&!UH.busy){UH.busy=1;UH.boss=null;dialog(L.uhEnd,()=>{u.st='done';emsSet('uhDone');save();UH.busy=0;try{grantTitle('undivided')}catch(e){}flash=.8;toast('The Undivided Heart is complete! Trinity has 50% more health, returns twice as fast, and gains a new ultimate: Undivided Light.','#f2e6ff')})}}
+  }catch(e){}}}
+function uhDone(){return !!(EMBS.uhDone||(F&&F.uh&&F.uh.st==='done'))}
+{const _s2=startTmu;startTmu=function(){_s2.apply(this,arguments);try{if(uhDone()&&TB){TB.maxHp*=1.5;TB.hp*=1.5;TB.uL=8}}catch(e){}}}
+{const _u2=updTB;updTB=function(dt){_u2.apply(this,arguments);try{if(!TB||!uhDone())return;if(trinityRespawnCd>8)trinityRespawnCd=8;TB.uL=(TB.uL==null?8:TB.uL)-dt;
+  if(TB.uL<=0&&state==='play'&&!dlg){TB.uL=14;const dmg=pDmg()*6;for(const e of enemies)if(!e.dead&&Math.abs(e.x-cam.x)<VW/cam.s&&Math.abs(e.y-cam.y)<VH/cam.s)damage(e,dmg,P,true);
+    TB.hp=Math.min(TB.maxHp,TB.hp+TB.maxHp*.25);for(const [k,b] of[['O',O],['G',G],['D',D]])if(b.on)b.hp=Math.min(partyMax(k),b.hp+partyMax(k)*.25);P.hp=Math.min(pMax(),P.hp+pMax()*.25);
+    flash=.55;shake=10;rings.push({x:TB.x,y:TB.y,r:0,R:Math.max(VW,VH)/cam.s,t:.9,T:.9,c:'242,230,255'});rings.push({x:TB.x,y:TB.y,r:0,R:Math.max(VW,VH)/cam.s*.6,t:.7,T:.7,c:'255,215,90'});burst(TB.x,TB.y,'#ffffff',60);toast('Undivided Light!','#f2e6ff')}}catch(e){}}}
 }
 </script>
 </body>
