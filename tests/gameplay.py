@@ -17,6 +17,40 @@ const e={x:P.x+60,y:P.y,id:123,hp:1e9,max:1e9,k:1,r:20,R:20,dots:[]};
 enemies=[e];
 """
 cases = {
+    "NG+ Void reload during lost spirits": """
+ng=1;setupLand('void');
+Object.assign(F,{vb:8,hb:8,pO:true,pG:true,pD:true,ngOrbs:3,ngHello:1,
+ n2:{st:'done'},n3:{a:5,st:'site',i:1},seneschalReached:true});
+save();startCont('P',loadSave('P'));
+if(!objective().includes('Defeat the Seneschal'))throw Error(objective());
+for(let i=0;i<3;i++)update(1/60);
+return bossList().filter(q=>q.boss==='god').length===1&&!trans&&F.n3.i===1
+""",
+    "NG+ Seneschal guide and stranded boss": """
+ng=1;setupLand('void');enemies=[];
+Object.assign(F,{vb:8,hb:8,pO:true,pG:true,pD:true,seneschalReached:true,
+ ngE:{void:{x:P.x+150,y:P.y,got:0}}});
+const boss=spawnBoss('god',P.x+1500,P.y);boss.hp*=.6;
+const hp=boss.hp;progress();
+return objTarget()[0]===boss&&d2(boss,P)<320**2&&mzFree(boss.x,boss.y)&&
+ boss.hp===hp&&bossList().length===1
+""",
+    "NG+ Void threshold and dialogue": """
+ng=1;setupLand('void');enemies=[];
+Object.assign(F,{vb:8,hb:7,pO:true,pG:true,pD:true,ngOrbs:3,ngHello:1});
+const lord=spawnBoss(VBD[0],P.x+200,P.y);lord.dead=true;bossDown(lord);
+update(1/60);if(!dlg)throw Error('missing introduction');
+skipDlg();advDlg();update(1/60);
+const bosses=bossList().filter(q=>q.boss==='god');
+return bosses.length===1&&F.seneschalReached&&d2(P,bosses[0])<320**2
+""",
+    "NG+ Purge stays separate from Seneschal": """
+ng=1;setupLand('void');enemies=[];
+Object.assign(F,{vb:8,hb:8,pO:true,pG:true,pD:true,emberAdult:true,nimbus:true,
+ n2:{st:'purge'},seneschalReached:true});
+progress();if(dlg||bossList().length||objective().includes('Seneschal'))return false;
+F.n2.st='done';progress();return bossList().some(q=>q.boss==='god')
+""",
     "final form face scales and poses": """
 KF.hkv=1;
 F.emberAdult=F.emberCrown=true;EMT.hf=30;emWorldDraw=true;
