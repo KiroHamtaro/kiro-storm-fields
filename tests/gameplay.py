@@ -17,6 +17,22 @@ const e={x:P.x+60,y:P.y,id:123,hp:1e9,max:1e9,k:1,r:20,R:20,dots:[]};
 enemies=[e];
 """
 cases = {
+    "fresh slot saves immediately from menu": """
+state='start';localStorage.removeItem(key('F'));startNew('F');
+const s=loadSave('F');return !!s&&s.v===4&&s.k===0&&s.land==='meadow'
+""",
+    "legacy flags migrate before first game tick": """
+const s=saveObj();s.F={...s.F,p666:true};
+for(const k of ['K','O','G','D']){delete s.F['p'+k];delete s.F['q'+k]}
+applySave(s);return ['K','O','G','D'].every(k=>F['p'+k]&&F['q'+k])
+""",
+    "backup includes and restores hero and Nyxara progression": """
+localStorage.setItem('kiroHero',JSON.stringify({O:1,G:1,D:1}));
+localStorage.setItem('kiroEmberS',JSON.stringify({egg:1,nimbus:1,emberAdult:1}));
+const bk=backupObj();if(!bk.kiroHero||!bk.kiroEmberS)return false;
+HERO={};EMBS={};applyBackup(bk);
+return heroU('O')&&!!EMBS.emberAdult&&!!EMBS.nimbus
+""",
     "mobile Nyxara and Dravoryn animation bounds": """
 const cv=document.createElement('canvas');document.body.appendChild(cv);
 cv.style.cssText='width:300px;height:300px';ccOpen=true;
