@@ -17,6 +17,42 @@ const e={x:P.x+60,y:P.y,id:123,hp:1e9,max:1e9,k:1,r:20,R:20,dots:[]};
 enemies=[e];
 """
 cases = {
+    "mobile dialogue portraits fit the canvas": """
+EMBS.kFinal=true;kfMode='on';F.egg=F.emberAdult=F.emberCrown=true;EMT.hf=30;
+document.body.appendChild(dpc);
+for(const [w,h] of [[300,250],[244,225]]){
+ dpc.style.cssText='display:block;width:'+w+'px;height:'+h+'px';
+ for(const name of ['Kiro, Heart of the Balance','Crowned Nyxara','Trinity']){
+  dlg={lines:[[name,'']],i:0};lastSpk=name;spkT=-1e5;drawPortrait();
+  const W=dpc.width,H=dpc.height,buf=dpc.getContext('2d').getImageData(0,0,W,H).data;
+  let solid=0;
+  for(let y=0;y<H;y++)for(let x=0;x<W;x++){
+   if(buf[4*(y*W+x)+3]<200)continue;
+   if(!x||!y||x===W-1||y===H-1)throw Error(name+' clipped');
+   solid++;
+  }
+  if(solid<300)throw Error(name+' missing');
+ }
+}
+return true
+""",
+    "mobile pause lineup and final combat effects": """
+EMBS.kFinal=true;kfMode='on';F.egg=F.emberAdult=F.emberCrown=true;EMT.hf=30;
+document.body.appendChild(psc);psc.style.cssText='display:block;width:350px;height:150px';
+const figure=drawFinalFigure,seen=[];
+drawFinalFigure=(kind,x,y,k)=>{
+ if(x-82*k<0||x+106*k>350||y-155*k<0||y+9*k>=132)throw Error(kind+' outside slot');
+ seen.push(kind);figure(kind,x,y,k)
+};
+drawShowcase();
+if(seen.join()!=='kiroF,emberC')throw Error('missing final forms');
+enemies=[];spawnEnemy(true);
+emberTick(.016);
+for(const dir of [-1,1])for(let i=0;i<8;i++){
+ time+=.13;P.face=EMB.face=dir;P.mv=1;KF.atk=.35-i*.025;EMB.puff=.2;draw();
+}
+return true
+""",
     "mobile Trinity combat and moving Gather": """
 hideAll();enemies=[];F.egg=F.emberAdult=F.emberCrown=F.emberRide=true;
 EMT.hf=45;quickTmu();const step=.04;
@@ -163,7 +199,7 @@ for(const side of [-1,1]){
  ctx.save();const k=emAdultSc()*lkSize('E');ctx.scale(side*k,k);
  measure(()=>drawEmberAdult({atk:KF.atk}));ctx.restore();
 }
-return sizes[0]>0 && sizes.every(k=>nearEq(k,sizes[0]))
+return sizes[0]>0 && sizes.slice(1).every(k=>nearEq(k,sizes[0]*.8))
 """,
     "first summon attacks": """
 quickTmu(); updHeroes(.1);
