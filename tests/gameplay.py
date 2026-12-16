@@ -17,6 +17,23 @@ const e={x:P.x+60,y:P.y,id:123,hp:1e9,max:1e9,k:1,r:20,R:20,dots:[]};
 enemies=[e];
 """
 cases = {
+    "Ultimate stays in Fusion All during customisation": """
+const prev=$('ccPrev');document.body.appendChild(prev);
+prev.style.cssText='display:block;width:350px;height:210px';
+EMBS.kFinal=true;kfMode='on';kfTick(.016);ccOpen=true;
+const renderFinal=drawKiroFinal;let count=0;
+drawKiroFinal=function(o){count++;return renderFinal(o)};
+for(const id of ['K','F','E','O','G','D']){
+  ccId=id;
+  for(const [form] of ccFormsFor(id)){
+    ccForm=form;count=0;drawCC();
+    if(ccLookForm(id)!==form||count!==(id==='F'&&form==='heart'?1:0))
+      throw Error(id+' '+form+' ultimate draws '+count);
+  }
+}
+ccOpen=false;count=0;drawHero();
+return count===1&&kfNoHeroes()&&!visualKFormOverride;
+""",
     "Ultimate buttons fit": r"""
 hideAll();EMBS.kFinal=true;kfMode='on';kfTick(.016);
 for(const [active,cooldown] of [[0,0],[5,6],[0,1]]){
