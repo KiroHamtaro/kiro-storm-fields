@@ -17,6 +17,31 @@ const e={x:P.x+60,y:P.y,id:123,hp:1e9,max:1e9,k:1,r:20,R:20,dots:[]};
 enemies=[e];
 """
 cases = {
+    "mobile Nyxara and Dravoryn animation bounds": """
+const cv=document.createElement('canvas');document.body.appendChild(cv);
+cv.style.cssText='width:300px;height:300px';ccOpen=true;
+for(const [id,form] of [['E','adult'],['E','crown'],['D','fruited'],['D','true-fruited']]){
+ ccId=id;ccForm=form;emFormForce=id==='E'?form:null;
+ for(const [i,t] of [.06,.48,1.2,2.45,3.4,4.16].entries()){
+  time=t;fxLow=i>=3;
+  onCanvas(cv,()=>{
+   ctx.translate(150,id==='D'?180:225);ctx.scale(i%2?-1:1,1);
+   const before=ctx.getTransform().toString();
+   if(id==='E')drawEmberAdult({atk:i%2});
+   else drawVymorgath(1,{sh:true,lv3:true,rank:growthRank[form],fr:form==='true-fruited',atk:i%2});
+   if(ctx.getTransform().toString()!==before)throw Error(form+' transform');
+  });
+  const w=cv.width,h=cv.height,p=cv.getContext('2d').getImageData(0,0,w,h).data;
+  let solid=0;
+  for(let j=0;j<w*h;j++)if(p[j*4+3]>200){
+   if(j<w||j>=w*(h-1)||j%w===0||j%w===w-1)throw Error(form+' edge '+t);
+   solid++;
+  }
+  if(solid<400)throw Error(form+' empty');
+ }
+}
+return true
+""",
     "mobile Kiro growth, transformation and fusion portraits": """
 localStorage.setItem('kiroSeed','1');P.k=2000;F.father=F.shadow=F.seneschalReached=true;
 document.body.appendChild(dpc);dpc.style.cssText='display:block;width:244px;height:225px';
