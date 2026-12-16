@@ -482,7 +482,7 @@ function fresh(){
 function applySave(s){fresh();setTimeout(()=>{if(F&&F.p666&&F.pK===undefined){F.pK=F.pO=F.pG=F.pD=true}if(F)for(const k of['K','O','G','D'])if(F['p'+k]&&F['q'+k]===undefined)F['q'+k]=true;if(F&&!F.tb&&ng>0&&slot!=='K'){const c=car||{};F.tb={P:Math.max(0,P.k-(F.rk||0)),O:Math.max(F.o?0:O.k,(c.O&&c.O.k)||0),G:Math.max(F.g?0:G.k,(c.G&&c.G.k)||0),D:Math.max(F.it?0:D.k,(c.D&&c.D.k)||0)}}},0);car=s.car||null;P.k=s.k||0;P.atkB=s.atkB||0;ng=s.ng||0;if(Array.isArray(s.gear))P.gear=s.gear;{let m=0;for(const g of P.gear)if(g&&g.spd){m+=g.spd;g.spd=0}P.spdB=Math.min(UCAP,(s.spdB||0)+m);P.atkB=Math.min(UCAP,P.atkB||0);P.defB=Math.min(UCAP,s.defB||0);P.penB=Math.min(.99,s.penB||0);P.mvB=Math.min(UCAP,s.mvB||0);P.hpB=Math.min(UCAP,s.hpB||0)}
   if(s.v>=4){land=LANDS[s.land]?s.land:'meadow';Object.assign(F,s.F||{});F.lineage=F.lineage||s.lineage||F.rid||null;F.rid=F.rid||F.lineage;F.seen=F.seen||{};
     O.k=s.O?.k||0;O.shiny=!!s.O?.s;G.k=s.G?.k||0;G.shiny=!!s.G?.s;D.k=s.D?.k||0;D.shiny=!!s.D?.s;O.on=F.o;G.on=F.g;D.on=F.it;if(s.F?.rk==null)F.rk=ng?0:P.k}
-  if(ng>=1&&slot==='P'){F.o=F.g=F.it=true;O.on=G.on=D.on=true;for(const k of['O','G','D'])HERO[k]=true;try{localStorage.setItem('kiroHero',JSON.stringify(HERO))}catch(e){}}P.hp=pMax()}
+  if(ng>=1&&slot==='P'){F.o=F.g=F.it=true;O.on=G.on=D.on=true;for(const k of['O','G','D'])HERO[k]=true;try{localStorage.setItem('kiroHero',JSON.stringify(HERO))}catch(e){}}if(ng>=1&&F.ngOrbs!=null&&F.ngOrbs<3&&Array.isArray(F.ngOP))ngOrbHide();P.hp=pMax()}
 /* ---------- world setup ---------- */
 function mkChest(x,y,force){x=clamp(x,80,WORLD-80);y=clamp(y,80,WORLD-80);if(MZ){const f=mzNear(x,y);x=f.x;y=f.y}return{x,y,ph:rnd(0,TAU),force}}
 function rollK(x=P.x,y=P.y){const L=LANDS[land],Z=zoneAt(x,y),b=P.k+(Z?Z.ka:L.ka),r=Math.random();
@@ -792,7 +792,7 @@ function drawClouds(L){for(const c of (L||dclouds)){const P2=c.pal||CLD[c.idx||0
   else if(P2.f==='angry'){ctx.shadowColor='#ff0010';ctx.shadowBlur=10;for(const s2 of[-1,1]){ctx.beginPath();ctx.moveTo(x+s2*(ex+7),ey-8);ctx.lineTo(x+s2*(ex-5),ey-3);ctx.stroke();ell(x+s2*ex,ey+1,3.4,2.4,'#ffe040')}ctx.shadowBlur=0;ctx.strokeStyle=dk;ctx.beginPath();ctx.moveTo(x-6,ey+9);ctx.lineTo(x-2,ey+7);ctx.lineTo(x+2,ey+9);ctx.lineTo(x+6,ey+7);ctx.stroke()}
   else{for(const s2 of[-1,1]){ell(x+s2*ex,ey,4.5,5.5,'#000');ctx.strokeStyle='rgba(200,175,255,.75)';ctx.lineWidth=1.4;ctx.beginPath();ctx.ellipse(x+s2*ex,ey,4.5,5.5,0,0,TAU);ctx.stroke()}ctx.fillStyle='#000';ctx.fillRect(x-6,ey+8,12,2)}
   if(c.paci)drawCloudPacifier(x,y);ctx.shadowColor=P2.z;ctx.shadowBlur=12;if(Math.random()<.3){ctx.strokeStyle=P2.z;ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(x+rnd(-20,20),y+10);ctx.lineTo(x+rnd(-30,30),y+30);ctx.stroke()}if(c.custom)drawAuraAt('C',x,y,42*lkSize('C'));ctx.restore()}}
-function startTmu(){const before=P.hp/pMax(),x=clamp(P.x+(P.face||1)*160,80,WORLD-80),y=clamp(P.y-24,80,WORLD-80);tmu=true;TB={x,y,face:1,c:3,bt:0,a:0,jCd:8,freezeMove:0};P.hp=pMax()*before;for(const [k,b] of[['O',O],['G',G],['D',D]])if(heroU(k)&&b.on){b.hf=Math.max(b.hf||0,45);b.lat=time}flash=.5;shake=12;
+function startTmu(){const before=P.hp/pMax(),x=clamp(P.x+(P.face||1)*160,80,WORLD-80),y=clamp(P.y-24,80,WORLD-80);tmu=true;TB={x,y,face:1,c:3,bt:0,a:0,jCd:8,freezeMove:0};P.hp=pMax()*before;for(const [k,b] of[['O',O],['G',G],['D',D]])if(heroU(k)&&b.on){if(!(b.hf>0))initHeroCombat(b);b.hf=Math.max(b.hf||0,45);b.lat=time}flash=.5;shake=12;
   for(const [b,c] of[[O,'#ffd36b'],[G,'#9b5cff'],[D,'#ff7a2a']]){burst(b.x,b.y,c,24);zap(b.x,b.y,x,y,c,5)}burst(x,y,'#fff6c8',50);
   toast('Trinity Summon! The Herald of Balance appears, and your transformed heroes remain beside you. It carries both light and shadow, with an eclipse crown and orbiting orbs. Release becomes Gather.','#e8b84a')}
 function endTmu(quiet){if(!tmu)return;trinityStore();tmu=false;save();const T=TB;TB=null;P.hp=Math.min(P.hp,pMax());if(slot==='K')applyBud(false);if(T)for(const [b,c] of[[O,'#ffd36b'],[G,'#9b5cff'],[D,'#ff7a2a']]){if(!b.on)continue;b.x=T.x+rnd(-70,70);b.y=T.y+rnd(-70,70);burst(b.x,b.y,c,18)}if(!quiet)toast('Trinity Summon ends. The three Seeds split apart again.','#c77dff')}
@@ -1574,7 +1574,14 @@ function holyBurn(e,d){if(fused)return;e.burnT=5;e.burnD=d;addDot(e,d,O,10,.5);i
 function darkField(x,y,dmg){if(lorbs.length<70)lorbs.push({x,y,r:95/cam.s,dmg,t:5,T:5,tick:0,dark:1})}
 function toggleFuse(){if(state!=='play'||!infOn()||slot==='K')return;if(soloL()){toast('Your friends are seeds in your cheeks right now. This journey is yours alone.',SP);return}if(fused){unfuse();return}if(tmu)endTmu(true);if(slot==='K'){O.on=G.on=D.on=true}
   if(!nBud()){toast('Free a companion first. There is no one to fuse with yet.','#c77dff');return}
-  const f=P.hp/pMax();fused=true;harrows=[];queenArrows=[];hwaves=[];hslash=[];hfires=[];hlances=[];hspir=[];songH=null;scythes=[];pillars=[];voids=[];pets=[];drags=[];emberFB=[];emFx=[];CE.whirls.length=CE.copies.length=CE.pillars.length=CE.shots.length=CE.dfb.length=0;CE.tem=null;for(const e of enemies){e.dots=e.dots.filter(d=>!d.nyxara&&!d.trinity&&d.src!==O&&d.src!==G&&d.src!==D)}relT=0;G.td=null;G.clone=null;O.form=null;P.hp=pMax()*f;flash=.5;shake=12;
+  const f=P.hp/pMax();fused=true;
+  // Judgment uses Kiro as its damage source. Cancel it before the next tick.
+  trinityJ=[];
+  shots=shots.filter(s=>s.own!==O&&s.own!==G&&s.own!==D);
+  lasers=[];vblasts=[];gminis=[];gspir=[];gwaves=[];ezones=[];
+  // Cancel companion fourth skills without resetting Kiro's storm or clouds.
+  waveQ=null;waves=[];sin=null;roarM=null;lava=null;lavaDead=[];gates=[];runners=[];
+  harrows=[];queenArrows=[];hwaves=[];hslash=[];hfires=[];hlances=[];hspir=[];songH=null;scythes=[];pillars=[];voids=[];pets=[];drags=[];emberFB=[];emFx=[];CE.whirls.length=CE.copies.length=CE.pillars.length=CE.shots.length=CE.dfb.length=0;CE.tem=null;for(const e of enemies){e.dots=e.dots.filter(d=>!d.nyxara&&!d.trinity&&d.src!==O&&d.src!==G&&d.src!==D)}relT=0;G.td=null;G.clone=null;O.form=null;P.hp=pMax()*f;flash=.5;shake=12;
   for(const [b,c] of[[O,'#ffd36b'],[G,'#9b5cff'],[D,'#ff7a2a']])if(b.on){burst(b.x,b.y,c,30);zap(b.x,b.y,P.x,P.y,c,5)}
   burst(P.x,P.y,'#fff6c8',50);toast('Fusion All! Kiro and his companions become one: all four heroes\' stats combined, plus 50% more, 50% faster attacks and 20% faster movement. Thunder becomes Messiah Soul.','#e8b84a')}
 function unfuse(quiet){if(!fused)return;frays=[];if(dclouds.length){for(const c of dclouds){dThunder(c);lThunder(c)}dclouds=[];toast('Kiro unfuses, and every Messiah Soul releases a Dark Thunder and a Light Thunder before fading!','#d8b0ff')}const f=P.hp/pMax();fused=false;tmu=false;dcloud=null;storm=null;P.hp=pMax()*f;
@@ -2724,7 +2731,8 @@ let harrows=[],queenArrows=[],queenArrowSource=false,songH=null,hwaves=[],hslash
 function heroReset(){harrows=[];queenArrows=[];queenArrowSource=false;songH=null;hwaves=[];hslash=[];hfires=[];hlances=[];icyD=[];hspir=[];hscy=[];htr=[];hnotes=[];for(const b of[O,G,D]){if(!b)continue;b.hf=0;b.hs=null;b.sing=0}}
 const hH=(k,b)=>116*lkSize(k)*pwS(b);
 const wAway=b=>!!b&&b.lat!=null&&time-b.lat>8;
-function startHero(k){const b={O,G,D}[k];b.hf=45;b.lat=time;b.c5=90*cdM()*(infOn()?.2:1);b.hs=null;b.hcd=.4;b.hsT=1.5;b.sing=0;b.ha=0;htr.push({x:b.x,y:b.y,t:1.1,T:1.1,c:HCOL[k],k:1});pwUp(b,'HERO!');shake=Math.max(shake,8);burst(b.x,b.y,HCOL[k],50);ultCue(k,{O:'The Songstress',G:'The Archmage',D:'The Warrior King'}[k],true)}
+function initHeroCombat(b){b.hs=null;b.hcd=.4;b.hsT=1.5;b.sing=0;b.ha=0;}
+function startHero(k){const b={O,G,D}[k];b.hf=45;b.lat=time;b.c5=90*cdM()*(infOn()?.2:1);initHeroCombat(b);htr.push({x:b.x,y:b.y,t:1.1,T:1.1,c:HCOL[k],k:1});pwUp(b,'HERO!');shake=Math.max(shake,8);burst(b.x,b.y,HCOL[k],50);ultCue(k,{O:'The Songstress',G:'The Archmage',D:'The Warrior King'}[k],true)}
 function endHero(b,k){b.hf=0;b.hs=null;b.sing=0;htr.push({x:b.x,y:b.y,t:.8,T:.8,c:HCOL[k],k:0});burst(b.x,b.y,HCOL[k],30)}
 function cdCut(f){const m=cdM(),NOM={O:{c2:6},G:{c2:7,c3:6},D:{c2:8,c3:10}},C4={O:50,G:75,D:45};for(const [k,b] of[['O',O],['G',G],['D',D]]){if(!b.on)continue;for(const c in NOM[k])if(b[c]>0)b[c]=Math.max(0,b[c]-NOM[k][c]*m*f);if(b.c4>0)b.c4=Math.max(0,b.c4-C4[k]*m*f);if(b.c5>0)b.c5=Math.max(0,b.c5-90*m*f)}}
 const hslow=e=>{e.slow=Math.max(e.slow||0,2);e.hsl=2};
