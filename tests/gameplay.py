@@ -643,6 +643,12 @@ enemies=Array.from({length:12},(_,i)=>({...e,id:i+1,x:P.x+10+i*10}));
 let n=0;teamHit=()=>n++;queenChains(T);
 return n===9&&QFX.length===9&&QFX.every(f=>f.k==='chain')&&enemies.filter(q=>q.slow===3).length===9
 """,
+    "Ultimate manual facing and no legacy Thunder": """
+EMBS.kFinal=true;kfMode='on';auto=false;P.face=-1;P.cd=0;P.tcd=0;shockHeld=true;thunderWant=true;
+e.x=P.x+60;e.y=P.y;e.ch=[];e.cd=999;e.think=999;e.wt=999;e.wx=0;e.wy=0;KRB.land=land;
+let playerHits=0;const old=teamHit;teamHit=function(q,a,src){if(src===P)playerHits++;return old(q,a,src)};update(.02);
+return kFinalOn()&&KF.cT>0&&KRB.bolts.length>0&&KRB.bolts[0].face===-1&&playerHits===0;
+""",
     "update and canvas rendering": """
 enemies=[];quickTmu();
 for(let i=0;i<90;i++){if(i===30)toggleFuse();if(i===60)quickTmu();update(1/60);if(i%15===0)draw()}
