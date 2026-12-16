@@ -17,6 +17,25 @@ const e={x:P.x+60,y:P.y,id:123,hp:1e9,max:1e9,k:1,r:20,R:20,dots:[]};
 enemies=[e];
 """
 cases = {
+    "Ultimate buttons fit": r"""
+hideAll();EMBS.kFinal=true;kfMode='on';kfTick(.016);
+for(const [active,cooldown] of [[0,0],[5,6],[0,1]]){
+ KF.cT=active;KF.ccd=cooldown;hud(.016);
+ for(const [id,label] of [['shock','Balance\nStrike'],['thunder','Fivefold\nDawn']]){
+  const el=$(id+'Txt'),box=$(id).getBoundingClientRect();
+  const expected=label+(id!=='thunder'?'':active?'\n5s':cooldown?'\n(1s)':'');
+  if(el.innerText!==expected)throw Error(id+' label '+el.innerText);
+  const range=document.createRange();range.selectNodeContents(el);
+  const lines=[...range.getClientRects()].filter(r=>r.width>0);
+  if(lines.length!==expected.split('\n').length)throw Error(id+' wrapping');
+  for(const r of lines)for(const x of [r.left,r.right])for(const y of [r.top,r.bottom])
+    if(Math.hypot(x-box.x-box.width/2,y-box.y-box.height/2)>box.width/2-3)
+      throw Error(id+' text crosses inner circle at '+innerWidth);
+ }
+}
+kfMode='off';kfTick(.016);hud(.016);
+return !$('shockTxt').innerText.includes('Balance')&&!$('thunderTxt').innerText.includes('Fivefold')
+""",
     "mobile dialogue portraits fit the canvas": """
 EMBS.kFinal=true;kfMode='on';F.egg=F.emberAdult=F.emberCrown=true;EMT.hf=30;
 document.body.appendChild(dpc);
@@ -299,8 +318,12 @@ return Number.isFinite(P.hp)&&tmu&&!fused
 failed = []
 with sync_playwright() as pw:
     browser = pw.chromium.launch(executable_path=shutil.which("chromium"))
+    for orientation in ['mobile portrait','mobile landscape']:
+        cases['Ultimate buttons fit '+orientation] = cases['Ultimate buttons fit']
     for name, code in cases.items():
         page = browser.new_page(viewport={"width": 390, "height": 844}, is_mobile=True, has_touch=True) if "mobile" in name else browser.new_page()
+        if "landscape" in name:
+            page.set_viewport_size({"width": 844, "height": 390})
         errors = []
         page.on("pageerror", lambda error: errors.append(str(error)))
         page.on("console", lambda msg: errors.append(msg.text) if msg.type == "error" else None)
