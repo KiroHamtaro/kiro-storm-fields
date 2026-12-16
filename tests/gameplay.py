@@ -28,7 +28,9 @@ draws=0;ccForm='heart';drawCC();ccId='K';ccForm='transformed';drawCC();
 ccOpen=false;fused=false;drawHero();
 if(draws)return false;
 fused=true;drawHero();
-return draws===1;
+if(draws!==1)return false;
+draws=0;cineActor('kiro',0,0,1,{form:'fusion-all'});
+return draws===1&&fused&&!visualKFormOverride;
 """,
     "Ultimate stays in Fusion All during customisation": """
 const prev=$('ccPrev');document.body.appendChild(prev);
