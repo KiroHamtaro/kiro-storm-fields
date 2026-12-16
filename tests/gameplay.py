@@ -17,6 +17,32 @@ const e={x:P.x+60,y:P.y,id:123,hp:1e9,max:1e9,k:1,r:20,R:20,dots:[]};
 enemies=[e];
 """
 cases = {
+    "final form face scales and poses": """
+KF.hkv=1;
+F.emberAdult=F.emberCrown=true;EMT.hf=30;emWorldDraw=true;
+const face=afFace, sizes=[];
+afFace=o=>{
+ const m=ctx.getTransform();
+ sizes.push(Math.hypot(m.a,m.b));
+ return face(o)
+};
+// Moving Kiro also draws afterimages. Check every pass and require
+// each character to contribute at least one face.
+const measure=draw=>{
+ const before=sizes.length;
+ draw();
+ if(before===sizes.length)throw Error('missing face');
+};
+time=0;quickTmu();measure(drawTB);endTmu(true);
+EMBS.kFinal=true;kfMode='on';
+for(const side of [-1,1]){
+ time+=.2;P.face=side;P.mv=side===1;KF.atk=P.mv?.2:0;
+ ctx.save();measure(drawHero);ctx.restore();
+ ctx.save();const k=emAdultSc()*lkSize('E');ctx.scale(side*k,k);
+ measure(()=>drawEmberAdult({atk:KF.atk}));ctx.restore();
+}
+return sizes[0]>0 && sizes.every(k=>nearEq(k,sizes[0]))
+""",
     "first summon attacks": """
 quickTmu(); updHeroes(.1);
 return tmu && TB && party.every(b=>b.hf>0 && Number.isFinite(b.hcd)) && Number.isFinite(O.hsT)

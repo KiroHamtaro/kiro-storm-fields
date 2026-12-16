@@ -803,7 +803,12 @@ function updTB(dt){const T=TB;if(!T)return;if(!(O.on&&G.on&&D.on)){endTmu();retu
   else if(k==='doom'){for(const t of v.sort(()=>Math.random()-.5).slice(0,6)){meteors.push({x:t.x,y:t.y,t:.35,T:.35});for(const e of enemies){if(e.dead||d2(e,t)>(120+er(e))**2)continue;damage(e,dm*4,D)}burst(t.x,t.y,'#ff6a3a',20)}shake=Math.max(shake,8);toast('Trinity: Doomsday!','#d48bff')}
   else if(k==='eclipse'){for(const e of enemies){if(e.dead||e.boss||d2(e,T)>420*420)continue;e.x+=(T.x-e.x)*.6;e.y+=(T.y-e.y)*.6;damage(e,dm*3,G)}rings.push({x:T.x,y:T.y,r:0,R:420,t:.8,T:.8,c:'60,0,90'});toast('Trinity: Eclipse!','#d48bff')}
   else{for(const t of v.slice(0,6)){zap(T.x,T.y,t.x,t.y,'#8a2ad0',4);damage(t,dm*3,G);t.slow=Math.max(t.slow||0,3)}toast('Trinity: Void Chains!','#d48bff')}}
-function drawTB(){const T=TB;if(!T)return;ctx.save();ctx.translate(T.x,T.y);const ts=1.21*pwS(O)*lkSize('O')*lkSize('T')*(1+.012*Math.sin(time*2.2));ctx.scale(ts,ts);ctx.translate(-T.x,-T.y);ctx.filter=lookFilter('T')||'none';drawHerald(T);drawAuraAt('T',tbCenter(T).x,tbCenter(T).y,70);ctx.restore()}
+// Trinity's robe hem is 80 local units below her face. Match that span
+// across the final forms while keeping their native pose coordinates.
+const TRINITY_SCALE=1.21, TRINITY_FACE=.33, KIRO_FACE_Y=-100, NYX_FACE_Y=-98;
+function finalBodyScale(span){return TRINITY_SCALE*hH('O',O)/span}
+function finalHeadScale(span){const k=TRINITY_FACE*span/80;ctx.scale(k,k);ctx.translate(-1.2,0)}
+function drawTB(){const T=TB;if(!T)return;ctx.save();ctx.translate(T.x,T.y);const ts=TRINITY_SCALE*pwS(O)*lkSize('O')*lkSize('T')*(1+.012*Math.sin(time*2.2));ctx.scale(ts,ts);ctx.translate(-T.x,-T.y);ctx.filter=lookFilter('T')||'none';drawHerald(T);drawAuraAt('T',tbCenter(T).x,tbCenter(T).y,70);ctx.restore()}
 
 /* armor protection: debuff resist and skill seal */
 function dbf(){if(!armorOn()&&!infOn())return 1;if(Math.random()<(infOn()?.5:.2)){texts.push({x:P.x,y:P.y-P.r-18,v:'RESIST',t:.9,c:'#ffe680'});return 0}return .5}
@@ -3209,7 +3214,7 @@ function drawHerald(T){const H=116,u=H/80,f=T.face||1,st=T.stance||'bow',s=T.hs,
   for(const sd of[-1,1]){const g=ctx.createLinearGradient(0,-12,0,22);g.addColorStop(0,sd<0?'#fff0b0':'#1a1024');g.addColorStop(1,sd<0?'#d9a63a':'#05030a');ctx.fillStyle=g;ctx.beginPath();ctx.moveTo(0,-11.5);ctx.quadraticCurveTo(sd*10.5,-10,sd*10,2);ctx.quadraticCurveTo(sd*(11.5+hs*.3),14,sd*(8+hs),22);ctx.quadraticCurveTo(sd*5.5,16,sd*5.8,6);ctx.lineTo(0,4);ctx.closePath();ctx.fill();
    ctx.strokeStyle=sd<0?'rgba(255,255,230,.55)':'rgba(170,130,220,.35)';ctx.lineWidth=.35;for(let k=0;k<3;k++){ctx.beginPath();ctx.moveTo(sd*(3+k*2),-9);ctx.quadraticCurveTo(sd*(9.6+k*.4),2,sd*(7.6+k*.8+hs*.6),19-k*2);ctx.stroke()}}
   // her face: soft, three-quarter, with pearl-violet eyes
-  ctx.save();ctx.translate(.4,.4);ctx.scale(.33,.33);ctx.translate(-1,0);afFace({fem:1,blink:typeof emBlink==='function'?emBlink(t+.4):0,skin:['#fff6f2','#ecd2dc'],iris:['#4a1e6a','#c99bff','#fff2c8'],brow:'#7a5a40'});ctx.restore();
+  ctx.save();ctx.translate(.4,.4);ctx.scale(TRINITY_FACE,TRINITY_FACE);ctx.translate(-1,0);afFace({fem:1,blink:typeof emBlink==='function'?emBlink(t+.4):0,skin:['#fff6f2','#ecd2dc'],iris:['#4a1e6a','#c99bff','#fff2c8'],brow:'#7a5a40'});ctx.restore();
   // split fringe
   ctx.fillStyle='#ffe9a0';ctx.beginPath();ctx.moveTo(.2,-11.6);ctx.quadraticCurveTo(-6.8,-11.4,-7.6,-3.4);ctx.quadraticCurveTo(-5,-7,-3.2,-6.4);ctx.quadraticCurveTo(-2,-8.6,.2,-7.4);ctx.closePath();ctx.fill();
   ctx.fillStyle='#120a1a';ctx.beginPath();ctx.moveTo(.2,-11.6);ctx.quadraticCurveTo(7.2,-11.2,7.8,-2.6);ctx.quadraticCurveTo(5.4,-6.6,3.4,-6.2);ctx.quadraticCurveTo(2,-8.6,.2,-7.4);ctx.closePath();ctx.fill();
@@ -5803,7 +5808,7 @@ function drawEmberHuman(o){o=o||{};const t=time,atk=o.atk?Math.min(1,o.atk):0,br
   // ---- crimson cape
   {const cw=Math.sin(t*1.7)*3;const cg=ctx.createLinearGradient(0,-86,0,-8);cg.addColorStop(0,'#8a1028');cg.addColorStop(1,'#4a0614');ctx.fillStyle=cg;ctx.beginPath();ctx.moveTo(-8,-84);ctx.quadraticCurveTo(-26,-50,-30+cw,-8);ctx.lineTo(-6,-6);ctx.quadraticCurveTo(-4,-40,2,-82);ctx.closePath();ctx.fill()}
   // ---- long hair, back layer
-  {const hg=ctx.createLinearGradient(0,-116,-14,-50);hg.addColorStop(0,'#3a2060');hg.addColorStop(1,'#1a0c2a');ctx.fillStyle=hg;ctx.beginPath();ctx.moveTo(6,-115);ctx.bezierCurveTo(-8,-118,-18,-110,-18,-96);ctx.bezierCurveTo(-19,-80,-24,-66,-28+sw*2,-50);ctx.quadraticCurveTo(-18,-54,-12,-50+sw);ctx.quadraticCurveTo(-8,-62,-6,-74);ctx.quadraticCurveTo(-2,-88,10,-100);ctx.closePath();ctx.fill();ctx.strokeStyle='rgba(170,110,230,.35)';ctx.lineWidth=.7;for(let i=0;i<3;i++){ctx.beginPath();ctx.moveTo(-4-i*4,-110+i*2);ctx.quadraticCurveTo(-14-i*3,-86,-18-i*3+sw*2,-56);ctx.stroke()}}
+  {const hg=ctx.createLinearGradient(0,-116,-14,-50);hg.addColorStop(0,'#3a2060');hg.addColorStop(1,'#1a0c2a');ctx.fillStyle=hg;ctx.beginPath();ctx.moveTo(3,-105);ctx.bezierCurveTo(-5,-109,-9,-102,-10,-95);ctx.bezierCurveTo(-11,-80,-24,-66,-28+sw*2,-50);ctx.quadraticCurveTo(-18,-54,-12,-50+sw);ctx.quadraticCurveTo(-8,-62,-6,-74);ctx.quadraticCurveTo(-2,-88,3,-100);ctx.closePath();ctx.fill();ctx.strokeStyle='rgba(170,110,230,.35)';ctx.lineWidth=.7;for(let i=0;i<3;i++){ctx.beginPath();ctx.moveTo(-3-i*2,-101+i*2);ctx.quadraticCurveTo(-10-i*1.5,-86,-18-i*3+sw*2,-56);ctx.stroke()}}
   // ---- legs (hovering; toes point down)
   for(const [ox,c] of[[-2,'#120a1a'],[4,'#1c1026']]){ctx.fillStyle=c;ctx.beginPath();ctx.moveTo(ox-3,-30);ctx.lineTo(ox+3,-30);ctx.lineTo(ox+2.4,-6+(ox>0?br:0));ctx.lineTo(ox+4,1+(ox>0?br:0));ctx.lineTo(ox-.5,0+(ox>0?br:0));ctx.lineTo(ox-2.2,-6);ctx.closePath();ctx.fill()}
   // ---- gown: obsidian with gold cracks, a slit at the front
@@ -5819,8 +5824,8 @@ function drawEmberHuman(o){o=o||{};const t=time,atk=o.atk?Math.min(1,o.atk):0,br
     if(near){const fo=typeof CE!=='undefined'&&CE.fanT>0?CE.fanT:0;drawEmberFan(0,15.5,.85+.15*Math.sin(t*2),fo>0?Math.sin(fo*18)*.6:Math.sin(t*1.4)*.08)}ctx.restore()};
   arm(-6,-82,.15+sw*.04,.1,false);
   // ---- neck and head: a sweet, soft face
-  ctx.fillStyle=skinS;ctx.beginPath();ctx.moveTo(1,-93);ctx.lineTo(7,-93);ctx.lineTo(6.5,-84);ctx.lineTo(1.5,-84);ctx.closePath();ctx.fill();
-  {const blink=emBlink(t),hs=Math.sin(t*1.3);ctx.save();ctx.translate(4,-104+br*.6);ctx.rotate(Math.sin(t*.9)*.035-atk*.05+Math.sin(t*.37)*.03);
+  ctx.fillStyle=skinS;ctx.beginPath();ctx.moveTo(-2.6,-94);ctx.lineTo(2.6,-94);ctx.lineTo(3,-84);ctx.lineTo(-3,-84);ctx.closePath();ctx.fill();
+  {const blink=emBlink(t),hs=Math.sin(t*1.3);ctx.save();ctx.translate(0,NYX_FACE_Y+br*.6);ctx.rotate(Math.sin(t*.9)*.035-atk*.05+Math.sin(t*.37)*.03);
   drawEmberHeadA(t,atk);ctx.restore()}
   // hair strands falling over the near shoulder
   ctx.fillStyle='#2e1850';ctx.beginPath();ctx.moveTo(-7.6,-94);ctx.quadraticCurveTo(-11,-82,-7+sw*1.5,-68);ctx.lineTo(-3.6,-70);ctx.quadraticCurveTo(-6,-82,-4.4,-93);ctx.closePath();ctx.fill();
@@ -5978,8 +5983,8 @@ function drawKiroFinal(o){o=o||{};const t=time,atk=o.atk||0,br=Math.sin(t*1.8),m
     ctx.save();ctx.shadowColor='#5fe6ff';ctx.shadowBlur=8;ctx.fillStyle='#5fe6ff';ctx.beginPath();ctx.moveTo(1,-80);ctx.lineTo(-4,-68);ctx.lineTo(0,-68);ctx.lineTo(-2,-58);ctx.lineTo(5,-71);ctx.lineTo(1,-71);ctx.lineTo(3,-80);ctx.closePath();ctx.fill();ctx.restore();
     for(const sd of[-1,1]){ctx.fillStyle='#e6b43a';ctx.beginPath();ctx.ellipse(sd*11,-88,6.5,4,sd*.3,0,TAU);ctx.fill();ctx.strokeStyle='#8a5a10';ctx.lineWidth=.6;ctx.stroke()}ctx.restore()}
   // neck and head: a handsome young hero with Kiro's storm-blue hair
-  ctx.fillStyle='#e8c2a6';ctx.beginPath();ctx.moveTo(-3.4,-97);ctx.lineTo(3.4,-97);ctx.lineTo(4,-88);ctx.lineTo(-4,-88);ctx.closePath();ctx.fill();
-  {const blink=emBlink(t+1.7),hs=Math.sin(t*1.6);ctx.save();ctx.translate(1,-106+br*.6);ctx.rotate(Math.sin(t*.8)*.025);
+  ctx.fillStyle='#e8c2a6';ctx.beginPath();ctx.moveTo(-2.7,-96);ctx.lineTo(2.7,-96);ctx.lineTo(4,-88);ctx.lineTo(-4,-88);ctx.closePath();ctx.fill();
+  {const blink=emBlink(t+1.7),hs=Math.sin(t*1.6);ctx.save();ctx.translate(0,KIRO_FACE_Y+br*.6);ctx.rotate(Math.sin(t*.8)*.025);
   drawKiroHeadA(t);
   ctx.restore()}
   // the front pair of arms: the near one strikes forward
@@ -5992,8 +5997,8 @@ function drawKiroFinal(o){o=o||{};const t=time,atk=o.atk||0,br=Math.sin(t*1.8),m
   ctx.restore();
   ctx.restore()}
 // draw Kiro as the hero in the world (the copies too)
-{const _dh=drawHero;drawHero=function(){if(!kFinalOn())return _dh.apply(this,arguments);const q=P.r/SZ;ctx.save();let kk=q*1.3;try{if(KF.hkv>0)kk=1.31*hH('O',O)/(140*KF.hkv)}catch(e){}ctx.scale(kk,kk);ctx.translate(0,16);ctx.scale(P.face||1,1);const _o={atk:0,sw:KF.atk>0?Math.min(1,(.35-KF.atk)/.18):-1,mv:P.mv,noAura:1};{ctx.save();ctx.globalCompositeOperation='lighter';const g=ctx.createRadialGradient(0,-70,6,0,-70,110);g.addColorStop(0,'rgba(255,225,140,.16)');g.addColorStop(1,'rgba(255,225,140,0)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(0,-70,110,0,TAU);ctx.fill();ctx.restore()}olDraw('kfH'+(_o.sw>=0?1:0),-100,-205,200,250,()=>drawKiroFinal(_o));if(0)drawKiroFinal({atk:0,sw:KF.atk>0?Math.min(1,(.35-KF.atk)/.18):-1,mv:P.mv});ctx.restore()}}
-function drawKFWorld(){if(!kFinalOn())return;ctx.save();ctx.setTransform(DPR*cam.s,0,0,DPR*cam.s,DPR*(VW/2-cam.x*cam.s),DPR*(VH/2-cam.y*cam.s));const q=P.r/SZ,kq=(1.31*hH('O',O)/140);
+{const _dh=drawHero;drawHero=function(){if(!kFinalOn())return _dh.apply(this,arguments);const q=P.r/SZ;ctx.save();let kk=q*1.3;try{if(KF.hkv>0)kk=finalBodyScale(-KIRO_FACE_Y)/KF.hkv}catch(e){}ctx.scale(kk,kk);ctx.translate(0,16);ctx.scale(P.face||1,1);const _o={atk:0,sw:KF.atk>0?Math.min(1,(.35-KF.atk)/.18):-1,mv:P.mv,noAura:1};{ctx.save();ctx.globalCompositeOperation='lighter';const g=ctx.createRadialGradient(0,-70,6,0,-70,110);g.addColorStop(0,'rgba(255,225,140,.16)');g.addColorStop(1,'rgba(255,225,140,0)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(0,-70,110,0,TAU);ctx.fill();ctx.restore()}olDraw('kfH'+(_o.sw>=0?1:0),-100,-205,200,250,()=>drawKiroFinal(_o));if(0)drawKiroFinal({atk:0,sw:KF.atk>0?Math.min(1,(.35-KF.atk)/.18):-1,mv:P.mv});ctx.restore()}}
+function drawKFWorld(){if(!kFinalOn())return;ctx.save();ctx.setTransform(DPR*cam.s,0,0,DPR*cam.s,DPR*(VW/2-cam.x*cam.s),DPR*(VH/2-cam.y*cam.s));const q=P.r/SZ,kq=finalBodyScale(-KIRO_FACE_Y);
   for(const c of KF.clones){ctx.save();ctx.translate(c.x,c.y);ctx.globalAlpha=.75;ctx.scale(kq,kq);ctx.translate(0,16);ctx.scale(c.face||1,1);drawKiroFinal({ghost:1,atk:0,sw:c.atk>0?Math.min(1,(.35-c.atk)/.18):-1});ctx.restore()}
   // Balance Strike: a golden crescent sweep in front
   ctx.globalCompositeOperation='lighter';for(const f of KF.fx){const u=1-f.t/f.T,R=7*CM();ctx.save();ctx.translate(f.x,f.y);ctx.scale(f.face,1);ctx.globalAlpha=(1-u)*.9;const g=ctx.createLinearGradient(0,0,R,0);g.addColorStop(0,'rgba(255,240,190,.95)');g.addColorStop(1,'rgba(255,190,70,0)');ctx.fillStyle=g;ctx.beginPath();ctx.ellipse(R*.15+R*.45*u,0,R*(.35+.3*u),3.2*CM()*(.8+.2*u),0,-Math.PI/2,Math.PI/2);ctx.ellipse(R*.05+R*.45*u,0,R*(.2+.3*u),2.4*CM()*(.8+.2*u),0,Math.PI/2,-Math.PI/2,true);ctx.fill();ctx.restore()}
@@ -6098,7 +6103,7 @@ function emCrownTick(dt){if(!emCrownUnlocked()||state!=='play')return;
   if(EMT.hf>0){EMT.hf-=dt;if(am==='on')EMT.hf=Math.max(EMT.hf,30);if(EMT.hf<=0)emCrownEnd()}
   else if(EMT.c5>0)EMT.c5-=dt}
 {const _u=update;update=function(dt){_u(dt);try{emCrownTick(dt)}catch(e){console.error(e)}}}
-function emCrownWorldK(){try{return 1.18*hH('O',O)/(132*emAdultSc()*(lkSize('E')||1))}catch(e){return 1.12}}
+function emCrownWorldK(){try{return finalBodyScale(1-NYX_FACE_Y)/(emAdultSc()*(lkSize('E')||1))}catch(e){return 1.12}}
 {const _dw=drawEmberWorld;drawEmberWorld=function(){emWorldDraw=true;try{return _dw.apply(this,arguments)}finally{emWorldDraw=false}}}
 
 /* ===== Aesthetic anime faces for Crowned Nyxara and Kiro, Heart of the Balance (head units: face about 34 wide) ===== */
@@ -6146,12 +6151,12 @@ function afFace(o){const t=time,fem=o.fem,blink=o.blink,sk=o.skin,FR=!!o.front;
   else{ctx.strokeStyle='#9a4a44';ctx.lineWidth=.8;ctx.beginPath();ctx.moveTo(.4,15.2);ctx.quadraticCurveTo(4,16.4,7.4,14.2);ctx.stroke();ctx.lineWidth=.5;ctx.beginPath();ctx.moveTo(7.4,14.2);ctx.lineTo(8.2,13.4);ctx.stroke();ctx.strokeStyle='rgba(150,80,70,.25)';ctx.beginPath();ctx.moveTo(2,18);ctx.quadraticCurveTo(4,18.6,6,17.8);ctx.stroke()}ctx.restore()}
 // Nyxara's head
 function drawEmberHeadA(t,atk){const blink=emBlink(t),hs=Math.sin(t*1.3),hs2=Math.sin(t*1.1+1);
-  ctx.save();ctx.scale(.63,.63);
+  ctx.save();finalHeadScale(1-NYX_FACE_Y);
   // horns behind
   for(const [hx,far] of[[-9,true],[3,false]]){ctx.save();ctx.translate(hx,-17);ctx.scale(far?1:1.15,far?1:1.15);const hg=ctx.createLinearGradient(-10,-14,6,0);hg.addColorStop(0,far?'#7a7276':'#c4bcc0');hg.addColorStop(1,far?'#3a3234':'#6a6266');ctx.fillStyle=hg;ctx.beginPath();ctx.moveTo(-2,0);ctx.bezierCurveTo(-10,-10,-20,-8,-19,0);ctx.bezierCurveTo(-18,6,-11,7,-10,2);ctx.bezierCurveTo(-13,3,-15,0,-13,-3);ctx.bezierCurveTo(-10,-5,-5,-2,3,0);ctx.closePath();ctx.fill();ctx.strokeStyle='rgba(40,34,36,.4)';ctx.lineWidth=.5;for(let i=0;i<4;i++){ctx.beginPath();ctx.arc(-11,-1,3+i*1.8,-2.6,-1.2);ctx.stroke()}ctx.restore()}
   // hair behind the face
-  const hb=ctx.createLinearGradient(0,-26,0,30);hb.addColorStop(0,'#5a3896');hb.addColorStop(1,'#24123c');ctx.fillStyle=hb;ctx.beginPath();ctx.moveTo(-19,-4);ctx.bezierCurveTo(-24,-28,18,-32,21,-6);ctx.bezierCurveTo(22,8,20+hs,22,16+hs,32);ctx.lineTo(-20+hs2,32);ctx.bezierCurveTo(-22,18,-21,6,-19,-4);ctx.closePath();ctx.fill();
-  afFace({fem:1,blink,skin:['#fff4ef','#f6d6d2'],iris:['#7a3a0e','#f0a830','#fff0a0'],brow:'#5a3a70',atk});
+  const hb=ctx.createLinearGradient(0,-26,0,30);hb.addColorStop(0,'#5a3896');hb.addColorStop(1,'#24123c');ctx.fillStyle=hb;ctx.beginPath();ctx.moveTo(-19,-4);ctx.bezierCurveTo(-24,-28,18,-32,21,-6);ctx.bezierCurveTo(22,8,20+hs,22,16+hs,32);ctx.quadraticCurveTo(12,27,10,16);ctx.quadraticCurveTo(1,22,-8,16);ctx.quadraticCurveTo(-11,26,-20+hs2,32);ctx.bezierCurveTo(-22,18,-21,6,-19,-4);ctx.closePath();ctx.fill();
+  afFace({front:true,fem:1,blink,skin:['#fff4ef','#f6d6d2'],iris:['#7a3a0e','#f0a830','#fff0a0'],brow:'#5a3a70',atk});
   // fringe: soft pointed locks, an angel-ring highlight and shadow on the forehead
   const hf=ctx.createLinearGradient(0,-26,0,4);hf.addColorStop(0,'#6a46a8');hf.addColorStop(.6,'#3e2266');hf.addColorStop(1,'#2a1648');ctx.fillStyle=hf;
   ctx.beginPath();ctx.moveTo(-19.5,4);ctx.bezierCurveTo(-23,-22,-6,-28,2,-26);ctx.bezierCurveTo(14,-25,22,-16,20,0);
@@ -6170,10 +6175,10 @@ function drawEmberHeadA(t,atk){const blink=emBlink(t),hs=Math.sin(t*1.3),hs2=Mat
   fhPrism(2,-13.6,4,'emb');ctx.restore()}
 // Kiro's head
 function drawKiroHeadA(t){const blink=emBlink(t+1.7),hs=Math.sin(t*1.6);
-  ctx.save();ctx.scale(.5775,.5775);
+  ctx.save();finalHeadScale(-KIRO_FACE_Y);
   // ear
   ctx.fillStyle='#f2cdb4';ctx.beginPath();ctx.ellipse(-15.6,3,3,4.6,-.2,0,TAU);ctx.fill();ctx.strokeStyle='rgba(170,100,90,.45)';ctx.lineWidth=.5;ctx.beginPath();ctx.arc(-15.6,3,2,-1.4,1.6);ctx.stroke();
-  afFace({fem:0,blink,skin:['#ffeadc','#f0c8ae'],iris:['#0a3a6a','#2ab4e8','#c8f8ff'],brow:'#3a6a9a'});
+  afFace({front:true,fem:0,blink,skin:['#ffeadc','#f0c8ae'],iris:['#0a3a6a','#2ab4e8','#c8f8ff'],brow:'#3a6a9a'});
   // hair: storm-blue, swept back and tied up like a ronin's, with loose strands at the front
   {const pw=Math.sin(t*1.5),pw2=Math.sin(t*1.2+1);
   const hg=ctx.createLinearGradient(0,-34,0,8);hg.addColorStop(0,'#f4fbff');hg.addColorStop(.3,'#a8dcff');hg.addColorStop(.8,'#3a86c8');hg.addColorStop(1,'#245e9a');
@@ -6190,7 +6195,7 @@ function drawKiroHeadA(t){const blink=emBlink(t+1.7),hs=Math.sin(t*1.6);
   ctx.strokeStyle='#c8283a';ctx.lineWidth=.9;ctx.beginPath();ctx.moveTo(-11,-27.4);ctx.quadraticCurveTo(-15+pw,-22,-14+pw*1.4,-17);ctx.moveTo(-10.4,-27);ctx.quadraticCurveTo(-12.6+pw,-21,-11+pw*1.2,-16.4);ctx.stroke();
   for(const [x,r] of[[-3,-.35],[12,.4]]){ctx.save();ctx.translate(x,-31);ctx.rotate(r+Math.sin(t*2.4+x)*.06);const tg=ctx.createLinearGradient(0,-10,0,2);tg.addColorStop(0,'#ffffff');tg.addColorStop(1,'#7ab8e8');ctx.fillStyle=tg;ctx.beginPath();ctx.moveTo(-4,2);ctx.quadraticCurveTo(-3.6,-7,0,-11);ctx.quadraticCurveTo(3.6,-7,4,2);ctx.closePath();ctx.fill();ctx.fillStyle='rgba(255,200,215,.75)';ctx.beginPath();ctx.moveTo(-1.7,1);ctx.quadraticCurveTo(-1.2,-4.6,0,-7);ctx.quadraticCurveTo(1.2,-4.6,1.7,1);ctx.closePath();ctx.fill();ctx.restore()}
   // loose strands falling across the brow
-  ctx.fillStyle=hg;for(const [x0,x1,y1,w] of[[5,11+pw*.6,1,2.4],[11,17.4+pw*.5,6,2],[-2,1+pw*.5,-5,1.8]]){ctx.beginPath();ctx.moveTo(x0-w,-15.4);ctx.quadraticCurveTo(x0+w*.6,(y1-15)/2-4,x1,y1);ctx.quadraticCurveTo(x0+w*1.6,(y1-15)/2-3,x0+w,-15.8);ctx.closePath();ctx.fill()}}
+  ctx.fillStyle=hg;for(const [x0,x1,y1,w] of[[5,12+pw*.6,-4,2.4],[11,17.4+pw*.5,6,2],[-2,1+pw*.5,-5,1.8]]){ctx.beginPath();ctx.moveTo(x0-w,-15.4);ctx.quadraticCurveTo(x0+w*.6,(y1-15)/2-4,x1,y1);ctx.quadraticCurveTo(x0+w*1.6,(y1-15)/2-3,x0+w,-15.8);ctx.closePath();ctx.fill()}}
   // circlet
   ctx.strokeStyle='#e8b23a';ctx.lineWidth=1.6;ctx.beginPath();ctx.moveTo(-16.6,-9);ctx.quadraticCurveTo(0,-17.6,19,-11);ctx.stroke();fhPrism(2,-14.4,3.4,'ult');
   ctx.restore()}
@@ -6537,7 +6542,7 @@ function fhPrism(x,y,h,k){try{const w=h*.58;ctx.save();ctx.translate(x,y);let c=
   const r=_kf.apply(this,arguments);
   // storm crown on each slash
   const sl=KF&&KF.atk>0?KF.atk/.35:0;if(sl>0){const q=1-sl;ctx.save();ctx.globalCompositeOperation='lighter';
-    ctx.translate(1,-110);ctx.strokeStyle=`rgba(160,240,255,${.9*sl})`;ctx.shadowColor='#5fe6ff';ctx.shadowBlur=10;ctx.lineWidth=1.2;ctx.beginPath();for(let k=0;k<=24;k++){const a=k/24*TAU,rr=15+q*5+(k%2?2.6:-1.4)*Math.random();const x=Math.cos(a)*rr,y=Math.sin(a)*rr*.55;k?ctx.lineTo(x,y):ctx.moveTo(x,y)}ctx.stroke();ctx.restore();
+    ctx.translate(0,KIRO_FACE_Y);ctx.strokeStyle=`rgba(160,240,255,${.9*sl})`;ctx.shadowColor='#5fe6ff';ctx.shadowBlur=10;ctx.lineWidth=1.2;ctx.beginPath();for(let k=0;k<=24;k++){const a=k/24*TAU,rr=15+q*5+(k%2?2.6:-1.4)*Math.random();const x=Math.cos(a)*rr,y=Math.sin(a)*rr*.55;k?ctx.lineTo(x,y):ctx.moveTo(x,y)}ctx.stroke();ctx.restore();
     ctx.save();ctx.translate(0,-70);ctx.globalCompositeOperation='lighter';const OC=['#ff5a5a','#ffb43d','#ffe95c','#6aff8a','#5fc8ff','#c070ff','#ffffff'];for(let k=0;k<14;k++){const a=k/14*TAU+t*.5,d=24+q*44;ctx.globalAlpha=sl*.85;ctx.shadowColor=OC[k%7];ctx.shadowBlur=8;ell(Math.cos(a)*d,Math.sin(a)*d*.7,2.2*sl+.6,2.2*sl+.6,OC[k%7])}ctx.restore()}
   return r}}
 {const _eh=drawEmberHuman;drawEmberHuman=function(o){const t=time;
@@ -6547,7 +6552,7 @@ function fhPrism(x,y,h,k){try{const w=h*.58;ctx.save();ctx.translate(x,y);let c=
     ctx.globalAlpha=.22*(1-w);ctx.fillStyle='#ffb020';for(const sd of[-1,1])for(let k=0;k<6;k++){ctx.save();ctx.rotate(sd*(.45+k*.18));ctx.beginPath();ctx.ellipse(0,-34-k*3,7,40-k*3,0,0,TAU);ctx.fill();ctx.restore()}for(let k=-2;k<=2;k++){ctx.save();ctx.rotate(Math.PI+k*.16);ctx.beginPath();ctx.ellipse(0,-50,5,48,0,0,TAU);ctx.fill();ctx.restore()}
     ctx.restore()}
   // eclipse veil behind her head
-  ctx.save();ctx.translate(4,-108);ctx.rotate(t*.25);const R=21;const vg=ctx.createRadialGradient(0,0,R*.55,0,0,R*1.25);vg.addColorStop(0,'rgba(10,4,20,.85)');vg.addColorStop(.7,'rgba(40,12,70,.45)');vg.addColorStop(1,'rgba(40,12,70,0)');ctx.fillStyle=vg;ctx.beginPath();ctx.arc(0,0,R*1.25,0,TAU);ctx.fill();
+  ctx.save();ctx.translate(0,NYX_FACE_Y);ctx.rotate(t*.25);const R=21;const vg=ctx.createRadialGradient(0,0,R*.55,0,0,R*1.25);vg.addColorStop(0,'rgba(10,4,20,.85)');vg.addColorStop(.7,'rgba(40,12,70,.45)');vg.addColorStop(1,'rgba(40,12,70,0)');ctx.fillStyle=vg;ctx.beginPath();ctx.arc(0,0,R*1.25,0,TAU);ctx.fill();
     ctx.globalCompositeOperation='lighter';ctx.shadowColor='#ffcf5a';ctx.shadowBlur=10;ctx.strokeStyle='rgba(255,207,90,.85)';ctx.lineWidth=1.6;ctx.beginPath();ctx.arc(0,0,R,-.4,1.9);ctx.stroke();ctx.lineWidth=.6;ctx.strokeStyle='rgba(255,230,160,.5)';ctx.beginPath();ctx.arc(0,0,R+3,2.4,3.4);ctx.stroke();ctx.restore();
   const res=_eh.apply(this,arguments);
   // fan flourish: violet petals scatter upward
