@@ -17,6 +17,94 @@ const e={x:P.x+60,y:P.y,id:123,hp:1e9,max:1e9,k:1,r:20,R:20,dots:[]};
 enemies=[e];
 """
 cases = {
+    "mobile Trinity combat and moving Gather": """
+hideAll();enemies=[];F.egg=F.emberAdult=F.emberCrown=F.emberRide=true;
+EMT.hf=45;quickTmu();const step=.04;
+for(let i=0;i<220;i++){
+ if(i===50){release();keys.ArrowRight=true}
+ if(i===110)keys.ArrowRight=false;
+ update(step);
+ if(i%25===0){draw();hud(step)}
+ if(dlg){skipDlg();advDlg()}
+}
+if(!TB||!EMB||!(gathT>0))throw Error('party lost');
+const distances=[TB,EMB,...party].map(b=>Math.sqrt(d2(P,b))/CM());
+if(distances.some(d=>!Number.isFinite(d)||d>3.15))throw Error(JSON.stringify(distances));
+return true
+""",
+    "hatchling follows opposite side within original radius": """
+F.egg=true;quickTmu();TB.x=P.x+300;TB.y=P.y;
+for(let i=0;i<100;i++)emberTick(.04);
+return EMB.x<P.x&&nearEq(Math.sqrt(d2(P,EMB)),Math.hypot(52,60))
+""",
+    "Trinity split hunting, boss convergence and Gather": """
+F.egg=F.emberAdult=F.emberCrown=true;EMT.hf=40;allyAtk=false;
+quickTmu();const cm=CM();TB.x=P.x+4*cm;TB.y=P.y;
+e.x=P.x+9*cm;enemies.push({...e,id:124,x:P.x-10*cm});
+function tick(n){
+ for(let i=0;i<n;i++){updTB(.05);leash(TB,.05);emberTick(.05)}
+}
+tick(100);
+if(!(TB.x>P.x+5*cm&&EMB.x<P.x-5*cm))throw Error('not split');
+const boss=spawnBoss('god',P.x+7*cm,P.y);boss.x=P.x+7*cm;boss.y=P.y;
+tick(200);
+if(d2(TB,boss)>(4*cm)**2||d2(EMB,boss)>(4*cm)**2)throw Error('boss ignored');
+release();activateTrinityJudgment(TB);tick(50);
+if(!(gathT>0&&d2(TB,P)<(3*cm)**2&&d2(EMB,P)<(3*cm)**2))throw Error('recall failed');
+release();tick(80);return !gathT&&d2(EMB,boss)<(4*cm)**2
+""",
+    "normal and transformed movement limits": """
+const cm=CM();F.egg=F.emberAdult=true;emberTick(.01);
+for(const b of [...party,EMB]){
+ b.lim=3;b.lmT=2;
+ const plain=leashLim(b,.01);b.hf=10;
+ if(b===EMB){F.emberCrown=true;EMT.hf=10}
+ const wide=leashLim(b,.01);
+ if(!nearEq(plain[0],cm)||!nearEq(wide[0],2.5*cm)||!nearEq(wide[1],1.5*plain[1]))return false;
+}
+relT=10;return party.every(b=>nearEq(leashLim(b,.01)[1],60*cm))
+""",
+    "gradual walking without Trinity or Judgment snaps": """
+const cm=CM();F.egg=F.emberAdult=F.emberCrown=true;EMT.hf=10;
+allyAtk=false;emberTick(.01);quickTmu();TB.x=P.x+12*cm;
+const start=[...party,EMB].map(b=>({x:b.x,y:b.y}));
+activateTrinityJudgment(TB);updateTrinityJudgment(.016);
+updTB(.016);emberTick(.016);
+if([...party,EMB].some((b,i)=>d2(b,start[i])>(2.5*cm*.016)**2))return false;
+for(const b of party){const from={x:b.x,y:b.y};roam(b,.05);if(d2(from,b)>(2.5*cm*.05)**2)return false}
+return true
+""",
+    "Nimbus stays close while striking at range": """
+localStorage.setItem('kiroSeed','1');petU=true;F.hostPet=F.nimbus=true;
+O.hf=10;cloudNine=false;const cm=CM();e.x=P.x+7*cm;
+updKCloud(.01);kcl.ci=0;kcl.sw=20;kcl.k=.05;
+for(let i=0;i<45;i++)updKCloud(.04);
+return d2(kcl,P)<=(1.81*cm)**2&&e.hp<e.max
+""",
+    "mobile offscreen Seneschal recovery": """
+ng=1;setupLand('void');enemies=[];
+Object.assign(F,{vb:8,hb:8,pO:true,pG:true,pD:true,seneschalReached:true});
+const b=spawnBoss('god',P.x,P.y);b.x=P.x+850;b.hp*=.7;const hp=b.hp;
+if(onScreen(b))return false;
+progress();time+=3.1;progress();
+return bossList().length===1&&onScreen(b)&&b.hp===hp
+""",
+    "NG+ mobile Seneschal fight through victory": """
+ng=1;setupLand('void');hideAll();enemies=[];
+Object.assign(F,{vb:8,hb:8,pO:true,pG:true,pD:true,ngOrbs:3,ngHello:1,seneschalReached:true});
+F.n2={st:'done'};F.n3={a:5,st:'site',i:1};P.k=2000;save();
+startCont('P',loadSave('P'));allyAtk=false;
+for(let i=0;i<5;i++){update(.03);draw();hud(.03)}
+const boss=bossList().find(b=>b.boss==='god');
+if(!boss||!onScreen(boss)||!Number.isFinite(boss.hp))throw Error('no visible Seneschal');
+const hp=boss.hp;damage(boss,hp*.05,P);
+if(!(boss.hp<hp))throw Error('no damage');
+for(let i=0;i<40;i++)update(.03);
+damage(boss,boss.max*4,P);
+if(!boss.dead||!F.god||!loadSave('P').F.god)throw Error('victory not saved');
+skipDlg();advDlg();update(.03);
+return !!(gate||trans)&&!bossList().some(q=>q.boss==='god')
+""",
     "NG+ Void reload during lost spirits": """
 ng=1;setupLand('void');
 Object.assign(F,{vb:8,hb:8,pO:true,pG:true,pD:true,ngOrbs:3,ngHello:1,
@@ -176,7 +264,7 @@ failed = []
 with sync_playwright() as pw:
     browser = pw.chromium.launch(executable_path=shutil.which("chromium"))
     for name, code in cases.items():
-        page = browser.new_page()
+        page = browser.new_page(viewport={"width": 390, "height": 844}, is_mobile=True, has_touch=True) if "mobile" in name else browser.new_page()
         errors = []
         page.on("pageerror", lambda error: errors.append(str(error)))
         page.on("console", lambda msg: errors.append(msg.text) if msg.type == "error" else None)
