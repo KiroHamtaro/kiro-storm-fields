@@ -17,21 +17,60 @@ const e={x:P.x+60,y:P.y,id:123,hp:1e9,max:1e9,k:1,r:20,R:20,dots:[]};
 enemies=[e];
 """
 cases = {
-    "Kiro tail behind three original arm pairs and Nyxara forehead prism": """
+    "mobile Kiro growth, transformation and fusion portraits": """
+localStorage.setItem('kiroSeed','1');P.k=2000;F.father=F.shadow=F.seneschalReached=true;
+document.body.appendChild(dpc);dpc.style.cssText='display:block;width:244px;height:225px';
+const tail=kTail,sizes=[];
+kTail=(...args)=>{const m=ctx.getTransform();sizes.push(args[0]*Math.hypot(m.a,m.b));tail(...args)};
+for(const form of ['true-fruited','transformed','fusion-all']){
+ O.hf=form==='transformed'?10:0;fused=form==='fusion-all';
+ if(!fused&&ccLookForm('K')!==form)throw Error('expected '+form+' got '+ccLookForm('K')+' seed '+seedOn()+' unlocked '+JSON.stringify(HERO));
+ dlg={lines:[['Kiro','']],i:0};lastSpk='Kiro';spkT=-1e5;drawPortrait();
+ const w=dpc.width,h=dpc.height,p=dpc.getContext('2d').getImageData(0,0,w,h).data;
+ for(let i=0;i<w*h;i++)if(i<w||i>=w*(h-1)||i%w===0||i%w===w-1){
+  if(p[4*i+3]>200)throw Error(form+' portrait clipped');
+ }
+}
+return sizes.length===3&&Math.abs(sizes[0]/sizes[1]-1)<.025&&sizes[2]>sizes[1]
+""",
+    "Ethereal Queen walks at 150 percent of buddy speed": """
+quickTmu();allyAtk=false;
+for(const gather of [0,4]){
+ gathT=gather;
+ const x=P.x+2*CM(),y=P.y;
+ for(const b of [O,TB]){b.x=x;b.y=y;walkTo(b,x+20*CM(),y,.05,5)}
+ if(!nearEq(TB.x-x,1.5*(O.x-x)))throw Error('walk ratio');
+ TB.x=x;TB.y=y;e.x=x+7*CM();e.y=y;
+ updTB(.05);
+ if(!nearEq(Math.hypot(TB.x-x,TB.y-y),walkStep(.05)*1.5))throw Error('hunt or Gather');
+}
+return true
+""",
+    "Kiro form sizes, spirit arms and late growth prisms": """
 const cv=$('ccPrev');document.body.appendChild(cv);
 cv.style.cssText='display:block;width:320px;height:240px';
 ccOpen=true;
 const arm=bigArm,tail=kTail,stone=seedStone,events=[];
 bigArm=(...a)=>{events.push('arm');arm(...a)};
-kTail=(...a)=>{events.push('tail');tail(...a)};
+const sizes=[];
+kTail=(...a)=>{events.push('tail');sizes.push(Math.hypot(ctx.getTransform().a,ctx.getTransform().b)*a[0]);tail(...a)};
 for(const [id,form] of [['K','true-fruited'],['K','transformed'],['F','summoned']]){
  ccId=id;ccForm=form;events.length=0;drawCC();
- if(events.join()!=='tail,arm,arm,arm,arm,arm,arm')throw Error(form+events);
+ if(events.join()!==(form==='true-fruited'?'tail':form==='transformed'?'tail,arm,arm,arm,arm':'tail,arm,arm,arm,arm,arm,arm'))throw Error(form+events);
 }
+if(!nearEq(sizes[0],sizes[1])||sizes[2]<=sizes[1])throw Error('body sizes '+sizes);
 const gems=[];
-seedStone=(x,y,r,c,...rest)=>{if(c==='#25123e')gems.push(ctx.getTransform().transformPoint({x,y}));stone(x,y,r,c,...rest)};
-ccId='E';ccForm='baby';drawCC();
-if(gems.length!==1||gems[0].y>=cv.height*.6)throw Error('forehead');
+seedStone=(...a)=>{if(a[3]!==a[4])gems.push(a);stone(...a)};
+for(const id of ['K','O','G','D']){
+ ccId=id;
+ for(const [form] of CCFORMS.slice(0,5)){
+  ccForm=form;gems.length=0;drawCC();
+  const expected=form==='true-fruited'?{K:3,O:4,G:1,D:1}[id]:0;
+  if(gems.length!==expected)throw Error(id+form+' gems '+gems.length);
+ }
+}
+ccId='E';ccForm='baby';gems.length=0;drawCC();
+if(gems.length)throw Error('baby prism');
 ccForm='adult';
 for(const t of [0,.8,1.6,2.4,3.2,4]){
  time=t;drawCC();onCanvas(cv,()=>drawEmberAdult({atk:1}));
