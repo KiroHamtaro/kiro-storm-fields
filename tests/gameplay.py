@@ -17,6 +17,72 @@ const e={x:P.x+60,y:P.y,id:123,hp:1e9,max:1e9,k:1,r:20,R:20,dots:[]};
 enemies=[e];
 """
 cases = {
+    "mobile maximum size previews and canvas state": """
+const cv=$('ccPrev');document.body.appendChild(cv);
+cv.style.cssText='display:block;width:305px;height:210px';ccOpen=true;
+const original=ctx;
+for(const id of ccChars()){
+  ccId=id;
+  for(const [form] of ccFormsFor(id)){
+    ccForm=form;ccEditSlot().size=5;time+=.37;drawCC();
+    const g=cv.getContext('2d');
+    if(ctx!==original||g.globalAlpha!==1||g.filter!=='none'||!g.getTransform().isIdentity)
+      throw Error(id+' '+form+' leaked canvas state');
+  }
+}
+return true;
+""",
+    "mobile map switches preserve Trinity and combat": """
+buildPartySeg();const buttons=[...document.querySelectorAll('.partyseg button')];
+if(buttons.length!==5)return false;
+for(const b of buttons)b.click();
+if(Object.values(mapVisible).some(Boolean)||!party.every(b=>b.on))return false;
+const shown=[];drawHeroBody=k=>shown.push(k);
+for(const b of party)b.hf=10;
+drawBuds();if(shown.length)return false;
+buttons[1].click();drawBuds();if(shown.join()!=='G')return false;
+buttons[1].click();quickTmu();if(!TB||!tmu)return false;
+buttons[2].click();drawBuds();
+if(shown.length!==1||!party.every(b=>b.on))return false;
+endTmu(true);drawBuds();
+return shown.join()==='G,D'&&JSON.parse(localStorage.kiroMapVisible).D&&!mapVisible.E&&!mapVisible.C;
+""",
+    "Mirage Trio stays baby while Ultimate is active": """
+F.nimbus=true;EMBS.kFinal=true;kfMode='on';kfTick(.016);
+mirageCd=0;mirageTick(.01);
+const final=drawKiroFinal,hero=drawHero;let count=0,form='';
+drawKiroFinal=o=>{count++;return final(o)};
+drawHero=()=>{form=visualKFormOverride;return hero()};
+for(const m of mirage.l)mirageSprite(m.kind);
+return mirage.l.map(m=>m.kind).join()==='kiro,cloud,ember'&&form==='sprout'&&!count&&kFinalOn();
+""",
+    "NG+ pending Purge cannot interrupt Seneschal": """
+ng=1;setupLand('void');enemies=[];dlg=null;
+Object.assign(F,{vb:VBN,hb:VBN,pO:true,pG:true,pD:true,emberAdult:true,nimbus:true,
+ n2:{st:'void'},seneschalReached:true});
+for(let i=0;i<4;i++){n2Tick(.1);progress()}
+if(dlg||purgeInProgress()||!objective().includes('Seneschal')||bossList().length!==1||bossList()[0].boss!=='god')return false;
+F.n2.st='purge';n2Tick(.1);
+return !n2Fight()&&!enemies.some(e=>e.boss==='purged');
+""",
+    "mobile transformed cache margins": """
+const edge=(c)=>{
+ const {width:w,height:h}=c,p=c.getContext('2d').getImageData(0,0,w,h).data;
+ let a=0;
+ for(let i=0;i<w*h;i++)if(i<w||i>=w*(h-1)||i%w===0||i%w===w-1)a=Math.max(a,p[i*4+3]);
+ return a;
+};
+for(let i=0;i<6;i++){
+ time=i*.71;
+ for(const [k,b] of Object.entries({O,G,D})){
+  b.hf=10;b.face=i%2?1:-1;b.sing=i%2;b.ha=i%3?.2:0;
+  drawHeroBody(k,b);
+  const a=edge(HCC[k].c.cv);
+  if(a>1)throw Error(k+' clipped '+a+' frame '+i);
+ }
+}
+return true;
+""",
     "Solar armor is exclusive to Fused Kiro": """
 const armor=solarPanoply;let draws=0;
 solarPanoply=function(r){draws++;return armor(r)};
