@@ -455,11 +455,14 @@ const bossList=()=>enemies.filter(e=>e.boss&&!e.dead);
 function campaignId(s){return s?.F?.lineage||s?.car?.lineage||s?.lineage||s?.F?.rid||null}
 function saveObj(){if(F&&!F.rid)F.rid=Date.now().toString(36)+Math.random().toString(36).slice(2,7);if(F&&!F.lineage)F.lineage=F.rid;return {v:4,car,ng,lineage:F?.lineage||F?.rid||null,atkB:P.atkB,spdB:P.spdB||0,defB:P.defB||0,penB:P.penB||0,mvB:P.mvB||0,hpB:P.hpB||0,k:P.k,gear:P.gear,land,F,O:{k:O.k,s:O.shiny},G:{k:G.k,s:G.shiny},D:{k:D.k,s:D.shiny},ts:Date.now()}}
 function save(){if(!P||state==='start')return;try{localStorage.setItem(key(slot),JSON.stringify(saveObj()));localStorage.setItem('kiroLocalTs',String(Date.now()))}catch(e){}cloudPush(false)}
-const BK_KEYS=['sparkitSlotM','sparkitSlotP','sparkitSlotF','kiroSkins','kiroSkin','kiroLooks','sparkitAspd','kiroArmorU','kiroArmor','kiroAllyMode','kiroInfU','sparkitSlotK','kiroBRar','kiroBStar','kiroBLeg','kiroVol','kiroPet','kiroHostArm','kiroInfOff'];
+const BK_KEYS=['sparkitSlotM','sparkitSlotP','sparkitSlotF','kiroSkins','kiroSkin','kiroLooks','sparkitAspd','kiroArmorU','kiroArmor','kiroAllyMode','kiroInfU','sparkitSlotK','kiroBRar','kiroBStar','kiroBLeg','kiroVol','kiroPet','kiroHostArm','kiroInfOff','kiroHero','kiroEmberS','kiroEmg','kiroEcho','kiroMemSeen','kiroTitles'];
 function backupObj(){const o={kiroBackup:1,ts:Date.now()};try{for(const k of BK_KEYS){const v=localStorage.getItem(k);if(v!=null)o[k]=v}}catch(e){}return o}
 function backupCode(){return btoa(unescape(encodeURIComponent(JSON.stringify(backupObj()))))}
 function applyBackup(o){if(!o||o.kiroBackup!==1)throw new Error('bad');try{for(const k of BK_KEYS){if(typeof o[k]==='string')localStorage.setItem(k,o[k])}localStorage.setItem('kiroLocalTs',String(o.ts||Date.now()))}catch(e){}
   try{skinsU=JSON.parse(localStorage.getItem('kiroSkins')||'["base"]');skin=localStorage.getItem('kiroSkin')||'base';if(!SKINS[skin]||!skinsU.includes(skin))skin='base';aspd=+localStorage.getItem('sparkitAspd')||1;armorU=localStorage.getItem('kiroArmorU')==='1';infU=localStorage.getItem('kiroInfU')==='1';armorSet=localStorage.getItem('kiroArmor')!=='0';bRar=localStorage.getItem('kiroBRar')!=='0';bStar=localStorage.getItem('kiroBStar')!=='0';bLeg=localStorage.getItem('kiroBLeg')!=='0';allyMode=localStorage.getItem('kiroAllyMode')||'mine';if(allyMode==='auto')allyMode='mine'}catch(e){}
+  // Restore the live unlock caches as well as localStorage; older backups may omit them.
+  const readRecord=(k,previous)=>{if(typeof o[k]!=='string')return previous;try{const v=JSON.parse(o[k]);return v&&typeof v==='object'&&!Array.isArray(v)?v:previous}catch(e){return previous}};
+  HERO=readRecord('kiroHero',HERO);EMBS=readRecord('kiroEmberS',EMBS);EMS=readRecord('kiroEmg',EMS);ECH=readRecord('kiroEcho',ECH);memSeen=readRecord('kiroMemSeen',memSeen);titles=readRecord('kiroTitles',titles);LOOKS=readRecord('kiroLooks',LOOKS);if(typeof o.kiroPet==='string')petU=o.kiroPet==='1';
   buildWard();buildArmor();buildAlly();buildBuffs();buildSeg();showMenu()}
 function parseBackup(txt){txt=String(txt).trim();let o;try{o=JSON.parse(txt)}catch(e){o=JSON.parse(decodeURIComponent(escape(atob(txt))))}return o}
 let cdb=null,cuid=null,cloudBusy=false,cloudAgain=false,cloudLast=0,cloudOff=false;
@@ -480,10 +483,13 @@ function fresh(){
   F={st:0,key:false,o:false,angel:false,book:false,g:false,slime:false,water:false,wd:false,demon:false,it:false,hb:0,vb:0,god:false,seen:{},ngT:false,p666:false,rk:0};
   land='meadow';pets=[];heals=[];drags=[];relT=0;gathT=0;fused=false;tmu=false;cloudNine=false;dcloud=null;storm=null;ritualFx=null;qitems=[];dclouds=[];TB=null;
 }
-function applySave(s){fresh();setTimeout(()=>{if(F&&F.p666&&F.pK===undefined){F.pK=F.pO=F.pG=F.pD=true}if(F)for(const k of['K','O','G','D'])if(F['p'+k]&&F['q'+k]===undefined)F['q'+k]=true;if(F&&!F.tb&&ng>0&&slot!=='K'){const c=car||{};F.tb={P:Math.max(0,P.k-(F.rk||0)),O:Math.max(F.o?0:O.k,(c.O&&c.O.k)||0),G:Math.max(F.g?0:G.k,(c.G&&c.G.k)||0),D:Math.max(F.it?0:D.k,(c.D&&c.D.k)||0)}}},0);car=s.car||null;P.k=s.k||0;P.atkB=s.atkB||0;ng=s.ng||0;if(Array.isArray(s.gear))P.gear=s.gear;{let m=0;for(const g of P.gear)if(g&&g.spd){m+=g.spd;g.spd=0}P.spdB=Math.min(UCAP,(s.spdB||0)+m);P.atkB=Math.min(UCAP,P.atkB||0);P.defB=Math.min(UCAP,s.defB||0);P.penB=Math.min(.99,s.penB||0);P.mvB=Math.min(UCAP,s.mvB||0);P.hpB=Math.min(UCAP,s.hpB||0)}
+function applySave(s){fresh();car=s.car||null;P.k=s.k||0;P.atkB=s.atkB||0;ng=s.ng||0;if(Array.isArray(s.gear))P.gear=s.gear;{let m=0;for(const g of P.gear)if(g&&g.spd){m+=g.spd;g.spd=0}P.spdB=Math.min(UCAP,(s.spdB||0)+m);P.atkB=Math.min(UCAP,P.atkB||0);P.defB=Math.min(UCAP,s.defB||0);P.penB=Math.min(.99,s.penB||0);P.mvB=Math.min(UCAP,s.mvB||0);P.hpB=Math.min(UCAP,s.hpB||0)}
   if(s.v>=4){land=LANDS[s.land]?s.land:'meadow';Object.assign(F,s.F||{});F.lineage=F.lineage||s.lineage||F.rid||null;F.rid=F.rid||F.lineage;F.seen=F.seen||{};
     O.k=s.O?.k||0;O.shiny=!!s.O?.s;G.k=s.G?.k||0;G.shiny=!!s.G?.s;D.k=s.D?.k||0;D.shiny=!!s.D?.s;O.on=F.o;G.on=F.g;D.on=F.it;if(s.F?.rk==null)F.rk=ng?0:P.k}
-  if(ng>=1&&slot==='P'){F.o=F.g=F.it=true;O.on=G.on=D.on=true;for(const k of['O','G','D'])HERO[k]=true;try{localStorage.setItem('kiroHero',JSON.stringify(HERO))}catch(e){}}if(ng>=1&&F.ngOrbs!=null&&F.ngOrbs<3&&Array.isArray(F.ngOP))ngOrbHide();P.hp=pMax()}
+  if(ng>=1&&slot==='P'){F.o=F.g=F.it=true;O.on=G.on=D.on=true;for(const k of['O','G','D'])HERO[k]=true;try{localStorage.setItem('kiroHero',JSON.stringify(HERO))}catch(e){}}if(ng>=1&&F.ngOrbs!=null&&F.ngOrbs<3&&Array.isArray(F.ngOP))ngOrbHide();
+  // Repair legacy progression synchronously, before setupLand or the first save.
+  if(F&&F.p666&&F.pK===undefined){F.pK=F.pO=F.pG=F.pD=true}if(F)for(const k of['K','O','G','D'])if(F['p'+k]&&F['q'+k]===undefined)F['q'+k]=true;if(F&&!F.tb&&ng>0&&slot!=='K'){const c=car||{};F.tb={P:Math.max(0,P.k-(F.rk||0)),O:Math.max(F.o?0:O.k,(c.O&&c.O.k)||0),G:Math.max(F.g?0:G.k,(c.G&&c.G.k)||0),D:Math.max(F.it?0:D.k,(c.D&&c.D.k)||0)}}
+  P.hp=pMax()}
 /* ---------- world setup ---------- */
 function mkChest(x,y,force){x=clamp(x,80,WORLD-80);y=clamp(y,80,WORLD-80);if(MZ){const f=mzNear(x,y);x=f.x;y=f.y}return{x,y,ph:rnd(0,TAU),force}}
 function rollK(x=P.x,y=P.y){const L=LANDS[land],Z=zoneAt(x,y),b=P.k+(Z?Z.ka:L.ka),r=Math.random();
@@ -4702,7 +4708,7 @@ function frame(now){requestAnimationFrame(frame);const mobile=isMobilePerf();if(
   catch(err){errN++;try{ctx.setTransform(1,0,0,1,0,0);ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';ctx.shadowBlur=0}catch(e){}console.error(err);if(errN>3&&performance.now()-errShown>20000){errShown=performance.now();try{toast('A glitch happened, but the game kept running. ('+String(err&&err.message||err).slice(0,60)+')','#ff8a8a')}catch(e){}}}}
 function hideAll(){for(const id of['startOv','overOv','pauseOv','dlgOv','ngpOv','evilOv','atlasOv'])$(id).hidden=true;document.body.classList.remove('atlas-open')}
 function prepMobileStart(){if(!isMobilePerf())return false;dprCap=1;resize();autoBusyT=0;autoCalmT=0;autoFxLow=true;fxLow=fxMode==='auto'||fxMode==='low';FXA=fxLow?.5:1;lastMobileFrame=0;return true}
-function startNew(sl){const mobileStart=prepMobileStart();slot=sl;ng=0;car=null;fresh();F.rid=Date.now().toString(36)+Math.random().toString(36).slice(2,7);F.cA1=1;buildGear();setupLand('meadow');hideAll();state='play';prev=performance.now();if(mobileStart){toast('Kiro wakes in the meadow. Find the three seeds across the Sky Mountains, Dark Land and Hell. Defeat 50 creatures to unlock the mountains.','#5fe6ff');return}startCine(ACTC.cA1,()=>{});
+function startNew(sl){const mobileStart=prepMobileStart();slot=sl;ng=0;car=null;fresh();F.rid=Date.now().toString(36)+Math.random().toString(36).slice(2,7);F.cA1=1;buildGear();state='play';setupLand('meadow');hideAll();prev=performance.now();if(mobileStart){toast('Kiro wakes in the meadow. Find the three seeds across the Sky Mountains, Dark Land and Hell. Defeat 50 creatures to unlock the mountains.','#5fe6ff');return}startCine(ACTC.cA1,()=>{});
   dialog([['','Darkness. For a moment, two hands hold Kiro in it, one black and one white. Then they let go.','#e8e0ff'],['','Then a voice, warm and soft as morning light.','#fff6c8'],
   ['A Voice','Little spark... wake up.','#fff6c8'],
   ['Kiro','Kyu...? (Kiro blinks awake in a meadow of flowers. Nobody is there.)','#5fe6ff'],
@@ -4715,7 +4721,7 @@ function startNew(sl){const mobileStart=prepMobileStart();slot=sl;ng=0;car=null;
   ['A Voice','Go to the Sky Mountains, the Dark Land and Hell. Find the three seeds... and you will find me.','#fff6c8'],
   ['','The voice fades. Kiro\'s ears crackle with lightning, and he looks up at the clouds.','#ffffff'],['','Kiro is the smallest squirrel in the whole meadow, and he has a secret plan. Far above the clouds stand the Sky Mountains. The higher he climbs, he is sure, the taller he will grow.','#5fe6ff'],['','Nobody taught him that. He simply feels it, the way he feels the wind. Little does he know, the feeling runs deeper than he thinks: Kiro is connected to the world itself.','#e8e0ff'],
   ['','Zap creatures to grow stronger. Defeat 50 creatures and the winds will carry you to the Sky Mountains.','#5fe6ff']])}
-function startCont(sl,s){prepMobileStart();slot=sl;applySave(s);buildGear();setupLand(land);hideAll();state='play';prev=performance.now()}
+function startCont(sl,s){prepMobileStart();slot=sl;applySave(s);buildGear();state='play';setupLand(land);hideAll();prev=performance.now()}
 function slotInfo(s){return s?`${LANDS[s.land]?.n||'Meadow Fields'} · ${fmtN(s.k)} kills${s.ng?` · NG+${s.ng}`:''}`:'Empty'}
 let cine=null;
 const CINE=[
