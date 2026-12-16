@@ -17,6 +17,22 @@ const e={x:P.x+60,y:P.y,id:123,hp:1e9,max:1e9,k:1,r:20,R:20,dots:[]};
 enemies=[e];
 """
 cases = {
+    "Ethereal Queen Judgment pulse and Nimbus sheen": """
+if(LKNAME.T!=='Ethereal Queen'||portraitKind('Ethereal Queen')!=='trinity'||
+   !$('tmuT').textContent.includes('Trinity'))return false;
+const cv=document.createElement('canvas');cv.width=240;cv.height=240;
+const prior=ctx;ctx=cv.getContext('2d');ctx.translate(120,150);ctx.scale(2,2);
+function render(fn){
+  ctx.clearRect(-60,-75,120,120);fn();return cv.toDataURL();
+}
+const left=render(()=>nimbusRainbow(1.9)),right=render(()=>nimbusRainbow(5.1));
+if(left===right)return false;
+TB={};const normal=render(()=>queenHalo(TB));
+trinityJ.push({t:0});const lit=render(()=>queenHalo(TB));
+trinityJ[0].t=2;const after=render(()=>queenHalo(TB));
+ctx=prior;
+return normal!==lit&&normal===after;
+""",
     "mobile Act 5 five hunts and 5000 combat defeats": """
 ng=1;Object.assign(F,{n2:{st:'done'},n3:{a:5,st:'site',i:0},hw:{st:'done'},ngOrbs:3,ngHello:1});
 const s=F.n3,A=A3[5];
