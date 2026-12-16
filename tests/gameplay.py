@@ -17,6 +17,67 @@ const e={x:P.x+60,y:P.y,id:123,hp:1e9,max:1e9,k:1,r:20,R:20,dots:[]};
 enemies=[e];
 """
 cases = {
+    "Kiro tail behind three original arm pairs and Nyxara forehead prism": """
+const cv=$('ccPrev');document.body.appendChild(cv);
+cv.style.cssText='display:block;width:320px;height:240px';
+ccOpen=true;
+const arm=bigArm,tail=kTail,stone=seedStone,events=[];
+bigArm=(...a)=>{events.push('arm');arm(...a)};
+kTail=(...a)=>{events.push('tail');tail(...a)};
+for(const [id,form] of [['K','true-fruited'],['K','transformed'],['F','summoned']]){
+ ccId=id;ccForm=form;events.length=0;drawCC();
+ if(events.join()!=='tail,arm,arm,arm,arm,arm,arm')throw Error(form+events);
+}
+const gems=[];
+seedStone=(x,y,r,c,...rest)=>{if(c==='#25123e')gems.push(ctx.getTransform().transformPoint({x,y}));stone(x,y,r,c,...rest)};
+ccId='E';ccForm='baby';drawCC();
+if(gems.length!==1||gems[0].y>=cv.height*.6)throw Error('forehead');
+ccForm='adult';
+for(const t of [0,.8,1.6,2.4,3.2,4]){
+ time=t;drawCC();onCanvas(cv,()=>drawEmberAdult({atk:1}));
+}
+return true
+""",
+    "all Kiro outfits through True Fruited and both Fusion previews": """
+const cv=$('ccPrev');document.body.appendChild(cv);
+cv.style.cssText='display:block;width:320px;height:240px';
+ccOpen=true;ccId='K';
+const original=seedHarness,seen=[];
+seedHarness=(r,n,S)=>{seen.push([skin,n]);original(r,n,S)};
+for(const outfit of Object.keys(SKINS)){
+ skin=outfit;
+ for(let n=0;n<5;n++){
+  ccForm=CCFORMS[n][0];drawCC();
+  if(skin!==outfit||seen.at(-1)?.join()!==[outfit,n].join())throw Error(outfit+' '+ccForm);
+ }
+}
+ccId='F';for(ccForm of ['summoned','heart'])drawCC();
+if(seen.length!==Object.keys(SKINS).length*5||fused)throw Error('preview state');
+return true
+""",
+    "hit and healing effects leave combat values unchanged": """
+fxLow=false;time=3;
+damage(e,100,P);if(!hitLights.has(P))throw Error('missing strike');
+P.hp=pMax()/2;healP(.1);if(castLights.get(P)!==time)throw Error('heal');
+const hp=P.hp,enemy=e.hp;
+for(let i=0;i<16;i++){seedLight(P,'#ffee88',6);time+=.06}
+return P.hp===hp&&e.hp===enemy
+""",
+    "transformed dialogue stays inside mobile frame": """
+document.body.appendChild(dpc);dpc.style.cssText='display:block;width:244px;height:225px';
+for(const kind of ['sol','vym','azm']){
+ onCanvas(dpc,(w,h)=>ascActor(kind,w/2,h*.63,Math.min(h,w)*.43));
+ const w=dpc.width,h=dpc.height,a=dpc.getContext('2d').getImageData(0,0,w,h).data;
+ let solid=0;
+ for(let y=0;y<h;y++)for(let x=0;x<w;x++){
+  if(a[4*(y*w+x)+3]<200)continue;
+  if(!x||!y||x===w-1||y===h-1)throw Error(kind+' clipped');
+  solid++;
+ }
+ if(solid<300)throw Error(kind+' missing');
+}
+return true
+""",
     "mobile story cast combat rendering": """
 enemies=[];const before=ctx.getTransform();
 for(const id of [...Object.keys(court).filter(k=>k!=='envy'),'father','shadow','host','elders']){
@@ -205,7 +266,7 @@ EMBS.kFinal=true;kfMode='on';F.egg=F.emberAdult=F.emberCrown=true;EMT.hf=30;
 document.body.appendChild(dpc);
 for(const [w,h] of [[300,250],[244,225]]){
  dpc.style.cssText='display:block;width:'+w+'px;height:'+h+'px';
- for(const name of ['Kiro, Heart of the Balance','Crowned Nyxara','Trinity']){
+ for(const name of ['Kiro, Heart of the Balance','Crowned Nyxara','Trinity',...Object.keys(PBOSS),'Ashgrim','Aurelith','Vaelzareth','Dravoryn']){
   dlg={lines:[[name,'']],i:0};lastSpk=name;spkT=-1e5;drawPortrait();
   const W=dpc.width,H=dpc.height,buf=dpc.getContext('2d').getImageData(0,0,W,H).data;
   let solid=0;
