@@ -17,6 +17,41 @@ const e={x:P.x+60,y:P.y,id:123,hp:1e9,max:1e9,k:1,r:20,R:20,dots:[]};
 enemies=[e];
 """
 cases = {
+    "mobile Act 5 five hunts and 5000 combat defeats": """
+ng=1;Object.assign(F,{n2:{st:'done'},n3:{a:5,st:'site',i:0},hw:{st:'done'},ngOrbs:3,ngHello:1});
+const s=F.n3,A=A3[5];
+if(new Set(A.sites).size!==5)throw Error('duplicate land');
+for(const [i,l] of A.sites.entries()){
+  setupLand(l,true,false);dlg=trans=null;state='play';enemies=[];
+  n3Tick(.03);drawLandAir();
+  if(s.sp||!objective().includes('0/1,000'))throw Error(l+' early marker '+objective());
+  for(let j=1;j<=1000;j++){
+    spawnAt(P.x+40,P.y,'slime',j===1?P.k+50:1);
+    const foe=enemies.pop(),src=[P,O,G,D][j%4];
+    damage(foe,1e15,src);damage(foe,1e15,src);
+    if(dlg){skipDlg();advDlg()}
+    if(s.huntKills!==j)throw Error(l+' at '+j+' got '+s.huntKills);
+    if(j===999){
+      n3Tick(.03);drawN3World();save();
+      if(s.sp||loadSave('P').F.n3.huntKills!==999)throw Error('premature reveal or lost save');
+    }
+  }
+  n3Tick(.03);drawN3World();
+  if(!s.sp||objTarget()?.[0]!==s.sp)throw Error(l+' missing spirit');
+  P.x=s.sp.x;P.y=s.sp.y;n3Tick(.03);skipDlg();advDlg();
+  if(s.i!==i+1||s.sp||s.huntKills!==0)throw Error(l+' collection');
+}
+return s.st==='go'&&A.boss==='pride';
+""",
+    "Act 5 legacy marker, wrong land and resumed hunt": """
+ng=1;setupLand('mortal',true,false);
+Object.assign(F,{n2:{st:'done'},n3:{a:5,st:'site',i:3,sp:{l:'mortal',x:P.x,y:P.y}},ngOrbs:3,ngHello:1});
+const s=F.n3;
+if(visibleSite(s,A3[5])||objTarget()?.[0]===s.sp)return false;
+countSpiritKill(e);if(s.huntKills)return false;
+setupLand('abyss',true,false);s.huntKills=835;save();startCont('P',loadSave('P'));
+return F.n3.i===3&&F.n3.huntKills===835&&!visibleSite(F.n3,A3[5])&&objective().includes('835');
+""",
     "mobile maximum size previews and canvas state": """
 const cv=$('ccPrev');document.body.appendChild(cv);
 cv.style.cssText='display:block;width:305px;height:210px';ccOpen=true;
