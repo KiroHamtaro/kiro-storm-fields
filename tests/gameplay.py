@@ -17,6 +17,21 @@ const e={x:P.x+60,y:P.y,id:123,hp:1e9,max:1e9,k:1,r:20,R:20,dots:[]};
 enemies=[e];
 """
 cases = {
+    "mobile story cast combat rendering": """
+enemies=[];const before=ctx.getTransform();
+for(const id of [...Object.keys(court).filter(k=>k!=='envy'),'father','shadow','host','elders']){
+  const b=spawnBoss(id,P.x+10,P.y+10);
+  const hp=b.hp,r=er(b);
+  for(const face of [-1,1]){
+    b.face=face;time+=.5;
+    drawEnemy(b);
+    if(ctx.getTransform().toString()!==before.toString())throw Error(id+' transform');
+  }
+  if(hp!==b.hp||er(b)!==r)throw Error(id+' combat state');
+}
+for(const mode of ['walk','spin','stomp'])drawSin({x:100,y:100,face:1,t:20,mt:.5,mode});
+return court.solvane.scale<court.angel.scale&&court.solvane.scale<court.pride.scale;
+""",
     "Ethereal Queen Judgment pulse and Nimbus sheen": """
 if(LKNAME.T!=='Ethereal Queen'||portraitKind('Ethereal Queen')!=='trinity'||
    !$('tmuT').textContent.includes('Trinity'))return false;
@@ -306,8 +321,12 @@ if(!(boss.hp<hp))throw Error('no damage');
 for(let i=0;i<40;i++)update(.03);
 damage(boss,boss.max*4,P);
 if(!boss.dead||!F.god||!loadSave('P').F.god)throw Error('victory not saved');
-skipDlg();advDlg();update(.03);
-return !!(gate||trans)&&!bossList().some(q=>q.boss==='god')
+// A level-up or party exchange may already be open when the boss falls.
+// Follow the dialogue queue to the victory callback and check the destination.
+for(let n=0;n<8&&dlg;n++){skipDlg();advDlg()}
+update(.03);
+if(!gate&&!trans)throw Error('no victory exit: '+state+' queued '+dlgQ.length);
+return ['origin','cradle'].includes((gate||trans).to)&&!bossList().some(q=>q.boss==='god')
 """,
     "NG+ Void reload during lost spirits": """
 ng=1;setupLand('void');
@@ -464,10 +483,15 @@ return Number.isFinite(P.hp)&&tmu&&!fused
 """
 }
 
+cases['NG+ mobile Seneschal victory with queued dialogue'] = cases[
+    'NG+ mobile Seneschal fight through victory'
+].replace('damage(boss,boss.max*4,P);', "dialog([['Kiro','Kyu!',SP]]);damage(boss,boss.max*4,P);")
+
 failed = []
 with sync_playwright() as pw:
     browser = pw.chromium.launch(executable_path=shutil.which("chromium"))
     for orientation in ['mobile portrait','mobile landscape']:
+        cases['Fusion touch '+orientation] = 'hideAll();hud(.01);return true'
         cases['Ultimate buttons fit '+orientation] = cases['Ultimate buttons fit']
     for name, code in cases.items():
         page = browser.new_page(viewport={"width": 390, "height": 844}, is_mobile=True, has_touch=True) if "mobile" in name else browser.new_page()
@@ -482,6 +506,27 @@ with sync_playwright() as pw:
         page.goto("http://game.test/")
         try:
             result = page.evaluate("code=>window.scenario(code)", "(()=>{" + setup + code + "})()")
+            if name.startswith("Fusion touch"):
+                def center(selector):
+                    box = page.evaluate("s=>document.querySelector(s).getBoundingClientRect().toJSON()", selector)
+                    return box["x"] + box["width"]/2, box["y"] + box["height"]/2
+
+                def check(expr):
+                    if not page.evaluate("code=>window.scenario(code)", expr):
+                        raise AssertionError(expr)
+
+                split = center("#fuse")
+                page.touchscreen.tap(*split)
+                check("hud(.01);fused && $('fuseTxt').textContent==='Split'")
+                if any(abs(a-b)>2 for a,b in zip(split,center("#fuse"))):  # pressed buttons move 2 CSS pixels
+                    raise AssertionError((split,center("#fuse")))
+                page.touchscreen.tap(*center("#omnipresenceButton"))
+                check("fused && P.omniUses===4")
+                pos = page.evaluate("window.scenario('[P.x,P.y]')")
+                page.touchscreen.tap(*split)
+                check("!fused && P.omniUses===4 && O.on && G.on && D.on")
+                if pos != page.evaluate("window.scenario('[P.x,P.y]')"):
+                    raise AssertionError("Split teleported Kiro")
             if result is not True:
                 errors.append(str(result))
         except Exception as exc:
