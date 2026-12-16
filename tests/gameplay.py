@@ -617,6 +617,32 @@ for(let i=0;i<3;i++){
 }
 return O.on&&G.on&&D.on&&loadSave('P').F.ngOrbs===3
 """,
+    "Fusion All hides all four companion cards and restores them": """
+F.egg=true;partyBarMode='on';syncFusionPartyCards();
+const cards=['O','G','D','E'].map(k=>$('bud'+k));
+if(cards.some(el=>el.style.display==='none'))return false;
+toggleFuse();if(!fused||cards.some(el=>el.style.display!=='none'))return false;
+hud(.2);updatePartyBars();if(cards.some(el=>el.style.display!=='none'))return false;
+unfuse(true);if(fused||cards.some(el=>el.style.display==='none'))return false;
+F.egg=false;updatePartyBars();return cards[3].style.display==='none'&&cards.slice(0,3).every(el=>el.style.display!=='none')
+""",
+    "Rainbow strike sequence and direction": """
+const front={...e,id:124,x:P.x+60,y:P.y+20},far={...e,id:125,x:WORLD-10,y:WORLD-20},back={...e,id:126,x:P.x-120};
+enemies=[front,far,back];let hits=[];teamHit=(q,d)=>hits.push([q.id,d]);KRB.land=land;
+for(let i=0;i<200;i++){kfRainbowTick(.01,true,true);kfRainbowBolts(.01)}
+if(hits.filter(h=>h[0]===124).length!==5||hits.filter(h=>h[0]===125).length!==5||hits.some(h=>h[0]===126)||hits.some(h=>!nearEq(h[1],KD()*5)))return false;
+if(!nearEq(front.max,1e5)||!nearEq(far.max,1e5)||kfWeakRatio(back)!==1)return false;
+for(let i=0;i<95;i++){kfRainbowTick(.01,true,true);kfRainbowBolts(.01)}
+if(hits.length!==10)return false;
+kfWeakTick(9);if(!front.kfWeak)return false;kfWeakTick(1.1);
+return nearEq(front.max,1e9)&&nearEq(front.hp,1e9)&&kfWeakRatio(front)===1
+""",
+    "Queen casts up to nine Void Chains": """
+const T={x:P.x,y:P.y,face:1};
+enemies=Array.from({length:12},(_,i)=>({...e,id:i+1,x:P.x+10+i*10}));
+let n=0;teamHit=()=>n++;queenChains(T);
+return n===9&&QFX.length===9&&QFX.every(f=>f.k==='chain')&&enemies.filter(q=>q.slow===3).length===9
+""",
     "update and canvas rendering": """
 enemies=[];quickTmu();
 for(let i=0;i<90;i++){if(i===30)toggleFuse();if(i===60)quickTmu();update(1/60);if(i%15===0)draw()}
