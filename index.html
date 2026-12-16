@@ -2513,7 +2513,81 @@ const RSHORT={Common:'normal stats',Rare:'+5% stats',Epic:'+10% stats',Legendary
 const RFULL={Common:'No set bonus.',Rare:'Set bonus: AttUp, DefUp and HpUp x1.08.',Epic:'Set bonus: AttUp, DefUp and HpUp x1.15.',Legendary:'Set bonus: AttUp, DefUp and HpUp x1.20. Kiro walks 5% faster, allies +5%, all special cooldowns 25% faster, Zap hits burst into a lightning orb, plus sparkles.',Mythical:'Set bonus: AttUp, DefUp and HpUp x1.25. Allies +7.5%, all special cooldowns 25% faster, 10% faster walking, Zap hits burst into a lightning orb, Thunder leaves lightning orbs for 2 seconds, plus a glow and extra sparkles.',Primordial:'Set bonus: AttUp, DefUp and HpUp x1.30. Allies +10%, all special cooldowns 25% faster, 15% faster walking, Zap hits burst into a lightning orb, Thunder leaves lightning orbs for 2 seconds, plus a glow and extra sparkles.'};const KST={meadow:0,sky:1,dark:2,blossom:3,hell:4,void:5,origin:6,unified:6,mortal:6};let hostDraw=false;const kSt=()=>skin==='base'&&!hostDraw?(KST[land]||0):0;
 function unlockSkin(id){if(skinsU.includes(id))return;skinsU.push(id);try{localStorage.setItem('kiroSkins',JSON.stringify(skinsU))}catch(e){}toast(`New cosmetic unlocked: ${SKINS[id].n} (${SKINS[id].rar})! Change it in the Wardrobe from the pause menu.`,SKINS[id].rc);buildWard()}
 function checkSkins(){if(ng>=1&&Object.keys(SKINS).some(k=>!skinsU.includes(k))){for(const k of Object.keys(SKINS))if(!skinsU.includes(k))skinsU.push(k);try{localStorage.setItem('kiroSkins',JSON.stringify(skinsU))}catch(e){}buildWard();toast('New Game+: every outfit from your first run is unlocked in the Wardrobe.','#ffc23d')}if(land!=='meadow'||F.key||F.o)unlockSkin('storm');if(land!=='meadow'&&land!=='sky'&&land!=='dark'||F.water||F.wd||F.it||F.demon||F.god||F.father)unlockSkin('forest');if(F.demon)unlockSkin('abyss');if(O.on&&aLv3())unlockSkin('solar');if(D.on&&dLv3())unlockSkin('inferno');if(F.god)unlockSkin('star');if(F.father)unlockSkin('true');if(F.mem&&F.mem.abyss>=5)unlockSkin('memory');if(seedDone())unlockSkin('first')}
+function dullahanGuard(){
+  ctx.save();ctx.lineJoin='round';
+  // Five spectral standards hang from the king's belt.
+  for(const n of [-2,2,-1,1,0]){
+    const k=Math.abs(n),wave=Math.sin(time*2+n);
+    ctx.save();ctx.translate(n*4.8,0);ctx.rotate(-n*.25+wave*.046);
+    const h=21-k*2+wave;
+    const mist=ctx.createLinearGradient(0,0,0,h);
+    mist.addColorStop(0,'#160c25ee');mist.addColorStop(.56,'#61327ca8');mist.addColorStop(1,'#99faff18');
+    ctx.beginPath();ctx.moveTo(-4,-2);ctx.lineTo(4,-2);ctx.lineTo(5,h*.6);
+    ctx.quadraticCurveTo(2,h*.63,wave*2,h);ctx.lineTo(-5,h*.6);ctx.closePath();
+    ctx.fillStyle=mist;ctx.fill();ctx.lineWidth=.55;ctx.strokeStyle='#cea4ffb0';ctx.stroke();
+    for(const side of [-1,1]){
+      ctx.save();ctx.scale(side,1);
+      poly([[0,1],[6,-4],[4,2],[0,4]],'#ac7336');
+      poly([[0,1],[6,-4],[3,1]],'#ffdd84');
+      poly([[0,9],[4,7],[3,10],[0,13]],'#b3eaff55');
+      ctx.restore();
+    }
+    ctx.translate(0,6+wave*.6);
+    if(k)ctx.scale(.8,.8);
+    // Crowned, disembodied skulls and ghost-light visors.
+    ell(0,0,3.3,3.5,'#baeeffcc');
+    poly([[-3,-1],[0,0],[3,-1],[2,2],[1.6,4],[-1.6,4],[-2,2]],'#251531');
+    for(const s of [-1,1]){
+      poly([[s*3,-1],[s*.4,.3],[s*2,1]],'#90ffff');
+      poly([[0,-2],[s*5,-6],[s*3,-1],[0,0]],'#794378');
+      poly([[0,-2],[s*5,-6],[s*2,-2]],'#ffc15e');
+    }
+    seedStone(0,-2.8,1.1,'#e62746');ctx.restore();
+  }
+  ctx.restore();
+}
+function solarPanoply(r){
+  ctx.save();ctx.scale(r/24,r/24);ctx.lineJoin='round';
+  const gold=ctx.createLinearGradient(0,-5,0,24);
+  ['#fffad1','#ffb330','#9c471c','#ffef92','#eb871b'].forEach((c,i)=>gold.addColorStop(i/4,c));
+  function plate(points){
+    poly(points,'#100e39');ctx.strokeStyle=gold;ctx.lineWidth=1.6;ctx.stroke();
+  }
+  function galaxy(x,y,size,phase){
+    ctx.save();ctx.translate(x,y+Math.sin(time*2+phase)*.7);ctx.scale(size,size);
+    ctx.rotate(phase+.18*Math.sin(time));ctx.scale(1,.56);ctx.rotate(time*.55);
+    for(let arm=0;arm<2;arm++){
+      ctx.rotate(Math.PI);ctx.beginPath();ctx.moveTo(0,0);
+      ctx.bezierCurveTo(-.7,-.7,.9,-1,1,.28);
+      ctx.lineWidth=.23;ctx.strokeStyle=arm?'#bc87ff':'#77ddff';ctx.stroke();
+      ctx.lineWidth=.065;ctx.strokeStyle='white';ctx.stroke();
+    }
+    ell(0,0,.27,.27,'#fffbd7');ctx.restore();
+  }
+  plate([[-17,2],[17,2],[13,19],[0,24],[-13,19]]);
+  for(const side of [-1,1]){
+    ctx.save();ctx.scale(side,1);
+    for(let i=0;i<3;i++){
+      const y=10+i*4;
+      poly([[5,y+3],[16,y-3],[14,y+1],[5,y+5]],gold);
+    }
+    plate([[10,5],[18,-3],[29,-7],[25,2],[28,9],[18,14],[12,11]]);
+    galaxy(20,5,6,side*.6);
+    for(let i=0;i<6;i++)ell(14+i*2,3-i*.9,.48,.48,'#fff7ba');
+    ctx.restore();
+  }
+  const y=13;
+  for(let i=0;i<24;i++){
+    const a=time*.28+i*TAU/24,d=i%2?8:11;
+    ctx.save();ctx.translate(0,y);ctx.rotate(a);
+    poly([[-1,4],[0,d],[1,4]],gold);ctx.restore();
+  }
+  const sun=ctx.createRadialGradient(0,y,1,0,y,7);
+  sun.addColorStop(0,'#ffffff');sun.addColorStop(.58,'#fff786');sun.addColorStop(1,'#ff7711');
+  ell(0,y,6,6,sun);ctx.restore();
+}
 function drawHero(){
+  const fusionLook=(fused&&!ccOpen)||window.__fzP;
   const r=P.r,S=SK_(),[f1,f2,f3]=S.fur,act=idleAct&&idleAct.kind==='skin'?idleAct:null,pr=act?1-act.t/act.T:0,KFORM=visualKFormOverride||(ccOpen&&ccId==='K'?ccForm:ccLookForm('K')),KSMILE=['bloomed','fruited','true-fruited','transformed','fusion-all'].includes(KFORM),KRIPE=['bloomed','fruited','true-fruited','transformed','fusion-all'].includes(KFORM),KECLIPSE=['true-fruited','transformed','fusion-all'].includes(KFORM)||fused;const priorKiroSkin=skin;
   if(KFORM==='transformed'&&!fused){const priorForm=visualKFormOverride;visualKFormOverride='true-fruited';ctx.save();try{if(!suppressKiroTransformedArms){ctx.save();ctx.scale(1.1,1.1);drawKiroTransformedArms(r);ctx.restore()}ctx.save();ctx.scale(1.1,1.1);drawHero();ctx.restore()}finally{ctx.restore();visualKFormOverride=priorForm;skin=priorKiroSkin}return}
   ctx.save();
@@ -2572,6 +2646,7 @@ function drawHero(){
   if(armorOn()){poly([[-r*.55,r*.0],[r*.55,r*.0],[r*.45,r*.62],[0,r*.78],[-r*.45,r*.62]],(infOn()?'#1a1424':'#e6eaf4'));ctx.strokeStyle='#e8b84a';ctx.lineWidth=1.8;ctx.stroke();ctx.beginPath();ctx.moveTo(0,r*.02);ctx.lineTo(0,r*.74);ctx.stroke();ctx.shadowColor=(infOn()?'#d06bff':'#7fe6ff');ctx.shadowBlur=8;ell(0,r*.25,r*.09,r*.11,(infOn()?'#d06bff':'#7fe6ff'));ctx.shadowBlur=0;for(const sx2 of[-1,1]){ell(sx2*r*.58,r*.08,r*.24,r*.15,(infOn()?'#2a1f38':'#d6dbe8'));ctx.strokeStyle='#e8b84a';ctx.lineWidth=1.4;ctx.beginPath();ctx.ellipse(sx2*r*.58,r*.08,r*.24,r*.15,0,0,TAU);ctx.stroke()}}
   {const fc=skin==='star'?f2:f3;ell(-r*.3,r*.98,r*.26,r*.12,fc);ell(r*.32,r*.98,r*.26,r*.12,fc);if(skin==='star'){ctx.strokeStyle='rgba(200,190,255,.85)';ctx.lineWidth=1;for(const fx of[-r*.3,r*.32]){ctx.beginPath();ctx.ellipse(fx,r*.98,r*.26,r*.12,0,0,TAU);ctx.stroke()}}}if(!fxLow){for(const fx of[-r*.3,r*.32])for(let k=0;k<3;k++){ctx.fillStyle='rgba(250,245,235,.9)';ctx.beginPath();const cx=fx+r*.08+k*r*.07;ctx.moveTo(cx-r*.025,r*1.03);ctx.lineTo(cx+r*.045,r*1.07);ctx.lineTo(cx+r*.02,r*1.02);ctx.closePath();ctx.fill()}ctx.fillStyle=skin==='abyss'?'#b8a8c8':'#f6fbff';for(let k=0;k<5;k++){const x=r*(-.12+k*.11);ctx.beginPath();ctx.moveTo(x-r*.05,r*.18);ctx.lineTo(x+r*.01,r*.08-((k%2)*r*.04));ctx.lineTo(x+r*.06,r*.18);ctx.fill()}}
   ell(r*.48,r*.42,r*.13,r*.11,f2);ell(-r*.3,r*.45,r*.12,r*.1,f2);
+  if(fusionLook)solarPanoply(r);
   // big head
   const hy=-r*.42,hr=r*.74;
   // squirrel ears with tufts
@@ -2581,7 +2656,7 @@ function drawHero(){
   // face
   const fy=hy+r*.08;
   ell(r*.1,fy+r*.18,r*.3,r*.22,'#ffffff');ell(r*.48,fy+r*.16,r*.24,r*.19,'#ffffff');
-  ell(-r*.16,fy+r*.12,r*.13,r*.08,'rgba(255,140,170,.5)');ell(r*.72,fy+r*.1,r*.1,r*.07,'rgba(255,140,170,.5)');kCheek(r,-r*.16,fy+r*.12,LKk.cheek);kCheek(r,r*.72,fy+r*.1,LKk.cheek);if((typeof fused!=='undefined'&&fused&&!ccOpen)||window.__fzP){ctx.save();ctx.translate(r*.23,fy-r*.47);fhPrism(0,0,r*.16,'fus');ctx.restore()}else if(skin==='true'){ctx.save();ctx.translate(r*.23,fy-r*.47);const pw=r*.085,ph=r*.15;ctx.shadowColor='#ffffff';ctx.shadowBlur=7;poly([[0,-ph],[pw,0],[0,ph],[-pw,0]],'#0b0b0e');ctx.shadowBlur=0;poly([[0,-ph],[pw,0],[0,0]],'#3a3a44');poly([[0,-ph],[-pw*.45,-ph*.35],[0,-ph*.1]],'rgba(255,255,255,.8)');ctx.strokeStyle='rgba(255,255,255,.9)';ctx.lineWidth=.7;ctx.beginPath();ctx.moveTo(0,-ph);ctx.lineTo(pw,0);ctx.lineTo(0,ph);ctx.lineTo(-pw,0);ctx.closePath();ctx.stroke();const tw=.5+.5*Math.sin(time*3);ctx.globalAlpha=tw;ell(-pw*.3,-ph*.55,.9,.9,'#ffffff');ctx.restore()}
+  ell(-r*.16,fy+r*.12,r*.13,r*.08,'rgba(255,140,170,.5)');ell(r*.72,fy+r*.1,r*.1,r*.07,'rgba(255,140,170,.5)');kCheek(r,-r*.16,fy+r*.12,LKk.cheek);kCheek(r,r*.72,fy+r*.1,LKk.cheek);if(fusionLook){ctx.save();ctx.translate(r*.23,fy-r*.47);fhPrism(0,0,r*.16,'fus');ctx.restore()}else if(skin==='true'){ctx.save();ctx.translate(r*.23,fy-r*.47);const pw=r*.085,ph=r*.15;ctx.shadowColor='#ffffff';ctx.shadowBlur=7;poly([[0,-ph],[pw,0],[0,ph],[-pw,0]],'#0b0b0e');ctx.shadowBlur=0;poly([[0,-ph],[pw,0],[0,0]],'#3a3a44');poly([[0,-ph],[-pw*.45,-ph*.35],[0,-ph*.1]],'rgba(255,255,255,.8)');ctx.strokeStyle='rgba(255,255,255,.9)';ctx.lineWidth=.7;ctx.beginPath();ctx.moveTo(0,-ph);ctx.lineTo(pw,0);ctx.lineTo(0,ph);ctx.lineTo(-pw,0);ctx.closePath();ctx.stroke();const tw=.5+.5*Math.sin(time*3);ctx.globalAlpha=tw;ell(-pw*.3,-ph*.55,.9,.9,'#ffffff');ctx.restore()}
   const mood=fuseMood(),sleepy=mood==='sleep'||idleAct&&(idleAct.zz||(act&&skin==='star'));
   for(const [ex,e2] of[[r*.0,r*.21],[r*.46,r*.18]]){if(sleepy){ctx.strokeStyle='#10192e';ctx.lineWidth=1.6;ctx.beginPath();ctx.arc(ex,fy-r*.16,e2*.7,.2,Math.PI-.2);ctx.stroke();continue}
     if(EB>.75){ctx.strokeStyle='#10192e';ctx.lineWidth=1.6;ctx.beginPath();ctx.moveTo(ex-e2,fy-r*.18);ctx.quadraticCurveTo(ex,fy-r*.18+e2*.35,ex+e2,fy-r*.18);ctx.stroke();continue}const ek=1-.9*EB;ell(ex,fy-r*.18,e2,e2*1.2*ek,'#10192e');{const ig=ctx.createRadialGradient(ex,fy-r*.14,e2*.1,ex,fy-r*.15,e2*.85);ig.addColorStop(0,'rgba(0,0,0,0)');ig.addColorStop(.62,skin!=='base'?S.eye:'rgba(70,110,170,.55)');ig.addColorStop(1,'rgba(0,0,0,0)');ctx.fillStyle=ig;ctx.beginPath();ctx.ellipse(ex,fy-r*.16,e2*.9,e2*1.05*ek,0,0,TAU);ctx.fill()}ell(ex,fy-r*.16,e2*.38,e2*.45*ek,'#05080f');if(EB<.4){ell(ex+e2*.3,fy-r*.18-e2*.45*ek,e2*.42,e2*.42*ek,'#ffffff');ell(ex-e2*.3,fy-r*.18+e2*.45*ek,e2*.18,e2*.18*ek,'#ffffff');ctx.save();ctx.globalAlpha=.35;ctx.strokeStyle='#ffffff';ctx.lineWidth=e2*.12;ctx.beginPath();ctx.arc(ex,fy-r*.18,e2*.82,Math.PI*1.05,Math.PI*1.45);ctx.stroke();ctx.restore()}}
@@ -3039,29 +3114,48 @@ function abyssArmor(){
   }
   mantleEye(0,-30,4,0);seedStone(0,-13,2.3,'#c71047');ctx.restore();
 }
-function nyxLocks(sw,front){
+function nyxLocks(sw){
   ctx.save();ctx.translate(NYX_FACE_X,0);
   for(const side of [-1,1]){
     ctx.save();ctx.scale(side,1);
-    for(let i=front?0:2;i>=0;i--){
-      const x=front?7:6+i,w=front?2.2:5.6+i*.5;
-      const end=front?-64+side*4:-36-i*4+side*4;
+    for(let i=2;i>=0;i--){
+      const x=6+i,w=5.6+i*.5;
+      const end=-36-i*4+side*4;
       const wave=Math.sin(time*1.4+i*.85+side);
-      const bend=front?9:10+i*3.5+wave,tip=bend+sw*side*(front?2:5)+wave*2;
+      const bend=10+i*3.5+wave,tip=bend+sw*side*5+wave*2;
       const hair=ctx.createLinearGradient(0,-100,0,end);
       ['#26123f','#573185','#1a0b30','#432365','#10091f'].forEach((c,j)=>hair.addColorStop(j/4,c));
-      ctx.beginPath();ctx.moveTo(x-1,front?-94:-104);
+      ctx.beginPath();ctx.moveTo(x-1,-104);
       ctx.bezierCurveTo(x+3,-88,bend+w,-86+i,bend+w*.6,-75+i);
       ctx.bezierCurveTo(bend-3,-65,tip+w*1.6,end-8,tip,end);
       ctx.bezierCurveTo(tip+w*.6,end-10,bend-w-2,-65,bend-w*.4,-75+i);
-      ctx.quadraticCurveTo(x+1,-87,x-1,front?-94:-104);
-      ctx.fillStyle=hair;ctx.fill();ctx.strokeStyle='#9362bf55';ctx.lineWidth=.38;ctx.stroke();
+      ctx.quadraticCurveTo(x+1,-87,x-1,-104);
+      ctx.fillStyle=hair;ctx.fill();ctx.strokeStyle='#b586ef88';ctx.lineWidth=.38;ctx.stroke();
       ctx.beginPath();ctx.moveTo(bend+w*.35,-79);ctx.bezierCurveTo(bend-4,-67,tip+w*1.3,end-10,tip,end);
       ctx.strokeStyle='#c48bfb44';ctx.lineWidth=.27;ctx.stroke();
     }
     ctx.restore();
   }
   ctx.restore();
+}
+// Fine locks resting against the neck, with a soft moving rim over the armor.
+function nyxTendrils(sw){
+  for(const side of [-1,1]){
+    const drift=1.2*Math.sin(time*1.32+side)+sw;
+    const tip=8+drift,end=-63+side*3;
+    ctx.save();ctx.translate(NYX_FACE_X,0);ctx.scale(side,1);
+    const silk=ctx.createLinearGradient(0,-96,0,end);
+    ['#321950','#593780','#372052','#8056ac','#372054'].forEach((c,i)=>silk.addColorStop(i/4,c));
+    ctx.fillStyle=silk;ctx.beginPath();ctx.moveTo(7,-98);
+    ctx.bezierCurveTo(11,-90,4,-86,8,-80);
+    ctx.bezierCurveTo(12,-74,tip+3,end-4,tip,end);
+    ctx.bezierCurveTo(tip+1,end-6,6,-74,5,-79);
+    ctx.bezierCurveTo(1,-85,7,-90,7,-98);ctx.fill();
+    ctx.beginPath();ctx.moveTo(7.6,-93);
+    ctx.bezierCurveTo(7,-88,1.5,-84,5.6,-78);
+    ctx.bezierCurveTo(7,-74,tip+1.6,end-6,tip,end);
+    ctx.strokeStyle='#e2c4ffad';ctx.lineWidth=.32;ctx.stroke();ctx.restore();
+  }
 }
 function drawSongstress(b,H){const u=H/80,f=b.face||1,dr=b.ha>0?Math.sin(Math.min(1,(.35-b.ha)/.12)*Math.PI/2)*(b.ha>.05?1:0):0,sing=b.sing>0,bob=-7+Math.sin(time*2.1)*3.5,sw=Math.sin(time*1.7);
   ell(b.x,b.y+33*u,15*u,4*u,'rgba(0,0,0,.3)');
@@ -3165,6 +3259,7 @@ function drawWarriorKing(b,H){const u=H/80,f=b.face||1,s=b.hs,z=b.hz||0,step=Mat
    ctx.restore();
    ctx.strokeStyle='#2a2030';ctx.lineWidth=.9;for(const sd of[-1,1])for(let k=0;k<3;k++){ctx.beginPath();ctx.moveTo(sd*.8,-25+k*2.6);ctx.quadraticCurveTo(sd*4.4,-25.6+k*2.6,sd*6,-22.4+k*2.6);ctx.stroke()}ctx.strokeStyle='#e8b84a';ctx.lineWidth=.35;for(const sd of[-1,1])for(let k=0;k<3;k++){ctx.beginPath();ctx.moveTo(sd*.8,-25.3+k*2.6);ctx.quadraticCurveTo(sd*4.4,-25.9+k*2.6,sd*6,-22.7+k*2.6);ctx.stroke()}}
   ctx.fillStyle='#e8b84a';ctx.fillRect(-9,-2,18,3);
+  dullahanGuard();
   for(const sx of[-12,12]){ell(sx,-36,7,5.5,'#3a2e38');poly([[sx-4,-39],[sx+(sx<0?-7:7),-46],[sx+2*(sx<0?-1:1),-38]],'#14100f')}
   ctx.save();ctx.translate(0,-48);ctx.scale(1.10725,1.10725);
   // Paired swept-back Chinese-dragon horns, rooted behind the brow.
@@ -6134,7 +6229,7 @@ function drawEmberHuman(o){o=o||{};const t=time,atk=o.atk?Math.min(1,o.atk):0,br
     ctx.fillStyle='#e8d6a8';for(let i=0;i<5;i++){const u=i/5,x=-8-u*30,y=-40+u*32+(u>.6?tw:0);ctx.beginPath();ctx.moveTo(x-1.6,y);ctx.lineTo(x-2.6,y-3.4);ctx.lineTo(x+.4,y-.6);ctx.fill()}
     const k=((Math.floor(t/1.2)%3)+3)%3||0,gk=G3[k]||G3[0];ctx.globalCompositeOperation='lighter';drawCrownFlame(-43+tw*1.5,-19,.7,gk[0],gk[1],0);ctx.restore()}
   crimsonMantle(t);
-  nyxLocks(sw,false);
+  nyxLocks(sw);
   // ---- legs (hovering; toes point down)
   for(const [ox,c] of[[-2,'#120a1a'],[4,'#1c1026']]){ctx.fillStyle=c;ctx.beginPath();ctx.moveTo(ox-3,-30);ctx.lineTo(ox+3,-30);ctx.lineTo(ox+2.4,-6+(ox>0?br:0));ctx.lineTo(ox+4,1+(ox>0?br:0));ctx.lineTo(ox-.5,0+(ox>0?br:0));ctx.lineTo(ox-2.2,-6);ctx.closePath();ctx.fill()}
   // ---- gown: obsidian with gold cracks, a slit at the front
@@ -6154,7 +6249,7 @@ function drawEmberHuman(o){o=o||{};const t=time,atk=o.atk?Math.min(1,o.atk):0,br
   arm(-6,-82,.15+sw*.04,.1,false);
   // ---- neck and head: a sweet, soft face
   ctx.fillStyle=skinS;ctx.beginPath();ctx.moveTo(NYX_FACE_X-2.6,-94);ctx.lineTo(NYX_FACE_X+2.6,-94);ctx.lineTo(3,-84);ctx.lineTo(-3,-84);ctx.closePath();ctx.fill();
-  nyxLocks(sw,true); // Keep shoulder strands behind the moving face.
+  nyxTendrils(sw);
   {const blink=emBlink(t),hs=Math.sin(t*1.3);ctx.save();ctx.translate(NYX_FACE_X,NYX_FACE_Y+br*.6);ctx.rotate(Math.sin(t*.9)*.035-atk*.05+Math.sin(t*.37)*.03);
   drawEmberHeadA(t,atk);ctx.restore()}
   arm(7,-82,-.25-atk*1.1+sw*.03,-.5+atk*.4,true);
@@ -6505,7 +6600,7 @@ function drawEmberHeadA(t,atk){const blink=emBlink(t),hs=Math.sin(t*1.3),hs2=Mat
   // horns behind
   for(const [hx,far] of[[-9,true],[3,false]]){ctx.save();ctx.translate(hx,-17);ctx.scale(far?1:1.15,far?1:1.15);const hg=ctx.createLinearGradient(-10,-14,6,0);hg.addColorStop(0,far?'#7a7276':'#c4bcc0');hg.addColorStop(1,far?'#3a3234':'#6a6266');ctx.fillStyle=hg;ctx.beginPath();ctx.moveTo(-2,0);ctx.bezierCurveTo(-10,-10,-20,-8,-19,0);ctx.bezierCurveTo(-18,6,-11,7,-10,2);ctx.bezierCurveTo(-13,3,-15,0,-13,-3);ctx.bezierCurveTo(-10,-5,-5,-2,3,0);ctx.closePath();ctx.fill();ctx.strokeStyle='rgba(40,34,36,.4)';ctx.lineWidth=.5;for(let i=0;i<4;i++){ctx.beginPath();ctx.arc(-11,-1,3+i*1.8,-2.6,-1.2);ctx.stroke()}ctx.restore()}
   // hair behind the face
-  const hb=ctx.createLinearGradient(0,-26,0,30);hb.addColorStop(0,'#5a3896');hb.addColorStop(1,'#24123c');ctx.fillStyle=hb;ctx.beginPath();ctx.moveTo(-19,-4);ctx.bezierCurveTo(-24,-28,18,-32,21,-6);ctx.bezierCurveTo(22,8,20+hs,22,16+hs,32);ctx.quadraticCurveTo(12,27,10,16);ctx.quadraticCurveTo(1,22,-8,16);ctx.quadraticCurveTo(-11,26,-20+hs2,32);ctx.bezierCurveTo(-22,18,-21,6,-19,-4);ctx.closePath();ctx.fill();
+  const hb=ctx.createLinearGradient(0,-26,0,30);hb.addColorStop(0,'#5a3896');hb.addColorStop(1,'#24123c');ctx.fillStyle=hb;ctx.beginPath();ctx.moveTo(-19,-4);ctx.bezierCurveTo(-24,-28,18,-32,21,-6);ctx.bezierCurveTo(22,8,22+hs,31,20+hs,43);ctx.quadraticCurveTo(9,34,10,16);ctx.quadraticCurveTo(1,22,-8,16);ctx.quadraticCurveTo(-11,32,-19+hs2,41);ctx.bezierCurveTo(-22,18,-21,6,-19,-4);ctx.closePath();ctx.fill();
   afFace({front:true,fem:1,blink,skin:['#fff4ef','#f6d6d2'],iris:['#7a3a0e','#f0a830','#fff0a0'],brow:'#5a3a70',atk});
   // Side part sweeps out at the temples, leaving the eyes and cheeks clear.
   const hf=ctx.createLinearGradient(0,-26,0,2);

@@ -17,6 +17,19 @@ const e={x:P.x+60,y:P.y,id:123,hp:1e9,max:1e9,k:1,r:20,R:20,dots:[]};
 enemies=[e];
 """
 cases = {
+    "Solar armor is exclusive to Fused Kiro": """
+const armor=solarPanoply;let draws=0;
+solarPanoply=function(r){draws++;return armor(r)};
+const preview=$('ccPrev');document.body.appendChild(preview);
+preview.style.cssText='display:block;width:350px;height:210px';
+ccOpen=true;ccId='F';ccForm='summoned';drawCC();
+if(!draws)return false;
+draws=0;ccForm='heart';drawCC();ccId='K';ccForm='transformed';drawCC();
+ccOpen=false;fused=false;drawHero();
+if(draws)return false;
+fused=true;drawHero();
+return draws===1;
+""",
     "Ultimate stays in Fusion All during customisation": """
 const prev=$('ccPrev');document.body.appendChild(prev);
 prev.style.cssText='display:block;width:350px;height:210px';
