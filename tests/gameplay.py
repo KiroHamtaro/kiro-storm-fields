@@ -996,6 +996,39 @@ if(!emPassOn()||!nimPassOn()||!nearEq(teamPB('atkB'),.25*(1+rawB('atkB')))||F.eg
 F.egg=F.emberAdult=F.nimbus=true;if(!nearEq(teamPB('atkB'),.25*(1+rawB('atkB'))))return false;
 F.egg=F.emberAdult=F.nimbus=false;F.partyOn=false;return !emPassOn()&&!nimPassOn()&&teamPB('atkB')===0
 """
+cases['Delete Continue after infinity starts at level 1 without a reload'] = """
+P.k=INFC*2;F.shadow=true;EMBS.emberAdult=true;hudT=0;hud(.2);if(!infFlag||!infM())return false;
+save();const stale=spawnAt(P.x+90,P.y,'slime',INFC*100);
+showMenu();$('mCont').onclick();$('mpErase').onclick();
+if(loadSave('P')||!localStorage.getItem('kiroCleanNext'))return false;
+$('mNew').onclick();
+if(P.k!==0||infFlag||infM()||ng!==0||P.gear.some(Boolean)||O.on||G.on||D.on||EMBS.emberAdult||$('kills').textContent!=='Lv 1'||$('kcs').textContent!=='0 kills')return false;
+if(loadSave('P').k!==0||localStorage.getItem('kiroCleanNext'))return false;
+dlg=null;cine=null;state='play';damage(stale,stale.max*1000,P,true);hud(.2);
+if(stale.dead||P.k!==0||infM()||$('kills').textContent!=='Lv 1')return false;
+const first=spawnAt(P.x+90,P.y,'slime',1);damage(first,first.max*1000,P,true);
+return first.dead&&P.k>=1&&P.k<10&&!infM()&&lvS(P.k)==='1'
+"""
+cases['Delete matching manual and Continue infinity save starts clean'] = """
+P.k=INFC*2;F.shadow=true;save();localStorage.setItem(key('M'),JSON.stringify(saveObj()));hud(.2);if(!infFlag)return false;
+showMenu();$('mLoad').onclick();$('mpDel').onclick();$('mpTxt').value='DELETE!';$('mpDel2').onclick();
+if(loadSave('M')||loadSave('P'))return false;
+$('mNew').onclick();return P.k===0&&!infM()&&$('kills').textContent==='Lv 1'&&loadSave('P').k===0
+"""
+cases['New Game with completed save retains forms only and infinity does not carry'] = """
+P.k=INFC*2;F.shadow=true;HERO.O=true;titles.complete=true;save();hud(.2);if(!infFlag)return false;
+showMenu();$('mNew').onclick();$('mpGo').onclick();
+return P.k===0&&ng===0&&!infM()&&!O.on&&!G.on&&!D.on&&HERO.O&&titles.complete&&$('kills').textContent==='Lv 1'
+"""
+cases['Infinity display stays in legitimate endgame and NG+ but not other saved slot'] = """
+P.k=INFC*2;F.shadow=true;save();hud(.2);const s=loadSave('P');if(!infM()||slotInfo({land:'meadow',k:1000000}).includes('∞'))return false;
+startNew('F');if(infM()||P.k!==0)return false;startCont('P',s);hud(.2);if(P.k!==s.k||!infM())return false;
+startNGP();hud(.2);return ng===1&&P.k===s.k&&infM()
+"""
+cases['Invalid nonfinite save counters are repaired'] = """
+const s=saveObj();s.k='Infinity';s.O.k='NaN';s.G.k=-9;s.D.k='17';
+applySave(s);return P.k===0&&O.k===0&&G.k===0&&D.k===17&&!infM()&&lvS(P.k)==='1'
+"""
 failed = []
 with sync_playwright() as pw:
     browser = pw.chromium.launch(executable_path=shutil.which("chromium"))
@@ -1008,6 +1041,7 @@ with sync_playwright() as pw:
         if "landscape" in name:
             page.set_viewport_size({"width": 844, "height": 390})
         errors = []
+        page.on("dialog", lambda dialog: dialog.accept())
         page.on("pageerror", lambda error: errors.append(str(error)))
         page.on("console", lambda msg: errors.append(msg.text) if msg.type == "error" else None)
         page.route("**/*", lambda r: r.fulfill(body=html, content_type="text/html")
