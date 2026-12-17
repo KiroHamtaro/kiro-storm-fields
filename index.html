@@ -436,7 +436,7 @@ const bCd=()=>clamp(5/pAtk()/aspd/AM()/bM()*cdrF(),.05,10);
 const baseScale=()=>clamp(Math.min(VW,VH)/480,.65,1.4),tScale=()=>baseScale()*clamp(1-P.k*.0006,.75,1);
 let car=null;const ngM=()=>Math.pow(1.5,ng),ngH=()=>ng>=2?ng:1,ngNeed=n=>n<=0?1e5:1e6;
 const VBN=8,VBL=2,aLv3=()=>F.vb>=VBL||!!(car&&ng>=1),dLv3=()=>F.hb>=VBL||!!(car&&ng>=1),uL3=()=>F.demon||!!(car&&ng>=1&&G.on);
-function restore(b,k){if(car&&car[k]){b.k=Math.max(b.k,car[k].k||0);if(car[k].s&&ng>=1)b.shiny=true}}
+function restore(b,k){if(car&&car[k]){b.k=Math.max(b.k,safeKills(car[k].k));if(car[k].s&&ng>=1)b.shiny=true}}
 const runK=b=>{const key=b===O?'O':b===G?'G':'D';return b.k-((F.tb&&F.tb[key])||0)};
 const bossList=()=>enemies.filter(e=>e.boss&&!e.dead);
 
@@ -461,12 +461,16 @@ async function cloudPush(force){if(!cdb||cloudOff)return;if(!force&&Date.now()-c
 async function cloudCheck(){if(!cdb)return;try{const sn=await cdb.doc('data/users/'+cuid+'/kiroBackup').get();if(!sn.exists)return;const d=sn.data(),lt=+(localStorage.getItem('kiroLocalTs')||0);
   if(d&&typeof d.json==='string'&&+d.ts>lt+5000){const b=$('cloudRestore');b.hidden=false;b.textContent=`Restore cloud save from ${new Date(+d.ts).toLocaleString()}`;b.onclick=()=>{try{applyBackup(JSON.parse(d.json));b.hidden=true;$('bkMsg').textContent='Cloud save restored.'}catch(e){$('bkMsg').textContent='That cloud save could not be read.'}}}}catch(e){}}
 (async()=>{try{if(!window.claude||!window.claude.use)return;const db=await window.claude.use('db'),u=await window.claude.use('user');if(!db||!u)return;const id=await u.id();if(!id)return;cdb=db;cuid=id;$('cloudSt').textContent='Cloud save is on: your progress also syncs to your Claude account, so it follows you to any device where you open this game signed in. You can still download a backup file for Google Drive.';cloudCheck();cloudPush(true)}catch(e){}})();
+function markCleanStart(){localStorage.removeItem(SK);localStorage.setItem('kiroCleanNext','1');localStorage.setItem('kiroLocalTs',String(Date.now()));const b=$('cloudRestore');b.hidden=true;b.onclick=null;cloudPush(true)}
 function loadSave(sl){try{return JSON.parse(localStorage.getItem(key(sl))||'null')}catch(e){return null}}
 try{const old=localStorage.getItem(SK);if(old&&!localStorage.getItem(key('P')))localStorage.setItem(key('P'),old);localStorage.removeItem(SK)}catch(e){}
 function profileSnapshot(){return {HERO:{...HERO},EMBS:{...EMBS},titles:{...titles},EMS:{...EMS},ECH:{...ECH},memSeen:{...memSeen},skinsU:[...skinsU],skin,armorU,infU,petU,seed:seedDone()}}
 function profileApply(p){if(!p)return;HERO=p.HERO||{};EMBS=p.EMBS||{};titles=p.titles||{};EMS=p.EMS||{};ECH=p.ECH||{};memSeen=p.memSeen||{};skinsU=p.skinsU||['base'];skin=skinsU.includes(p.skin)?p.skin:'base';armorU=!!p.armorU;infU=!!p.infU;petU=!!p.petU;for(const [k,v]of Object.entries({kiroHero:HERO,kiroEmberS:EMBS,kiroTitles:titles,kiroEmg:EMS,kiroEcho:ECH,kiroMemSeen:memSeen,kiroSkins:skinsU}))localStorage.setItem(k,JSON.stringify(v));for(const [k,v]of Object.entries({kiroSkin:skin,kiroArmorU:armorU?'1':'0',kiroInfU:infU?'1':'0',kiroPet:petU?'1':'0',kiroSeed:p.seed?'1':'0'}))localStorage.setItem(k,v)}
 function prepareFreshProfile(){const m=loadSave('M');if(m&&!m.profile){m.profile=profileSnapshot();localStorage.setItem(key('M'),JSON.stringify(m))}const prev=loadSave('P'),keep=!localStorage.getItem('kiroCleanNext')&&!!(prev?.F?.shadow||prev?.F?.n4?.done||loadSave('M')?.F?.shadow);const keys=['kiroSkins','kiroSkin','kiroArmorU','kiroInfU','kiroArmor','kiroPet','kiroEmg','kiroEcho','kiroMemSeen','kiroAsc','kiroKF'];if(!keep)keys.push('kiroHero','kiroEmberS','kiroTitles','kiroSeed');for(const k of keys)localStorage.removeItem(k);localStorage.removeItem('kiroCleanNext');skinsU=['base'];skin='base';armorU=infU=petU=false;EMS={};ECH={};memSeen={};ascSet=false;ascMode='off';kfMode='off';if(!keep){HERO={};EMBS={};titles={}}buildWard();buildArmor();buildBuffs()}
+// Infinity is a per-campaign display latch, never an account unlock.
+let runGeneration=0;
 function fresh(){
+  runGeneration++;infFlag=false;hudT=0;for(const k of Object.keys(last))delete last[k];
   lastKiroForm='';emQ=[];EMB=null;if(typeof EMT!=='undefined'&&EMT)EMT.hf=EMT.c5=0;if(typeof CE!=='undefined'&&CE){CE.tem=null;CE.tcd=0;CE.dfb=[];CE.whirls=[];CE.copies=[];CE.pillars=[];CE.shots=[];}if(typeof EMH!=='undefined'&&EMH){EMH.hp=null;EMH.rev=0;EMH.buff=0;}
   P={x:C,y:C+200,k:0,atkB:0,hp:120,face:1,mx:0,my:-1,cd:0,tcd:0,gear:[null,null,null,null],hit:0,r:SZ,mv:0,hot:0,c3:0};
   O={on:false,x:C,y:C,k:0,shiny:false,cd:0,c2:3,c3:0,a:0,face:1,fl:0,form:null};
@@ -475,9 +479,10 @@ function fresh(){
   F={st:0,key:false,o:false,angel:false,book:false,g:false,slime:false,water:false,wd:false,demon:false,it:false,hb:0,vb:0,god:false,seen:{},ngT:false,p666:false,rk:0};
   land='meadow';pets=[];heals=[];drags=[];relT=0;gathT=0;fused=false;tmu=false;cloudNine=false;dcloud=null;storm=null;ritualFx=null;qitems=[];dclouds=[];TB=null;
 }
-function applySave(s){fresh();if(s.profile)profileApply(s.profile);car=s.car||null;P.k=s.k||0;P.atkB=s.atkB||0;ng=s.ng||0;if(Array.isArray(s.gear))P.gear=s.gear;{let m=0;for(const g of P.gear)if(g&&g.spd){m+=g.spd;g.spd=0}P.spdB=Math.min(UCAP,(s.spdB||0)+m);P.atkB=Math.min(UCAP,P.atkB||0);P.defB=Math.min(UCAP,s.defB||0);P.penB=Math.min(.99,s.penB||0);P.mvB=Math.min(UCAP,s.mvB||0);P.hpB=Math.min(UCAP,s.hpB||0)}
+function safeKills(v){const n=Number(v);return Number.isFinite(n)&&n>=0?Math.floor(n):0}
+function applySave(s){fresh();if(s.profile)profileApply(s.profile);car=s.car||null;P.k=safeKills(s.k);P.atkB=s.atkB||0;ng=s.ng||0;if(Array.isArray(s.gear))P.gear=s.gear;{let m=0;for(const g of P.gear)if(g&&g.spd){m+=g.spd;g.spd=0}P.spdB=Math.min(UCAP,(s.spdB||0)+m);P.atkB=Math.min(UCAP,P.atkB||0);P.defB=Math.min(UCAP,s.defB||0);P.penB=Math.min(.99,s.penB||0);P.mvB=Math.min(UCAP,s.mvB||0);P.hpB=Math.min(UCAP,s.hpB||0)}
   if(s.v>=4){land=LANDS[s.land]?s.land:'meadow';Object.assign(F,s.F||{});F.lineage=F.lineage||s.lineage||F.rid||null;F.rid=F.rid||F.lineage;F.seen=F.seen||{};
-    O.k=s.O?.k||0;O.shiny=!!s.O?.s;G.k=s.G?.k||0;G.shiny=!!s.G?.s;D.k=s.D?.k||0;D.shiny=!!s.D?.s;O.on=F.o;G.on=F.g;D.on=F.it;if(s.F?.rk==null)F.rk=ng?0:P.k}
+    O.k=safeKills(s.O?.k);O.shiny=!!s.O?.s;G.k=safeKills(s.G?.k);G.shiny=!!s.G?.s;D.k=safeKills(s.D?.k);D.shiny=!!s.D?.s;O.on=F.o;G.on=F.g;D.on=F.it;if(s.F?.rk==null)F.rk=ng?0:P.k}
   if(ng%2===1&&slot==='P'){F.o=F.g=F.it=true;O.on=G.on=D.on=true;for(const k of['O','G','D'])HERO[k]=true;try{localStorage.setItem('kiroHero',JSON.stringify(HERO))}catch(e){}}if(ng>=1&&F.ngOrbs!=null&&F.ngOrbs<3&&Array.isArray(F.ngOP))ngOrbHide();
   // Repair legacy progression synchronously, before setupLand or the first save.
   if(F&&F.p666&&F.pK===undefined){F.pK=F.pO=F.pG=F.pD=true}if(F)for(const k of['K','O','G','D'])if(F['p'+k]&&F['q'+k]===undefined)F['q'+k]=true;if(F&&!F.tb&&ng>0&&slot!=='K'){const c=car||{};F.tb={P:Math.max(0,P.k-(F.rk||0)),O:Math.max(F.o?0:O.k,(c.O&&c.O.k)||0),G:Math.max(F.g?0:G.k,(c.G&&c.G.k)||0),D:Math.max(F.it?0:D.k,(c.D&&c.D.k)||0)}}
@@ -490,13 +495,13 @@ function rollK(x=P.x,y=P.y){const L=LANDS[land],Z=zoneAt(x,y),b=P.k+(Z?Z.ka:L.ka
   return ri(Math.floor(b*1.4)+5,Math.floor(b*2)+8)}
 function viewR(){return Math.hypot(VW,VH)/2/cam.s}
 function spawnAt(x,y,t,k){if(MZ&&!mzFree(x,y)){const f=mzNear(x,y);x=f.x;y=f.y}const L=LANDS[land],Z=zoneAt(x,y),c=TC[t],hp=eHp(k)*(Z?Z.hm:L.hm)*ngM()*ngH();
-  enemies.push({id:++eid,x:clamp(x,40,WORLD-40),y:clamp(y,40,WORLD-40),k,hp,max:hp,t,col:pick(c),region:Z?Z.id:null,dm:(Z?Z.dm:L.dm)*ngM(),cd:rnd(0,5),slow:0,tgt:null,think:0,wx:0,wy:0,wt:0,hit:0,lg:0,lx:0,ly:0,ph:rnd(0,TAU),elite:k>=(P.k+L.ka)*1.5+5,face:1,dots:[],ch:[],fr:FR[t]||(Math.random()<.3?36:18)});return enemies[enemies.length-1]}
+  enemies.push({runGeneration,id:++eid,x:clamp(x,40,WORLD-40),y:clamp(y,40,WORLD-40),k,hp,max:hp,t,col:pick(c),region:Z?Z.id:null,dm:(Z?Z.dm:L.dm)*ngM(),cd:rnd(0,5),slow:0,tgt:null,think:0,wx:0,wy:0,wt:0,hit:0,lg:0,lx:0,ly:0,ph:rnd(0,TAU),elite:k>=(P.k+L.ka)*1.5+5,face:1,dots:[],ch:[],fr:FR[t]||(Math.random()<.3?36:18)});return enemies[enemies.length-1]}
 function spawnEnemy(init){if(land==='dball')return;const a=rnd(0,TAU),vr=viewR(),dd=init?rnd(220,vr+250):rnd(vr+60,vr+320),x=clamp(P.x+Math.cos(a)*dd,40,WORLD-40),y=clamp(P.y+Math.sin(a)*dd,40,WORLD-40),Z=zoneAt(x,y),pool=Z?Z.enemies:(isUni()?LANDS[uniAt(x,y)[0]].e:LANDS[land].e);spawnAt(x,y,pick(pool),rollK(x,y))}
 function spawnBoss(kind,x,y){const B=BOSS[kind],k=kind==='god'?Math.floor((P.k+O.k+G.k+D.k)/(ng===0?5:1)):kind==='father'?P.k+O.k+G.k+D.k+100:Math.max(P.k+B.ka,B.km),hp=eHp(k)*B.hx*30*ngM()*ngH();
-  if(MZ&&!mzFree(x,y)){const f=mzNear(x,y);x=f.x;y=f.y}const BR=Math.max(B.R,90);const e={id:++eid,boss:kind,B,fr:BR,ch:[],x:clamp(x,120,WORLD-120),y:clamp(y,120,WORLD-120),k,hp,max:hp,R:BR,t:'boss',col:B.pal[2],dm:ngM(),cd:1,ab:2.5,slow:0,hit:0,lg:0,lx:0,ly:0,ph:rnd(0,TAU),face:-1,dots:[]};
+  if(MZ&&!mzFree(x,y)){const f=mzNear(x,y);x=f.x;y=f.y}const BR=Math.max(B.R,90);const e={runGeneration,id:++eid,boss:kind,B,fr:BR,ch:[],x:clamp(x,120,WORLD-120),y:clamp(y,120,WORLD-120),k,hp,max:hp,R:BR,t:'boss',col:B.pal[2],dm:ngM(),cd:1,ab:2.5,slow:0,hit:0,lg:0,lx:0,ly:0,ph:rnd(0,TAU),face:-1,dots:[]};
   enemies.push(e);burst(e.x,e.y,B.pal[2],40);shake=10;flash=.25;return e}
 function setupLand(l,nosave,arrive){
-  gathT=0;setTimeout(()=>{if(arrive!==false&&land===l&&state!=='start')actCine(l)},0);
+  gathT=0;const run=runGeneration;setTimeout(()=>{if(run===runGeneration&&arrive!==false&&land===l&&state!=='start')actCine(l)},0);
   storyForm={O:false,G:false,D:false};
   if(typeof heroClr==='function'&&O)heroClr();if(O&&F&&!SOLO[l]&&SOLO[land]){O.on=!!F.o;G.on=!!F.g;D.on=!!F.it}gate=null;lasers=[];roarM=null;waves=[];waveQ=null;sin=null;lava=null;gates=[];gdoom=[];hadesT=0;hhT=0;runners=[];ezones=[];blasts=[];land=l;WORLD=l==='unified'||l==='mortal'?10400:5200;C=WORLD/2;LM.spring={x:C+160,y:C+110};zoneNow='';MZ=buildMaze(l);chunks.clear();chunkQ=[];chunkLand=l;P.x=MZ.start.x;P.y=MZ.start.y;if(EMB){EMB.leaderX=null;EMB.x=P.x-52;EMB.y=P.y-60;EMB.wT=0}P.hp=pMax();P.mx=0;P.my=-1;P.hot=0;P.curse=null;P.sdot=null;ulws=[];spirits=[];frays=[];gwaves=[];P.dbT=0;parT=0;holes=[];P.slowT=0;P.tr=null;for(const b of[O,G,D])b.tr=null;
   enemies=[];shots=[];eshots=[];tele=[];skulls=[];zaps=[];beams=[];cones=[];clouds=[];pillars=[];rings=[];parts=[];texts=[];pets=[];heals=[];drags=[];voids=[];lorbs=[];meteorT=0;relT=0;
@@ -1023,7 +1028,7 @@ function burst(x,y,c,n){if(fxLow||FXA<.5)n=Math.ceil(n*.35);const cap=fxLow?160:
 const SR='',SB='',fd=(n,u)=>{const v=n/u;return v>=100?String(Math.floor(v)):(Math.floor(v*10)/10).toFixed(1)};
 const fmtM=m=>m>=1e15?(m>=1e17?String(Math.floor(m/1e15)):(Math.floor(m/1e14)/10).toFixed(1))+'Z':m>=1e12?(m>=1e14?String(Math.floor(m/1e12)):(Math.floor(m/1e11)/10).toFixed(1))+'T':m>=1e9?(Math.floor(m/1e8)/10).toFixed(1)+'B':m>=1e6?(Math.floor(m/1e5)/10).toFixed(1)+'M':m>=100?String(Math.floor(m)):(Math.floor(m*10)/10).toFixed(1);
 const INFC=36e6*1e18;let infFlag=false;const infM=()=>!!(P&&(infFlag||P.k>=INFC));
-const fmtN=n=>(infM()&&n>=1e6)||n>=INFC?'∞'+SB:n>=36e6?fmtM(n/36e6)+SB:n>=6e6?fmtM(n/6e6)+SR:n>=1e6?fmtM(n/1e6)+'★':String(Math.round(n));
+const fmtN=(n,live=true)=>(live&&infM()&&n>=1e6)||n>=INFC?'∞'+SB:n>=36e6?fmtM(n/36e6)+SB:n>=6e6?fmtM(n/6e6)+SR:n>=1e6?fmtM(n/1e6)+'★':String(Math.round(n));
 const htmlStars=t=>String(t).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c])).replace(//g,'<span style="color:#ff3030">★</span>').replace(//g,'<span style="color:#000;-webkit-text-stroke:1px #fff">★</span>');
 function fillTxt(txt,x,y,col,shadow){txt=String(txt);if(!/[]/.test(txt)){if(shadow){ctx.fillStyle=shadow;ctx.fillText(txt,x+1,y+1)}ctx.fillStyle=col;ctx.fillText(txt,x,y);return}
   const parts=txt.split(/([])/),pl=parts.map(q=>q===SR||q===SB?'★':q),W=ctx.measureText(pl.join('')).width,al=ctx.textAlign;let cx=x-W/2;ctx.textAlign='left';
@@ -1422,6 +1427,7 @@ function skull(e){if(skulls.length<40)skulls.push({x:e.x+rnd(-er(e)*.5,er(e)*.5)
 function addDot(e,a,src,n,iv){if(e.dead||(fused&&(src===O||src===G||src===D||emDmgCtx)))return;if(e.dots.length>=30)e.dots.shift();iv=iv||1/3;e.dots.push({n:n||3,iv,t:iv,a,src,nyxara:!!emDmgCtx,trinity:!!trinityOwnHit})}
 function teamHit(e,amt,src){if(e.dead||(fused&&(src===O||src===G||src===D)))return;damage(e,amt,src);if(src===D&&D.shiny)skull(e);if(src===G&&G.shiny&&Math.random()<.5)ripple(e.x,e.y,er(e)+18)}
 function damage(e,amt,src,quiet){
+  if(e.runGeneration!==undefined&&e.runGeneration!==runGeneration)return;
   if((src===O||src===G||src===D)&&!trinityOwnHit){if(fused)return;if(tmu)amt*=.75}if(fused&&typeof emDmgCtx!=='undefined'&&emDmgCtx)return;
   if(e.dead||e.hd1>0)return;
   if(src&&src.id&&src!==P&&src!==O&&src!==G&&src!==D)amt*=kfWeakRatio(src);
@@ -1439,7 +1445,7 @@ function damage(e,amt,src,quiet){
     if(queenArrowSource&&!e.boss&&!e.orb&&!e.queenRebornUsed){e.dead=false;e.hp=1;e.queenRebornUsed=true;e.queenReborn={t:10,hits:0};e.tgt=P;burst(e.x,e.y,'#fff6d0',28);texts.push({x:e.x,y:e.y-er(e)-18,v:'REBIRTH',t:1,c:'#fff6d0'});return}
     if(lavaHit&&lavaDead.length<30)lavaDead.push({x:e.x,y:e.y});
     e.dead=true;if(e.boss&&land==='unified'&&slot==='P')F.ub=(F.ub||0)+1;burst(e.x,e.y,e.col,e.boss?60:16);if(fused&&spirits.length<70)spirits.push({x:e.x,y:e.y,r:er(e),t0:time,s:Math.random()<.5?-1:1});
-    const team=src===P||src===G||src===O||src===D,bonus=team&&e.k>P.k?Math.floor((e.k-P.k)/10):0;
+    const team=src===P||src===G||src===O||src===D,bonus=team&&Number.isFinite(e.k)&&e.k>P.k?Math.floor((e.k-P.k)/10):0;
     if(team)countSpiritKill(e);
     if(bonus>0)texts.push({x:e.x,y:e.y-er(e)-20,v:`+${fmtN(bonus)} bonus`,t:1.3,c:'#ffd24a'});
     if(team&&F.father)F.fk=(F.fk||0)+1+bonus;if(team&&F.father&&!infU&&!F.shRef)F.ak=(F.ak||0)+1+bonus;const lv0=src&&src.k!=null?lvk(src.k):0;if(src===P){if(slot==='K')F.k2=(F.k2||0)+1+bonus;P.k+=1+bonus;P.hp+=8*(1+bonus);F.st+=1;F.rk=(F.rk||0)+1+bonus}
@@ -4735,7 +4741,7 @@ function frame(now){requestAnimationFrame(frame);const mobile=isMobilePerf();if(
   catch(err){errN++;try{ctx.setTransform(1,0,0,1,0,0);ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';ctx.shadowBlur=0}catch(e){}console.error(err);if(errN>3&&performance.now()-errShown>20000){errShown=performance.now();try{toast('A glitch happened, but the game kept running. ('+String(err&&err.message||err).slice(0,60)+')','#ff8a8a')}catch(e){}}}}
 function hideAll(){for(const id of['startOv','overOv','pauseOv','dlgOv','ngpOv','evilOv','atlasOv'])$(id).hidden=true;document.body.classList.remove('atlas-open')}
 function prepMobileStart(){if(!isMobilePerf())return false;dprCap=1;resize();autoBusyT=0;autoCalmT=0;autoFxLow=true;fxLow=fxMode==='auto'||fxMode==='low';FXA=fxLow?.5:1;lastMobileFrame=0;return true}
-function startNew(sl){const mobileStart=prepMobileStart();if(sl==='P')prepareFreshProfile();slot=sl;ng=0;car=null;fresh();F.rid=Date.now().toString(36)+Math.random().toString(36).slice(2,7);F.cA1=1;buildGear();state='play';setupLand('meadow');hideAll();prev=performance.now();if(mobileStart){toast('Kiro wakes in the meadow. Find the three seeds across the Sky Mountains, Dark Land and Hell. Defeat 50 creatures to unlock the mountains.','#5fe6ff');return}startCine(ACTC.cA1,()=>{});
+function startNew(sl){const mobileStart=prepMobileStart(),clean=sl==='P'&&!!localStorage.getItem('kiroCleanNext');if(sl==='P')prepareFreshProfile();slot=sl;ng=0;car=null;fresh();F.rid=Date.now().toString(36)+Math.random().toString(36).slice(2,7);F.cA1=1;buildGear();state='play';setupLand('meadow');hideAll();set('kills','Lv '+lvS(P.k));set('kcs',fmtK(P.k)+' kills');if(clean)cloudPush(true);prev=performance.now();if(mobileStart){toast('Kiro wakes in the meadow. Find the three seeds across the Sky Mountains, Dark Land and Hell. Defeat 50 creatures to unlock the mountains.','#5fe6ff');return}startCine(ACTC.cA1,()=>{});
   dialog([['','Darkness. For a moment, two hands hold Kiro in it, one black and one white. Then they let go.','#e8e0ff'],['','Then a voice, warm and soft as morning light.','#fff6c8'],
   ['A Voice','Little spark... wake up.','#fff6c8'],
   ['Kiro','Kyu...? (Kiro blinks awake in a meadow of flowers. Nobody is there.)','#5fe6ff'],
@@ -4749,7 +4755,7 @@ function startNew(sl){const mobileStart=prepMobileStart();if(sl==='P')prepareFre
   ['','The voice fades. Kiro\'s ears crackle with lightning, and he looks up at the clouds.','#ffffff'],['','Kiro is the smallest squirrel in the whole meadow, and he has a secret plan. Far above the clouds stand the Sky Mountains. The higher he climbs, he is sure, the taller he will grow.','#5fe6ff'],['','Nobody taught him that. He simply feels it, the way he feels the wind. Little does he know, the feeling runs deeper than he thinks: Kiro is connected to the world itself.','#e8e0ff'],
   ['','Zap creatures to grow stronger. Defeat 50 creatures and the winds will carry you to the Sky Mountains.','#5fe6ff']])}
 function startCont(sl,s){prepMobileStart();slot=sl;applySave(s);buildGear();state='play';setupLand(land);hideAll();prev=performance.now()}
-function slotInfo(s){return s?`${LANDS[s.land]?.n||'Meadow Fields'} · ${fmtN(s.k)} kills${s.ng?` · NG+${s.ng}`:''}`:'Empty'}
+function slotInfo(s){return s?`${LANDS[s.land]?.n||'Meadow Fields'} · ${fmtN(safeKills(s.k),false)} kills${s.ng?` · NG+${s.ng}`:''}`:'Empty'}
 let cine=null;
 const CINE=[
  {d:10.0,cap:['The Father','...You have grown so strong, my little spark.','#fff6c8'],draw:(t,A)=>{A('father',0,-110,1.5-.15*t,{a:1});A('kiro',0,50,1.6)}},
@@ -5134,8 +5140,8 @@ function drawCine(dt){
 }
 function startNGP(){const s=loadSave('P');if(!s)return;slot='P';if(s.profile)profileApply(s.profile);
   const pc=s.car||{},o=s.O||{},g=s.G||{},d=s.D||{},f=s.F||{},lineage=campaignId(s)||Date.now().toString(36)+Math.random().toString(36).slice(2,7);
-  car={lineage,O:{k:Math.max(o.k||0,pc.O?.k||0),s:!!(o.s||pc.O?.s)},G:{k:Math.max(g.k||0,pc.G?.k||0),s:!!(g.s||pc.G?.s)},D:{k:Math.max(d.k||0,pc.D?.k||0),s:!!(d.s||pc.D?.s)},vb:Math.max(f.vb||0,pc.vb||0),hb:Math.max(f.hb||0,pc.hb||0),u3:!!(f.demon||pc.u3),pf:{K:!!(f.pK||pc.pf?.K),O:!!(f.pO||pc.pf?.O),G:!!(f.pG||pc.pf?.G),D:!!(f.pD||pc.pf?.D)}};
-  fresh();F.rid=lineage;F.lineage=lineage;if(Array.isArray(f.storyArchive))F.storyArchive=f.storyArchive.slice(-100);F.formation=f.formation||'guardian';ng=(s.ng||0)+1;P.k=s.k||0;P.atkB=s.atkB||0;if(Array.isArray(s.gear))P.gear=s.gear;{let m=0;for(const g of P.gear)if(g&&g.spd){m+=g.spd;g.spd=0}P.spdB=Math.min(UCAP,(s.spdB||0)+m);P.atkB=Math.min(UCAP,P.atkB||0);P.defB=Math.min(UCAP,s.defB||0);P.penB=Math.min(.99,s.penB||0);P.mvB=Math.min(UCAP,s.mvB||0);P.hpB=Math.min(UCAP,s.hpB||0)}P.hp=pMax();
+  car={lineage,O:{k:Math.max(safeKills(o.k),safeKills(pc.O?.k)),s:!!(o.s||pc.O?.s)},G:{k:Math.max(safeKills(g.k),safeKills(pc.G?.k)),s:!!(g.s||pc.G?.s)},D:{k:Math.max(safeKills(d.k),safeKills(pc.D?.k)),s:!!(d.s||pc.D?.s)},vb:Math.max(f.vb||0,pc.vb||0),hb:Math.max(f.hb||0,pc.hb||0),u3:!!(f.demon||pc.u3),pf:{K:!!(f.pK||pc.pf?.K),O:!!(f.pO||pc.pf?.O),G:!!(f.pG||pc.pf?.G),D:!!(f.pD||pc.pf?.D)}};
+  fresh();F.rid=lineage;F.lineage=lineage;if(Array.isArray(f.storyArchive))F.storyArchive=f.storyArchive.slice(-100);F.formation=f.formation||'guardian';ng=(s.ng||0)+1;P.k=safeKills(s.k);P.atkB=s.atkB||0;if(Array.isArray(s.gear))P.gear=s.gear;{let m=0;for(const g of P.gear)if(g&&g.spd){m+=g.spd;g.spd=0}P.spdB=Math.min(UCAP,(s.spdB||0)+m);P.atkB=Math.min(UCAP,P.atkB||0);P.defB=Math.min(UCAP,s.defB||0);P.penB=Math.min(.99,s.penB||0);P.mvB=Math.min(UCAP,s.mvB||0);P.hpB=Math.min(UCAP,s.hpB||0)}P.hp=pMax();
   if(ng>=3&&ng%2===1)F.rebirthStory=1;if(ng%2===1)for(const k of['K','O','G','D']){F['p'+k]=!!car.pf[k];F['q'+k]=!!car.pf[k]}
   if(ng%2===1){Object.assign(F,{key:true,o:true,book:true,g:true,water:true,wd:true,it:true});O.on=G.on=D.on=true;for(const k of['O','G','D'])HERO[k]=true;try{localStorage.setItem('kiroHero',JSON.stringify(HERO))}catch(e){}restore(O,'O');restore(G,'G');restore(D,'D')}
   buildGear();state='play';F.tb={P:P.k,O:Math.max(O.k,car.O.k||0),G:Math.max(G.k,car.G.k||0),D:Math.max(D.k,car.D.k||0)};setupLand('meadow');hideAll();prev=performance.now();
@@ -5166,14 +5172,14 @@ function mmRefresh(){mm.p.hidden=true;$('setPanel').hidden=true;$('mMain').hidde
  const ok=ngOK(sP);$('mNgpI').textContent=ok?`Ready: NG+${(sP.ng||0)+1}`:'Locked: defeat the Father and the Shadow';$('mNgp').classList.toggle('lock',!ok);
  $('mLoadI').textContent=sM?slotInfo(sM).replace(/<[^>]*>/g,''):'Empty';$('mLoad').classList.toggle('lock',!sM)}
 $('mNew').onclick=()=>{const sP=loadSave('P');if(!sP){startNew('P');return}mmShow(`<div class="sh"><b>Start a new game?</b></div><p class="sn">This replaces your Continue progress (${slotInfo(sP).replace(/<[^>]*>/g,'')}). Your manual save in Load Saved Data stays safe.</p><button class="go" id="mpGo">Start new game</button>`);$('mpGo').onclick=()=>startNew('P')};
-$('mCont').onclick=()=>{const sP=loadSave('P');if(sP){mmShow('<div class="sh"><b>Continue</b></div><button class="go" id="mpContinue">Continue game</button><button class="go alt" id="mpErase">Delete Continue file</button>');$('mpContinue').onclick=()=>startCont('P',sP);$('mpErase').onclick=()=>{if(!confirm('Permanently delete this Continue file? New Game will begin with no unlocks.'))return;localStorage.removeItem(key('P'));localStorage.setItem('kiroCleanNext','1');mmRefresh()}}else mmShow('<div class="sh"><b>Continue</b></div><p class="sn">There is no game to continue yet. Start a New Game first.</p>')};
+$('mCont').onclick=()=>{const sP=loadSave('P');if(sP){mmShow('<div class="sh"><b>Continue</b></div><button class="go" id="mpContinue">Continue game</button><button class="go alt" id="mpErase">Delete Continue file</button>');$('mpContinue').onclick=()=>startCont('P',sP);$('mpErase').onclick=()=>{if(!confirm('Permanently delete this Continue file? New Game will begin with no unlocks.'))return;localStorage.removeItem(key('P'));markCleanStart();mmRefresh()}}else mmShow('<div class="sh"><b>Continue</b></div><p class="sn">There is no game to continue yet. Start a New Game first.</p>')};
 $('mNgp').onclick=()=>{const sP=loadSave('P');if(!ngOK(sP)){mmShow('<div class="sh"><b>New Game+ is locked</b></div><p class="sn">Defeat the Father, then the Shadow of the Father, and claim the Infernal Divine Armor to unlock New Game+.</p>');return}
  const n=(sP.ng||0)+1;mmShow(`<div class="sh"><b>New Game+ ${n}</b><span>You are at NG+${sP.ng||0}</span></div><p class="sn"><b>You keep:</b> your kills, gear, chest bonuses, armor and outfits. Your friends return with their powers when you free them again.<br><b>You lose:</b> your story progress and passives (earn them again). Enemies grow 50% stronger. Memory lands are skipped once every Hero Form is unlocked.</p><button class="go" id="mpGo">Start New Game+ ${n}</button>`);$('mpGo').onclick=()=>startNGP()};
 $('mLoad').onclick=()=>{const sM=loadSave('M');if(!sM){mmShow('<div class="sh"><b>Load Saved Data</b><span>Empty</span></div><p class="sn">Nothing saved yet. Pause the game and press <b>Save game</b> at the bottom to save into this slot.</p>');return}
  const dt=sM.ts?new Date(sM.ts).toLocaleString():'';mmShow(`<div class="sh"><b>Saved data</b><span>${dt}</span></div><p class="sn">${slotInfo(sM)}</p><button class="go" id="mpLoad">Load game</button><button class="go alt" id="mpDel">Delete game</button>`);
  $('mpLoad').onclick=()=>{const sP=loadSave('P');if(sP&&sP.F&&sM.F&&campaignId(sP)!==campaignId(sM)&&!mm.c){mm.c=1;$('mpLoad').textContent='This replaces your Continue progress. Tap again';return}mm.c=0;startCont('P',sM);save()};
  $('mpDel').onclick=()=>{mmShow('<div class="sh"><b>Delete saved data?</b></div><p class="sn">This cannot be undone. Type <b>DELETE!</b> below to confirm.</p><input id="mpTxt" autocomplete="off" placeholder="DELETE!"><p class="sn" id="mpMsg"></p><button class="go" id="mpDel2">Delete</button>');
-  $('mpDel2').onclick=()=>{if($('mpTxt').value.trim()==='DELETE!'){try{localStorage.removeItem(key('M'));const cur=loadSave('P');if(cur&&campaignId(cur)===campaignId(sM)){localStorage.removeItem(key('P'));localStorage.setItem('kiroCleanNext','1')}else if(sM.F?.shadow&&!cur)localStorage.setItem('kiroCleanNext','1')}catch(e){}mmShow('<div class="sh"><b>Deleted</b></div><p class="sn">The saved slot is empty. Any game can now use Save game from the pause menu.</p>')}else $('mpMsg').textContent='Type DELETE! exactly (capital letters and the !) to delete.'}}};
+  $('mpDel2').onclick=()=>{if($('mpTxt').value.trim()==='DELETE!'){try{localStorage.removeItem(key('M'));const cur=loadSave('P');if(cur&&campaignId(cur)===campaignId(sM)){localStorage.removeItem(key('P'));markCleanStart()}else if(!cur)markCleanStart()}catch(e){}mmShow('<div class="sh"><b>Deleted</b></div><p class="sn">The saved slot is empty. Any game can now use Save game from the pause menu.</p>')}else $('mpMsg').textContent='Type DELETE! exactly (capital letters and the !) to delete.'}}};
 $('mCC').onclick=()=>$('ccGo').click();
 $('mSet').onclick=()=>{$('mMain').hidden=true;mm.p.hidden=true;$('setPanel').hidden=false;buildOpts()};
 $('setBack').onclick=mmRefresh;
