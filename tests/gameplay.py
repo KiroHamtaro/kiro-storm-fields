@@ -325,10 +325,10 @@ return count===1&&kfNoHeroes()&&!visualKFormOverride;
     "Ultimate buttons fit": r"""
 hideAll();EMBS.kFinal=true;kfMode='on';kfTick(.016);
 for(const [active,cooldown] of [[0,0],[5,6],[0,1]]){
- KF.cT=active;KF.ccd=cooldown;hud(.016);
- for(const [id,label] of [['shock','Balance\nStrike'],['thunder','Fivefold\nDawn']]){
+ KF.cT=active;KF.ccd=cooldown;KRB.age=6-cooldown;hud(.016);
+ for(const [id,label] of [['shock','Balance\nStrike'],['thunder','Omni\nSlash']]){
   const el=$(id+'Txt'),box=$(id).getBoundingClientRect();
-  const expected=label+(id!=='thunder'?'':active?'\n5s':cooldown?'\n(1s)':'');
+  const expected=label+(id!=='thunder'?'':cooldown?'\n'+cooldown+'s':'');
   if(el.innerText!==expected)throw Error(id+' label '+el.innerText);
   const range=document.createRange();range.selectNodeContents(el);
   const lines=[...range.getClientRects()].filter(r=>r.width>0);
@@ -339,7 +339,7 @@ for(const [active,cooldown] of [[0,0],[5,6],[0,1]]){
  }
 }
 kfMode='off';kfTick(.016);hud(.016);
-return !$('shockTxt').innerText.includes('Balance')&&!$('thunderTxt').innerText.includes('Fivefold')
+return !$('shockTxt').innerText.includes('Balance')&&!$('thunderTxt').innerText.includes('Omni')
 """,
     "mobile dialogue portraits fit the canvas": """
 EMBS.kFinal=true;kfMode='on';F.egg=F.emberAdult=F.emberCrown=true;EMT.hf=30;
@@ -644,10 +644,84 @@ let n=0;teamHit=()=>n++;queenChains(T);
 return n===9&&QFX.length===9&&QFX.every(f=>f.k==='chain')&&enemies.filter(q=>q.slow===3).length===9
 """,
     "Ultimate manual facing and no legacy Thunder": """
-EMBS.kFinal=true;kfMode='on';auto=false;P.face=-1;P.cd=0;P.tcd=0;shockHeld=true;thunderWant=true;
+EMBS.kFinal=true;kfMode='on';auto=false;P.face=-1;P.cd=0;P.tcd=0;shockHeld=false;thunderWant=true;
 e.x=P.x+60;e.y=P.y;e.ch=[];e.cd=999;e.think=999;e.wt=999;e.wx=0;e.wy=0;KRB.land=land;
-let playerHits=0;const old=teamHit;teamHit=function(q,a,src){if(src===P)playerHits++;return old(q,a,src)};update(.02);
+let playerHits=0;const old=teamHit;teamHit=function(q,a,src){if(src===P&&(q===e||!KRB.bolts.some(b=>b.hit.has(q)&&nearEq(b.dmg,a))))playerHits++;return old(q,a,src)};update(.02);
 return kFinalOn()&&KF.cT>0&&KRB.bolts.length>0&&KRB.bolts[0].face===-1&&playerHits===0;
+""",
+    "Independent auto Balance Strike and Omni Slash": """
+EMBS.kFinal=true;kfMode='on';auto=true;e.x=P.x+220;e.y=P.y;e.hp=e.max=1e99;KF.ccd=999;KF.cd=0;thunderWant=true;
+let hits=[];teamHit=(q,d)=>hits.push([d,KD()]);let waves=0,omni=0;const _w=kfWave,_r=kfRainbowStrike;kfWave=function(...args){if(args[3])waves++;return _w(...args)};kfRainbowStrike=function(...args){omni++;return _r(...args)};
+for(let i=0;i<200;i++){kfTick(.01);kfRainbowBolts(.01)}
+if(waves!==2||omni!==5||!hits.some(([d,k])=>nearEq(d,k*100))||!hits.some(([d,k])=>nearEq(d,k*5))||!hits.some(([d,k])=>nearEq(d,k*20)))return [waves,omni,hits.map(([d,k])=>d/k)];
+auto=false;for(let i=0;i<120;i++){kfTick(.01);kfRainbowBolts(.01)}
+if(waves!==2||omni!==5)return false;
+kfMode='off';kfTick(.01);return KF.waves.length===0&&KF.pul.length===0&&KF.minis.length===0;
+""",
+    "Normal wave respects automatic setting and transition": """
+EMBS.kFinal=true;kfMode='on';auto=false;KF.ccd=99;KF.waveLand=land;KF.cd=0;let waves=0;const _w=kfWave;kfWave=function(...a){waves++;return _w(...a)};
+kfTick(.1);if(waves)return false;auto=true;trans={};kfTick(.1);if(waves)return false;trans=null;kfTick(.1);return waves===1;
+""",
+    "Crowned active damage boost leaves passive and adult damage unchanged": """
+F.egg=true;F.emberAdult=true;EMB={x:P.x,y:P.y,face:1,cd:99,puff:0};emFormForce='adult';
+const base=emDmg(2)/pDmg(),oldAtk=emAtkK();emFormForce='crown';
+if(!nearEq(base,2)||!nearEq(emDmg(2)/pDmg(),3)||!nearEq(emAtkK(),oldAtk*1.25))return false;
+let hits=[];teamHit=(q,d)=>hits.push(d/pDmg());addDot=()=>{};emPT.g=0;emPT.s=99;emPT.n=99;e.x=P.x+10;e.y=P.y;emberPassTick(.01);
+if(hits.length!==1||!nearEq(hits[0],1))return ['passive',hits];
+hits=[];CE.shots=[{x:e.x,y:e.y-er(e)*.4,t:e,tr:[]}];ceShotTick(.01);
+if(hits.length!==1||!nearEq(hits[0],3))return ['focus',hits];
+hits=[];CE.whirls=[{x:e.x,y:e.y,R:100,t:5,T:5,tk:0,ck:99,spun:new Set(),dot:new Set()}];ceWhirlTick(.01);
+if(!hits.some(d=>nearEq(d,7.5))||!hits.some(d=>nearEq(d,1.5)))return ['whirl',hits];
+emFormForce='adult';return nearEq(emDmg(2)/pDmg(),2)&&nearEq(emAtkK(),oldAtk)
+""",
+    "Crowned fireball direct and burn damage bonus excludes Nimbus mirage": """
+F.egg=true;F.emberAdult=true;EMB={x:P.x,y:P.y,face:1,cd:99,puff:0};emFormForce='crown';e.x=P.x+10;e.y=P.y;
+let hits=[],dots=[];teamHit=(q,d)=>hits.push(d/pDmg());addDot=(q,d)=>dots.push(d/pDmg());
+const f={x:e.x,y:e.y-er(e)*.4,t:e,b:9,n:0,hit:new Set(),tr:[],ad:1,big:1,vx:0,vy:0,life:0};
+emberFB=[f];emberTick(.01);
+if(hits.length!==1||!nearEq(hits[0],2.925)||dots.length!==1||!nearEq(dots[0],1.95))return ['fireball',hits,dots];
+hits=[];dots=[];emberFB=[{...f,t:e,fade:null,done:false,ad:0,mir:1,x:e.x,y:e.y-er(e)*.4,n:0,hit:new Set(),tr:[]}];emberTick(.01);
+return hits.length===1&&nearEq(hits[0]*emAtkK(),1.5)&&dots.length===1&&nearEq(dots[0]*emAtkK(),.75)
+""",
+    "Abyssal Tempest 15s duration 20s cooldown and 0.75s 5N hits": """
+F.egg=F.emberAdult=true;emFormForce='crown';EMB={x:P.x,y:P.y,face:1,cd:99,puff:0};e.x=P.x+3*CM();e.y=P.y;e.hd1=0;CE.tcd=0;
+if(!ceTempest(true)||CE.tem.T!==15||CE.tem.t!==15||CE.tcd!==20)return false;
+const w=CE.tem;w.tx=w.x;w.ty=w.y;w.rt=999;w.fk=999;
+let hits=[];teamHit=(q,d)=>hits.push(d/pDmg());
+for(let i=0;i<1499;i++)ceTemTick(.01);
+if(!CE.tem||hits.length!==20||hits.some(d=>!nearEq(d,5)))return ['duration/hits',CE.tem?.t,hits.length,hits];
+ceTemTick(.02);if(CE.tem||CE.tcd<4.97||CE.tcd>5.01||ceTempest(true))return ['cooldown',CE.tcd];
+ceTemTick(5);return CE.tcd===0&&ceTempest(true)&&CE.tem.T===15&&CE.tcd===20
+""",
+    'Omni Slash requires manual cast and recharges in six seconds': """
+EMBS.kFinal=true;kfMode='on';auto=true;KF.ccd=99;KF.cd=99;KRB.land=land;KRB.age=6;KRB.count=0;
+let n=0;const old=kfRainbowStrike;kfRainbowStrike=function(...a){n++;return old(...a)};
+for(let i=0;i<100;i++)kfTick(.01);
+if(n!==0)return false;
+thunderWant=true;for(let i=0;i<200;i++)kfTick(.01);if(n!==5)return false;
+thunderWant=true;kfTick(.01);if(n!==5)return false;
+for(let i=0;i<399;i++)kfTick(.01);if(n!==5)return false;
+thunderWant=true;kfTick(.01);return n===6&&KRB.age<.1;
+""",
+    'Fivefold Dawn passive without Auto or enemies': """
+EMBS.kFinal=true;kfMode='on';auto=false;enemies=[];KF.ccd=0;
+kfTick(.01);if(KF.clones.length!==4||KF.cT<4.9)return false;
+for(let i=0;i<500;i++)kfTick(.01);if(KF.cT>0||KF.clones.length!==0)return false;
+for(let i=0;i<100;i++)kfTick(.01);return KF.clones.length===4&&KF.cT>4.9;
+""",
+    'Bow to Me freeze silence five drain ticks one dark strike': """
+EMBS.kFinal=true;kfMode='on';auto=false;VW=600;VH=400;cam.s=1;cam.x=P.x;cam.y=P.y;
+e.x=P.x+60;e.y=P.y;e.cd=0;e.rc=0;e.hp=e.max=1e9;e.ch=[];const far={...e,id:124,x:P.x+1000};enemies=[e,far];tele=[{src:e},{src:far}];eshots=[{src:e},{src:far}];KF.bowLand=land;KF.bowCD=.01;
+let drain=[],dark=[];damage=(q,a,src)=>{if(kfBowDrainCtx)drain.push([q,a]);};teamHit=(q,a)=>dark.push([q,a]);
+kfBowTick(.01);if(e.frz!==3||!kfBowLocked(e)||far.kfBowUntil||tele.length!==1||eshots.length!==1)return false;
+for(let i=0;i<200;i++)kfBowTick(.01);
+if(drain.length!==5||drain.some(([q,a])=>q!==e||!nearEq(a,e.max*.1))||dark.length!==1||dark[0][0]!==e||!nearEq(dark[0][1],KD()*10))return [drain.length,dark.length];
+time+=7.99;if(!kfBowLocked(e))return false;time+=.02;return !kfBowLocked(e);
+""",
+    'mobile Crowned Tempest above Auto and Omni above Balance': """
+EMBS.kFinal=true;kfMode='on';F.egg=F.emberAdult=true;emFormForce='crown';EMB={x:P.x,y:P.y,face:1,cd:99,puff:0};
+hideAll();kfTick(.01);hud(.01);uiEmberUlt();const r=id=>$(id).getBoundingClientRect(),a=r('auto'),s=r('shock'),n=r('uE'),o=r('thunder');
+return n.bottom<=a.top&&o.bottom<=s.top&&Math.abs((n.left+n.right)-(a.left+a.right))<4&&Math.abs((o.left+o.right)-(s.left+s.right))<4&&Math.abs(n.top-o.top)<4&&n.width>0&&o.width>0;
 """,
     "update and canvas rendering": """
 enemies=[];quickTmu();
@@ -666,6 +740,7 @@ with sync_playwright() as pw:
     for orientation in ['mobile portrait','mobile landscape']:
         cases['Fusion touch '+orientation] = 'hideAll();hud(.01);return true'
         cases['Ultimate buttons fit '+orientation] = cases['Ultimate buttons fit']
+        cases['mobile Crowned control layout '+orientation] = cases['mobile Crowned Tempest above Auto and Omni above Balance']
     for name, code in cases.items():
         page = browser.new_page(viewport={"width": 390, "height": 844}, is_mobile=True, has_touch=True) if "mobile" in name else browser.new_page()
         if "landscape" in name:
