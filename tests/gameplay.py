@@ -1029,6 +1029,15 @@ cases['Invalid nonfinite save counters are repaired'] = """
 const s=saveObj();s.k='Infinity';s.O.k='NaN';s.G.k=-9;s.D.k='17';
 applySave(s);return P.k===0&&O.k===0&&G.k===0&&D.k===17&&!infM()&&lvS(P.k)==='1'
 """
+cases['Party toggle colour state persists across pause and reload'] = """
+titles.complete=true;F.partyOn=false;pause(true);const b=$('a4PartyToggle');
+if(b.textContent!=='Off'||b.getAttribute('aria-pressed')!=='false')return false;
+b.onclick();if(!F.partyOn||b.textContent!=='On'||b.getAttribute('aria-pressed')!=='true'||!loadSave('P').F.partyOn)return false;
+pause(false);pause(true);if(b.getAttribute('aria-pressed')!=='true')return false;
+startCont('P',loadSave('P'));pause(true);if(b.getAttribute('aria-pressed')!=='true')return false;
+b.onclick();if(F.partyOn||b.getAttribute('aria-pressed')!=='false'||b.textContent!=='Off')return false;
+$('msBtn').onclick();return loadSave('M').F.partyOn===false;
+"""
 failed = []
 with sync_playwright() as pw:
     browser = pw.chromium.launch(executable_path=shutil.which("chromium"))
