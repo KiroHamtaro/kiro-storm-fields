@@ -864,6 +864,28 @@ cases['NG+ mobile Seneschal victory with queued dialogue'] = cases[
     'NG+ mobile Seneschal fight through victory'
 ].replace('damage(boss,boss.max*4,P);', "dialog([['Kiro','Kyu!',SP]]);damage(boss,boss.max*4,P);")
 
+cases['NG+ rebirth and reload'] = "P.k=1234;F.ngU=true;save();const id=F.lineage;startNGP();if(ng!==1||F.ngOrbs!==3||P.k!==1234||F.lineage!==id)return false;startCont('P',loadSave('P'));return O.on&&G.on&&D.on;"
+
+cases['attack and skill rates'] = "\nquickTmu();\nfor(const b of party) Object.assign(b,{cd:2,c2:2,c3:2,c4:2,c5:2,hcd:2});\n[updSoltherion,updAzmodrath,updVymorgath].forEach((fn,i)=>partyRateTick(party[i],fn,.1));\nupdHeroes(.1); updUlts(.1);\nreturn party.every(b=>nearEq(b.cd,1.925)&&nearEq(b.hcd,1.925)&&\n ['c2','c3','c4'].every(k=>nearEq(b[k],1.92))&&nearEq(b.c5,1.9))\n"
+
+cases['Crowned Tempest manual only and shared ultimate cue'] = "infU=false;F.shadow=false;armorSet=false;skin='base';\nF.egg=F.emberAdult=true;emFormForce='crown';EMB={x:P.x,y:P.y,face:1,cd:99,puff:0};e.x=P.x+3*CM();e.y=P.y;e.hd1=0;\nCE.tcd=0;auto=true;ucues=[];if(ceTempest(false)||CE.tem||ucues.length)return false;\nemberUlt(false);if(CE.tem||CE.tcd||ucues.length)return false;\nconst q={...e,id:124,x:e.x+2},r={...e,id:125,x:e.x+3};enemies=[e,q,r];\nfor(let i=0;i<100;i++)ceTemTick(.01);\nif(CE.tem||CE.tcd)return false;\nif(!emberUlt(true)||CE.tcd!==45||ucues.length!==1||ucues[0].hero||ucues[0].txt!=='Crowned Nyxara: Abyssal Tempest')return false;\nif(emberUlt(true)||ucues.length!==1)return false;\nCE.tcd=0;CE.tem=null;fused=true;return !emberUlt(true)&&!CE.tem&&ucues.length===1;\n"
+
+cases['Abyssal Tempest 30s duration 45s cooldown and 0.75s 5N hits'] = "infU=false;F.shadow=false;armorSet=false;skin='base';\nF.egg=F.emberAdult=true;emFormForce='crown';EMB={x:P.x,y:P.y,face:1,cd:99,puff:0};e.x=P.x+3*CM();e.y=P.y;e.hd1=0;CE.tcd=0;\nif(!ceTempest(true)||CE.tem.T!==30||CE.tem.t!==30||CE.tcd!==45)return false;\nconst w=CE.tem;w.tx=w.x;w.ty=w.y;w.rt=999;w.fk=999;\nlet hits=[];teamHit=(q,d)=>hits.push(d/pDmg());\nfor(let i=0;i<2999;i++)ceTemTick(.01);\nif(!CE.tem||hits.length!==40||hits.some(d=>!nearEq(d,5)))return ['duration/hits',CE.tem?.t,hits.length,hits];\nceTemTick(.02);if(CE.tem||CE.tcd<14.97||CE.tcd>15.01||ceTempest(true))return ['cooldown',CE.tcd];\nceTemTick(15);return CE.tcd===0&&ceTempest(true)&&CE.tem.T===30&&CE.tcd===45\n"
+
+cases['clean new saves without previous unlocks'] = "HERO={O:1};EMBS={egg:1,kFinal:1};titles={master:1};localStorage.setItem('kiroCleanNext','1');startNew('P');emberSync();return !F.egg&&!O.on&&!heroU('O')&&!titles.master&&!kfUnlocked()&&P.k===0"
+
+cases['new game retains only forms and titles'] = "HERO={O:1};EMBS={egg:1,kFinal:1};titles={master:1};F.shadow=true;save();startNew('P');emberSync();return !F.egg&&!O.on&&heroU('O')&&!!titles.master&&P.k===0&&!infU"
+
+cases['NG+2 starts alone and preserves progression'] = 'ng=1;F.shadow=F.father=true;P.k=1234;save();startNGP();dlg=null;keepNGPartyPresent();emberSync();return ng===2&&P.k===1234&&!O.on&&!G.on&&!D.on&&!F.egg&&!F.key'
+
+cases['transformation Off never auto activates'] = "ascMode='off';ascSet=false;allyAtk=true;O.hf=0;O.c5=0;updHeroes(.1);return O.hf===0"
+
+cases['manual Nyxara transformation exact durations'] = "F.emberAdult=F.emberCrown=F.egg=true;EMB={x:P.x,y:P.y};ascMode='off';ascSet=false;emCrownStart();emCrownTick(1);return EMT.hf===39&&EMT.c5===59"
+
+cases['final 3 acts persist and finish'] = "ng=1;F.n3={st:'done'};F.n2={st:'done'};a4Tick();dlg=null;state='play';F.n4.k=100;a4Tick();dlg=null;state='play';F.n4.k=250;a4Tick();dlg=null;state='play';for(let i=0;i<7;i++){a4Tick();const b=enemies.find(e=>e.boss===A4_TRIALS[i]&&!e.dead);if(!b)return false;b.dead=true;bossDown(b);save();startCont('P',loadSave('P'));state='play';dlg=null;if(F.n4.i!==i+1)return false}a4Tick();dlg=null;state='play';if(land!=='balloonroom'||!partyModeOn())return false;F.n4.k=10000;a4Tick();return !!titles.complete&&F.n4.done"
+
+cases['mobile Crowned Tempest above Auto and Omni above Balance'] = "F.egg=F.emberAdult=true;emFormForce='crown';EMB={x:P.x,y:P.y,face:1,cd:99,puff:0};kfMode='off';hideAll();hud(.01);uiEmberUlt();const n=$('uE').getBoundingClientRect(),r=$('rel').getBoundingClientRect();return $('uErow').classList.contains('nyx-docked')&&!$('uE').hidden&&n.width>0&&(!r.width||Math.abs(n.top-r.top)<5)"
+
 failed = []
 with sync_playwright() as pw:
     browser = pw.chromium.launch(executable_path=shutil.which("chromium"))
