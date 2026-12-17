@@ -683,15 +683,26 @@ if(hits.length!==1||!nearEq(hits[0],2.925)||dots.length!==1||!nearEq(dots[0],1.9
 hits=[];dots=[];emberFB=[{...f,t:e,fade:null,done:false,ad:0,mir:1,x:e.x,y:e.y-er(e)*.4,n:0,hit:new Set(),tr:[]}];emberTick(.01);
 return hits.length===1&&nearEq(hits[0]*emAtkK(),1.5)&&dots.length===1&&nearEq(dots[0]*emAtkK(),.75)
 """,
-    "Abyssal Tempest 15s duration 20s cooldown and 0.75s 5N hits": """
+    "Crowned Tempest manual only and shared ultimate cue": """
+F.egg=F.emberAdult=true;emFormForce='crown';EMB={x:P.x,y:P.y,face:1,cd:99,puff:0};e.x=P.x+3*CM();e.y=P.y;e.hd1=0;
+CE.tcd=0;auto=true;ucues=[];if(ceTempest(false)||CE.tem||ucues.length)return false;
+emberUlt(false);if(CE.tem||CE.tcd||ucues.length)return false;
+const q={...e,id:124,x:e.x+2},r={...e,id:125,x:e.x+3};enemies=[e,q,r];
+for(let i=0;i<100;i++)ceTemTick(.01);
+if(CE.tem||CE.tcd)return false;
+if(!emberUlt(true)||CE.tcd!==45||ucues.length!==1||ucues[0].hero||ucues[0].txt!=='Crowned Nyxara: Abyssal Tempest')return false;
+if(emberUlt(true)||ucues.length!==1)return false;
+CE.tcd=0;CE.tem=null;fused=true;return !emberUlt(true)&&!CE.tem&&ucues.length===1;
+""",
+    "Abyssal Tempest 30s duration 45s cooldown and 0.75s 5N hits": """
 F.egg=F.emberAdult=true;emFormForce='crown';EMB={x:P.x,y:P.y,face:1,cd:99,puff:0};e.x=P.x+3*CM();e.y=P.y;e.hd1=0;CE.tcd=0;
-if(!ceTempest(true)||CE.tem.T!==15||CE.tem.t!==15||CE.tcd!==20)return false;
+if(!ceTempest(true)||CE.tem.T!==30||CE.tem.t!==30||CE.tcd!==45)return false;
 const w=CE.tem;w.tx=w.x;w.ty=w.y;w.rt=999;w.fk=999;
 let hits=[];teamHit=(q,d)=>hits.push(d/pDmg());
-for(let i=0;i<1499;i++)ceTemTick(.01);
-if(!CE.tem||hits.length!==20||hits.some(d=>!nearEq(d,5)))return ['duration/hits',CE.tem?.t,hits.length,hits];
-ceTemTick(.02);if(CE.tem||CE.tcd<4.97||CE.tcd>5.01||ceTempest(true))return ['cooldown',CE.tcd];
-ceTemTick(5);return CE.tcd===0&&ceTempest(true)&&CE.tem.T===15&&CE.tcd===20
+for(let i=0;i<2999;i++)ceTemTick(.01);
+if(!CE.tem||hits.length!==40||hits.some(d=>!nearEq(d,5)))return ['duration/hits',CE.tem?.t,hits.length,hits];
+ceTemTick(.02);if(CE.tem||CE.tcd<14.97||CE.tcd>15.01||ceTempest(true))return ['cooldown',CE.tcd];
+ceTemTick(15);return CE.tcd===0&&ceTempest(true)&&CE.tem.T===30&&CE.tcd===45
 """,
     'Omni Slash requires manual cast and recharges in six seconds': """
 EMBS.kFinal=true;kfMode='on';auto=true;KF.ccd=99;KF.cd=99;KRB.land=land;KRB.age=6;KRB.count=0;
