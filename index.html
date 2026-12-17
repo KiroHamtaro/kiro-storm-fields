@@ -631,7 +631,12 @@ function lookLabels(){const hidB=fused||tmu;for(const [id,b,oy] of[['K',P,P.r*2.
 /* idle helpers */
 // Kiro's tail uses one calm motion profile in gameplay, previews, and dialogue.
 // Rare, soft flicks replace the old rapid twitch so every form stays readable.
-let kwS=-9,kwN=0;function kWig(){if(time>kwN){kwS=time;kwN=time+4.5+Math.random()*3.5}const u=time-kwS;return u<.95?Math.sin(u*8)*.075*(1-u/.95):0}
+let kwS=-9,kwN=0;function kWig(){
+  // Preview clocks can run ahead of gameplay. Never extrapolate a tail flick backwards.
+  if(!Number.isFinite(time))return 0;
+  if(time<kwS||time>kwN||!Number.isFinite(kwS)||!Number.isFinite(kwN)){kwS=time;kwN=time+4.5+Math.random()*3.5}
+  const u=time-kwS;return u>=0&&u<.95?Math.sin(u*8)*.075*(1-u/.95):0
+}
 function phFlap(){const T=time%5.4;return T<4.8?Math.sin(T/1.6*TAU)*.75:Math.sin((T-4.8)/.6*TAU)*1.35}
 let azS=-9,azN=4;function azPose(){if(time>azN&&time-azS>2.4){azS=time;azN=time+5+Math.random()*5}const u=time-azS;if(u<0||u>2.2)return 0;return u<.4?u/.4:u<1.8?1:(2.2-u)/.4}
 /* fused Kiro sleep */
@@ -5007,7 +5012,7 @@ function drawPortrait(){const sp=dlg&&dlg.lines[dlg.i]?dlg.lines[dlg.i][0]:'',ki
   if(sp!==lastSpk){lastSpk=sp;spkT=performance.now()}const ap=Math.min(1,(performance.now()-spkT)/250),pn=performance.now()/1000,bob=Math.sin(pn*2.2)*3,talk=Math.max(0,1-(pn-spkT/1000)/2.2)*Math.abs(Math.sin(pn*11))*3;
   onCanvas(dpc,(w,h)=>{const g=ctx.createRadialGradient(w/2,h*.54,4,w/2,h*.54,Math.min(w,h)*.45);g.addColorStop(0,'rgba(255,240,200,.28)');g.addColorStop(1,'rgba(255,240,200,0)');ctx.fillStyle=g;ctx.fillRect(0,0,w,h);
     ctx.globalAlpha=ap;const t0=time,kv=[kwS,kwN,azS,azN];time=pn;try{ctx.save();ctx.translate(w/2,h*.92);ctx.scale(1+Math.sin(pn*1.6)*.012,1+Math.sin(pn*1.6)*.02+talk*.004);ctx.rotate(Math.sin(pn*.9)*.02);ctx.translate(-w/2,-h*.92);window.__port=true;try{drawActor(kind,w/2,h*.66+bob-talk+(1-ap)*(kind==='kiroF'||kind==='emberC'||kind==='trinity'?4:20),h)}finally{window.__port=false}ctx.restore()}finally{time=t0;[kwS,kwN,azS,azN]=kv}})}
-function drawShowcase(){const oldTime=time;time=performance.now()/1000;try{onCanvas(psc,(w,h)=>{const list=[['kiro','Kiro',SP,true]];const K=slot==='K';
+function drawShowcase(){const oldTime=time,oldAnim=[kwS,kwN,azS,azN];time=performance.now()/1000;try{onCanvas(psc,(w,h)=>{const list=[['kiro','Kiro',SP,true]];const K=slot==='K';
   if(F&&(F.o||K))list.push(['sol','Aurelith',COL.O,K?F.bud==='O':O.on]);if(F&&(F.g||K))list.push(['azm','Vaelzareth',COL.G,K?F.bud==='G':G.on]);if(F&&(F.it||K))list.push(['vym','Dravoryn','#a82035',K?F.bud==='D':D.on]);if(F&&F.egg&&!K){const ad=typeof emberAdult==='function'&&emberAdult();list.push(['ember',(LK('E').name||'').trim()||'Nyxara','#ff8fc8',true,ad])}
   const n=list.length,bob=performance.now()/450,PSZ={kiro:1.02,azm:.95,sol:1.16,vym:1.42,ember:1},PWT={kiro:kFinalOn()?1.25:.95,azm:.95,sol:1.05,vym:1.65,ember:1.25},tw=list.reduce((t,it)=>t+(PWT[it[0]]||1),0)+(list.length>4?.5:0);let acc0=list.length>4?.25:0;let acc=acc0/tw*w;const xs=list.map(it=>{const wi=(PWT[it[0]]||1)/tw*w,cx=acc+wi/2;acc+=wi;return cx});list.forEach((it,i)=>{const x=xs[i]+(it[0]==='kiro'&&!kFinalOn()?w*.03:0),y=h*.62+Math.sin(bob+i)*(it[0]==='vym'?.6:2.5);ctx.globalAlpha=it[3]?1:.45;const fit=n>4?.8:1;
     const finalKind=it[0]==='kiro'&&kFinalOn()?'kiroF':it[0]==='ember'&&emberCrowned()?'emberC':null;
@@ -5016,7 +5021,7 @@ function drawShowcase(){const oldTime=time;time=performance.now()/1000;try{onCan
       const scale=Math.min((h-32)/166,width/185);
       drawFinalFigure(finalKind,x,y+h*.12,scale);
     }else if(it[0]==='ember'){const ad=it[4];ctx.save();ctx.translate(x,y+h*.2);const k=(ad?1.25:.8)*fit;ctx.scale(k,k);ctx.translate(-x,-(y+h*.2));drawActor('ember',x,y,h*.55);ctx.restore()}else drawActor(it[0],x,y,h*.55*(PSZ[it[0]]||1)*fit);ctx.globalAlpha=1;
-    ctx.font=n>4?'700 10.5px Fredoka,sans-serif':'700 12px Fredoka,sans-serif';ctx.textAlign='center';ctx.fillStyle=it[2];ctx.fillText(it[1],x,h-8)})})}finally{time=oldTime}}
+    ctx.font=n>4?'700 10.5px Fredoka,sans-serif':'700 12px Fredoka,sans-serif';ctx.textAlign='center';ctx.fillStyle=it[2];ctx.fillText(it[1],x,h-8)})})}finally{time=oldTime;[kwS,kwN,azS,azN]=oldAnim}}
 /* ---------- music (generated live, no files) ---------- */
 let sfxOn=true;try{sfxOn=localStorage.getItem('kiroSfx')!=='off'}catch(e){}let sfxOut=null,AC=null,mOut=null,mBus=null,mTheme='',mStep=0,mNext=0,mNoise=null,musVol=.5;try{const v=localStorage.getItem('kiroVol');musVol=v==null?.5:+v}catch(e){}
 const MSC={maj:[0,2,4,5,7,9,11],min:[0,2,3,5,7,8,10],dor:[0,2,3,5,7,9,10],lyd:[0,2,4,6,7,9,11],mix:[0,2,4,5,7,9,10],phr:[0,1,3,5,7,8,10],hmin:[0,2,3,5,7,8,11],pen:[0,2,4,7,9]};
@@ -8196,7 +8201,7 @@ const masteryCache=new Map();
 function masteryPartySprite(k,b,H){
  if(fxMode==='full'||!fxLow||!b||!ctx.drawImage)return drawPartyAvatar(k,b,H);
  const stamp=Math.floor(time*6),id=k+':'+(b.face||1)+':'+H,old=masteryCache.get(id);
- if(!old||old.stamp!==stamp){const cv=old?.cv||document.createElement('canvas');cv.width=384;cv.height=384;const main=ctx,now=time;ctx=cv.getContext('2d');try{ctx.translate(192,234);time=stamp/6;drawPartyAvatar(k,{x:0,y:0,face:b.face},H)}finally{ctx=main;time=now}masteryCache.set(id,{cv,stamp})}
+ if(!old||old.stamp!==stamp){const cv=old?.cv||document.createElement('canvas');cv.width=384;cv.height=384;const main=ctx,now=time,oldAnim=[kwS,kwN,azS,azN];ctx=cv.getContext('2d');try{ctx.translate(192,234);time=stamp/6;drawPartyAvatar(k,{x:0,y:0,face:b.face},H)}finally{ctx=main;time=now;[kwS,kwN,azS,azN]=oldAnim}masteryCache.set(id,{cv,stamp})}
  ctx.drawImage(masteryCache.get(id).cv,b.x-192,b.y-234);
 }
 {const old=toggleFuse;toggleFuse=function(){if(partyModeOn()){toast('Party On already includes Fusion All. Switch Party On off to fuse Kiro.','#ffe6a0');return}return old.apply(this,arguments)}}
