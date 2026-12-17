@@ -438,7 +438,7 @@ const bossList=()=>enemies.filter(e=>e.boss&&!e.dead);
 function campaignId(s){return s?.F?.lineage||s?.car?.lineage||s?.lineage||s?.F?.rid||null}
 function saveObj(){if(F&&!F.rid)F.rid=Date.now().toString(36)+Math.random().toString(36).slice(2,7);if(F&&!F.lineage)F.lineage=F.rid;return {v:4,profile:profileSnapshot(),car,ng,lineage:F?.lineage||F?.rid||null,atkB:P.atkB,spdB:P.spdB||0,defB:P.defB||0,penB:P.penB||0,mvB:P.mvB||0,hpB:P.hpB||0,k:P.k,gear:P.gear,land,F,O:{k:O.k,s:O.shiny},G:{k:G.k,s:G.shiny},D:{k:D.k,s:D.shiny},ts:Date.now()}}
 function save(){if(!P||state==='start')return;try{localStorage.setItem(key(slot),JSON.stringify(saveObj()));localStorage.setItem('kiroLocalTs',String(Date.now()))}catch(e){}cloudPush(false)}
-const BK_KEYS=['sparkitSlotM','sparkitSlotP','sparkitSlotF','kiroSkins','kiroSkin','kiroLooks','sparkitAspd','kiroArmorU','kiroArmor','kiroAllyMode','kiroInfU','sparkitSlotK','kiroBRar','kiroBStar','kiroBLeg','kiroVol','kiroPet','kiroHostArm','kiroInfOff','kiroHero','kiroEmberS','kiroEmg','kiroEcho','kiroMemSeen','kiroTitles'];
+const BK_KEYS=['sparkitSlotM','sparkitSlotP','sparkitSlotF','kiroSkins','kiroSkin','kiroLooks','sparkitAspd','kiroArmorU','kiroArmor','kiroAllyMode','kiroInfU','sparkitSlotK','kiroBRar','kiroBStar','kiroBLeg','kiroVol','kiroPet','kiroHostArm','kiroInfOff','kiroHero','kiroEmberS','kiroEmg','kiroEcho','kiroMemSeen','kiroTitles','kiroSeed','kiroAsc','kiroKF','kiroCleanNext'];
 function backupObj(){const o={kiroBackup:1,ts:Date.now()};try{for(const k of BK_KEYS){const v=localStorage.getItem(k);if(v!=null)o[k]=v}}catch(e){}return o}
 function backupCode(){return btoa(unescape(encodeURIComponent(JSON.stringify(backupObj()))))}
 function applyBackup(o){if(!o||o.kiroBackup!==1)throw new Error('bad');try{for(const k of BK_KEYS){if(typeof o[k]==='string')localStorage.setItem(k,o[k])}localStorage.setItem('kiroLocalTs',String(o.ts||Date.now()))}catch(e){}
@@ -1306,7 +1306,7 @@ memK1s:[["A Voice","Come home, little spark.",'#fff6c8'],["","The path to the Or
 memODowns:[["","The Queen of Vengeance folds back into Aurelith's heart. The Songstress awakens once more.",'#ffd36b']],
 memDDowns:[["","Hades fades with half a smile. The Warrior King rises once more.",'#ff8a4a']],
 memGDowns:[["","Belial's feathers burn away, and Pip's memory bonks Vaelzareth's knee. The Archmage awakens once more.",'#c08bff']]});
-function LL(k){const sf=ng>=1?'3':'';return L[k+sf]||(ng>=2&&L[k+'1'])||L[k]}
+function LL(k){return (ng%2===1&&L[k+'3'])||L[k]}
 
 Object.assign(L,{sol0:[["","The fire of the Hearth dims. Kiro's friends begin to glow, then shrink... until three tiny seeds rest in his paws: gold, crimson and violet.",'#e8d8ff'],["Aurelith","This road is yours alone, little spark. We cannot walk beside you this time... but we can ride along. Open wide.",COL.O],["Kiro","Kyu?! (Kiro tucks the three seeds into his cheeks, like acorns for winter. His face is now extremely round.)",SP],["Dravoryn","IT IS VERY DAMP IN HERE.",COL.D],["Vaelzareth","Hush. Let him concentrate.",COL.G],["","A cave of ancient ruins swallows the last of the light. Kiro cannot even see his own paws.",'#e8d8ff'],["","Walk into the dark. Your friends are with you, even if you cannot see them.",NR]],
 solL1:[["","In the darkness, something huge unfolds: a squirrel made of shadow, a hundred times Kiro's size, with Kiro's own eyes.",'#b0a0c8'],["Kiro's Fear","Look at you. Tiny. A one-year-old spark. Without your friends you are NOTHING. Who would ever notice something so small?",'#8a7aa8'],["Kiro","Kyu... (Kiro's ears flatten. Then he remembers: a queen who chose a stray. A dragon who let him nap on his nose. A blind boy who heard him before he saw him.)",SP],["","Every friend who ever saw greatness in him. With each memory, the shadow shrinks, until it is exactly Kiro's size, and then smaller, and then just a shadow again.",'#ffd36b'],["Aurelith","The dark is pressing on you, Kiro. Let me help. I have been a queen's daughter and a prisoner in a cage... I know what it means to need a light.",COL.O],["","The gold seed slips from Kiro's cheek, flares like a tiny sun, and vanishes. Aurelith is gone... and Kiro begins to glow.",'#ffd36b'],["","Warm light pours from his fur. In the ruins, small shy creatures stir: kind things that have not seen light in a very long time.",'#e8d8ff'],["","Follow the old carvings to the heart of the cave.",NR]],
@@ -1860,9 +1860,9 @@ function updVymorgath(dt){
 
 /* ---------- memory lands ---------- */
 const MEML={cradle:{k:'O',nx:'kings',boss:'memO',who:'Aurelith'},kings:{k:'D',nx:'abyss',boss:'memD',who:'Dravoryn'},abyss:{k:'G',nx:'hearth',boss:'memG',who:'Vaelzareth'},hearth:{k:'K',who:'Kiro'}};
-const memSkip=()=>ng>=1&&heroU('O')&&heroU('G')&&heroU('D')&&seedDone(),memDone=()=>memSkip()||!!(F&&F.mem&&F.mem.hearth>=5),memNext=()=>F.father?(F.shadow?'unified':'origin'):'origin';
+const memSkip=()=>ng%2===1&&heroU('O')&&heroU('G')&&heroU('D')&&seedDone(),memDone=()=>memSkip()||!!(F&&F.mem&&F.mem.hearth>=5),memNext=()=>F.father?(F.shadow?'unified':'origin'):'origin';
 let memSeen={};try{memSeen=JSON.parse(localStorage.getItem('kiroMemSeen')||'{}')}catch(e){memSeen={}}
-function ML(key){const short=memSeen[key]&&L[key+'s'];memSeen[key]=1;try{localStorage.setItem('kiroMemSeen',JSON.stringify(memSeen))}catch(e){}return short?L[key+'s']:L[key]}
+function ML(key){const short=ng%2===1&&memSeen[key]&&L[key+'s'];memSeen[key]=1;try{localStorage.setItem('kiroMemSeen',JSON.stringify(memSeen))}catch(e){}return short?L[key+'s']:L[key]}
 function memObj(){const m=MEML[land],st=(F.mem&&F.mem[land])||0,n=Math.min(memPts(),600);if(m.k==='K')return st>=5?'The path to the Origin is open':`Defeat creatures: ${Math.min(memPts(),200)}/200 · ${MHINT.hearth} to heal`;
   if(st>=5)return`${m.who}'s Hero form awakened! Walk on to the next memory`;if(st>=4)return`Defeat ${BOSS[m.boss].s} and free ${m.who}'s heart`;return`Defeat creatures: ${n}/${st<=1?200:st===2?400:600} · ${MHINT[land]} to heal · ${m.who}'s Hero form at the end`}
 
@@ -3158,7 +3158,7 @@ function updHeroes(dt){
   if(emQ.length&&!dlg&&!trans&&!bigFight()&&!soloL()){dialog(emQ.shift());if(dlg)dlg.mood='rise'}
   if(!allyAtk&&!fused&&!tmu&&visible().length){let hk=null;for(const [k,b] of[['O',O],['G',G],['D',D]])if(heroU(k)&&b.on&&!(b.hf>0)&&!(b.c5>0))hk=b;if(hk){let seen=false;try{seen=localStorage.getItem('kiroHfHint')==='1'}catch(e){}if(!seen){try{localStorage.setItem('kiroHfHint','1')}catch(e){}toast(allyMode==='off'?'A Hero Form is ready, but Allies attack is Off. Turn it on in Pause so your friends can transform.':'A Hero Form is ready! Attack (or switch Auto on) and your friend will transform.','#ffd36b')}}}
   for(const [k,b] of[['O',O],['G',G],['D',D]]){
-    if(!heroU(k)||!b.on||b.reviveT>0||fused){if(b.hf>0)endHero(b,k);continue}
+    if(!heroU(k)||!b.on||b.reviveT>0||fused){if(b.c5>0)b.c5=Math.max(0,b.c5-dt);if(b.hf>0)endHero(b,k);continue}
     if(b.c5>0)b.c5=Math.max(0,b.c5-dt);if(tmu&&b.hf>0){if(!(ascOn()&&ascMode==='on'))b.hf=Math.max(0,b.hf-dt);if(b.hf<=0){endHero(b,k);continue}if(allyAtk){if(k==='O')partyRateTick(b,heroO,dt);else if(k==='G')partyRateTick(b,heroG,dt);else partyRateTick(b,heroD,dt)}continue;}
     if(ascOn()&&!(b.hf>0)&&(ascMode==='on'||!(b.c5>0))&&state==='play'){startHero(k)}
     if(b.hf>0){b.hf-=dt;if(ascMode==='on'&&ascOn())b.hf=Math.max(b.hf,30);if(b.hf<=0){endHero(b,k);continue}
@@ -5123,11 +5123,11 @@ function drawCine(dt){
   const top=VH-bar-lines.length*20-(sp?26:6);ctx.fillStyle='rgba(0,0,0,.55)';const bw2=Math.min(VW-20,600);rr(VW/2-bw2/2,top-8,bw2,lines.length*20+(sp?24:0)+14,12);ctx.fill();if(sp){ctx.font='700 15px Fredoka,sans-serif';ctx.fillStyle=col;ctx.fillText(sp,VW/2,top)}ctx.font='600 15px Fredoka,sans-serif';ctx.fillStyle='#fff';lines.forEach((l,i)=>{ctx.fillStyle='rgba(0,0,0,.6)';ctx.fillText(l,VW/2+1,top+(sp?22:0)+i*20+1);ctx.fillStyle='#fff';ctx.fillText(l,VW/2,top+(sp?22:0)+i*20)});
   ctx.globalAlpha=1;const fd=Math.max(0,1-cine.t/.4,1-(sh.d-cine.t)/.4);if(fd>0){ctx.fillStyle=`rgba(0,0,0,${fd*.8})`;ctx.fillRect(0,0,VW,VH)}
 }
-function startNGP(){const s=loadSave('P');if(!s)return;slot='P';
+function startNGP(){const s=loadSave('P');if(!s)return;slot='P';if(s.profile)profileApply(s.profile);
   const pc=s.car||{},o=s.O||{},g=s.G||{},d=s.D||{},f=s.F||{},lineage=campaignId(s)||Date.now().toString(36)+Math.random().toString(36).slice(2,7);
   car={lineage,O:{k:Math.max(o.k||0,pc.O?.k||0),s:!!(o.s||pc.O?.s)},G:{k:Math.max(g.k||0,pc.G?.k||0),s:!!(g.s||pc.G?.s)},D:{k:Math.max(d.k||0,pc.D?.k||0),s:!!(d.s||pc.D?.s)},vb:Math.max(f.vb||0,pc.vb||0),hb:Math.max(f.hb||0,pc.hb||0),u3:!!(f.demon||pc.u3),pf:{K:!!(f.pK||pc.pf?.K),O:!!(f.pO||pc.pf?.O),G:!!(f.pG||pc.pf?.G),D:!!(f.pD||pc.pf?.D)}};
   fresh();F.rid=lineage;F.lineage=lineage;ng=(s.ng||0)+1;P.k=s.k||0;P.atkB=s.atkB||0;if(Array.isArray(s.gear))P.gear=s.gear;{let m=0;for(const g of P.gear)if(g&&g.spd){m+=g.spd;g.spd=0}P.spdB=Math.min(UCAP,(s.spdB||0)+m);P.atkB=Math.min(UCAP,P.atkB||0);P.defB=Math.min(UCAP,s.defB||0);P.penB=Math.min(.99,s.penB||0);P.mvB=Math.min(UCAP,s.mvB||0);P.hpB=Math.min(UCAP,s.hpB||0)}P.hp=pMax();
-  if(ng%2===1)for(const k of['K','O','G','D']){F['p'+k]=!!car.pf[k];F['q'+k]=!!car.pf[k]}
+  if(ng>=3&&ng%2===1)F.rebirthStory=1;if(ng%2===1)for(const k of['K','O','G','D']){F['p'+k]=!!car.pf[k];F['q'+k]=!!car.pf[k]}
   if(ng%2===1){Object.assign(F,{key:true,o:true,book:true,g:true,water:true,wd:true,it:true});O.on=G.on=D.on=true;for(const k of['O','G','D'])HERO[k]=true;try{localStorage.setItem('kiroHero',JSON.stringify(HERO))}catch(e){}restore(O,'O');restore(G,'G');restore(D,'D')}
   buildGear();state='play';F.tb={P:P.k,O:Math.max(O.k,car.O.k||0),G:Math.max(G.k,car.G.k||0),D:Math.max(D.k,car.D.k||0)};setupLand('meadow');hideAll();prev=performance.now();
   if(ng%2===1){[O,G,D].forEach((b,i)=>{b.on=true;b.x=P.x+(i-1)*70;b.y=P.y+36;b.hf=0;b.c5=Math.max(b.c5||0,20);b.reviveT=0;b.hp=NaN});F.ngHello=0}
@@ -6058,7 +6058,7 @@ function drawNimbus(o){o=o||{};const t=time,yg=!!o.young,bob=Math.sin(t*1.3)*1.6
 // Progress that survives NG+ (F is reset each cycle).
 let EMBS={};try{EMBS=JSON.parse(localStorage.getItem('kiroEmberS')||'{}')}catch(e){EMBS={}}
 function emsSet(k){if(EMBS[k])return;EMBS[k]=1;try{localStorage.setItem('kiroEmberS',JSON.stringify(EMBS))}catch(e){}}
-function emberSync(){if(!F)return;for(const k of['egg','emberRide','emberCloak','emberAdult','nimbus','emberCrown']){if(F[k])emsSet(k);else if(EMBS[k]&&ng%2===1)F[k]=1}}
+function emberSync(){if(!F)return;for(const k of['egg','emberRide','emberCloak','emberAdult','nimbus','emberCrown']){if(F[k])emsSet(k);else if(EMBS[k]&&ng%2===1&&(!F.rebirthStory||k==='egg'))F[k]=1}}
 const emberAdult=()=>!!(F&&F.emberAdult),nimbusOn=()=>!!(F&&F.nimbus);
 
 // --- Dialogue: Feathers and Shadows (NG+) ---
@@ -6115,7 +6115,7 @@ L.emberAct2=[
  ['','The Storm Cloud has grown up: Elder Nimbus! New power: Mirage Trio.','#ffe08a'],
  ['Dravoryn','WHY DOES THE WEATHER HAVE A MOUSTACHE.',COL.D]];
 
-function emberStoryTick(dt){if(!F||slot!=='P'||state!=='play'||dlg||trans||(typeof bigFight==='function'&&bigFight()))return;
+function emberStoryTick(dt){if(ng%2!==1||!F||slot!=='P'||state!=='play'||dlg||trans||(typeof bigFight==='function'&&bigFight()))return;
  if(ng>=1&&F.egg&&!F.emberCloak){F.emberCloak=1;emsSet('emberCloak');save();dialog(L.emberCloak);return}
  if(ng>=1&&F.emberCloak&&!F.emberAdult){
   if(!F.emberAct&&land==='hell'){F.emberAct=1;save();dialog(L.emberAct1,()=>goLandNow('hollow'));return}
@@ -7251,8 +7251,8 @@ function emCrownUnlocked(){return !!(F&&F.emberCrown&&F.emberAdult)}
 function emCrownStart(){EMT.hf=40;EMT.c5=60;if(EMB){burst(EMB.x,EMB.y-60,'#ffd34d',60);htr&&htr.push({x:EMB.x,y:EMB.y,t:1.1,T:1.1,c:'#ffd34d',k:1})}shake=Math.max(shake,6);toast('Nyxara becomes Crowned Nyxara!','#ffd34d')}
 function emCrownEnd(){EMT.hf=0;if(EMB)burst(EMB.x,EMB.y-60,'#c77dff',30)}
 function emCrownTick(dt){if(!emCrownUnlocked()||state!=='play')return;
-  if(!EMB||EMH.rev>0){if(EMT.hf>0)emCrownEnd();return}
-  const am=ascOn()?ascMode:'off';EMT.c5=Math.max(0,EMT.c5-dt);
+  EMT.c5=Math.max(0,EMT.c5-dt);if(!EMB||EMH.rev>0||fused||kFinalOn()){if(EMT.hf>0)emCrownEnd();return}
+  const am=ascOn()?ascMode:'off';
   if(!(EMT.hf>0)&&(am==='on'||(am==='auto'&&!(EMT.c5>0))))emCrownStart();
   if(EMT.hf>0){EMT.hf-=dt;if(am==='on')EMT.hf=Math.max(EMT.hf,30);if(EMT.hf<=0)emCrownEnd()}
   }
@@ -7454,7 +7454,7 @@ function ceWaltzTick(dt){for(const c of CE.copies){c.t-=dt;c.hk-=dt;c.dT=Math.ma
 // Focus Flame: once a second, a great fanned fireball at the enemy with the most HP (2x damage)
 function ceFocus(dt){CE.ff-=dt;if(CE.ff>0)return;let t=null,bh=-1;for(const e of ceVis(12*CM())){if(e.hp>bh){bh=e.hp;t=e}}if(!t){CE.ff=.3;return}CE.ff=1;CE.fanT=Math.max(CE.fanT,.3);CE.shots.push({x:EMB.x+(EMB.face||1)*20,y:EMB.y-80,t,tr:[]})}
 function ceShotTick(dt){for(const s of CE.shots){const t=s.t;if(!t||t.dead){s.done=true;continue}const dx=t.x-s.x,dy=t.y-er(t)*.4-s.y,d=Math.hypot(dx,dy)||1,v=700*dt;s.tr.push([s.x,s.y]);if(s.tr.length>8)s.tr.shift();if(d<=v+10){ceDmg(()=>teamHit(t,emDmg(2),P));burst(t.x,t.y,'#ffb04a',14);rings.push({x:t.x,y:t.y,r:0,R:1.4*CM(),t:.3,T:.3,c:'255,170,80'});s.done=true}else{s.x+=dx/d*v;s.y+=dy/d*v}}CE.shots=CE.shots.filter(s=>!s.done)}
-function ceTick(dt){if(fused){CE.whirls.length=CE.copies.length=CE.pillars.length=CE.shots.length=0;return}CE.fanT=Math.max(0,CE.fanT-dt);
+function ceTick(dt){if(fused||kFinalOn()||!emberOn()){CE.whirls.length=CE.copies.length=CE.pillars.length=CE.shots.length=0;CE.dfb=[];CE.tem=null;return}CE.fanT=Math.max(0,CE.fanT-dt);
   ceWhirlTick(dt);ceWaltzTick(dt);ceShotTick(dt);
   if(!ceOn())return;CE.wcd-=dt;CE.ecd-=dt;ceFocus(dt);
   if(CE.wcd<=0){if(ceWhirls())CE.wcd=8*cdM();else CE.wcd=.5}
@@ -7524,7 +7524,7 @@ function ceTempest(manual){if(!manual||!ceOn()||!emberOn())return false;if(CE.te
   CE.tem={x:EMB.x+(EMB.face||1)*3*CM(),y:EMB.y,t:30,T:30,R:3*CM(),pull:10*CM(),tk:0,fk:1,rt:0,tx:EMB.x,ty:EMB.y,ph:Math.random()*9};CE.tcd=45*cdM()*(infOn()?.2:1);CE.fanT=.6;EMB.puff=.4;
   ultCue('E','Abyssal Tempest');flash=Math.max(flash,.35);shake=Math.max(shake,12);return true}
 {const _eu=emberUlt;emberUlt=function(manual){if(manual&&emberCrowned()&&EMB)return ceTempest(true);return _eu.apply(this,arguments)}}
-function ceTemTick(dt){CE.tcd=Math.max(0,CE.tcd-(ceOn()?dt:dt));const w=CE.tem;
+function ceTemTick(dt){CE.tcd=Math.max(0,CE.tcd-dt);if(fused||kFinalOn()||!emberOn()){CE.dfb=[];CE.tem=null;return}const w=CE.tem;
   for(const f of CE.dfb){f.life-=dt;f.x+=f.vx*dt;f.y+=f.vy*dt;f.tr.push([f.x,f.y]);if(f.tr.length>6)f.tr.shift();
     for(const e of enemies){if(e.dead||e.hd1>0||f.hit.has(e.id))continue;if(d2(e,f)<(22+er(e))**2){f.hit.add(e.id);ceDmg(()=>teamHit(e,emDmg(3),P));if(f.hit.size>=12){f.life=0;break}}}}
   CE.dfb=CE.dfb.filter(f=>f.life>0);
@@ -7582,7 +7582,7 @@ const NG_LANDS=['meadow','sky','dark','blossom','hell','void','origin','unified'
 function ngShards(){let n=0;if(F&&F.ngE)for(const k in F.ngE)if(F.ngE[k].got)n++;return n}
 function ngLinesOK(ls){return ls.filter(l=>!(l[0]==='Nyxara'&&!(F&&F.egg)))}
 {const _dl=dialog;dialog=function(lines,cb){try{if(ng>=1&&slot==='P'&&Array.isArray(lines)){let k=null;for(const q in L){if(L[q]===lines){k=q;break}}const X=k&&NGX[k];if(X&&!(X.needShard&&!ngShards()))lines=ngLinesOK(X.pre.concat(lines,X.post))}}catch(e){}return _dl.call(this,lines,cb)}}
-function ngEchoTick(){if(!F||slot!=='P'||ng<1||!P||state!=='play'||dlg||trans)return;if(!NG_LANDS.includes(land))return;F.ngE=F.ngE||{};let s=F.ngE[land];
+function ngEchoTick(){if(!F||slot!=='P'||ng%2!==1||!P||state!=='play'||dlg||trans)return;if(!NG_LANDS.includes(land))return;F.ngE=F.ngE||{};let s=F.ngE[land];
   if(!s){const a=Math.random()*TAU,r=5*CM();s=F.ngE[land]={x:clamp(P.x+Math.cos(a)*r,160,WORLD-160),y:clamp(P.y+Math.sin(a)*r*.7,160,WORLD-160),got:0};if(MZ&&typeof mzFree==='function'&&!mzFree(s.x,s.y)){const f=mzNear(s.x,s.y);s.x=f.x;s.y=f.y}save();toast('Something grey glints nearby, humming a waltz.','#d9c9ff');return}
   if(!s.got&&d2(P,s)<130*130){s.got=1;save();flash=.35;burst(s.x,s.y-30,'#e6c2ff',30);const n=ngShards();dialog(ngLinesOK(NGE[land]),()=>toast(`Grey shard found: ${n}/8`,'#d9c9ff'))}}
 {const _u=update;update=function(dt){_u(dt);try{ngEchoTick()}catch(e){console.error(e)}}}
@@ -8021,7 +8021,7 @@ const originalCampaign=()=>ng%2===0;
  if(rank===4){F.memoryScene=F.memoryScene||[];F.memoryScene.push(k)}
 }}
 {const old=ngOrbStart;ngOrbStart=function(){if(ng%2===1){F.ngOrbs=3;F.ngHello=0;delete F.ngOP;save()}else old()}}
-function memoryReunionTick(){if(!replayCycle()||!F.memoryScene?.length||emQ.length||state!=='play'||dlg||trans||cine)return;const k=F.memoryScene.shift(),name={O:'Aurelith',G:'Vaelzareth',D:'Dravoryn'}[k];save();startCine([{d:5.4,cap:[name,'Three lights return to the seed. I remember our journey, Kiro.',HCOL[k]],draw:(t,A)=>{const x=VW/2,y=VH*.5,rank=t<.62?0:4;ctx.save();ctx.translate(x,y);const q=Math.min(VW,VH)/260;ctx.scale(q,q);if(k==='O')drawSoltherion(1,{rank,sh:rank>0,lv3:rank>0,fr:rank>0});else if(k==='G')drawAzmodrath(1,rank>0,rank>0,'150,80,255',false,rank>0);else drawVymorgath(1,{rank,sh:rank>0,lv3:rank>0,fr:rank>0});for(let j=0;j<3;j++){const f=Math.max(0,Math.sin(Math.PI*Math.min(1,Math.max(0,(t-.18-j*.11)/.27))));if(f){ctx.save();ctx.globalCompositeOperation='lighter';ctx.globalAlpha=f;const a=j*TAU/3;ell(Math.cos(a)*42,Math.sin(a)*42,9,9,['#ffe08a','#c08bff','#ff7850'][j]);ctx.restore()}}ctx.restore()}}],()=>{storyForm[k]=false})}
+function memoryReunionTick(){if(!replayCycle()||!F.memoryScene?.length||emQ.length||state!=='play'||dlg||trans||cine)return;const k=F.memoryScene[0],name={O:'Aurelith',G:'Vaelzareth',D:'Dravoryn'}[k];save();startCine([{d:5.4,cap:[name,'Three lights return to the seed. I remember our journey, Kiro.',HCOL[k]],draw:(t,A)=>{const x=VW/2,y=VH*.5,rank=t<.62?0:4;ctx.save();ctx.translate(x,y);const q=Math.min(VW,VH)/260;ctx.scale(q,q);if(k==='O')drawSoltherion(1,{rank,sh:rank>0,lv3:rank>0,fr:rank>0});else if(k==='G')drawAzmodrath(1,rank>0,rank>0,'150,80,255',false,rank>0);else drawVymorgath(1,{rank,sh:rank>0,lv3:rank>0,fr:rank>0});for(let j=0;j<3;j++){const f=Math.max(0,Math.sin(Math.PI*Math.min(1,Math.max(0,(t-.18-j*.11)/.27))));if(f){ctx.save();ctx.globalCompositeOperation='lighter';ctx.globalAlpha=f;const a=j*TAU/3;ell(Math.cos(a)*42,Math.sin(a)*42,9,9,['#ffe08a','#c08bff','#ff7850'][j]);ctx.restore()}}ctx.restore()}}],()=>{storyForm[k]=false;F.memoryScene.shift();save()})}
 const A4_LANDS=['hearttrial','heartmirror','heartarena','balloonroom'];
 for(const [i,l] of A4_LANDS.entries()){LANDS[l]={...LANDS[i===3?'meadow':'origin'],n:['Act IX · The Weight of Light','Act X · The Mirror of Eternity','Act XI · The Last Trial','The Celebration Garden'][i],g:i===3?'#76528b':'#231d43',o:i===3?'#432e59':'#0b081d',oc:i===3?['#ce81b9','#85d8e9']:['#372969','#8c73be'],p:i===3?'#9a77bc':'#493c78',t:'#ffdf9d',e:i===3?LANDS.meadow.e:LANDS.origin.e}}
 TITLES.push(['hearttrial','The Heart Triumphant','Defeat the seven final-form trials'],['complete','Game Complete','Defeat 10,000 enemies in the Celebration Garden']);
@@ -8030,7 +8030,7 @@ const A4_NAMES=['Elder Nimbus','Transformed Aurelith','Transformed Dravoryn','Tr
 for(const [i,id] of A4_TRIALS.entries()){BOSS[id]={...BOSS['echoO3'],s:A4_NAMES[i],art:'echoO3',cat:'trial',R:110,pal:['#211430','#8356a5','#ffe4a7']}}
 function a4S(){return F?.n4}
 function a4Active(){return A4_LANDS.includes(land)&&!!a4S()&&!a4S().done}
-function partyModeOn(){return !!(F&&((land==='balloonroom'&&a4S()?.st==='party')||(titles.complete&&F.partyOn)))}
+function partyModeOn(){return !!(F&&((land==='balloonroom'&&a4S()?.st==='party'&&!a4S()?.done)||(titles.complete&&F.partyOn)))}
 {const old=kFinalOn;kFinalOn=function(){if(a4Active()&&land!=='balloonroom')return true;return old()}}
 {const old=spawnAt;spawnAt=function(){const e=old.apply(this,arguments);if(a4Active()){const factor=land==='balloonroom'?100:1000;e.hp=e.max=land==='balloonroom'?Math.max(e.max*factor,pMax()*100):e.max*factor;e.dm*=factor;e.a4=true}return e}}
 {const old=spawnBoss;spawnBoss=function(id,x,y){const e=old.apply(this,arguments);if(A4_TRIALS.includes(id)){e.hp=e.max*=1000;e.dm*=1000;e.saUsed=true}return e}}
@@ -8049,18 +8049,28 @@ function a4Tick(){if(!F||slot!=='P'||ng%2!==1||state!=='play'||dlg||trans||cine)
  if(a.st==='party'&&a.k>=10000){a.done=true;grantTitle('complete');F.ngU=true;F.partyOn=true;save();dialog([['','GAME COMPLETE — The nine stand beneath a sky of balloons. Each title becomes a thread of the same radiant frame.','#ffe0a0'],['Kiro','Kyu! (Every ending is another beginning.)',SP]]);return}
 }
 {const old=bossDown;bossDown=function(e){const a=a4S();if(a?.st==='trial'&&a4Active()&&e.boss===A4_TRIALS[a.i]){a.i++;save();return}return old.apply(this,arguments)}}
-{const old=damage;damage=function(e,amt,src,quiet){const was=e.dead,r=old.apply(this,arguments),a=a4S();if(!was&&e.dead&&!e.boss&&e.a4&&a4Active()&&(a.st==='hunt'||a.st==='party')&&[P,O,G,D].includes(src)){a.k=(a.k||0)+1;save()}return r}}
+{const old=damage;damage=function(e,amt,src,quiet){const was=e.dead,r=old.apply(this,arguments),a=a4S();if(!was&&e.dead&&!e.a4Counted&&!e.boss&&e.a4&&a4Active()&&(a.st==='hunt'||a.st==='party')&&[P,O,G,D].includes(src)){e.a4Counted=true;a.k=(a.k||0)+1;save()}return r}}
 {const old=update;update=function(dt){old(dt);memoryReunionTick();a4Tick();if(state==='play'&&!dlg&&!trans&&partyModeOn())partyAttack(dt)}}
 const partyExtra=[
  ['O','#ffd36b'],['D','#f34c36'],['G','#ba8dff'],['Q','#f4d2ff'],['E','#ff86ca'],['C','#bdeaff'],['F','#ffe7a3'],['K','#7feaff']
 ];
-function partyPos(i){const a=i*TAU/8+time*.12;return{x:P.x+Math.cos(a)*190,y:P.y+Math.sin(a)*135,face:Math.cos(a)>0?1:-1}}
+function partyPos(i){const a=i*TAU/8+time*.12;return{x:clamp(P.x+Math.cos(a)*190,60,WORLD-60),y:clamp(P.y+Math.sin(a)*135,60,WORLD-60),face:Math.cos(a)>0?1:-1}}
 let partyTimer=0;
-function partyAttack(dt){if(!auto&&!allyAtk)return;partyTimer-=dt;if(partyTimer>0)return;partyTimer=.8;for(const [i,p]of partyExtra.entries()){if(p[0]==='O'&&O.on&&!kfNoHeroes()||p[0]==='G'&&G.on&&!kfNoHeroes()||p[0]==='D'&&D.on&&!kfNoHeroes()||p[0]==='E'&&emberOn()||p[0]==='C'&&kcl)continue;const pos=partyPos(i);const e=enemies.filter(e=>!e.dead).sort((a,b)=>d2(a,pos)-d2(b,pos))[0];if(!e||d2(e,pos)>(15*CM())**2)continue;zap(pos.x,pos.y-25,e.x,e.y,p[1],3,.24,true);teamHit(e,pDmg()*5,P)}}
+function partyAvatarPresent(k){return k==='O'&&O.on&&!heroesHidden()||k==='G'&&G.on&&!heroesHidden()||k==='D'&&D.on&&!heroesHidden()||k==='E'&&EMB&&emberOn()&&!fused&&!kFinalOn()||k==='C'&&kcl||k==='Q'&&tmu||k==='F'&&fused}
+function partyAttack(dt){if(allyMode==='off'||!auto&&!allyAtk)return;partyTimer-=dt;if(partyTimer>0)return;partyTimer=.8;for(const [i,p]of partyExtra.entries()){if(partyAvatarPresent(p[0]))continue;const pos=partyPos(i);let e=null,best=(15*CM())**2;for(const q of enemies){if(q.dead)continue;const dist=d2(q,pos);if(dist<best){best=dist;e=q}}if(!e)continue;zap(pos.x,pos.y-25,e.x,e.y,p[1],3,.24,true);teamHit(e,pDmg()*5,P)}}
 function drawPartyAvatar(k,b,H){const kind={O:'sol',G:'azm',D:'vym'}[k];if(kind){ascActor(kind,b.x,b.y,H,{face:b.face,lat:time});return}ctx.save();ctx.translate(b.x,b.y);ctx.scale(H/95,H/95);if(k==='C')drawNimbus({});else if(k==='E'){const old=emFormForce;emFormForce='crown';try{drawEmberAdult({})}finally{emFormForce=old}}else if(k==='U'||(k==='K'&&!kFinalOn()))drawKiroFinal({});else if(k==='Q'){drawHerald({x:0,y:0,face:b.face||1,stance:'chain',ha:0,hz:0,hs:null})}else{const old=visualKFormOverride,saveF=fused;try{visualKFormOverride=k==='F'?'fusion-all':'transformed';fused=k==='F';drawHero()}finally{visualKFormOverride=old;fused=saveF}}ctx.restore()}
 {const old=drawBoss;drawBoss=function(e,R){const i=A4_TRIALS.indexOf(e.boss);if(i<0)return old.apply(this,arguments);const k=['C','O','D','G','Q','F','U'][i];drawPartyAvatar(k,{x:0,y:0,face:e.face||1},R*.95)}}
-{const old=draw;draw=function(){old.apply(this,arguments);if(!P||!['play','pause'].includes(state))return;ctx.save();ctx.setTransform(DPR*cam.s,0,0,DPR*cam.s,DPR*(VW/2-cam.x*cam.s),DPR*(VH/2-cam.y*cam.s));if(partyModeOn())for(const [i,p] of partyExtra.entries()){if(p[0]==='O'&&O.on&&!kfNoHeroes()||p[0]==='G'&&G.on&&!kfNoHeroes()||p[0]==='D'&&D.on&&!kfNoHeroes()||p[0]==='E'&&emberOn()||p[0]==='C'&&kcl)continue;drawPartyAvatar(p[0],partyPos(i),75)}if(land==='balloonroom'){for(let i=0;i<28;i++){const x=cam.x+(hsh(i,1,9)-.5)*VW/cam.s,y=cam.y+(hsh(i,2,9)-.5)*VH/cam.s+Math.sin(time+i)*9,r=10+hsh(i,3,9)*9;ctx.strokeStyle='rgba(255,255,255,.45)';ctx.beginPath();ctx.moveTo(x,y+r);ctx.quadraticCurveTo(x+5,y+r+20,x-3,y+r+36);ctx.stroke();ell(x,y,r,r*1.2,['#f4a8d5','#ffe39a','#8fe9ee','#c5afff'][i%4]);ell(x-r*.35,y-r*.4,r*.18,r*.25,'rgba(255,255,255,.65)')}}ctx.restore()}}
+{const old=draw;draw=function(){old.apply(this,arguments);if(!P||!['play','pause'].includes(state))return;ctx.save();ctx.setTransform(DPR*cam.s,0,0,DPR*cam.s,DPR*(VW/2-cam.x*cam.s),DPR*(VH/2-cam.y*cam.s));if(partyModeOn())for(const [i,p] of partyExtra.entries()){if(partyAvatarPresent(p[0]))continue;drawPartyAvatar(p[0],partyPos(i),75)}if(land==='balloonroom'){for(let i=0;i<28;i++){const x=cam.x+(hsh(i,1,9)-.5)*VW/cam.s,y=cam.y+(hsh(i,2,9)-.5)*VH/cam.s+Math.sin(time+i)*9,r=10+hsh(i,3,9)*9;ctx.strokeStyle='rgba(255,255,255,.45)';ctx.beginPath();ctx.moveTo(x,y+r);ctx.quadraticCurveTo(x+5,y+r+20,x-3,y+r+36);ctx.stroke();ell(x,y,r,r*1.2,['#f4a8d5','#ffe39a','#8fe9ee','#c5afff'][i%4]);ell(x-r*.35,y-r*.4,r*.18,r*.25,'rgba(255,255,255,.65)')}}ctx.restore()}}
 {const p=document.getElementById('partyRow');if(p){const r=document.createElement('div');r.className='spdrow';r.id='a4Party';r.innerHTML='<span>Party On · all nine heroes</span><button class="go" id="a4PartyToggle">Off</button>';p.parentNode.insertBefore(r,p.nextSibling);$('a4PartyToggle').onclick=()=>{if(!titles.complete||!F)return;F.partyOn=!F.partyOn;save();$('a4PartyToggle').textContent=F.partyOn?'On':'Off'};const old=pause;pause=function(on){const v=old.apply(this,arguments);r.hidden=!titles.complete;$('a4PartyToggle').textContent=F?.partyOn?'On':'Off';return v};r.hidden=true}}
+
+{const old=fresh;fresh=function(){
+  old();clearUlts();dlg=null;dlgQ=[];trans=null;arrDlg=null;cine=null;cineList=null;cineEnd=null;
+  clearInterval(dTyp);dTok++;document.body.classList.remove('cine');$('cineSkip').hidden=true;
+  shAskS=false;trialCD=0;idleAct=null;idleT=0;saveT=0;boostT=0;shockHeld=false;thunderWant=false;
+  HW={flower:null,tr:null,lastPulse:0,pul:[],sent:false,arrived:false,boss:null};N2={boss:null,sent:0,tr:null,busy:0};N3={sent:0,boss:null,sp:0,saveT:0,busy:0};
+  Object.assign(KF,{cd:0,pul:[],ccd:0,cT:0,hT:0,clones:[],inv:0,pcd:0,atk:0,lash:3});Object.assign(KRB,{age:6,count:0,face:1,bolts:[],land:null});
+  QFX.length=0;partyTimer=0;kcl=null;emFx=[];emCd={fe:3,bv:6,kr:5,inh:30};window.__genieAsk=false;window.__wdAsk=false;
+}}
 
 }
 </script>
