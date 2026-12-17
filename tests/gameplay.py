@@ -106,7 +106,7 @@ for(const id of ['K','O','G','D']){
  ccId=id;
  for(const [form] of CCFORMS.slice(0,5)){
   ccForm=form;gems.length=0;drawCC();
-  const expected=form==='true-fruited'?{K:3,O:4,G:1,D:1}[id]:0;
+  const expected=form==='true-fruited'?{K:3,O:4,G:1,D:0}[id]:0;
   if(gems.length!==expected)throw Error(id+form+' gems '+gems.length);
  }
 }
@@ -733,6 +733,125 @@ time+=7.99;if(!kfBowLocked(e))return false;time+=.02;return !kfBowLocked(e);
 EMBS.kFinal=true;kfMode='on';F.egg=F.emberAdult=true;emFormForce='crown';EMB={x:P.x,y:P.y,face:1,cd:99,puff:0};
 hideAll();kfTick(.01);hud(.01);uiEmberUlt();const r=id=>$(id).getBoundingClientRect(),a=r('auto'),s=r('shock'),n=r('uE'),o=r('thunder');
 return n.bottom<=a.top&&o.bottom<=s.top&&Math.abs((n.left+n.right)-(a.left+a.right))<4&&Math.abs((o.left+o.right)-(s.left+s.right))<4&&Math.abs(n.top-o.top)<4&&n.width>0&&o.width>0;
+""",
+    "Large lightning classification keeps small zaps crisp": """
+VW=600;VH=400;cam.s=1;
+return !largeZap({w:2,pts:[[0,0],[10,20]]})&&largeZap({w:2,pts:[[0,0],[0,300]]})&&largeZap({w:12,pts:[[0,0],[10,20]]});
+""",
+    "New game main story recruits and boss portals": """
+ng=0;car=null;fresh();slot='P';state='play';dlg=null;dlgQ=[];setupLand('meadow',true,false);enemies=[];
+const drain=()=>{for(let i=0;i<30&&dlg;i++){skipDlg();advDlg()}};
+const enter=l=>{setupLand(l,true,false);state='play';dlg=trans=null;dlgQ=[];enemies=[];};
+const expectGate=l=>{if((gate||trans)?.to!==l)throw Error('missing exit to '+l+' from '+land)};
+const win=id=>{const b=enemies.find(q=>q.boss===id&&!q.dead);if(!b)throw Error('missing '+id);b.t0=time-2;damage(b,b.max*4,P);if(!b.dead)throw Error('not defeated '+id);drain()};
+F.st=50;progress();expectGate('sky');enter('sky');F.st=50;progress();drain();if(!F.key)throw Error('key');P.x=LM.sky.x;P.y=LM.sky.y;progress();drain();if(!F.o||!O.on)throw Error('Aurelith');
+F.st=50;progress();drain();win('angel');expectGate('dark');enter('dark');F.st=50;progress();drain();if(!F.book)throw Error('book');
+P.x=LM.dark.x;P.y=LM.dark.y+70;progress();drain();if(!F.g||!G.on)throw Error('Vaelzareth');
+F.st=50;progress();drain();win('slimeking');expectGate('blossom');enter('blossom');F.st=50;P.x=LM.spring.x;P.y=LM.spring.y;progress();drain();if(!F.water)throw Error('water');expectGate('hell');
+enter('hell');P.x=LM.hell.x;P.y=LM.hell.y;progress();drain();if(!F.wd)throw Error('dragon well');
+P.x=LM.throne.x;P.y=LM.throne.y;progress();drain();win('demon');if(!D.on||!F.it||!F.demon)throw Error('Dravoryn');
+F.st=50;progress();expectGate('blossom');enter('blossom');progress();drain();P.x=LM.spring.x;P.y=LM.spring.y;progress();drain();if(!F.genie)throw Error('genie');expectGate('void');
+return true;
+""",
+    "Main story memory bosses solo seed and Origin trials": """
+ng=0;F.god=true;F.angel=F.slime=F.demon=true;F.mem={};F.memAsk=true;
+const enter=l=>{setupLand(l,true,false);state='play';dlg=trans=null;dlgQ=[];enemies=[]};
+const drain=()=>{for(let i=0;i<30&&dlg;i++){skipDlg();advDlg()}};
+const win=id=>{const b=enemies.find(q=>q.boss===id&&!q.dead);if(!b)throw Error('missing '+id);b.t0=time-2;damage(b,b.max*4,P);if(!b.dead)throw Error('not defeated '+id);drain();enemies=[]};
+for(const l of ['cradle','kings','abyss']){enter(l);F.st=0;progress();drain();F.st=600;
+ for(let i=0;i<3;i++){progress();drain()}
+ if(F.mem[l]!==4)throw Error(l+' phase '+F.mem[l]);win(MEML[l].boss);
+ if(F.mem[l]!==5||(gate||trans)?.to!==MEML[l].nx)throw Error(l+' ending');
+}
+enter('hearth');F.st=0;progress();drain();F.st=200;progress();drain();
+if(F.mem.hearth!==5)return false;
+for(const l of ['lcave','hgate','dball','sgate']){enter(l);soloProgress();drain();
+ if(l==='lcave'){SL.t=6;soloProgress();drain();P.x=SL.end.x;P.y=SL.end.y;}
+ else if(l==='hgate'){SL.t=9;soloProgress();drain();SL.sit=2;}
+ else if(l==='dball'){P.x=SL.door.x;P.y=SL.door.y;soloProgress();drain();P.x=SL.host.x;P.y=SL.host.y;}
+ else SL.locks=[1,1,1];
+ soloProgress();drain();if(F.solo[l]!==5)throw Error(l+' solo phase '+F.solo[l]);
+}
+enter('origin');F.tri=0;
+for(const id of TRIAL){trialCD=0;progress();drain();win(id)}
+trialCD=0;progress();drain();if(!enemies.some(e=>e.boss==='father'))throw Error('father did not spawn');
+return F.tri===6&&F.mem.hearth===5&&seedDone();
+""",
+    "NG+ Hollow trials and Ashgrim phase recovery": """
+ng=1;F.god=true;F.egg=true;F.hw={st:'trial',b:31,tr:1};setupLand('hollow',true,false);state='play';dlg=trans=null;enemies=[];
+const drain=()=>{for(let i=0;i<30&&dlg;i++){skipDlg();advDlg()}};
+hollowTick(.016);drain();if(HW.tr?.k!=='flower')return false;
+HW.tr.t=.001;hollowTick(.016);if(F.hw.tr!==2)return false;
+hollowTick(.016);drain();if(HW.tr?.k!=='dark')return false;P.k+=40;hollowTick(.016);
+hollowTick(.016);drain();if(HW.tr?.k!=='hold')return false;
+P.x=HW.tr.x;P.y=HW.tr.y;HW.tr.t=.001;hollowTick(.016);drain();if(F.hw.st!=='wyrm')return false;
+hollowTick(.016);let b=enemies.find(e=>e.boss==='wyrm');if(!b)return false;b.dead=true;bossDown(b);hollowTick(.016);drain();if(F.hw.st!=='echo')return false;
+hollowTick(.016);b=enemies.find(e=>e.boss==='ashecho');if(!b)return false;b.hp=b.max*.49;hollowTick(.016);drain();if(F.hw.st!=='echo2'||!b.fin)return false;
+b.dead=true;bossDown(b);hollowTick(.016);drain();return F.hw.st==='grow'&&F.hw.endSeen===1;
+""",
+    "NG+ last flame and final mask shard survive reload": """
+ng=1;F.egg=F.emberAdult=F.nimbus=true;F.god=true;F.hw={b:31,st:'flames'};setupLand('hollow');dlg=trans=null;state='play';
+hollowTick(.016);if(F.hw.st!=='trial'||F.hw.tr!==1)return false;
+dlg=null;dlgQ=[];state='play';F.hw.st='done';F.n2={st:'shards',b:7};n2Tick(.016);
+return F.n2.st==='crown'&&!!dlg;
+""",
+    "NG+ boss respawn and saved victory through Hollow Crown": """
+ng=1;Object.assign(F,{egg:true,emberAdult:true,nimbus:true,god:true,hw:{st:'done'},n2:{st:'crown',b:7}});
+setupLand('hollow');state='play';dlg=trans=null;enemies=[];n2Tick(.016);
+const a=enemies.find(b=>b.boss==='hcrown');if(!a)return false;
+enemies=[];n2Tick(.016);const b=enemies.find(q=>q.boss==='hcrown');if(!b||a===b)return false;
+const before=F.hb;b.t0=time-2;damage(b,b.max*4,P);
+if(!b.dead||F.hb!==before||F.n2.bossDefeated!=='hcrown')return ['death',b.dead,F.hb,before,F.n2];
+const saved=loadSave('P');startCont('P',saved);dlg=trans=null;dlgQ=[];state='play';n2Tick(.016);
+return F.n2.st==='taken'&&!enemies.some(q=>q.boss==='hcrown'&&!q.dead);
+""",
+    "NG+ Purge introduction transformation half-health and victory recovery": """
+ng=1;Object.assign(F,{egg:true,emberAdult:true,nimbus:true,emberCrown:true,god:true,hw:{st:'done'},n2:{st:'void'},ngOrbs:3,ngHello:1});
+setupLand('void',true,false);state='play';dlg=trans=null;enemies=[];time=30;
+const drain=()=>{for(let i=0;i<30&&dlg;i++){skipDlg();advDlg()}};
+n2Act3(.016);drain();if(F.n2.st!=='purge')return ['intro',F.n2.st];
+n2Act3(.016);if(!enemies.some(e=>e.boss==='purged'))return false;N2.pT=.001;n2Act3(.016);drain();if(F.n2.st!=='fall')return false;
+n2Act3(.016);drain();if(F.n2.st!=='final'||!kFinalOn()||P.hp<=1)return ['transform',F.n2.st,P.hp,kFinalOn()];
+let b=enemies.find(e=>e.boss==='purged');if(!b)return false;b.hp=b.max*.49;n2Act3(.016);drain();if(F.n2.st!=='final2'||!b.fin)return false;
+enemies=[];n2Act3(.016);b=enemies.find(e=>e.boss==='purged');if(!b||b.hp!==b.max*.5)return false;
+b.dead=true;bossDown(b);n2Act3(.016);if(F.n2.st!=='end')return false;time+=7;n2Act3(.016);drain();return F.n2.st==='done'&&titles.unmasked===1;
+""",
+    "NG+ late acts 4 to 8 checkpoint journey and final choice recovery": """
+ng=1;Object.assign(F,{egg:true,emberAdult:true,nimbus:true,god:true,hw:{st:'done'},n2:{st:'done'},n3:{a:4,st:'intro'},ngOrbs:3,ngHello:1});
+const drain=()=>{for(let i=0;i<30&&dlg;i++){skipDlg();advDlg()}};
+const s=F.n3;
+for(let act=4;act<=7;act++){
+ if(s.a!==act||s.st!=='intro')return ['intro',act,s.a,s.st];
+ n3Tick(.016);drain();
+ const A=A3[act];
+ for(let i=0;i<A.sites.length;i++){setupLand(A.sites[i],true,false);dlg=trans=null;state='play';enemies=[];
+  if(A.kind==='spirit')s.huntKills=1000;
+  n3Tick(.016);if(!s.sp)return ['site',act,i,s];
+  P.x=s.sp.x;P.y=s.sp.y;if(A.kind==='shrine')s.t=.005;
+  n3Tick(.016);drain();if(s.i!==i+1)return ['site complete',act,i,s.i,s.st];
+ }
+ setupLand(A.bossLand,true,false);dlg=trans=null;state='play';enemies=[];
+ n3Tick(.016);drain();if(s.st!=='boss')return ['boss phase',act,s.st];
+ n3Tick(.016);let b=enemies.find(q=>q.boss===A.boss);if(!b)return ['spawn',act];
+ enemies=[];n3Tick(.016);b=enemies.find(q=>q.boss===A.boss);if(!b)return ['respawn',act];
+ const prior=F.hb;b.dead=true;bossDown(b);if(F.hb!==prior||s.bossDefeated!==A.boss)return ['victory',act,s];
+ n3Tick(.016);if(s.st!=='post')return ['post',act,s.st];
+ n3Tick(.016);drain();if(s.st!=='gap')return ['gap',act,s.st];n3Tick(9);
+}
+setupLand('origin',true,false);state='play';dlg=trans=null;enemies=[];
+if(s.a!==8||!F.nimFirst)return ['act8',s.a,F.nimFirst];
+s.st='pre';n3Tick(.016);if(s.st!=='go')return ['reload pre',s.st];
+s.st='choosing';s.choice='live';n3Tick(.016);if(!dlg)return ['reload choice',s.st];drain();
+return s.st==='done'&&titles.unwritten===1&&loadSave('P').F.n3.choice==='live';
+""",
+    "All named story dialogue portraits draw and fit mobile": """
+const names=new Set();function walk(v){if(Array.isArray(v)){if(v.length>=2&&typeof v[0]==='string'&&typeof v[1]==='string'&&v[0])names.add(v[0]);else for(const a of v)walk(a)}else if(v&&typeof v==='object')for(const a of Object.values(v))walk(a)}walk(L);
+dpc.style.cssText='width:244px;height:225px';document.body.appendChild(dpc);
+for(const name of names){const kind=portraitKind(name);if(!kind)throw Error('missing '+name);
+ dlg={lines:[[name,'']],i:0};lastSpk=name;spkT=-1e5;drawPortrait();const w=dpc.width,h=dpc.height,buf=dpc.getContext('2d').getImageData(0,0,w,h).data;
+ let solid=0;for(let y=0;y<h;y++)for(let x=0;x<w;x++){if(buf[4*(y*w+x)+3]<200)continue;solid++;if(!x||!y||x===w-1||y===h-1)throw Error(name+' clipped')}
+ if(solid<300)throw Error(name+' empty')
+}return true;
 """,
     "update and canvas rendering": """
 enemies=[];quickTmu();
