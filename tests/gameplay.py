@@ -1038,6 +1038,19 @@ startCont('P',loadSave('P'));pause(true);if(b.getAttribute('aria-pressed')!=='tr
 b.onclick();if(F.partyOn||b.getAttribute('aria-pressed')!=='false'||b.textContent!=='Off')return false;
 $('msBtn').onclick();return loadSave('M').F.partyOn===false;
 """
+cases['Kiro tail never spins when animation clock moves backwards'] = """
+kwS=10000;kwN=10006;time=1;
+for(let i=0;i<140;i++){time=1+i*.07;const a=kWig();if(!Number.isFinite(a)||Math.abs(a)>.075)return false}
+time=.1;if(Math.abs(kWig())>.075)return false;
+time=NaN;if(kWig()!==0)return false;
+time=1;return Math.abs(kWig())<=.075
+"""
+cases['Pause showcase and cached party avatars preserve gameplay tail timing'] = """
+time=.53;kwS=.2;kwN=5;azS=.1;azN=6;const before=[time,kwS,kwN,azS,azN].join(',');
+drawShowcase();if([time,kwS,kwN,azS,azN].join(',')!==before)return false;
+fxLow=true;fxMode='low';masteryCache.clear();masteryPartySprite('F',{x:P.x,y:P.y,face:1},75);
+return [time,kwS,kwN,azS,azN].join(',')===before&&Math.abs(kWig())<=.075
+"""
 failed = []
 with sync_playwright() as pw:
     browser = pw.chromium.launch(executable_path=shutil.which("chromium"))
