@@ -5174,19 +5174,34 @@ $('pauseBtn').onclick=()=>pause(state==='play');$('atlasBtn').onclick=openAtlas;
 $('dlgOv').onclick=e=>{if(e.target&&e.target.id==='dSkip')return;advDlg()};
 const mm={p:$('mPanel')};const ngOK=s=>!!(s&&s.F&&(s.F.n4?.done||s.F.father&&s.F.shadow));
 function mmShow(html){$('mMain').hidden=true;$('setPanel').hidden=true;mm.p.hidden=false;mm.p.innerHTML=html+'<button class="go alt" id="mpBack">Back</button>';$('mpBack').onclick=mmRefresh}
-function mmRefresh(){mm.p.hidden=true;$('setPanel').hidden=true;$('mMain').hidden=false;const sP=loadSave('P'),sM=loadSave('M');
+function mmRefresh(){mm.c=0;mm.p.hidden=true;$('setPanel').hidden=true;$('mMain').hidden=false;const sP=loadSave('P'),sM=loadSave('M');
  $('mContI').textContent=sP?slotInfo(sP).replace(/<[^>]*>/g,''):'No game yet';$('mCont').classList.toggle('lock',!sP);
  const ok=ngOK(sP);$('mNgpI').textContent=ok?`Ready: NG+${(sP.ng||0)+1}`:'Locked: defeat the Father and the Shadow';$('mNgp').classList.toggle('lock',!ok);
- $('mLoadI').textContent=sM?slotInfo(sM).replace(/<[^>]*>/g,''):'Empty';$('mLoad').classList.toggle('lock',!sM)}
-$('mNew').onclick=()=>{const sP=loadSave('P');if(!sP){startNew('P');return}mmShow(`<div class="sh"><b>Start a new game?</b></div><p class="sn">This replaces your Continue progress (${slotInfo(sP).replace(/<[^>]*>/g,'')}). Your manual save in Load Saved Data stays safe.</p><button class="go" id="mpGo">Start new game</button>`);$('mpGo').onclick=()=>startNew('P')};
-$('mCont').onclick=()=>{const sP=loadSave('P');if(sP){mmShow('<div class="sh"><b>Continue</b></div><button class="go" id="mpContinue">Continue game</button><button class="go alt" id="mpErase">Delete Continue file</button>');$('mpContinue').onclick=()=>startCont('P',sP);$('mpErase').onclick=()=>{if(!confirm('Permanently delete this Continue file? New Game will begin with no unlocks.'))return;localStorage.removeItem(key('P'));markCleanStart();mmRefresh()}}else mmShow('<div class="sh"><b>Continue</b></div><p class="sn">There is no game to continue yet. Start a New Game first.</p>')};
+ $('mLoadI').textContent=sM?'Manual save available':sP?'Continue save available':'Empty';$('mLoad').classList.toggle('lock',!sM&&!sP)}
+$('mNew').onclick=()=>{
+ const sP=loadSave('P');if(!sP){startNew('P');return}
+ const keep=!localStorage.getItem('kiroCleanNext')&&!!(sP.F?.shadow||sP.F?.n4?.done||loadSave('M')?.F?.shadow);
+ mmShow(`<div class="sh"><b>Start a new game?</b></div><p class="sn">Your current Continue progress (${slotInfo(sP)}) will be replaced. Any manual save stays available in Load Saved Data.</p>${keep?'<p class="sn">Choose whether to keep earned forms and titles or begin with a completely clean slate.</p><button class="go" id="mpGo">New Game · Keep Forms &amp; Titles</button><button class="go alt" id="mpClean">Delete Progress &amp; Start Fresh</button>':'<button class="go" id="mpGo">Delete Progress &amp; Start New Game</button>'}`);
+ const clean=()=>{localStorage.removeItem(key('P'));markCleanStart();startNew('P')};
+ $('mpGo').onclick=keep?()=>startNew('P'):clean;
+ if(keep)$('mpClean').onclick=clean
+};
+$('mCont').onclick=()=>{const sP=loadSave('P');if(sP)startCont('P',sP);else mmShow('<div class="sh"><b>No game to continue</b></div><p class="sn">Start a New Game or load a manual save from Load Saved Data.</p>')};
 $('mNgp').onclick=()=>{const sP=loadSave('P');if(!ngOK(sP)){mmShow('<div class="sh"><b>New Game+ is locked</b></div><p class="sn">Defeat the Father, then the Shadow of the Father, and claim the Infernal Divine Armor to unlock New Game+.</p>');return}
  const n=(sP.ng||0)+1;mmShow(`<div class="sh"><b>New Game+ ${n}</b><span>You are at NG+${sP.ng||0}</span></div><p class="sn"><b>You keep:</b> your kills, gear, chest bonuses, armor and outfits. Your friends return with their powers when you free them again.<br><b>You lose:</b> your story progress and passives (earn them again). Enemies grow 50% stronger. Memory lands are skipped once every Hero Form is unlocked.</p><button class="go" id="mpGo">Start New Game+ ${n}</button>`);$('mpGo').onclick=()=>startNGP()};
-$('mLoad').onclick=()=>{const sM=loadSave('M');if(!sM){mmShow('<div class="sh"><b>Load Saved Data</b><span>Empty</span></div><p class="sn">Nothing saved yet. Pause the game and press <b>Save game</b> at the bottom to save into this slot.</p>');return}
- const dt=sM.ts?new Date(sM.ts).toLocaleString():'';mmShow(`<div class="sh"><b>Saved data</b><span>${dt}</span></div><p class="sn">${slotInfo(sM)}</p><button class="go" id="mpLoad">Load game</button><button class="go alt" id="mpDel">Delete game</button>`);
- $('mpLoad').onclick=()=>{const sP=loadSave('P');if(sP&&sP.F&&sM.F&&campaignId(sP)!==campaignId(sM)&&!mm.c){mm.c=1;$('mpLoad').textContent='This replaces your Continue progress. Tap again';return}mm.c=0;startCont('P',sM);save()};
- $('mpDel').onclick=()=>{mmShow('<div class="sh"><b>Delete saved data?</b></div><p class="sn">This cannot be undone. Type <b>DELETE!</b> below to confirm.</p><input id="mpTxt" autocomplete="off" placeholder="DELETE!"><p class="sn" id="mpMsg"></p><button class="go" id="mpDel2">Delete</button>');
-  $('mpDel2').onclick=()=>{if($('mpTxt').value.trim()==='DELETE!'){try{localStorage.removeItem(key('M'));const cur=loadSave('P');if(cur&&campaignId(cur)===campaignId(sM)){localStorage.removeItem(key('P'));markCleanStart()}else if(!cur)markCleanStart()}catch(e){}mmShow('<div class="sh"><b>Deleted</b></div><p class="sn">The saved slot is empty. Any game can now use Save game from the pause menu.</p>')}else $('mpMsg').textContent='Type DELETE! exactly (capital letters and the !) to delete.'}}};
+$('mLoad').onclick=()=>{
+ mm.c=0;const sM=loadSave('M'),sP=loadSave('P');
+ const dt=sM?.ts?new Date(sM.ts).toLocaleString():'';
+ mmShow(`<div class="sh"><b>Load Saved Data</b></div>
+ <div class="slotc"><div class="sh"><b>Continue Save</b></div><p class="sn">${sP?slotInfo(sP):'No active campaign.'}</p>${sP?'<button class="go alt" id="mpErase">Delete Continue Save</button>':''}</div>
+ <div class="slotc"><div class="sh"><b>Manual Save</b><span>${dt}</span></div><p class="sn">${sM?slotInfo(sM):'Empty. Save your game from the pause menu.'}</p>${sM?'<button class="go" id="mpLoad">Load Game</button><button class="go alt" id="mpDel">Delete Manual Save</button>':''}</div>`);
+ if(sP)$('mpErase').onclick=()=>{if(!confirm('Permanently delete your Continue save? Your manual save will remain. The next New Game starts from Level 1 with no unlocks.'))return;localStorage.removeItem(key('P'));markCleanStart();$('mLoad').onclick()};
+ if(!sM)return;
+ $('mpLoad').onclick=()=>{const current=loadSave('P');if(current&&current.F&&sM.F&&campaignId(current)!==campaignId(sM)&&!mm.c){mm.c=1;$('mpLoad').textContent='This replaces your Continue progress. Tap again';return}mm.c=0;startCont('P',sM);save()};
+ $('mpDel').onclick=()=>{const current=loadSave('P'),same=current&&campaignId(current)===campaignId(sM);mmShow(`<div class="sh"><b>Delete manual save?</b></div><p class="sn">This cannot be undone. ${same?'The matching Continue save will also be deleted. ':''}Type <b>DELETE!</b> below to confirm.</p><input id="mpTxt" autocomplete="off" placeholder="DELETE!"><p class="sn" id="mpMsg"></p><button class="go" id="mpDel2">Delete</button>`);
+ $('mpDel2').onclick=()=>{if($('mpTxt').value.trim()!=='DELETE!'){$('mpMsg').textContent='Type DELETE! exactly (capital letters and the !) to delete.';return}try{localStorage.removeItem(key('M'));const cur=loadSave('P');if(cur&&campaignId(cur)===campaignId(sM)){localStorage.removeItem(key('P'));markCleanStart()}else if(!cur)markCleanStart()}catch(e){}$('mLoad').onclick()}
+ };
+};
 $('mCC').onclick=()=>$('ccGo').click();
 $('mSet').onclick=()=>{$('mMain').hidden=true;mm.p.hidden=true;$('setPanel').hidden=false;buildOpts()};
 $('setBack').onclick=mmRefresh;
