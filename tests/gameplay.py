@@ -999,7 +999,7 @@ F.egg=F.emberAdult=F.nimbus=false;F.partyOn=false;return !emPassOn()&&!nimPassOn
 cases['Delete Continue after infinity starts at level 1 without a reload'] = """
 P.k=INFC*2;F.shadow=true;EMBS.emberAdult=true;hudT=0;hud(.2);if(!infFlag||!infM())return false;
 save();const stale=spawnAt(P.x+90,P.y,'slime',INFC*100);
-showMenu();$('mCont').onclick();$('mpErase').onclick();
+showMenu();$('mLoad').onclick();$('mpErase').onclick();
 if(loadSave('P')||!localStorage.getItem('kiroCleanNext'))return false;
 $('mNew').onclick();
 if(P.k!==0||infFlag||infM()||ng!==0||P.gear.some(Boolean)||O.on||G.on||D.on||EMBS.emberAdult||$('kills').textContent!=='Lv 1'||$('kcs').textContent!=='0 kills')return false;
@@ -1050,6 +1050,28 @@ time=.53;kwS=.2;kwN=5;azS=.1;azN=6;const before=[time,kwS,kwN,azS,azN].join(',')
 drawShowcase();if([time,kwS,kwN,azS,azN].join(',')!==before)return false;
 fxLow=true;fxMode='low';masteryCache.clear();masteryPartySprite('F',{x:P.x,y:P.y,face:1},75);
 return [time,kwS,kwN,azS,azN].join(',')===before&&Math.abs(kWig())<=.075
+"""
+cases['Continue immediately resumes without showing deletion prompt'] = """
+P.k=123;save();showMenu();$('mCont').onclick();
+return state==='play'&&P.k===123&&$('startOv').hidden&&$('mPanel').hidden&&loadSave('P').k===123
+"""
+cases['New Game asks before replacing campaign and Back preserves saves'] = """
+P.k=123;save();localStorage.setItem(key('M'),JSON.stringify(saveObj()));showMenu();$('mNew').onclick();
+if(state!=='start'||$('mPanel').hidden||loadSave('P').k!==123)return false;
+$('mpBack').onclick();if(state!=='start'||loadSave('P').k!==123)return false;
+$('mNew').onclick();$('mpGo').onclick();
+return P.k===0&&ng===0&&!infM()&&loadSave('P').k===0&&loadSave('M').k===123
+"""
+cases['New Game clean option deletes unlocks and preserves manual backup'] = """
+P.k=INFC*2;F.shadow=true;HERO.O=true;titles.complete=true;save();localStorage.setItem(key('M'),JSON.stringify(saveObj()));
+showMenu();$('mNew').onclick();$('mpClean').onclick();
+return P.k===0&&!infM()&&!HERO.O&&!titles.complete&&loadSave('M').k===INFC*2&&loadSave('P').k===0
+"""
+cases['Load Saved Data displays Continue even without manual save'] = """
+P.k=50;save();localStorage.removeItem(key('M'));showMenu();$('mLoad').onclick();
+if(state!=='start'||$('mPanel').hidden||!$('mPanel').innerHTML.includes('Delete Continue Save'))return false;
+$('mpErase').onclick();if(loadSave('P')||loadSave('M'))return false;
+$('mpBack').onclick();$('mNew').onclick();return P.k===0&&loadSave('P').k===0&&!infM()
 """
 failed = []
 with sync_playwright() as pw:
