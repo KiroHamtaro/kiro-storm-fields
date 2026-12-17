@@ -174,6 +174,7 @@ for(const mode of ['walk','spin','stomp'])drawSin({x:100,y:100,face:1,t:20,mt:.5
 return court.solvane.scale<court.angel.scale&&court.solvane.scale<court.pride.scale;
 """,
     "Ethereal Queen Judgment pulse and Nimbus sheen": """
+hud(.01);
 if(LKNAME.T!=='Ethereal Queen'||portraitKind('Ethereal Queen')!=='trinity'||
    !$('tmuT').textContent.includes('Trinity'))return false;
 const cv=document.createElement('canvas');cv.width=240;cv.height=240;
@@ -372,9 +373,13 @@ drawShowcase();
 if(seen.join()!=='kiroF,emberC')throw Error('missing final forms');
 enemies=[];spawnEnemy(true);
 emberTick(.016);
+if(EMB)throw Error('Nyxara should not appear during Ultimate Kiro');
 for(const dir of [-1,1])for(let i=0;i<8;i++){
- time+=.13;P.face=EMB.face=dir;P.mv=1;KF.atk=.35-i*.025;EMB.puff=.2;draw();
+ time+=.13;P.face=dir;P.mv=1;KF.atk=.35-i*.025;draw();
 }
+kfMode='off';emberTick(.016);EMT.hf=30;
+if(!EMB)throw Error('Nyxara did not return after Ultimate Kiro');
+for(const dir of [-1,1]){EMB.face=dir;EMB.puff=.2;time+=.4;draw()}
 return true
 """,
     "mobile Trinity combat and moving Gather": """
@@ -886,6 +891,24 @@ cases['final 3 acts persist and finish'] = "ng=1;F.n3={st:'done'};F.n2={st:'done
 
 cases['mobile Crowned Tempest above Auto and Omni above Balance'] = "F.egg=F.emberAdult=true;emFormForce='crown';EMB={x:P.x,y:P.y,face:1,cd:99,puff:0};kfMode='off';hideAll();hud(.01);uiEmberUlt();const n=$('uE').getBoundingClientRect(),r=$('rel').getBoundingClientRect();return $('uErow').classList.contains('nyx-docked')&&!$('uE').hidden&&n.width>0&&(!r.width||Math.abs(n.top-r.top)<5)"
 
+cases['fresh resets story and attack state'] = """
+shAskS=true;HW.sent=true;N2.sent=4;N3.sent=7;KF.cd=5;KRB.count=3;partyTimer=3;
+fresh();return !shAskS&&!HW.sent&&!N2.sent&&!N3.sent&&!KF.cd&&!KRB.count&&!partyTimer&&!dlg&&!cine
+"""
+cases['NG+ even replay restores full memory and original dialogue'] = """
+ng=2;localStorage.setItem('kiroSeed','1');HERO={O:true,G:true,D:true};memSeen={};
+return !memSkip()&&LL('cA1')===L.cA1
+"""
+cases['party toggle works after completion'] = """
+ng=1;land='balloonroom';F.n4={st:'party',done:false};F.partyOn=false;titles.complete=true;
+if(!partyModeOn())return false;F.n4.done=true;if(partyModeOn())return false;
+F.partyOn=true;return partyModeOn()
+"""
+cases['Nyxara effects stop during Ultimate and cooldown continues'] = """
+F.egg=F.emberAdult=F.emberCrown=true;EMB={x:P.x,y:P.y};EMT.hf=38;EMT.c5=58;
+EMBS.kFinal=true;kfMode='on';CE.tem={t:20};CE.tcd=40;ceTemTick(1);emCrownTick(1);
+return !CE.tem&&CE.tcd===39&&EMT.hf===0&&EMT.c5===57
+"""
 failed = []
 with sync_playwright() as pw:
     browser = pw.chromium.launch(executable_path=shutil.which("chromium"))
