@@ -1073,6 +1073,45 @@ if(state!=='start'||$('mPanel').hidden||!$('mPanel').innerHTML.includes('Delete 
 $('mpErase').onclick();if(loadSave('P')||loadSave('M'))return false;
 $('mpBack').onclick();$('mNew').onclick();return P.k===0&&loadSave('P').k===0&&!infM()
 """
+cases['Keep unfinished game archives it without overwriting manual save'] = """
+P.k=123;save();const s=loadSave('P');const manual={...s,k:999,F:{...s.F,rid:'manual',lineage:'manual'}};localStorage.setItem(key('M'),JSON.stringify(manual));
+showMenu();$('mNew').onclick();$('mpGo').onclick();
+if(P.k!==0||archivedSaves().length!==1||archivedSaves()[0].k!==123||loadSave('M').k!==999)return false;
+showMenu();$('mLoad').onclick();if(!$('mPanel').innerHTML.includes('Archived Games'))return false;
+$('mpArchiveLoad0').onclick();return P.k===123&&loadSave('P').k===123&&loadSave('M').k===999&&archivedSaves().length===2
+"""
+cases['Completed replay retains all attained form unlocks and no grind'] = """
+P.k=2000;F.shadow=F.father=F.god=F.seneschalReached=true;F.o=F.g=F.it=true;F.pO=F.qO=F.pG=F.qG=F.pD=F.qD=true;F.vb=F.hb=8;F.demon=true;
+HERO={O:1,G:1,D:1};EMBS={egg:1,emberAdult:1,emberCrown:1,nimbus:1,kFinal:1};titles={complete:1};petU=infU=true;localStorage.setItem('kiroSeed','1');save();showMenu();$('mNew').onclick();$('mpGo').onclick();
+if(P.k!==0||ng!==0||O.on||G.on||D.on||F.egg||F.nimbus||infU||petU||F.pO||F.god||!titles.complete||!heroU('O')||!kfUnlocked()||archivedSaves()[0].k!==2000)return false;
+for(const k of ['K','O','G','D'])if(ccReach(k)!==5||ccCharLock(k)||ccLock(k,'transformed'))return false;
+for(const [k,f] of [['E','baby'],['E','adult'],['E','crown'],['C','elder'],['F','heart'],['F','summoned'],['T','summoned']])if(ccLock(k,f))return false;
+if(ccLookForm('K')!=='transformed'||kFinalOn())return false;
+startCont('P',loadSave('P'));return ccReach('K')===5&&ccLookForm('K')==='transformed'&&ccLock('E','adult')===''&&P.k===0&&!O.on&&!F.egg
+"""
+cases['Delete and start fresh does not archive or retain remembered forms'] = """
+P.k=2000;F.shadow=F.god=true;HERO={O:1,G:1,D:1};EMBS={egg:1,kFinal:1};titles={complete:1};save();showMenu();$('mNew').onclick();$('mpClean').onclick();
+return P.k===0&&!F.keptForms&&!titles.complete&&!heroU('O')&&!kfUnlocked()&&ccLookForm('K')==='sprout'&&archivedSaves().length===0
+"""
+cases['Archives are included in backups and can be deleted independently'] = """
+P.k=77;save();if(!archiveSave(loadSave('P')))return false;const bk=backupObj();if(!bk.kiroArchivedSaves)return false;
+localStorage.removeItem('kiroArchivedSaves');applyBackup(bk);if(archivedSaves()[0].k!==77)return false;
+$('mLoad').onclick();$('mpArchiveDelete0').onclick();return archivedSaves().length===0&&loadSave('P').k===77
+"""
+cases['Archive storage failure leaves current game unchanged'] = """
+P.k=51;save();showMenu();$('mNew').onclick();const old=writeArchives;writeArchives=()=>false;
+try{$('mpGo').onclick();return state==='start'&&loadSave('P').k===51&&$('mpArchiveMsg').textContent.includes('Could not')}finally{writeArchives=old}
+"""
+cases['Legacy titles-only replay restores proven forms without restoring stats'] = """
+const s=saveObj();s.k=0;s.F={rid:'old-replay',lineage:'old-replay',seen:{}};s.profile={...s.profile,HERO:{},EMBS:{},titles:{complete:1},seed:false,armorU:false,infU:false,petU:false};startCont('P',s);
+if(P.k!==0||infU||O.on||F.egg||!heroU('O')||!kfUnlocked()||ccReach('K')!==5||ccLock('C','elder')||ccLock('E','adult')||ccLock('F','heart'))return false;
+return ccLookForm('K')==='transformed'
+"""
+cases['Remembered Fusion and Trinity become usable on recruitment without armor'] = """
+F.keptForms={F:1,T:1};infU=armorU=false;O.on=G.on=D.on=false;if(fusionReady())return false;
+O.on=G.on=D.on=true;F.o=F.g=F.it=true;if(!fusionReady()||infOn()||armorOn())return false;
+toggleFuse();if(!fused)return false;unfuse(true);quickTmu();return tmu&&!infOn()
+"""
 failed = []
 with sync_playwright() as pw:
     browser = pw.chromium.launch(executable_path=shutil.which("chromium"))
