@@ -909,6 +909,93 @@ F.egg=F.emberAdult=F.emberCrown=true;EMB={x:P.x,y:P.y};EMT.hf=38;EMT.c5=58;
 EMBS.kFinal=true;kfMode='on';CE.tem={t:20};CE.tcd=40;ceTemTick(1);emCrownTick(1);
 return !CE.tem&&CE.tcd===39&&EMT.hf===0&&EMT.c5===57
 """
+cases['Mastery phase thresholds and unique telegraphs'] = """
+enemies=[];tele=[];const patterns={};
+for(const id of ['god','memD','purged',...A4_TRIALS]){
+ const b=spawnBoss(id,P.x+200,P.y);b.saT=0;let sig=[];
+ for(const [fraction,phase]of [[1,1],[.6,2],[.25,3]]){
+  b.hp=b.max*fraction;tele=[];if(!masteryBossCast(b)||b.masteryPhase!==phase||!tele.length)throw Error(id+' phase '+phase);
+  if(tele.some(t=>!Number.isFinite(t.dmg)||t.t<=0||t.src!==b||!t.mastery))throw Error(id+' bad telegraph');
+  sig.push(tele.map(t=>t.k).join(''));draw();
+ }
+ patterns[id]=sig.join('/');b.sil=8;if(masteryBossCast(b))throw Error('silence ignored');b.dead=true;
+}
+return new Set(Object.values(patterns)).size>=6
+"""
+cases['Mastery annular warnings safe center and cancellation'] = """
+enemies=[];const b=spawnBoss('god',P.x,P.y+350);b.ab=100;b.cd=100;b.saT=0;
+let impacts=0;hurtP=(n,src)=>{if(src===b)impacts++};
+const make=(inner,r)=>({k:'a',x:P.x,y:P.y,inner,r,t:.01,T:1,dmg:1,src:b,c:'#fff6d8',mastery:true});
+tele=[make(100,200)];auto=false;allyMode='off';update(.02);if(impacts)return false;
+tele=[make(0,100)];update(.02);if(impacts!==1)return ['impact',impacts];
+b.dead=true;tele=[make(0,100)];update(.02);return impacts===1&&!tele.some(t=>t.mastery)
+"""
+cases['Mastery Party formation movement and role-specific attack budget'] = """
+titles.complete=true;F.partyOn=true;F.o=F.g=F.it=O.on=G.on=D.on=false;F.formation='guardian';auto=true;allyMode='auto';
+enemies=Array.from({length:12},(_,i)=>({...e,id:500+i,x:P.x+30+i*9,y:P.y+20,hp:1e20,max:1e20,ch:[]}));
+masteryFormationTick(.016);const b=partyPos(0),before={x:b.x,y:b.y};
+F.formation='hunting';masteryFormationTick(.1);if(Math.hypot(b.x-before.x,b.y-before.y)>42.01)return false;
+let hits=[];teamHit=(t,d,src)=>hits.push([t,d,src]);
+for(const k of ['O','D','G','Q','C','F']){hits=[];if(!masteryPartyCast(k,b,enemies[0],500))return false;if(!nearEq(hits.reduce((a,h)=>a+h[1],0),500)||hits.some(h=>h[2]!==P))throw Error(k+' damage budget')}
+hits=[];masteryPartyCast('E',b,enemies[0],500);for(let i=0;i<151;i++)masteryPartyFxTick(.01);
+if(!nearEq(hits.reduce((a,h)=>a+h[1],0),500))return ['storm',hits.length,hits.reduce((a,h)=>a+h[1],0)];
+draw();F.partyOn=false;masteryPartyFxTick(.01);return !masteryFx.length&&!masteryPulses.length
+"""
+cases['mobile Mastery Performance party render seven cached avatars'] = """
+titles.complete=true;F.partyOn=true;F.o=F.g=F.it=O.on=G.on=D.on=false;F.egg=false;kcl=EMB=null;fxMode='low';fxLow=true;enemies=[];spawnEnemy(true);
+masteryFormationTick(.016);
+for(let i=0;i<partyExtra.length;i++){const b=partyPos(i);masteryPartySprite(partyExtra[i][0],b,75)}
+if(masteryCache.size!==7)return ['cache size',masteryCache.size];
+const keys=[...masteryCache.keys()];const first=masteryCache.get(keys[0]).cv;
+masteryPartySprite('O',partyPos(0),75);
+if(first!==masteryCache.get(keys[0]).cv)return false;
+for(const v of masteryCache.values()){const d=v.cv.getContext('2d').getImageData(0,0,v.cv.width,v.cv.height).data;let n=0;for(let i=3;i<d.length;i+=4)if(d[i])n++;if(n<60)return 'empty avatar'}
+draw();saveLooks();return masteryCache.size===0
+"""
+cases['Mastery story archive reads without replay callbacks and survives rebirth'] = """
+const lines=[['Aurelith','A memory worth preserving.','#fff4b0'],['Kiro','Kyu!','#fff']];let callbacks=0;
+dialog(lines,()=>callbacks++);nextDlg();nextDlg();if(callbacks!==1||!F.storyArchive?.length)return false;
+dialog(lines);nextDlg();nextDlg();if(F.storyArchive.filter(a=>a.lines[0][1]===lines[0][1]).length!==1)return false;
+pause(true);masteryArchiveOpen();if($('masteryArchive').hidden||!$('masteryArchiveText').textContent.includes('A memory worth preserving.'))return false;
+$('masteryReplayStart').onclick();masteryArchivePortrait();$('masteryReplayNext').onclick();if(!$('masteryArchiveText').textContent.includes('Kyu!')||callbacks!==1)return false;
+$('masteryArchiveClose').onclick();if(!$('masteryArchive').hidden||callbacks!==1)return false;
+pause(false);F.father=F.shadow=true;save();startNGP();return ng===1&&F.storyArchive.some(a=>a.lines[0][1]===lines[0][1])&&callbacks===1
+"""
+cases['Mastery festival actual 10000 combat kills, checkpoint reload and NG+2'] = """
+ng=1;F.n4={a:11,st:'party',k:0,i:7};F.n3={st:'done'};F.n2={st:'done'};F.partyOn=false;setupLand('balloonroom',true,false);state='play';dlg=null;
+const drain=()=>{while(dlg){skipDlg();nextDlg()}};
+for(let batch=1;batch<=100;batch++){
+ masteryBatching=true;
+ for(let j=0;j<100;j++){enemies=[];const b=spawnAt(P.x+85,P.y,'slime',1);damage(b,b.max*1000,P,true);if(!b.dead)throw Error('kill '+batch+':'+j)}
+ masteryBatching=false;if(masteryDirty){masteryDirty=false;save()}
+ if(F.n4.k!==batch*100)throw Error('count '+F.n4.k);
+ if(batch%10===0&&batch<100){masteryFestivalTick();if(F.n4.festival!==batch/10||!dlg)throw Error('festival '+batch);drain();save();startCont('P',loadSave('P'));dlg=null;state='play';if(F.n4.k!==batch*100||F.n4.festival!==batch/10)throw Error('checkpoint');masteryFestivalTick();if(dlg)throw Error('duplicate milestone')}
+}
+a4Tick();if(!F.n4.done||!titles.complete||!ngOK(loadSave('P')))return false;drain();save();const k=P.k;startNGP();return ng===2&&P.k===k&&!O.on&&!G.on&&!D.on&&!F.partyOn&&!!titles.complete;
+"""
+cases['Mastery particle pool and run transitions'] = """
+enemies=[];parts=[];particlePool.length=0;burst(P.x,P.y,'#fff',20);const p=parts[0];for(const q of parts)q.t=.001;update(.02);if(!particlePool.includes(p))return false;
+const n=particlePool.length;burst(P.x,P.y,'#fff',3);if(particlePool.length>=n)return false;
+titles.complete=true;F.partyOn=true;masteryFormationTick(.01);masteryCache.set('x',{});masteryFx.push({});setupLand('sky',true,false);return !masteryActors.size&&!masteryCache.size&&!masteryFx.length&&!particlePool.length
+"""
+cases['mobile Mastery settings portrait and landscape bounds'] = """
+titles.complete=true;F.partyOn=true;pause(true);const f=$('masteryFormationRow');const b=$('masteryFormationNext').getBoundingClientRect(),r=f.getBoundingClientRect();if(f.hidden||b.width<=0||b.right>r.right+2)return false;
+$('masteryFormationNext').onclick();if(F.formation!=='hunting')return false;
+return true
+"""
+
+cases['Party On has one leader and seven companions in both forms'] = """
+titles.complete=true;F.partyOn=true;EMBS.kFinal=true;kfMode='off';
+if(!partyModeOn()||ccLookForm('K')!=='transformed'||partyExtra.length!==7||partyExtra.some(p=>p[0]==='K'))return false;
+kfMode='on';if(!kFinalOn()||!partyModeOn()||partyExtra.length!==7)return false;
+kfMode='off';F.partyOn=false;return !partyModeOn()&&ccLookForm('K')!=='transformed'
+"""
+cases['Party On applies existing Nyxara Nimbus passive once without changing story flags'] = """
+titles.complete=true;F.partyOn=true;F.egg=F.nimbus=F.emberAdult=false;EMH.rev=0;
+if(!emPassOn()||!nimPassOn()||!nearEq(teamPB('atkB'),.25*(1+rawB('atkB')))||F.egg||F.nimbus)return false;
+F.egg=F.emberAdult=F.nimbus=true;if(!nearEq(teamPB('atkB'),.25*(1+rawB('atkB'))))return false;
+F.egg=F.emberAdult=F.nimbus=false;F.partyOn=false;return !emPassOn()&&!nimPassOn()&&teamPB('atkB')===0
+"""
 failed = []
 with sync_playwright() as pw:
     browser = pw.chromium.launch(executable_path=shutil.which("chromium"))
