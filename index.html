@@ -22,6 +22,8 @@ html,body{margin:0;height:100%;overflow:hidden;background:#111;color:#fff;font-f
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
 [hidden].bud,[hidden].card,#trinityHealth[hidden]{display:none!important}
+
+#masteryArchive{z-index:25}#masteryArchive .box{width:min(94vw,560px);max-height:90dvh;overflow-y:auto}#masteryArchiveList{width:100%;padding:9px;color:#fff;background:#29223b;border:1px solid #ad93dc;border-radius:8px;font:inherit}#masteryReplayCanvas{display:block;width:min(100%,260px);height:min(27dvh,200px);margin:auto}#masteryReplayCanvas[hidden],#masteryReplayControls[hidden]{display:none!important}#masteryReplayControls{display:flex;align-items:center;justify-content:space-between;gap:6px}#masteryReplayControls button{width:auto;margin:0;padding:6px 9px}.masteryComplete{background:linear-gradient(115deg,#221728,#2e2639,#231823)}#masteryArchiveText{white-space:pre-wrap;text-align:left;line-height:1.55;max-height:44dvh;overflow:auto;padding:12px;color:#f6ecff;background:#171322;border-radius:10px;margin:10px 0}#masteryFormationNext{width:auto;min-width:78px;margin:0;padding:6px 10px}#masteryFormationRow[hidden]{display:none!important}.masteryComplete{border:2px solid #f9dc8c;border-radius:12px;box-shadow:0 0 14px #cfa65775,inset 0 0 10px #cfa65744;padding:8px;color:#fff6ce}.fxseg{flex-wrap:wrap;justify-content:flex-end}.fxseg button{font-size:11px}
 </style>
 <style>
 .uErow{bottom:calc(env(safe-area-inset-bottom) + 140px)}
@@ -181,7 +183,7 @@ body.cine .u5row,body.cine #pauseBtn,body.cine .hud,body.cine .ctrl,body.cine .u
     </div>
     <div id="setPanel" hidden><h2 style="margin:6px 0 10px">Settings</h2>
       <div class="spdrow"><span>Music volume (tap once on the screen if you hear nothing; on iPhone also check the silent switch)</span><div class="seg musseg"></div></div>
-      <div class="spdrow"><span>Graphics effects (Auto lowers costly effects on busy maps and restores them when clear)</span><div class="seg fxseg"></div></div>
+      <div class="spdrow"><span>Graphics quality (Balanced adapts to busy battles)</span><div class="seg fxseg"></div></div>
       <div class="spdrow"><span>Enemy name tags (Auto hides them when crowded)</span><div class="seg lblseg"></div></div>
       <div class="spdrow"><span>Damage numbers</span><div class="seg dnseg"></div></div>
       <div class="spdrow"><span>Auto text (dialogue and scenes move on by themselves)</span><div class="seg autoseg"></div></div>
@@ -207,7 +209,7 @@ body.cine .u5row,body.cine #pauseBtn,body.cine .hud,body.cine .ctrl,body.cine .u
 <li><b>Evolution:</b> Grow through Sprout, Bloomed, Fruited and True Fruited. Defeat two and eight corresponding bosses for Aurelith and Dravoryn; Vaelzareth needs six of each. Memory trials unlock further power.</li>
 <li><b>Ascended Forms:</b> Unlock four original titles. On keeps forms active; Auto transforms when ready; Off uses manual buttons. Each temporary form lasts 40 s, recharging 60 s from activation.</li>
 <li><b>New Game+:</b> Keep levels, gear and bonuses. Odd-numbered NG+ reunites the party and continues Nyxara’s story; even-numbered NG+ retells the original journey. New Game starts fresh; deleting a completed file also resets unlocks.</li>
-<li><b>Ultimate Kiro:</b> Auto uses Balance Strike; Omni Slash is manual (6 s). Fivefold Dawn and Bow to Me are passive. Finish the final trials and Celebration Garden to unlock Party On.</li>
+<li><b>Ultimate Kiro:</b> Auto uses Balance Strike; Omni Slash is manual (6 s). Fivefold Dawn and Bow to Me are passive. Finish the final trials and Celebration Garden to unlock Party On: Transformed Kiro leads seven companions; Heart of the Balance switches only the leader.</li>
 </ul><p class="sn">Keyboard: WASD/arrows, Space (Zap), E (Thunder), R (Release), P (Pause).</p></details>
       <button class="go" id="setBack" style="margin-top:10px">Back</button>
     </div>
@@ -231,6 +233,8 @@ body.cine .u5row,body.cine #pauseBtn,body.cine .hud,body.cine .ctrl,body.cine .u
     <div class="spdrow"><span>Music</span><div class="seg musseg"></div></div>
     <div class="spdrow"><span>Allies attack (Auto: they attack whenever Kiro attacks)</span><div class="seg allyseg"></div></div>
     <div class="spdrow" id="partyRow"><span>Show on map · Tap a name to toggle</span><div class="seg partyseg"></div></div>
+    <div class="spdrow" id="masteryFormationRow" hidden><span>Party formation · <b id="masteryFormationLabel">Guardian</b></span><button class="go alt" id="masteryFormationNext">Change</button></div>
+    <div class="spdrow"><span>Graphics quality</span><div class="seg fxseg"></div></div>
     <div class="spdrow" ><span>Divine Armor (2x HP, damage, speed, defense; resists debuffs)</span><div class="seg armseg"></div></div>
     <div class="spdrow"><span>Outfit set bonus (AttUp, DefUp, HpUp x1.08 to x1.25)</span><div class="seg bseg" data-b="Rar"></div></div>
       <div class="spdrow"><span>Star power (x3.3 / x6.6 / x9.9)</span><div class="seg bseg" data-b="Star"></div></div>
@@ -238,11 +242,13 @@ body.cine .u5row,body.cine #pauseBtn,body.cine .hud,body.cine .ctrl,body.cine .u
       <div class="spdrow"><span>AtkSpd</span><div class="seg spdseg"></div></div>
     <div class="spdrow"><span>Party health bars</span><div class="seg partybarseg"></div></div>
     <p>Your progress is saved.</p>
+    <button class="go alt" id="masteryArchiveOpen">Story archive</button>
     <button class="go" id="resumeBtn">Resume</button>
     <button class="go alt" id="menuBtn">Main menu</button>
     <div id="msRow" style="margin-top:10px;border-top:1px solid var(--line);padding-top:10px"><button class="go alt" id="msBtn">Save game</button><p class="sn" id="msTxt" style="margin:6px 0 0;font-size:12px;opacity:.85"></p></div>
   </div>
 </div>
+<div class="ov" id="masteryArchive" hidden><div class="box"><h2>Memories of the journey</h2><p>Read past scenes without changing your progress.</p><select id="masteryArchiveList" aria-label="Recorded story scenes"></select><button class="go alt" id="masteryReplayStart">Replay scene</button><canvas id="masteryReplayCanvas" hidden></canvas><div id="masteryReplayControls" hidden><button class="go alt" id="masteryReplayPrev">Previous</button><span id="masteryReplayCounter"></span><button class="go alt" id="masteryReplayNext">Next</button></div><div id="masteryArchiveText" aria-live="polite"></div><button class="go" id="masteryArchiveClose">Back to pause</button></div></div>
 <div class="ov" id="atlasOv" hidden>
   <div class="box">
     <h2>World Atlas</h2>
@@ -438,7 +444,7 @@ const bossList=()=>enemies.filter(e=>e.boss&&!e.dead);
 function campaignId(s){return s?.F?.lineage||s?.car?.lineage||s?.lineage||s?.F?.rid||null}
 function saveObj(){if(F&&!F.rid)F.rid=Date.now().toString(36)+Math.random().toString(36).slice(2,7);if(F&&!F.lineage)F.lineage=F.rid;return {v:4,profile:profileSnapshot(),car,ng,lineage:F?.lineage||F?.rid||null,atkB:P.atkB,spdB:P.spdB||0,defB:P.defB||0,penB:P.penB||0,mvB:P.mvB||0,hpB:P.hpB||0,k:P.k,gear:P.gear,land,F,O:{k:O.k,s:O.shiny},G:{k:G.k,s:G.shiny},D:{k:D.k,s:D.shiny},ts:Date.now()}}
 function save(){if(!P||state==='start')return;try{localStorage.setItem(key(slot),JSON.stringify(saveObj()));localStorage.setItem('kiroLocalTs',String(Date.now()))}catch(e){}cloudPush(false)}
-const BK_KEYS=['sparkitSlotM','sparkitSlotP','sparkitSlotF','kiroSkins','kiroSkin','kiroLooks','sparkitAspd','kiroArmorU','kiroArmor','kiroAllyMode','kiroInfU','sparkitSlotK','kiroBRar','kiroBStar','kiroBLeg','kiroVol','kiroPet','kiroHostArm','kiroInfOff','kiroHero','kiroEmberS','kiroEmg','kiroEcho','kiroMemSeen','kiroTitles','kiroSeed','kiroAsc','kiroKF','kiroCleanNext'];
+const BK_KEYS=['sparkitSlotM','sparkitSlotP','sparkitSlotF','kiroSkins','kiroSkin','kiroLooks','sparkitAspd','kiroArmorU','kiroArmor','kiroAllyMode','kiroInfU','sparkitSlotK','kiroBRar','kiroBStar','kiroBLeg','kiroVol','kiroPet','kiroHostArm','kiroInfOff','kiroHero','kiroEmberS','kiroEmg','kiroEcho','kiroMemSeen','kiroTitles','kiroSeed','kiroAsc','kiroKF','kiroCleanNext','kiroFx'];
 function backupObj(){const o={kiroBackup:1,ts:Date.now()};try{for(const k of BK_KEYS){const v=localStorage.getItem(k);if(v!=null)o[k]=v}}catch(e){}return o}
 function backupCode(){return btoa(unescape(encodeURIComponent(JSON.stringify(backupObj()))))}
 function applyBackup(o){if(!o||o.kiroBackup!==1)throw new Error('bad');try{for(const k of BK_KEYS){if(typeof o[k]==='string')localStorage.setItem(k,o[k])}localStorage.setItem('kiroLocalTs',String(o.ts||Date.now()))}catch(e){}
@@ -446,7 +452,7 @@ function applyBackup(o){if(!o||o.kiroBackup!==1)throw new Error('bad');try{for(c
   // Restore the live unlock caches as well as localStorage; older backups may omit them.
   const readRecord=(k,previous)=>{if(typeof o[k]!=='string')return previous;try{const v=JSON.parse(o[k]);return v&&typeof v==='object'&&!Array.isArray(v)?v:previous}catch(e){return previous}};
   HERO=readRecord('kiroHero',HERO);EMBS=readRecord('kiroEmberS',EMBS);EMS=readRecord('kiroEmg',EMS);ECH=readRecord('kiroEcho',ECH);memSeen=readRecord('kiroMemSeen',memSeen);titles=readRecord('kiroTitles',titles);LOOKS=readRecord('kiroLooks',LOOKS);if(typeof o.kiroPet==='string')petU=o.kiroPet==='1';
-  buildWard();buildArmor();buildAlly();buildBuffs();buildSeg();showMenu()}
+  if(typeof o.kiroFx==='string')setFxMode(o.kiroFx);buildWard();buildArmor();buildAlly();buildBuffs();buildSeg();showMenu()}
 function parseBackup(txt){txt=String(txt).trim();let o;try{o=JSON.parse(txt)}catch(e){o=JSON.parse(decodeURIComponent(escape(atob(txt))))}return o}
 let cdb=null,cuid=null,cloudBusy=false,cloudAgain=false,cloudLast=0,cloudOff=false;
 async function cloudPush(force){if(!cdb||cloudOff)return;if(!force&&Date.now()-cloudLast<20000)return;if(cloudBusy){cloudAgain=true;return}cloudBusy=true;cloudLast=Date.now();
@@ -2212,8 +2218,9 @@ function update(dt){
   shots=shots.filter(s2=>s2.life>0);
   for(const s2 of eshots){s2.life-=dt;s2.x+=s2.vx*dt;s2.y+=s2.vy*dt;if(state==='play'&&d2(s2,P)<(s2.r+P.r*.7)**2){hurtP(s2.dmg,s2.src);s2.life=0;burst(s2.x,s2.y,s2.c,6)}}
   eshots=eshots.filter(s2=>s2.life>0);
-  for(const t of tele){t.t-=dt;if(t.t<=0){
+  for(const t of tele){if(t.mastery&&(t.src?.dead||t.src?.sil>0||kfBowLocked(t.src))){t.t=0;continue}t.t-=dt;if(t.t<=0){
     if(t.k==='c'){burst(t.x,t.y,`rgb(${hexRgb(t.c)})`,14);if(d2(P,t)<(t.r+P.r*.6)**2)hurtP(t.dmg,t.src);if(t.hitE)for(const e of enemies){if(!e.dead&&d2(e,t)<(t.r+er(e)*.6)**2)damage(e,pDmg()*2,P)}}
+    else if(t.k==='a'){const dist=Math.hypot(P.x-t.x,P.y-t.y);if(dist+P.r*.6>=t.inner&&dist-P.r*.6<=t.r)hurtP(t.dmg,t.src);rings.push({x:t.x,y:t.y,r:0,R:t.r,t:.4,T:.4,c:hexRgb(t.c)})}
     else{if(segD(P.x,P.y,t.x1,t.y1,t.x2,t.y2)<t.w/2+P.r*.6)hurtP(t.dmg,t.src);beams.push({x1:t.x1,y1:t.y1,x2:t.x2,y2:t.y2,t:.25,T:.25,holy:t.c})}}}
   tele=tele.filter(t=>t.t>0);
 
@@ -2234,7 +2241,7 @@ function update(dt){
   const cap=Math.round((nb?8:Math.round(10+8*nbF())+Math.min(12,Math.floor(P.k/8)))*(soloL()?.5:1));
   let cnt=enemies.length-nb;if(land!=='unified')while(cnt<cap){spawnEnemy(false);cnt++}
 
-  for(const p of parts){p.t-=dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.vx*=.9;p.vy*=.9}parts=parts.filter(p=>p.t>0);
+  let partW=0;for(const p of parts){p.t-=dt;if(p.t<=0){if(particlePool.length<400)particlePool.push(p);continue}p.x+=p.vx*dt;p.y+=p.vy*dt;p.vx*=.9;p.vy*=.9;parts[partW++]=p}parts.length=partW;
   for(const t of texts){t.t-=dt;t.y-=40*dt}texts=texts.filter(t=>t.t>0);
   for(const z of zaps)z.t-=dt;zaps=zaps.filter(z=>z.t>0);
   for(const k of skulls){k.t-=dt;k.y-=45*dt;k.x+=Math.sin(time*4+k.w)*20*dt}skulls=skulls.filter(k=>k.t>0);
@@ -4052,7 +4059,7 @@ const SPR={
 };
 function drawEnemy(e){
   const r=er(e),c=e.col;let ox=0,oy=0;if(e.lg>0){const f=Math.sin(e.lg/.14*Math.PI)*r*.4;ox=e.lx*f;oy=e.ly*f}
-  ctx.save();ctx.translate(e.x+ox,e.y+oy);
+  ctx.save();ctx.translate(e.x+ox,e.y+oy);if(e.masteryOpening>time&&e.ab<1.6&&!e.dead){ctx.save();ctx.strokeStyle='#c9f6dc';ctx.lineWidth=2;ctx.setLineDash([7,9]);ctx.beginPath();ctx.arc(0,0,r*1.35,0,TAU);ctx.stroke();ctx.restore()}
   if(e.elite){ctx.strokeStyle=`rgba(255,60,60,${.45+.35*Math.sin(time*6)})`;ctx.lineWidth=3;ctx.beginPath();ctx.arc(0,0,r*1.35,0,TAU);ctx.stroke()}
   if(e.slow>0){ctx.strokeStyle='rgba(140,220,255,.85)';ctx.setLineDash([5,5]);ctx.lineWidth=2;ctx.beginPath();ctx.arc(0,0,r*1.18,0,TAU);ctx.stroke();ctx.setLineDash([])}
   if(e.ch&&e.ch.length){ctx.strokeStyle=`rgba(255,210,74,${.5+.3*Math.sin(time*5)})`;ctx.lineWidth=2;ctx.beginPath();ctx.arc(0,0,r*1.25,0,TAU);ctx.stroke()}
@@ -4465,7 +4472,9 @@ function draw0(){
   for(const o of lorbs){const a=Math.min(1,o.t/.3,(o.T-o.t)/.15);ctx.globalAlpha=a;const g=ctx.createRadialGradient(o.x,o.y,1,o.x,o.y,o.r);if(o.dark){g.addColorStop(0,'rgba(255,220,255,.4)');g.addColorStop(.4,'rgba(150,60,230,.2)');g.addColorStop(1,'rgba(60,0,90,0)')}else{g.addColorStop(0,'rgba(255,255,255,.95)');g.addColorStop(.4,'rgba(140,230,255,.6)');g.addColorStop(1,'rgba(80,160,255,0)')}ctx.fillStyle=g;ctx.beginPath();ctx.arc(o.x,o.y,o.r,0,TAU);ctx.fill();ctx.strokeStyle='#e8fbff';ctx.lineWidth=1.5;ctx.beginPath();for(let i=0;i<4;i++){const an=time*7+i*1.6;ctx.moveTo(o.x,o.y);ctx.lineTo(o.x+Math.cos(an)*o.r*.5+rnd(-3,3),o.y+Math.sin(an)*o.r*.5+rnd(-3,3));ctx.lineTo(o.x+Math.cos(an+.4)*o.r,o.y+Math.sin(an+.4)*o.r)}ctx.stroke();ctx.globalAlpha=1}
   for(const v of voids){const a=Math.min(1,v.t/.3,(v.T-v.t)/.15);ctx.globalAlpha=a;ctx.strokeStyle=G.shiny?'rgba(255,50,80,.35)':'rgba(170,90,255,.35)';ctx.lineWidth=2;for(let i=0;i<4;i++){const rr2=v.R*((time*1.4+i/4)%1);ctx.beginPath();ctx.arc(v.x,v.y,v.R-rr2,0,TAU);ctx.stroke()}
     const g=ctx.createRadialGradient(v.x,v.y,1,v.x,v.y,v.r*2);g.addColorStop(0,'#000');g.addColorStop(.55,'#05010a');g.addColorStop(1,G.shiny?'rgba(255,40,70,0)':'rgba(150,70,255,0)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(v.x,v.y,v.r*2,0,TAU);ctx.fill();ctx.globalAlpha=1}
+  if(fxOk&&state==='play')masteryDrawFx();
   for(const t of tele){const pr=clamp(1-t.t/t.T,0,1),c=hexRgb(t.c);if(t.k==='c'){ctx.fillStyle=`rgba(${c},.14)`;ctx.beginPath();ctx.arc(t.x,t.y,t.r,0,TAU);ctx.fill();ctx.fillStyle=`rgba(${c},.35)`;ctx.beginPath();ctx.arc(t.x,t.y,t.r*pr,0,TAU);ctx.fill();ctx.strokeStyle=`rgba(${c},.9)`;ctx.lineWidth=2;ctx.beginPath();ctx.arc(t.x,t.y,t.r,0,TAU);ctx.stroke()}
+    else if(t.k==='a'){ctx.save();ctx.fillStyle=`rgba(${c},${.12+.17*pr})`;ctx.beginPath();ctx.arc(t.x,t.y,t.r,0,TAU);ctx.arc(t.x,t.y,t.inner,0,TAU,true);ctx.fill('evenodd');ctx.strokeStyle='#fff6d8';ctx.lineWidth=2.5;ctx.setLineDash([8,6]);for(const z of[t.inner,t.r]){ctx.beginPath();ctx.arc(t.x,t.y,z,0,TAU);ctx.stroke()}ctx.restore()}
     else{ctx.strokeStyle=`rgba(${c},${.15+pr*.35})`;ctx.lineWidth=t.w;ctx.beginPath();ctx.moveTo(t.x1,t.y1);ctx.lineTo(t.x2,t.y2);ctx.stroke();ctx.strokeStyle=`rgba(${c},.9)`;ctx.lineWidth=1.5;ctx.stroke()}}
   const vx=VW/(2*cam.s),vy=VH/(2*cam.s),list=enemies.filter(e=>{if(e.dead)return false;if(e.boss)return true;const m=er(e)*3+80;return Math.abs(e.x-cam.x)<vx+m&&Math.abs(e.y-cam.y)<vy+m}).sort((a,b)=>a.y-b.y);
   if(isM()){const pu=Math.max(0,Math.sin(time*1.3)*Math.sin(time*2.9+1));if(pu>0){ctx.save();ctx.globalCompositeOperation='lighter';const gg=ctx.createRadialGradient(P.x,P.y-P.r*.4,2,P.x,P.y-P.r*.4,P.r*3.2);gg.addColorStop(0,`rgba(255,246,200,${.55*pu})`);gg.addColorStop(1,'rgba(255,230,150,0)');ctx.fillStyle=gg;ctx.beginPath();ctx.arc(P.x,P.y-P.r*.4,P.r*3.2,0,TAU);ctx.fill();ctx.restore()}}
@@ -4655,7 +4664,7 @@ function updUlts(dt){
       else{let t=null,bd=Infinity;for(const e of enemies){if(e.dead)continue;const d=d2(e,z);if(d<bd){bd=d;t=e}}const far=d2(z,P)>900*900,tx=far||!t?P.x:t.x,ty=far||!t?P.y-60:t.y,dx=tx-z.x,dy=ty-z.y,d=Math.hypot(dx,dy)||1;if(d>R*.8){z.x+=dx/d*SPEED*1.1*dt;z.y+=dy/d*SPEED*1.1*dt;z.face=dx<0?-1:1}
         if(z.aura<=0){z.aura=.5;const ar=R+.5*CM();for(const e of enemies){if(!e.dead&&d2(e,z)<(ar+er(e))**2)sinHit(e,a2d(),G,true)}}}}
     else if(z.mode==='spin'){z.mt-=dt;z.tick-=dt;const dv=[[1,0],[-1,0],[0,1],[0,-1]][z.dir];z.x+=dv[0]*SPEED*1.68*dt;z.y+=dv[1]*SPEED*1.68*dt;if(z.tick<=0){z.tick=.5;const sr=(R+1.6*CM())*1.2;for(const e of enemies){if(!e.dead&&d2(e,z)<(sr+er(e))**2)sinHit(e,a2d()*6,G)}}if(z.mt<=0)z.mode='walk'}
-    else{z.mt-=dt;if(z.mt<=0)z.mode='walk'}
+    else{z.mt-=dt;if(z.mt<=0){if(z.mode==='stomp'){z.mode='spin';z.mt=2.5;z.sCd=3;z.dir=quads(z.x,z.y,600).indexOf(Math.max(...quads(z.x,z.y,600)));z.tick=0}else z.mode='walk'}}
     z.x=clamp(z.x,60,WORLD-60);z.y=clamp(z.y,60,WORLD-60);
     if(z.jmp>0){z.jmp-=dt;if(z.jmp<=0){const sd=a2d()*6*1.5,lr=90+3*CM();for(const e of enemies){if(!e.dead&&d2(e,z)<(lr+er(e))**2)sinHit(e,sd,G)}rings.push({x:z.x,y:z.y+40,r:0,R:lr,t:.5,T:.5,c:'255,60,90'});shake=Math.max(shake,14);for(let i=0;i<3;i++)gwaves.push({x:z.x,y:z.y+40,d:i*.5,t:1,k:0})}}
     else if(azmNear()&&z.mode==='walk'){z.jCd=(z.jCd==null?2:z.jCd)-dt;if(z.jCd<=0){z.jCd=4;z.jmp=.6;toast('Seven Sins: SINS STAMP!',COL.G)}}
@@ -4720,7 +4729,7 @@ function drawSin(z){const R=99,a=Math.min(1,z.t/.6,(45-z.t)/.6),jy=z.jmp>0?Math.
   }
   if(z.mode==='spin'){ctx.strokeStyle='rgba(255,45,68,.56)';ctx.lineWidth=8;ctx.beginPath();ctx.arc(0,0,(R+1.6*CM())*1.2*.85,time*14,time*14+4);ctx.stroke();ctx.strokeStyle='rgba(180,40,255,.72)';ctx.lineWidth=3;for(let v=0;v<8;v++){const vx=(v%2?1:-1)*R*(.16+.09*(v%3)),vy=-R*.36+(v>>1)*R*.17;ctx.beginPath();ctx.moveTo(vx,vy);ctx.lineTo(vx+(v%2?1:-1)*R*.13,vy+R*.08);ctx.lineTo(vx,vy+R*.2);ctx.stroke()}ctx.save();ctx.translate(R*.62,-R*.25);ctx.rotate(spin);ctx.translate(0,R*1.2);ctx.scale(1.6,1.6);ctx.translate(0,-R*1.2);ctx.strokeStyle='#ff536c';const blade=ctx.createLinearGradient(-R*.28,R*.55,R*.65,-R*.2);blade.addColorStop(0,'#26030a');blade.addColorStop(.48,'#941b31');blade.addColorStop(.78,'#321821');blade.addColorStop(1,'#e4a4a6');ctx.fillStyle=blade;ctx.lineWidth=5;ctx.beginPath();ctx.moveTo(0,R*1.2);ctx.quadraticCurveTo(R*.95,R*.5,R*.54,-R*.18);ctx.quadraticCurveTo(R*.38,R*.45,-R*.28,R*.55);ctx.quadraticCurveTo(R*.22,R*.65,0,R*1.2);ctx.fill();ctx.stroke();ctx.restore()}ctx.restore()}
 let errN=0,errShown=0,slowT=0,fastT=0,lastMobileFrame=0;
-function frame(now){requestAnimationFrame(frame);const mobile=isMobilePerf();if(mobile&&now-lastMobileFrame<33)return;lastMobileFrame=now;const raw=(now-prev)/1000,dt=Math.min(.05,raw);prev=now;if(raw<1)fxFrameMs=raw*1000;
+function frame(now){requestAnimationFrame(frame);const mobile=isMobilePerf();if((fxMode==='low'||mobile&&fxMode==='auto'&&autoFxLow)&&now-lastMobileFrame<33)return;lastMobileFrame=now;const raw=(now-prev)/1000,dt=Math.min(.05,raw);prev=now;if(raw<1)fxFrameMs=raw*1000;
   if(state==='play'&&raw<1){if(raw>.045)slowT+=raw;else slowT=Math.max(0,slowT-raw*.5);if(slowT>3&&dprCap>1.01){dprCap=Math.max(1,dprCap-.5);resize();slowT=0}}
   try{if(state==='start'){if(ccOpen){time+=dt;drawCC()}musTick();return}time+=state==='cine'?dt:0;if(state==='cine'&&cine){drawCine(dt);musTick();return}if(state==='play')update(dt);else if(trans&&state!=='pause')update(dt);if(P){draw();hud(dt)}document.body.classList.toggle('indlg',!!dlg||state==='ngp'||state==='evil');if(dlg&&!$('dlgOv').hidden)drawPortrait();if(ccOpen){time+=dt;drawCC()}if(state==='pause'){drawShowcase();pStatsT=(pStatsT||0)-dt;if(pStatsT<=0){pStatsT=.5;drawPStats();drawTitles()}}musTick()}
   catch(err){errN++;try{ctx.setTransform(1,0,0,1,0,0);ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';ctx.shadowBlur=0}catch(e){}console.error(err);if(errN>3&&performance.now()-errShown>20000){errShown=performance.now();try{toast('A glitch happened, but the game kept running. ('+String(err&&err.message||err).slice(0,60)+')','#ff8a8a')}catch(e){}}}}
@@ -5066,7 +5075,7 @@ function musSched(){if(!AC||!mBus||!mTheme||AC.state!=='running'||musVol<=0)retu
     mNext+=st;mStep++}}
 let fxMode='auto',fxLow=false,FXA=1,ultN=0,autoFxLow=false,autoBusyT=0,autoCalmT=0,fxFrameMs=16.67;try{const savedFx=localStorage.getItem('kiroFx');if(savedFx==='full'||savedFx==='low'||savedFx==='auto')fxMode=savedFx}catch(e){}
 function setFxMode(mode){fxMode=['auto','full','low'].includes(mode)?mode:'auto';fxLow=fxMode==='low'||(fxMode==='auto'&&autoFxLow);try{localStorage.setItem('kiroFx',fxMode)}catch(e){}buildFx()}
-function buildFx(){document.querySelectorAll('.fxseg').forEach(el=>{el.innerHTML=[['auto','Auto'],['full','On'],['low','Off']].map(o=>'<button data-v="'+o[0]+'" class="'+(fxMode===o[0]?'on':'')+'">'+o[1]+'</button>').join('');el.querySelectorAll('button').forEach(b=>b.onclick=()=>setFxMode(b.dataset.v))})}
+function buildFx(){document.querySelectorAll('.fxseg').forEach(el=>{el.innerHTML=[['auto','Balanced'],['full','Cinematic'],['low','Performance']].map(o=>'<button data-v="'+o[0]+'" class="'+(fxMode===o[0]?'on':'')+'">'+o[1]+'</button>').join('');el.querySelectorAll('button').forEach(b=>b.onclick=()=>setFxMode(b.dataset.v))})}
 const _gaD=Object.getOwnPropertyDescriptor(CanvasRenderingContext2D.prototype,'globalAlpha');let fxScoped=false;
 function fxOn(){if(FXA>=.995||fxScoped)return;fxScoped=true;const m=FXA;Object.defineProperty(ctx,'globalAlpha',{configurable:true,get(){return _gaD.get.call(ctx)/m},set(v){_gaD.set.call(ctx,v*m)}});ctx.globalAlpha=1}
 function fxOff(){if(!fxScoped)return;fxScoped=false;delete ctx.globalAlpha;_gaD.set.call(ctx,1)}
@@ -5085,7 +5094,7 @@ function buildMus(){document.querySelectorAll('.musseg').forEach(el=>{const opts
   el.querySelectorAll('button').forEach(b=>b.onclick=()=>{musVol=+b.dataset.v;try{localStorage.setItem('kiroVol',String(musVol))}catch(e){}initAudio();buildMus()})})}
 function clearUlts(){ohT=0;gates=[];gdoom=[];hots=[];hbV=0;hbT=0;hbN=0;hadesT=0;hhT=0;shT=0;gspir=[];gminis=[];vblasts=[];waves=[];waveQ=null;sin=null;lava=null;roarM=null;runners=[];ezones=[];blasts=[];lasers=[];meteors=[];storm=null;dcloud=null;dclouds=[];zeusT=0}
 function startCine(list,end){if(dlg){dlgQ.unshift([dlg.lines.slice(dlg.i),dlg.cb]);dlg=null;$('dlgOv').hidden=true}clearUlts();cineList=list||CINE;cineEnd=end||null;cine={i:0,t:0};state='cine';document.body.classList.add('cine');$('cineSkip').hidden=false}
-function setNgpChoices(unifiedMilestone){const can=slot==='P'&&F.ngU;$('ngpOv').querySelector('h2').textContent=unifiedMilestone?'Congratulations, Kiro!':'A new world awaits';$('ngpGo').textContent=unifiedMilestone?`Be reborn · New Game+ ${ng+1}`:'Begin New Game+';$('ngpStay').textContent=unifiedMilestone?'Stay in the Unified World':'Stay in this world';$('ngpUni').hidden=unifiedMilestone||!infU;$('ngpGo').hidden=!can;return can}
+function setNgpChoices(unifiedMilestone){const can=slot==='P'&&(F.ngU||F.n4?.done);$('ngpOv').querySelector('h2').textContent=unifiedMilestone?'Congratulations, Kiro!':'A new world awaits';$('ngpGo').textContent=unifiedMilestone?`Be reborn · New Game+ ${ng+1}`:'Begin New Game+';$('ngpStay').textContent=unifiedMilestone?'Stay in the Unified World':'Stay in this world';$('ngpUni').hidden=unifiedMilestone||!infU;$('ngpGo').hidden=!can;return can}
 function showNgp(){state='ngp';const milestone=land==='unified'&&!!F.ukP,can=setNgpChoices(milestone);$('ngpTxt').textContent=!can?'':milestone?(ng===0?'Your courage has brought the lands together—congratulations! Stay in the Unified World and keep exploring, or be reborn into New Game+ and seek a new friend: the Storm Cloud pet.':'Congratulations on another great journey, Kiro! Stay in the Unified World and keep protecting its people, or be reborn into New Game+ and begin again.'):`The world is cleansed. Begin New Game+ ${ng+1}? When Kiro is reborn, his remains become the Source, and the Father uses it to renew the world and wash away evil. You keep your kills, gear, chest bonuses, armor and Heir of Creation look. Enemies grow 50% stronger.`;$('ngpOv').hidden=false}
 function endCine(){cine=null;document.body.classList.remove('cine');$('cineSkip').hidden=true;if(cineEnd){const f=cineEnd;cineEnd=null;state='play';prev=performance.now();f();if(!dlg&&dlgQ.length&&state==='play'){const [l,c]=dlgQ.shift();dialog(l,c)}return}if(slot==='P'&&!F.ngU){state='play';prev=performance.now();dialog([['The Father',`You have done well, my child. But the world still carries the evil you fought through. Before you can be reborn, cleanse it: defeat ${ngNeed(ng).toLocaleString()} more monsters.`,'#fff6c8'],['','Keep fighting in any land. When the count is reached, New Game+ will open, and it will also appear at the top of the main menu. The count starts over each run.',NR]]);return}if(land!=='unified'){state='play';prev=performance.now();toast('New Game+ is unlocked. Its doorway opens in the Unified World, after the Shadow, so you can find Nyxara\'s egg first.','#ffc23d');return}state='ngp';const can=setNgpChoices(false);
   $('ngpTxt').textContent=can?`You defeated the Father. Begin New Game+ ${ng+1}? When Kiro is reborn, his remains become the Source, and the Father uses it to renew the world and wash away evil. You keep your kills, gear, chest attack, armor and Heir of Creation look. Enemies grow 50% stronger.`:'You defeated the Father! New Game+ lives in the Permanent slot, but this free-play world is yours to keep exploring.';
@@ -5126,7 +5135,7 @@ function drawCine(dt){
 function startNGP(){const s=loadSave('P');if(!s)return;slot='P';if(s.profile)profileApply(s.profile);
   const pc=s.car||{},o=s.O||{},g=s.G||{},d=s.D||{},f=s.F||{},lineage=campaignId(s)||Date.now().toString(36)+Math.random().toString(36).slice(2,7);
   car={lineage,O:{k:Math.max(o.k||0,pc.O?.k||0),s:!!(o.s||pc.O?.s)},G:{k:Math.max(g.k||0,pc.G?.k||0),s:!!(g.s||pc.G?.s)},D:{k:Math.max(d.k||0,pc.D?.k||0),s:!!(d.s||pc.D?.s)},vb:Math.max(f.vb||0,pc.vb||0),hb:Math.max(f.hb||0,pc.hb||0),u3:!!(f.demon||pc.u3),pf:{K:!!(f.pK||pc.pf?.K),O:!!(f.pO||pc.pf?.O),G:!!(f.pG||pc.pf?.G),D:!!(f.pD||pc.pf?.D)}};
-  fresh();F.rid=lineage;F.lineage=lineage;ng=(s.ng||0)+1;P.k=s.k||0;P.atkB=s.atkB||0;if(Array.isArray(s.gear))P.gear=s.gear;{let m=0;for(const g of P.gear)if(g&&g.spd){m+=g.spd;g.spd=0}P.spdB=Math.min(UCAP,(s.spdB||0)+m);P.atkB=Math.min(UCAP,P.atkB||0);P.defB=Math.min(UCAP,s.defB||0);P.penB=Math.min(.99,s.penB||0);P.mvB=Math.min(UCAP,s.mvB||0);P.hpB=Math.min(UCAP,s.hpB||0)}P.hp=pMax();
+  fresh();F.rid=lineage;F.lineage=lineage;if(Array.isArray(f.storyArchive))F.storyArchive=f.storyArchive.slice(-100);F.formation=f.formation||'guardian';ng=(s.ng||0)+1;P.k=s.k||0;P.atkB=s.atkB||0;if(Array.isArray(s.gear))P.gear=s.gear;{let m=0;for(const g of P.gear)if(g&&g.spd){m+=g.spd;g.spd=0}P.spdB=Math.min(UCAP,(s.spdB||0)+m);P.atkB=Math.min(UCAP,P.atkB||0);P.defB=Math.min(UCAP,s.defB||0);P.penB=Math.min(.99,s.penB||0);P.mvB=Math.min(UCAP,s.mvB||0);P.hpB=Math.min(UCAP,s.hpB||0)}P.hp=pMax();
   if(ng>=3&&ng%2===1)F.rebirthStory=1;if(ng%2===1)for(const k of['K','O','G','D']){F['p'+k]=!!car.pf[k];F['q'+k]=!!car.pf[k]}
   if(ng%2===1){Object.assign(F,{key:true,o:true,book:true,g:true,water:true,wd:true,it:true});O.on=G.on=D.on=true;for(const k of['O','G','D'])HERO[k]=true;try{localStorage.setItem('kiroHero',JSON.stringify(HERO))}catch(e){}restore(O,'O');restore(G,'G');restore(D,'D')}
   buildGear();state='play';F.tb={P:P.k,O:Math.max(O.k,car.O.k||0),G:Math.max(G.k,car.G.k||0),D:Math.max(D.k,car.D.k||0)};setupLand('meadow');hideAll();prev=performance.now();
@@ -5150,7 +5159,7 @@ $('resumeBtn').onclick=()=>pause(false);try{localStorage.removeItem('sparkitSlot
 $('ccGo').onclick=openCC;$('dSkip').addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();skipDlg()});$('ccDone').onclick=closeCC;$('ccRand').onclick=ccRandom;$('ccReset').onclick=ccReset;$('ccEditDone').onclick=()=>{$('ccEditOv').hidden=true;saveLooks();buildCC()};$('ccEditOv').addEventListener('click',e=>{if(e.target===$('ccEditOv')){$('ccEditOv').hidden=true;saveLooks();buildCC()}});
 $('pauseBtn').onclick=()=>pause(state==='play');$('atlasBtn').onclick=openAtlas;$('atlasClose').onclick=closeAtlas;$('atlasOv').addEventListener('click',e=>{if(e.target===$('atlasOv'))closeAtlas()});$('menuBtn').onclick=()=>{save();cloudPush(true);showMenu()};
 $('dlgOv').onclick=e=>{if(e.target&&e.target.id==='dSkip')return;advDlg()};
-const mm={p:$('mPanel')};const ngOK=s=>!!(s&&s.F&&s.F.father&&s.F.shadow);
+const mm={p:$('mPanel')};const ngOK=s=>!!(s&&s.F&&(s.F.n4?.done||s.F.father&&s.F.shadow));
 function mmShow(html){$('mMain').hidden=true;$('setPanel').hidden=true;mm.p.hidden=false;mm.p.innerHTML=html+'<button class="go alt" id="mpBack">Back</button>';$('mpBack').onclick=mmRefresh}
 function mmRefresh(){mm.p.hidden=true;$('setPanel').hidden=true;$('mMain').hidden=false;const sP=loadSave('P'),sM=loadSave('M');
  $('mContI').textContent=sP?slotInfo(sP).replace(/<[^>]*>/g,''):'No game yet';$('mCont').classList.toggle('lock',!sP);
@@ -7238,8 +7247,8 @@ kFinalOn=function(){if(!F||!P||slot!=='P')return false;if(kfStory())return true;
 function kfNoHeroes(){try{return kFinalOn()}catch(e){return false}}
 function buildKfSeg(){const el=document.querySelector('.kfseg');if(!el)return;const row=el.closest('.spdrow');if(row)row.style.display=kfUnlocked()?'':'none';
   el.innerHTML=[['on','On'],['off','Off']].map(([v,n])=>`<button data-v="${v}" class="${kfMode===v?'on':''}">${n}</button>`).join('');
-  el.querySelectorAll('button').forEach(b=>b.onclick=()=>{kfMode=b.dataset.v;try{localStorage.setItem('kiroKF',kfMode)}catch(e){}buildKfSeg();toast(kfMode==='on'?'Kiro becomes the Heart of the Balance. The three heroes step aside; Nyxara and the Storm Cloud stay.':'Kiro returns to his usual form, and the heroes return.','#ffe08a')})}
-{const pr=document.getElementById('partyRow');if(pr){const d=document.createElement('div');d.className='spdrow';d.id='kfRow';d.innerHTML='<span>Heart of the Balance (Kiro\'s final form; the heroes step aside, and Fusion All and Trinity are unavailable)</span><div class="seg kfseg"></div>';pr.parentNode.insertBefore(d,pr.nextSibling)}}
+  el.querySelectorAll('button').forEach(b=>b.onclick=()=>{kfMode=b.dataset.v;try{localStorage.setItem('kiroKF',kfMode)}catch(e){}buildKfSeg();toast(kfMode==='on'?'Kiro becomes the Heart of the Balance. Party On keeps his assembled companions; otherwise the heroes step aside.':'Kiro returns to his usual form (Transformed Kiro during Party On).','#ffe08a')})}
+{const pr=document.getElementById('partyRow');if(pr){const d=document.createElement('div');d.className='spdrow';d.id='kfRow';d.innerHTML='<span>Heart of the Balance (Ultimate Kiro; Party On retains his seven companions)</span><div class="seg kfseg"></div>';pr.parentNode.insertBefore(d,pr.nextSibling)}}
 {const _pz=pause;pause=function(){const r=_pz.apply(this,arguments);try{buildKfSeg()}catch(e){}return r}}
 // leaving Fusion All or Trinity when the form is on
 {const _u=update;update=function(dt){_u(dt);try{if(kFinalOn()&&state==='play'){if(tmu)endTmu(true);if(fused)unfuse(true)}}catch(e){}}}
@@ -8030,12 +8039,12 @@ const A4_NAMES=['Elder Nimbus','Transformed Aurelith','Transformed Dravoryn','Tr
 for(const [i,id] of A4_TRIALS.entries()){BOSS[id]={...BOSS['echoO3'],s:A4_NAMES[i],art:'echoO3',cat:'trial',R:110,pal:['#211430','#8356a5','#ffe4a7']}}
 function a4S(){return F?.n4}
 function a4Active(){return A4_LANDS.includes(land)&&!!a4S()&&!a4S().done}
-function partyModeOn(){return !!(F&&((land==='balloonroom'&&a4S()?.st==='party'&&!a4S()?.done)||(titles.complete&&F.partyOn)))}
+function partyModeOn(){return !!(F&&!soloL()&&((land==='balloonroom'&&a4S()?.st==='party'&&!a4S()?.done)||(titles.complete&&F.partyOn)))}
 {const old=kFinalOn;kFinalOn=function(){if(a4Active()&&land!=='balloonroom')return true;return old()}}
 {const old=spawnAt;spawnAt=function(){const e=old.apply(this,arguments);if(a4Active()){const factor=land==='balloonroom'?100:1000;e.hp=e.max=land==='balloonroom'?Math.max(e.max*factor,pMax()*100):e.max*factor;e.dm*=factor;e.a4=true}return e}}
 {const old=spawnBoss;spawnBoss=function(id,x,y){const e=old.apply(this,arguments);if(A4_TRIALS.includes(id)){e.hp=e.max*=1000;e.dm*=1000;e.saUsed=true}return e}}
 {const old=progress;progress=function(){if(a4Active()||land==='balloonroom')return;return old.apply(this,arguments)}}
-{const old=objective;objective=function(){if(a4Active()){const a=a4S();if(a.st==='party')return 'Celebration Garden · '+fmtN(a.k||0)+' / 10,000 enemies';if(a.st==='trial')return 'Final trial · '+(A4_NAMES[a.i]||'Complete')+' ('+(a.i+1)+'/7)';return 'Ultimate trial · '+fmtN(a.k||0)+' / '+(a.a===9?100:250)+' enemies'}return old.apply(this,arguments)}}
+{const old=objective;objective=function(){if(a4Active()){const a=a4S();if(a.st==='party')return 'Celebration Garden · '+fmtN(a.k||0)+' / 10,000 · '+MASTERY_FEST[masteryFestival()][0];if(a.st==='trial')return 'Final trial · '+(A4_NAMES[a.i]||'Complete')+' ('+(a.i+1)+'/7)';return 'Ultimate trial · '+fmtN(a.k||0)+' / '+(a.a===9?100:250)+' enemies'}return old.apply(this,arguments)}}
 {const old=objTarget;objTarget=function(){if(a4Active())return null;return old.apply(this,arguments)}}
 function a4Enter(a,st,l,lines){const s=a4S();s.a=a;s.st=st;s.k=0;setupLand(l,false,false);dialog(lines);save()}
 function a4Tick(){if(!F||slot!=='P'||ng%2!==1||state!=='play'||dlg||trans||cine)return;
@@ -8045,23 +8054,23 @@ function a4Tick(){if(!F||slot!=='P'||ng%2!==1||state!=='play'||dlg||trans||cine)
  if(land!==want){setupLand(want,false,false);return}
  if(a.a===9&&a.k>=100){a4Enter(10,'hunt','heartmirror',[['A Voice','The first test measured your strength. The second measures your restraint. Stand against the mirror of eternity; let neither light nor shadow rule alone.','#ffe0a0']]);return}
  if(a.a===10&&a.k>=250){a.i=0;a4Enter(11,'trial','heartarena',[['A Voice','Seven reflections of the bonds you have forged. Face them in order, and earn the right to walk together.','#ffe0a0']]);return}
- if(a.st==='trial'){if(a.i>=A4_TRIALS.length){grantTitle('hearttrial');a4Enter(11,'party','balloonroom',[['Aurelith','We were never meant to stand apart. All nine of us, together at last!','#ffe0a0'],['Vaelzareth','The final field is a celebration, but do not mistake its joy for weakness. Ten thousand challengers await.','#c08bff']]);return}if(!enemies.some(e=>e.boss===A4_TRIALS[a.i]&&!e.dead)){for(const e of enemies)if(!e.boss)e.dead=true;spawnBoss(A4_TRIALS[a.i],P.x,P.y-230);save()}return}
- if(a.st==='party'&&a.k>=10000){a.done=true;grantTitle('complete');F.ngU=true;F.partyOn=true;save();dialog([['','GAME COMPLETE — The nine stand beneath a sky of balloons. Each title becomes a thread of the same radiant frame.','#ffe0a0'],['Kiro','Kyu! (Every ending is another beginning.)',SP]]);return}
+ if(a.st==='trial'){if(a.i>=A4_TRIALS.length){grantTitle('hearttrial');a4Enter(11,'party','balloonroom',[['Aurelith','We were never meant to stand apart. Together at last, with Kiro leading us!','#ffe0a0'],['Vaelzareth','The final field is a celebration, but do not mistake its joy for weakness. Ten thousand challengers await.','#c08bff']]);return}if(!enemies.some(e=>e.boss===A4_TRIALS[a.i]&&!e.dead)){for(const e of enemies)if(!e.boss)e.dead=true;spawnBoss(A4_TRIALS[a.i],P.x,P.y-230);save()}return}
+ if(a.st==='party'&&a.k>=10000){a.festival=10;a.done=true;grantTitle('complete');F.ngU=true;F.partyOn=true;save();dialog([['','GAME COMPLETE — The eight heroes stand beneath a sky of balloons. Each title becomes a thread of the same radiant frame.','#ffe0a0'],['Aurelith','We began as seeds, and now every world has a place for us.','#ffe2a0'],['Nyxara','This is what creation feels like when nobody is left behind.','#ffb8e8'],['Kiro','Kyu! (Every ending is another beginning.)',SP]]);return}
 }
 {const old=bossDown;bossDown=function(e){const a=a4S();if(a?.st==='trial'&&a4Active()&&e.boss===A4_TRIALS[a.i]){a.i++;save();return}return old.apply(this,arguments)}}
-{const old=damage;damage=function(e,amt,src,quiet){const was=e.dead,r=old.apply(this,arguments),a=a4S();if(!was&&e.dead&&!e.a4Counted&&!e.boss&&e.a4&&a4Active()&&(a.st==='hunt'||a.st==='party')&&[P,O,G,D].includes(src)){e.a4Counted=true;a.k=(a.k||0)+1;save()}return r}}
+{const old=damage;damage=function(e,amt,src,quiet){const was=e.dead,r=old.apply(this,arguments),a=a4S();if(!was&&e.dead&&!e.a4Counted&&!e.boss&&e.a4&&a4Active()&&(a.st==='hunt'||a.st==='party')&&[P,O,G,D].includes(src)){e.a4Counted=true;a.k=(a.k||0)+1;if(masteryBatching)masteryDirty=true;else save()}return r}}
 {const old=update;update=function(dt){old(dt);memoryReunionTick();a4Tick();if(state==='play'&&!dlg&&!trans&&partyModeOn())partyAttack(dt)}}
 const partyExtra=[
- ['O','#ffd36b'],['D','#f34c36'],['G','#ba8dff'],['Q','#f4d2ff'],['E','#ff86ca'],['C','#bdeaff'],['F','#ffe7a3'],['K','#7feaff']
+ ['O','#ffd36b'],['D','#f34c36'],['G','#ba8dff'],['Q','#f4d2ff'],['E','#ff86ca'],['C','#bdeaff'],['F','#ffe7a3']
 ];
 function partyPos(i){const a=i*TAU/8+time*.12;return{x:clamp(P.x+Math.cos(a)*190,60,WORLD-60),y:clamp(P.y+Math.sin(a)*135,60,WORLD-60),face:Math.cos(a)>0?1:-1}}
 let partyTimer=0;
 function partyAvatarPresent(k){return k==='O'&&O.on&&!heroesHidden()||k==='G'&&G.on&&!heroesHidden()||k==='D'&&D.on&&!heroesHidden()||k==='E'&&EMB&&emberOn()&&!fused&&!kFinalOn()||k==='C'&&kcl||k==='Q'&&tmu||k==='F'&&fused}
 function partyAttack(dt){if(allyMode==='off'||!auto&&!allyAtk)return;partyTimer-=dt;if(partyTimer>0)return;partyTimer=.8;for(const [i,p]of partyExtra.entries()){if(partyAvatarPresent(p[0]))continue;const pos=partyPos(i);let e=null,best=(15*CM())**2;for(const q of enemies){if(q.dead)continue;const dist=d2(q,pos);if(dist<best){best=dist;e=q}}if(!e)continue;zap(pos.x,pos.y-25,e.x,e.y,p[1],3,.24,true);teamHit(e,pDmg()*5,P)}}
-function drawPartyAvatar(k,b,H){const kind={O:'sol',G:'azm',D:'vym'}[k];if(kind){ascActor(kind,b.x,b.y,H,{face:b.face,lat:time});return}ctx.save();ctx.translate(b.x,b.y);ctx.scale(H/95,H/95);if(k==='C')drawNimbus({});else if(k==='E'){const old=emFormForce;emFormForce='crown';try{drawEmberAdult({})}finally{emFormForce=old}}else if(k==='U'||(k==='K'&&!kFinalOn()))drawKiroFinal({});else if(k==='Q'){drawHerald({x:0,y:0,face:b.face||1,stance:'chain',ha:0,hz:0,hs:null})}else{const old=visualKFormOverride,saveF=fused;try{visualKFormOverride=k==='F'?'fusion-all':'transformed';fused=k==='F';drawHero()}finally{visualKFormOverride=old;fused=saveF}}ctx.restore()}
+function drawPartyAvatar(k,b,H){const kind={O:'sol',G:'azm',D:'vym'}[k];if(kind){ascActor(kind,b.x,b.y,H,{face:b.face,lat:time});return}ctx.save();ctx.translate(b.x,b.y);ctx.scale(H/95,H/95);if(k==='C')drawNimbus({});else if(k==='E'){const old=emFormForce;emFormForce='crown';try{drawEmberAdult({})}finally{emFormForce=old}}else if(k==='U')drawKiroFinal({});else if(k==='Q'){drawHerald({x:0,y:0,face:b.face||1,stance:'chain',ha:0,hz:0,hs:null})}else{const old=visualKFormOverride,saveF=fused,oldFace=P.face;try{visualKFormOverride=k==='F'?'fusion-all':'transformed';fused=k==='F';P.face=b.face||1;drawHero()}finally{visualKFormOverride=old;fused=saveF;P.face=oldFace}}ctx.restore()}
 {const old=drawBoss;drawBoss=function(e,R){const i=A4_TRIALS.indexOf(e.boss);if(i<0)return old.apply(this,arguments);const k=['C','O','D','G','Q','F','U'][i];drawPartyAvatar(k,{x:0,y:0,face:e.face||1},R*.95)}}
-{const old=draw;draw=function(){old.apply(this,arguments);if(!P||!['play','pause'].includes(state))return;ctx.save();ctx.setTransform(DPR*cam.s,0,0,DPR*cam.s,DPR*(VW/2-cam.x*cam.s),DPR*(VH/2-cam.y*cam.s));if(partyModeOn())for(const [i,p] of partyExtra.entries()){if(partyAvatarPresent(p[0]))continue;drawPartyAvatar(p[0],partyPos(i),75)}if(land==='balloonroom'){for(let i=0;i<28;i++){const x=cam.x+(hsh(i,1,9)-.5)*VW/cam.s,y=cam.y+(hsh(i,2,9)-.5)*VH/cam.s+Math.sin(time+i)*9,r=10+hsh(i,3,9)*9;ctx.strokeStyle='rgba(255,255,255,.45)';ctx.beginPath();ctx.moveTo(x,y+r);ctx.quadraticCurveTo(x+5,y+r+20,x-3,y+r+36);ctx.stroke();ell(x,y,r,r*1.2,['#f4a8d5','#ffe39a','#8fe9ee','#c5afff'][i%4]);ell(x-r*.35,y-r*.4,r*.18,r*.25,'rgba(255,255,255,.65)')}}ctx.restore()}}
-{const p=document.getElementById('partyRow');if(p){const r=document.createElement('div');r.className='spdrow';r.id='a4Party';r.innerHTML='<span>Party On · all nine heroes</span><button class="go" id="a4PartyToggle">Off</button>';p.parentNode.insertBefore(r,p.nextSibling);$('a4PartyToggle').onclick=()=>{if(!titles.complete||!F)return;F.partyOn=!F.partyOn;save();$('a4PartyToggle').textContent=F.partyOn?'On':'Off'};const old=pause;pause=function(on){const v=old.apply(this,arguments);r.hidden=!titles.complete;$('a4PartyToggle').textContent=F?.partyOn?'On':'Off';return v};r.hidden=true}}
+{const old=draw;draw=function(){old.apply(this,arguments);if(!P||!['play','pause'].includes(state))return;ctx.save();ctx.setTransform(DPR*cam.s,0,0,DPR*cam.s,DPR*(VW/2-cam.x*cam.s),DPR*(VH/2-cam.y*cam.s));if(partyModeOn())for(const [i,p] of partyExtra.entries()){if(partyAvatarPresent(p[0])||mapVisible[p[0]]===false)continue;masteryPartySprite(p[0],partyPos(i),75)}if(land==='balloonroom'){for(let i=0;i<28;i++){const x=cam.x+(hsh(i,1,9)-.5)*VW/cam.s,y=cam.y+(hsh(i,2,9)-.5)*VH/cam.s+Math.sin(time+i)*9,r=10+hsh(i,3,9)*9;ctx.strokeStyle='rgba(255,255,255,.45)';ctx.beginPath();ctx.moveTo(x,y+r);ctx.quadraticCurveTo(x+5,y+r+20,x-3,y+r+36);ctx.stroke();ell(x,y,r,r*1.2,['#f4a8d5','#ffe39a','#8fe9ee','#c5afff'][i%4]);ell(x-r*.35,y-r*.4,r*.18,r*.25,'rgba(255,255,255,.65)')}}ctx.restore()}}
+{const p=document.getElementById('partyRow');if(p){const r=document.createElement('div');r.className='spdrow';r.id='a4Party';r.innerHTML='<span>Party On · Kiro and seven companions</span><button class="go" id="a4PartyToggle">Off</button>';p.parentNode.insertBefore(r,p.nextSibling);$('a4PartyToggle').onclick=()=>{if(!titles.complete||!F)return;F.partyOn=!F.partyOn;save();$('a4PartyToggle').textContent=F.partyOn?'On':'Off';masterySettings()};const old=pause;pause=function(on){const v=old.apply(this,arguments);r.hidden=!titles.complete;$('a4PartyToggle').textContent=F?.partyOn?'On':'Off';return v};r.hidden=true}}
 
 {const old=fresh;fresh=function(){
   old();clearUlts();dlg=null;dlgQ=[];trans=null;arrDlg=null;cine=null;cineList=null;cineEnd=null;
@@ -8071,6 +8080,195 @@ function drawPartyAvatar(k,b,H){const kind={O:'sol',G:'azm',D:'vym'}[k];if(kind)
   Object.assign(KF,{cd:0,pul:[],ccd:0,cT:0,hT:0,clones:[],inv:0,pcd:0,atk:0,lash:3});Object.assign(KRB,{age:6,count:0,face:1,bolts:[],land:null});
   QFX.length=0;partyTimer=0;kcl=null;emFx=[];emCd={fe:3,bv:6,kr:5,inh:30};window.__genieAsk=false;window.__wdAsk=false;
 }}
+/* ===== Age of Mastery: additive encounter, party, story and visual systems ===== */
+{const old=ccLookForm;ccLookForm=function(id){if(id==='K'&&(!ccOpen||ccId!=='K')&&['play','pause'].includes(state)&&partyModeOn()&&!kFinalOn())return 'transformed';return old(id)}}
+const MASTERY_BOSSES={
+ god:['Divine Judgment','#ffe4a0','halo'],angel:['Heavenly Cross','#fff3b4','cross'],slimeking:['Royal Ripple','#d8a4ff','rain'],demon:['Hellfire Charge','#ff774e','sweep'],memO:['Vengeful Dawn','#ff787d','halo'],memG:['Black-Winged Seal','#c49aff','shadows'],hcrown:['Hollow Crown','#d7a8ff','cross'],overbright:['Blinding Radiance','#fff3a0','halo'],
+ memD:['Underworld Gate','#b77bff','shadows'],hades:['Underworld Gate','#b77bff','shadows'],
+ purged:['Eclipse of Creation','#d4b2ff','eclipse'],
+ finalNimbus:['First Rain','#93efff','rain'],
+ finalAurelith:['Heavenly Chord','#ffe9a4','halo'],
+ finalDravoryn:['Infernal Greatsword','#ff6554','sweep'],
+ finalVaelzareth:['Ancient Seal','#b78bff','shadows'],
+ finalQueen:['Void Constellation','#f1c8ff','eclipse'],
+ finalFusion:['Convergence','#ffeab4','cross'],
+ finalKiro:['Prismatic Judgment','#82e8ff','prism']
+};
+function masteryPhase(e){const r=e.hp/Math.max(1,e.max);return r<=.25?3:r<=.6?2:1}
+function masteryBossCast(e){
+ const def=MASTERY_BOSSES[e.boss];if(!def||e.dead||state!=='play'||e.sil>0||e.frz>0||kfBowLocked(e)||e.saT>0)return false;
+ if(e.boss==='purged'&&n2S()?.st==='purge')return false;
+ const phase=masteryPhase(e),prevPhase=e.masteryPhase||0;
+ if(phase!==prevPhase){e.masteryPhase=phase;e.masteryCast=0;toast(e.B.s+' · '+['','Awakening','Revelation','Final resolve'][phase],def[1]);rings.push({x:e.x,y:e.y,r:0,R:e.R*1.9,t:.65,T:.65,c:hexRgb(def[1])})}
+ e.masteryCast=(e.masteryCast||0)+1;if(e.masteryCast%2===0)return false;
+ const dm=eDmg(e.k)*e.dm,base=Math.atan2(P.y-e.y,P.x-e.x),warn=phase===3?1.05:1.35,c=def[1];
+ const circle=(x,y,r,delay=0,col=c)=>tele.push({k:'c',x:clamp(x,30,WORLD-30),y:clamp(y,30,WORLD-30),r,t:warn+delay,T:warn+delay,dmg:dm*1.2,src:e,c:col,mastery:true});
+ const line=(x,y,a,len,w,delay=0,col=c)=>tele.push({k:'l',x1:x,y1:y,x2:x+Math.cos(a)*len,y2:y+Math.sin(a)*len,w,t:warn+delay,T:warn+delay,dmg:dm*1.2,src:e,c:col,mastery:true});
+ const band=(x,y,inner,outer,delay=0,col=c)=>tele.push({k:'a',x,y,inner,r:outer,t:warn+delay,T:warn+delay,dmg:dm*1.2,src:e,c:col,mastery:true});
+ const cx=P.x,cy=P.y;
+ switch(def[2]){
+ case 'halo':{const a=base+Math.PI/4;band(e.x,e.y,e.R+65,e.R+160);for(let i=0;i<phase+2;i++){const q=a+i*TAU/(phase+2);line(e.x,e.y,q,650,34,.2)}break}
+ case 'shadows':for(let i=0;i<phase+2;i++){const a=base+i*TAU/(phase+2),x=cx+Math.cos(a)*155,y=cy+Math.sin(a)*155;circle(x,y,82,i*.16);if(phase>=2)line(x,y,a+Math.PI,310,26,.45)}break;
+ case 'eclipse':{const col=e.masteryCast%4===1?'#fff0d0':'#aa72ff';band(cx,cy,82,190,0,col);if(phase>=2)circle(cx,cy,65,1.1,col);if(phase===3)for(let i=0;i<3;i++)line(e.x,e.y,base+(i-1)*.5,750,34,.55,col);break}
+ case 'rain':for(let i=0;i<phase+3;i++)circle(cx+(i%2?1:-1)*Math.floor((i+1)/2)*65,cy+(i%3-1)*70,48,i*.18);break;
+ case 'sweep':for(let i=0;i<phase+1;i++)line(e.x,e.y,base+(i-phase/2)*.45,650,58,i*.22);circle(cx,cy,85,.8);break;
+ case 'cross':for(let i=0;i<phase+1;i++){let a=base+i*Math.PI/2;line(cx-Math.cos(a)*500,cy-Math.sin(a)*500,a,1000,40,i*.3)}break;
+ case 'prism':for(let i=0;i<5;i++){const a=base+(i-2)*.18;line(e.x,e.y,a,950,30,i*.22,['#ff7f98','#ffe38a','#93f8bd','#8ddfff','#c6a5ff'][i])}break;
+ }
+ e.ab=Math.max(e.ab||0,phase===3?3.2:3.8);e.masteryOpening=time+warn+1.9;toast(def[0]+' — evade the marked area',c);return true
+}
+{const old=bossAbility;bossAbility=function(e,a,ph2){if(MASTERY_BOSSES[e.boss]&&(e.sil>0||e.frz>0||kfBowLocked(e)))return;if(masteryBossCast(e))return;return old.apply(this,arguments)}}
+{const old=musWant;musWant=function(){if(state==='play'){if(land==='balloonroom'){const q=masteryFestival();return q>=9?'ending':q%3===1?'rise':q%3===2?'world':'blossom'}const b=enemies.find(e=>!e.dead&&MASTERY_BOSSES[e.boss]&&e.masteryPhase);if(b)return b.masteryPhase===3?'final':b.masteryPhase===2?'boss':b.boss==='god'?'bossHoly':b.boss==='memD'||b.boss==='hades'?'bossHell':'bossMem'}return old()}}
+for(const [i,k]of A4_TRIALS.entries()){BOSS[k].n=A4_NAMES[i]+' · Final Reflection';BOSS[k].pal=[['#18324b','#79dfff','#caffff'],['#77552e','#ffd36b','#fff4c8'],['#260812','#bf213b','#ff7c55'],['#221332','#9b66dd','#d4b2ff'],['#251035','#dc8deb','#f9d9ff'],['#171b24','#e6c575','#ffffff'],['#101b2a','#74bfff','#ecfaff']][i];BOSS[k].ab=['nova','beam','rain','a1'];if(i===2)BOSS[k].art='echoD3';if(i===3)BOSS[k].art='echoG3'}
+/* Distinct extra avatars use a stable position and one existing 5N budget per cast.
+   Native companions keep their original skills, timers, rewards and ownership. */
+const masteryActors=new Map(),masteryFx=[],masteryPulses=[];
+let masteryFormation='guardian',masteryCombo=0,masteryAnchor=null,masteryFocus=null,masteryBatching=false,masteryDirty=false;
+function masteryPartyTarget(){return nearest(P,18*CM())}
+function masteryDesired(i){
+ const a=i*TAU/partyExtra.length-Math.PI/2,mode=F?.formation||'guardian';let x=P.x,y=P.y,face=P.face||1;
+ if(mode==='hunting'){x+=Math.cos(a)*310;y+=Math.sin(a)*215}
+ else if(mode==='assault'){const e=masteryAnchor&&!masteryAnchor.dead?masteryAnchor:masteryFocus&&!masteryFocus.dead?masteryFocus:null,an=e?Math.atan2(e.y-P.y,e.x-P.x):face>0?0:Math.PI,dist=145+Math.floor(i/2)*42,side=(i%2?1:-1)*(45+(i%3)*33);x+=Math.cos(an)*dist-Math.sin(an)*side;y+=Math.sin(an)*dist+Math.cos(an)*side;face=Math.cos(an)>0?1:-1}
+ else{x+=Math.cos(a)*190;y+=Math.sin(a)*135}
+ return{x:clamp(x,60,WORLD-60),y:clamp(y,60,WORLD-60),face}
+}
+partyPos=function(i){return masteryActors.get(i)||masteryDesired(i)};
+function masteryStep(b,target,dt,speed=420){const d=Math.hypot(target.x-b.x,target.y-b.y);if(d>1){const m=Math.min(d,speed*dt);b.x=clamp(b.x+(target.x-b.x)/d*m,60,WORLD-60);b.y=clamp(b.y+(target.y-b.y)/d*m,60,WORLD-60)}b.face=target.face||b.face||1}
+function masteryFormationTick(dt){
+ const mode=F?.formation||'guardian';masteryFormation=mode;masteryFocus=mode==='assault'?masteryPartyTarget():null;
+ for(let i=0;i<partyExtra.length;i++){const p=masteryDesired(i);let b=masteryActors.get(i);if(!b||d2(b,P)>1400*1400){b={...p};masteryActors.set(i,b)}else masteryStep(b,p,dt);
+  const kind=partyExtra[i][0],native={O,G,D,E:EMB,C:kcl}[kind];if(native&&partyAvatarPresent(kind)&&!native.reviveT&&!(native.hs||native.ha>0)&&mode!=='hunting'&&!soloL()&&(mode==='guardian'||!nearest(native,3*CM())))masteryStep(native,p,dt,mode==='guardian'?155:195);
+ }
+}
+function masteryPick(b,limit=1,r=15*CM(),anchor=null){const found=[];for(const e of enemies){if(e.dead||e.hd1>0)continue;const d=d2(e,b);if(d>r*r)continue;const score=anchor===e?-1:d;let i=found.length;while(i&&found[i-1].score>score)i--;if(i<limit){found.splice(i,0,{e,score});if(found.length>limit)found.pop()}}return found.map(q=>q.e)}
+function masteryAddFx(k,b,e,r,col){if(masteryFx.length>=40)masteryFx.shift();masteryFx.push({k,x:b.x,y:b.y-25,tx:e.x,ty:e.y,r,col,t:0,T:k==='E'?2.25:k==='Q'?.75:.55})}
+function masteryPartyCast(k,b,e,budget){
+ if(!e||e.dead||!Number.isFinite(budget)&&budget!==Infinity)return false;
+ const cap={O:1,D:4,G:3,Q:9,E:5,C:3,F:5,K:1}[k]||1,col=partyExtra.find(p=>p[0]===k)[1],r={D:2.2,G:2.6,E:4,C:2.5,F:3.5}[k]||2.5;
+ const pool=k==='Q'?masteryPick(b,cap,15*CM(),e):masteryPick(e,cap,r*CM(),e),hits=pool.length?pool:[e];
+ if(k==='Q'){for(const t of hits){masteryAddFx(k,b,t,26,col);t.slow=Math.max(t.slow||0,1.2)}}
+ else masteryAddFx(k,b,e,r*CM(),col);
+ if(k==='E'){if(masteryPulses.length<12)masteryPulses.push({x:e.x,y:e.y,r:r*CM(),left:3,next:0,budget:budget/3});else for(const t of hits)teamHit(t,budget/hits.length,P)}
+ else{for(const t of hits)teamHit(t,budget/hits.length,P);if(k==='C')for(const t of hits)if(!t.dead)t.slow=Math.max(t.slow||0,.8)}
+ if(k==='O'&&(!b.songAt||time>=b.songAt)){b.songAt=time+10;healP(.015);cdCut(.02);masteryAddFx('song',b,P,120,col)}
+ return true
+}
+partyAttack=function(dt){
+ masteryFormationTick(dt);masteryCombo=Math.max(0,masteryCombo-dt);
+ if(allyMode==='off'||!auto&&!allyAtk)return;partyTimer-=dt;if(partyTimer>0)return;partyTimer=.8;
+ if(!masteryAnchor||masteryAnchor.dead||masteryCombo<=0){masteryAnchor=masteryPartyTarget();masteryCombo=12}
+ for(const [i,p]of partyExtra.entries()){
+  if(state!=='play'||!partyModeOn())break;if(partyAvatarPresent(p[0]))continue;const b=partyPos(i),e=masteryPick(b,1,15*CM(),masteryAnchor)[0];if(e)masteryPartyCast(p[0],b,e,pDmg()*5)
+ }
+};
+function masteryPartyFxTick(dt){
+ if(!partyModeOn()){masteryActors.clear();masteryFx.length=masteryPulses.length=0;masteryAnchor=null;return}
+ for(let i=masteryFx.length-1;i>=0;i--){const f=masteryFx[i];f.t+=dt;if(f.t>=f.T)masteryFx.splice(i,1)}
+ for(let i=masteryPulses.length-1;i>=0;i--){const f=masteryPulses[i];f.next-=dt;if(f.next>0)continue;f.next+=.75;f.left--;const v=masteryPick(f,5,f.r);if(allyMode!=='off'&&(auto||allyAtk)&&v.length)for(const e of v)teamHit(e,f.budget/v.length,P);if(f.left<=0)masteryPulses.splice(i,1)}
+}
+function masteryDrawFx(){
+ const vx=VW/(2*cam.s)+250,vy=VH/(2*cam.s)+250;
+ ctx.save();ctx.globalCompositeOperation='source-over';
+ for(const f of masteryFx){if(Math.abs(f.tx-cam.x)>vx&&Math.abs(f.x-cam.x)>vx||Math.abs(f.ty-cam.y)>vy&&Math.abs(f.y-cam.y)>vy)continue;
+  const u=clamp(f.t/f.T,0,1),a=Math.min(1,(1-u)*3,u*9),col=f.col,dx=f.tx-f.x,dy=f.ty-f.y,an=Math.atan2(dy,dx);
+  ctx.save();ctx.globalAlpha=a*(fxMode==='full'?.8:fxLow?.44:.62);ctx.strokeStyle=col;ctx.fillStyle=col;ctx.lineCap='round';ctx.shadowColor=col;ctx.shadowBlur=fxLow?0:8;
+  if(f.k==='Q'){celestialChain({x:f.tx,y:f.ty,sx:f.x,sy:f.y,idx:2},u)}
+  else if(f.k==='D'||f.k==='F'){ctx.translate(f.tx,f.ty);ctx.rotate(an);for(let j=0;j<(f.k==='F'?3:2);j++){ctx.lineWidth=5-j;ctx.beginPath();ctx.arc(0,0,Math.min(135,f.r)*(.65+j*.18),-1.3+u*1.6+j*.2,1.3+u*1.6+j*.2);ctx.stroke()}}
+  else if(f.k==='G'){ctx.translate(f.tx,f.ty);ctx.rotate(u*TAU);ctx.lineWidth=3;for(let j=0;j<3;j++){ctx.rotate(TAU/3);ctx.beginPath();ctx.arc(0,0,Math.min(120,f.r),-.7,.8);ctx.stroke();ctx.fillText(['ᚱ','ᛟ','ᛉ'][j],0,-Math.min(95,f.r))}}
+  else if(f.k==='E'){ctx.translate(f.tx,f.ty);for(let j=0;j<(fxLow?3:7);j++){const y=-j*13,rr=Math.min(100,f.r)*(.28+.11*j);ctx.beginPath();ctx.ellipse(0,y,rr,rr*.34,u*TAU+j*.25,0,TAU);ctx.lineWidth=3;ctx.stroke();ell(Math.cos(u*TAU*2+j)*rr,y+Math.sin(u*TAU*2+j)*rr*.3,3,2,j%2?'#ffd1f1':'#bd8aff')}}
+  else if(f.k==='O'||f.k==='song'){for(let j=0;j<5;j++){const t=clamp(u*1.4-j*.09,0,1);ctx.save();ctx.translate(f.x+dx*t,f.y+dy*t+Math.sin(t*TAU+j)*12);ctx.rotate(an);ctx.beginPath();ctx.ellipse(0,0,13,3,0,0,TAU);ctx.fill();ctx.restore()}if(f.k==='song')celestialCircle(f.tx,f.ty,40+u*80,col,.7)}
+  else{ctx.lineWidth=f.k==='C'?2.4:4;for(let j=0;j<(f.k==='C'?3:2);j++){ctx.beginPath();for(let i=0;i<=8;i++){const t=i/8,x=f.x+dx*t,y=f.y+dy*t+Math.sin(i*3.7+j+u*9)*10*Math.sin(t*Math.PI);i?ctx.lineTo(x,y):ctx.moveTo(x,y)}ctx.stroke()}if(f.k==='C')celestialCircle(f.tx,f.ty,20+u*45,col,.65)}
+  ctx.restore()
+ }
+ ctx.restore()
+}
+/* Cache only the additional avatars on Performance/Balanced when crowded,
+   never character state or damage. Full mode renders the originals each frame. */
+const masteryCache=new Map();
+function masteryPartySprite(k,b,H){
+ if(fxMode==='full'||!fxLow||!b||!ctx.drawImage)return drawPartyAvatar(k,b,H);
+ const stamp=Math.floor(time*6),id=k+':'+(b.face||1)+':'+H,old=masteryCache.get(id);
+ if(!old||old.stamp!==stamp){const cv=old?.cv||document.createElement('canvas');cv.width=384;cv.height=384;const main=ctx,now=time;ctx=cv.getContext('2d');try{ctx.translate(192,234);time=stamp/6;drawPartyAvatar(k,{x:0,y:0,face:b.face},H)}finally{ctx=main;time=now}masteryCache.set(id,{cv,stamp})}
+ ctx.drawImage(masteryCache.get(id).cv,b.x-192,b.y-234);
+}
+{const old=toggleFuse;toggleFuse=function(){if(partyModeOn()){toast('Party On already includes Fusion All. Switch Party On off to fuse Kiro.','#ffe6a0');return}return old.apply(this,arguments)}}
+{const old=quickTmu;quickTmu=function(){if(partyModeOn()){toast('Ethereal Queen is already in your party. Switch Party On off to summon Trinity.','#ffe6a0');return}return old.apply(this,arguments)}}
+/* Celebration encounters: existing 10,000 kill counter remains authoritative. */
+const MASTERY_FEST=[
+ ['Golden Celebration','#ffe2a0','Aurelith','The first thousand lights are for every creature we met along the way.'],
+ ['Rainbow Storm','#80dcff','Kiro','Kyu! (Even the thunder sounds like laughter here.)'],
+ ['Dance of the Spirits','#c7b0ff','Vaelzareth','No soul is forgotten. Even our old battles can become stories of hope.'],
+ ['Infernal Festival','#ff9278','Dravoryn','Ha! The fire is warm tonight, not angry. I have learned the difference.'],
+ ['Parade of the Celestials','#fff2bb','Aurelith','We do not need a throne to shine together.'],
+ ['Eclipse Carnival','#ab86e1','Nyxara','Neither light nor shadow must stand alone. Look how beautifully they dance.'],
+ ['Battle of the Echoes','#adf0d8','Vaelzareth','Our memories return, not to bind us to yesterday, but to guide our next step.'],
+ ['Festival of Creation','#ffd0ed','Nyxara','A world made of kindness can be stronger than any spell.'],
+ ['Reunion of the Eight','#f7dc9f','Dravoryn','Eight hearts, one home. No one gets left behind!'],
+ ['Grand Celebration Finale','#ffffff','Kiro','Kyu! (Every beginning is worth protecting.)']
+];
+function masteryFestival(){return Math.min(9,Math.max(0,Math.floor((a4S()?.k||0)/1000)))}
+function masteryFestivalTick(){const a=a4S();if(land!=='balloonroom'||a?.st!=='party'||a.done||state!=='play'||dlg||cine||trans)return;
+ const n=Math.min(9,Math.floor((a.k||0)/1000));if(n<=(a.festival||0))return;
+ // Old saves enter the current festival, not a queue of retroactive scenes.
+ a.festival=n;const d=MASTERY_FEST[n-1];save();dialog([[d[2],d[3],d[1]],['',MASTERY_FEST[n][0]+' begins. The garden changes its colors, and the next thousand challengers arrive.',MASTERY_FEST[n][1]]]);
+}
+function masteryFestivalDraw(){if(land!=='balloonroom')return;const i=masteryFestival(),col=MASTERY_FEST[i][1],hw=VW/(2*cam.s),hh=VH/(2*cam.s);ctx.save();
+ // Scenery is rooted in world coordinates and does not cover the player or warnings.
+ const step=220,xx=Math.floor((cam.x-hw)/step),yy=Math.floor((cam.y-hh)/step);for(let ix=xx;ix<xx+Math.ceil(hw*2/step)+2;ix++)for(let iy=yy;iy<yy+Math.ceil(hh*2/step)+2;iy++){const x=ix*step+hsh(ix,iy,29)*100,y=iy*step+hsh(iy,ix,38)*100;ctx.globalAlpha=.38;celestialCircle(x,y,25+(i%3)*12,col,.65);for(let j=0;j<(fxLow?3:5);j++){const a=j*TAU/5+time*.3;ell(x+Math.cos(a)*17,y+Math.sin(a)*8,5,3,col)}}
+ ctx.restore();
+}
+{const old=spawnEnemy;spawnEnemy=function(init){if(land!=='balloonroom'||!a4Active())return old.apply(this,arguments);
+ const a=rnd(0,TAU),vr=viewR(),dist=init?rnd(220,vr+250):rnd(vr+60,vr+320),x=clamp(P.x+Math.cos(a)*dist,40,WORLD-40),y=clamp(P.y+Math.sin(a)*dist,40,WORLD-40),i=masteryFestival(),pools=[LANDS.meadow.e,LANDS.sky.e,LANDS.dark.e,LANDS.hell.e,LANDS.sky.e,LANDS.void.e,LANDS.origin.e,LANDS.blossom.e,LANDS.meadow.e,LANDS.origin.e],pool=pools[i].filter(k=>TC[k]);return spawnAt(x,y,pick(pool.length?pool:LANDS.meadow.e),rollK(x,y))
+}}
+/* Bounded story archive: replay is read-only and never re-executes a quest callback. */
+function masteryArchiveLines(lines,kind='Dialogue'){if(!F||slot!=='P'||!Array.isArray(lines)||!lines.length)return;const clean=lines.filter(a=>Array.isArray(a)&&typeof a[1]==='string').slice(0,32).map(a=>[String(a[0]||'').slice(0,80),a[1].slice(0,1200),String(a[2]||'#fff'),portraitKind(a[0])||null]);if(!clean.length)return;
+ const id=clean.map(a=>a[0]+':'+a[1]).join('|');let hash=2166136261;for(let i=0;i<id.length;i++)hash=Math.imul(hash^id.charCodeAt(i),16777619);const key=(hash>>>0).toString(36);const list=Array.isArray(F.storyArchive)?F.storyArchive:(F.storyArchive=[]);if(list.some(a=>a.id===key))return;list.push({id:key,land,kind,ng,lines:clean});while(list.length>100||JSON.stringify(list).length>130000)list.shift()
+}
+{const old=showDlg;showDlg=function(){old();if(dlg?.i===0)masteryArchiveLines(dlg.lines)}}
+{const old=startCine;startCine=function(list,end){masteryArchiveLines((list||CINE).map(s=>s.cap).filter(Boolean),'Cinematic');return old.apply(this,arguments)}}
+function masteryArchiveOpen(){if(state!=='pause')return;const ov=$('masteryArchive'),select=$('masteryArchiveList'),body=$('masteryArchiveText'),list=(Array.isArray(F.storyArchive)?F.storyArchive:[]).filter(a=>Array.isArray(a.lines)&&a.lines.length).slice().reverse();masteryReplayList=list;masteryReplayScene=null;masteryReplayRender();$('masteryReplayStart').disabled=!list.length;select.innerHTML='';if(!list.length){body.textContent='No recorded scenes yet. Continue the story to discover memories.'}else{for(const [i,a]of list.entries()){const o=document.createElement('option');o.value=String(i);o.textContent='NG'+(a.ng?'+'+a.ng:'')+' · '+(LANDS[a.land]?.n||a.land)+' · '+(a.lines.find(q=>q[0])?.[0]||a.kind);select.appendChild(o)}const render=()=>{masteryReplayScene=null;masteryReplayRender();const a=list[Number(select.value)||0]||list[0];body.textContent=a.lines.map(q=>(q[0]?q[0]+'\n':'')+q[1]).join('\n\n')};select.onchange=render;render()}ov.hidden=false}
+$('masteryArchiveOpen').onclick=masteryArchiveOpen;$('masteryArchiveClose').onclick=()=>{$('masteryArchive').hidden=true};
+{const old=hideAll;hideAll=function(){old();$('masteryArchive').hidden=true}}
+function masterySettings(){const p=$('masteryFormationRow');p.hidden=!partyModeOn();$('masteryFormationLabel').textContent=({guardian:'Guardian',hunting:'Hunting',assault:'Assault'})[F?.formation||'guardian']||'Guardian';$('masteryFormationNext').textContent='Change';buildFx()}
+$('masteryFormationNext').onclick=()=>{if(!partyModeOn())return;const modes=['guardian','hunting','assault'];F.formation=modes[(modes.indexOf(F.formation||'guardian')+1)%3];save();masterySettings()};
+{const old=pause;pause=function(on){const v=old.apply(this,arguments);if(on&&state==='pause')masterySettings();else $('masteryArchive').hidden=true;return v}}
+{const old=drawTitles;drawTitles=function(){old();$('pTitles').classList.toggle('masteryComplete',!!titles.complete)}}
+{const old=update;update=function(dt){masteryBatching=true;try{if(state==='play'&&partyModeOn()&&(fused||tmu)){if(tmu)endTmu(true);if(fused)unfuse(true)}old(dt);if(state==='play'&&!dlg&&!trans&&!cine){masteryPartyFxTick(dt);masteryFestivalTick()}else if(!partyModeOn()){masteryFx.length=masteryPulses.length=0}}finally{masteryBatching=false;if(masteryDirty){masteryDirty=false;save()}}}}
+
+{const old=drawEnvironmentDetails;drawEnvironmentDetails=function(){old();masteryFestivalDraw()}}
+function masteryReset(){masteryActors.clear();masteryCache.clear();masteryFx.length=masteryPulses.length=0;masteryCombo=0;masteryAnchor=masteryFocus=null;masteryFormation='guardian';}
+{const old=fresh;fresh=function(){old();masteryReset();particlePool.length=0;WTD={t:0,cd:0};emPT={g:2,s:1,n:2};crk=[];masteryReplayScene=null;masteryReplayList=[];$('masteryArchive').hidden=true}}
+{const old=setupLand;setupLand=function(){masteryReset();particlePool.length=0;return old.apply(this,arguments)}}
+/* Only recycle expired cosmetic particles; never recycle projectiles or enemies. */
+const particlePool=[];
+burst=function(x,y,c,n){if(fxLow||FXA<.5)n=Math.ceil(n*.35);const cap=fxLow?160:400;n=Math.min(n,cap-parts.length);for(let i=0;i<n;i++){const a=rnd(0,TAU),s=rnd(60,260),p=particlePool.pop()||{};p.x=x;p.y=y;p.vx=Math.cos(a)*s;p.vy=Math.sin(a)*s;p.t=rnd(.35,.7);p.c=c;p.r=rnd(2,5);p.sp=0;parts.push(p)}};
+{const old=saveLooks;saveLooks=function(){masteryCache.clear();return old.apply(this,arguments)}}
+/* Read-only portrait replay, independent of the actual dialogue state machine. */
+let masteryReplayScene=null,masteryReplayIndex=0,masteryReplayList=[];$('masteryArchive').hidden=true;
+function masteryReplayRender(){
+ const a=masteryReplayScene,canvas=$('masteryReplayCanvas'),controls=$('masteryReplayControls');
+ canvas.hidden=controls.hidden=!a;
+ if(!a)return;
+ const line=a.lines[masteryReplayIndex];$('masteryArchiveText').textContent=(line[0]?line[0]+'\n\n':'')+line[1];
+ $('masteryReplayPrev').disabled=masteryReplayIndex===0;$('masteryReplayNext').disabled=masteryReplayIndex===a.lines.length-1;
+ $('masteryReplayCounter').textContent=(masteryReplayIndex+1)+' / '+a.lines.length;
+}
+function masteryReplayChoose(){const index=Number($('masteryArchiveList').value)||0;const a=masteryReplayList[index];if(!a)return;masteryReplayScene=a;masteryReplayIndex=0;masteryReplayRender()}
+$('masteryReplayStart').onclick=masteryReplayChoose;
+$('masteryReplayPrev').onclick=()=>{if(masteryReplayScene&&masteryReplayIndex>0){masteryReplayIndex--;masteryReplayRender()}};
+$('masteryReplayNext').onclick=()=>{if(masteryReplayScene&&masteryReplayIndex+1<masteryReplayScene.lines.length){masteryReplayIndex++;masteryReplayRender()}};
+function masteryArchivePortrait(){
+ const cv=$('masteryReplayCanvas'),a=masteryReplayScene;if(!a||$('masteryArchive').hidden)return;
+ const line=a.lines[masteryReplayIndex],kind=line[3]||portraitKind(line[0]);if(!kind){cv.hidden=true;return}cv.hidden=false;
+ const now=time,flags=[kwS,kwN,azS,azN],prevPort=window.__port;
+ try{time=performance.now()/1000;window.__port=true;onCanvas(cv,(w,h)=>{const g=ctx.createRadialGradient(w/2,h*.5,3,w/2,h*.5,Math.min(w,h)*.47);g.addColorStop(0,'rgba(225,197,255,.28)');g.addColorStop(1,'rgba(225,197,255,0)');ctx.fillStyle=g;ctx.fillRect(0,0,w,h);drawActor(kind,w/2,h*.66+2*Math.sin(time*2),h)})}
+ finally{time=now;[kwS,kwN,azS,azN]=flags;window.__port=prevPort}
+}
+{const old=drawShowcase;drawShowcase=function(){if(!$('masteryArchive').hidden){masteryArchivePortrait();return}return old.apply(this,arguments)}}
+/* Party On grants the already-defined Nyxara/Nimbus passives without permanently
+   setting recruitment or evolution flags. Normal native passive predicates win. */
+{const old=emPassOn;emPassOn=function(){return old()||!!(F&&state==='play'&&partyModeOn()&&!fused&&EMH.rev<=0)}}
+{const old=nimPassOn;nimPassOn=function(){return old()||!!(F&&['play','pause'].includes(state)&&partyModeOn())}}
 
 }
 </script>
