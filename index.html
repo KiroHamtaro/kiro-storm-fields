@@ -187,6 +187,7 @@ body.cine .u5row,body.cine #pauseBtn,body.cine .hud,body.cine .ctrl,body.cine .u
     </div>
     <div id="setPanel" hidden><h2 style="margin:6px 0 10px">Settings</h2>
       <div class="spdrow"><span>Music volume (tap once on the screen if you hear nothing; on iPhone also check the silent switch)</span><div class="seg musseg"></div></div>
+      <div class="spdrow"><span>Soundtrack</span><div class="seg scoreseg"></div></div>
       <div class="spdrow"><span>Graphics quality (Balanced adapts to busy battles)</span><div class="seg fxseg"></div></div>
       <div class="spdrow"><span>Enemy name tags (Auto hides them when crowded)</span><div class="seg lblseg"></div></div>
       <div class="spdrow"><span>Damage numbers</span><div class="seg dnseg"></div></div>
@@ -235,6 +236,7 @@ body.cine .u5row,body.cine #pauseBtn,body.cine .hud,body.cine .ctrl,body.cine .u
     <div class="spdrow ascrow" id="ascRow"><span><b style="color:#ffd36b">Ascended Forms</b> · On: Kiro and his friends stay transformed all the time, in battle, dialogue and scenes. Auto: they transform whenever ready and return to True Fruited when it ends. Off: they never ascend on their own<i class="asclk"> · Locked: earn the four original titles</i></span><div class="seg ascseg"></div></div>
     <div id="pStats" style="display:grid;grid-template-columns:1fr 1fr;gap:3px 12px;text-align:left;font-size:12px;line-height:1.35;margin:6px 2px 10px;padding:8px 10px;border:1px solid var(--line);border-radius:12px;background:rgba(0,0,0,.25)"></div>
     <div class="spdrow"><span>Music</span><div class="seg musseg"></div></div>
+    <div class="spdrow"><span>Soundtrack</span><div class="seg scoreseg"></div></div>
     <div class="spdrow"><span>Allies attack (Auto: they attack whenever Kiro attacks)</span><div class="seg allyseg"></div></div>
     <div class="spdrow" id="partyRow"><span>Show on map · Tap a name to toggle</span><div class="seg partyseg"></div></div>
     <div class="spdrow" id="masteryFormationRow" hidden><span>Party formation · <b id="masteryFormationLabel">Guardian</b></span><button class="go alt" id="masteryFormationNext">Change</button></div>
@@ -304,6 +306,7 @@ body.cine .u5row,body.cine #pauseBtn,body.cine .hud,body.cine .ctrl,body.cine .u
   <div class="dbox" id="dBox"><div id="dSpk"></div><div id="dTxt"></div><div style="display:flex;gap:8px"><button class="go alt" id="dSkip" style="flex:0 0 30%">Skip</button><button class="go" id="dNext" style="flex:1">Next</button></div></div></div>
 </div>
 
+<script src="./anime-score.js"></script>
 <script>
 {
 const $=id=>document.getElementById(id),cv=$('c');let ctx=cv.getContext('2d');
@@ -449,7 +452,7 @@ function campaignId(s){return s?.F?.lineage||s?.car?.lineage||s?.lineage||s?.F?.
 function saveObj(){if(F&&!F.rid)F.rid=Date.now().toString(36)+Math.random().toString(36).slice(2,7);if(F&&!F.lineage)F.lineage=F.rid;return {v:4,profile:profileSnapshot(),car,ng,lineage:F?.lineage||F?.rid||null,atkB:P.atkB,spdB:P.spdB||0,defB:P.defB||0,penB:P.penB||0,mvB:P.mvB||0,hpB:P.hpB||0,k:P.k,gear:P.gear,land,F,O:{k:O.k,s:O.shiny},G:{k:G.k,s:G.shiny},D:{k:D.k,s:D.shiny},ts:Date.now()}}
 let saveErrorAt=0;
 function save(){if(!P||state==='start')return false;try{localStorage.setItem(key(slot),JSON.stringify(saveObj()))}catch(e){const now=Date.now();if(!saveErrorAt||now-saveErrorAt>=20000){saveErrorAt=now;toast('Progress could not be saved. Free up storage before leaving the game.','#ff8a8a')}return false}saveErrorAt=0;try{localStorage.setItem('kiroLocalTs',String(Date.now()))}catch(e){}cloudPush(false);return true}
-const BK_KEYS=['kiroArchivedSaves','sparkitSlotM','sparkitSlotP','sparkitSlotF','kiroSkins','kiroSkin','kiroLooks','sparkitAspd','kiroArmorU','kiroArmor','kiroAllyMode','kiroInfU','sparkitSlotK','kiroBRar','kiroBStar','kiroBLeg','kiroVol','kiroPet','kiroHostArm','kiroInfOff','kiroHero','kiroEmberS','kiroEmg','kiroEcho','kiroMemSeen','kiroTitles','kiroSeed','kiroAsc','kiroKF','kiroCleanNext','kiroFx'];
+const BK_KEYS=['kiroArchivedSaves','sparkitSlotM','sparkitSlotP','sparkitSlotF','kiroSkins','kiroSkin','kiroLooks','sparkitAspd','kiroArmorU','kiroArmor','kiroAllyMode','kiroInfU','sparkitSlotK','kiroBRar','kiroBStar','kiroBLeg','kiroVol','kiroMusicStyle','kiroPet','kiroHostArm','kiroInfOff','kiroHero','kiroEmberS','kiroEmg','kiroEcho','kiroMemSeen','kiroTitles','kiroSeed','kiroAsc','kiroKF','kiroCleanNext','kiroFx'];
 function backupObj(){const o={kiroBackup:1,ts:Date.now()};try{for(const k of BK_KEYS){const v=localStorage.getItem(k);if(v!=null)o[k]=v}}catch(e){}return o}
 function backupCode(){return btoa(unescape(encodeURIComponent(JSON.stringify(backupObj()))))}
 function applyBackup(o){if(!o||o.kiroBackup!==1)throw new Error('bad');try{for(const k of BK_KEYS){if(typeof o[k]==='string')localStorage.setItem(k,o[k])}localStorage.setItem('kiroLocalTs',String(o.ts||Date.now()))}catch(e){}
@@ -457,7 +460,7 @@ function applyBackup(o){if(!o||o.kiroBackup!==1)throw new Error('bad');try{for(c
   // Restore the live unlock caches as well as localStorage; older backups may omit them.
   const readRecord=(k,previous)=>{if(typeof o[k]!=='string')return previous;try{const v=JSON.parse(o[k]);return v&&typeof v==='object'&&!Array.isArray(v)?v:previous}catch(e){return previous}};
   HERO=readRecord('kiroHero',HERO);EMBS=readRecord('kiroEmberS',EMBS);EMS=readRecord('kiroEmg',EMS);ECH=readRecord('kiroEcho',ECH);memSeen=readRecord('kiroMemSeen',memSeen);titles=readRecord('kiroTitles',titles);LOOKS=readRecord('kiroLooks',LOOKS);if(typeof o.kiroPet==='string')petU=o.kiroPet==='1';if(typeof o.kiroHostArm==='string')hostArmU=o.kiroHostArm==='1';if(typeof o.kiroAsc==='string'){ascMode=['on','auto','off'].includes(o.kiroAsc)?o.kiroAsc:'off';ascSet=ascMode!=='off'}if(typeof o.kiroKF==='string')kfMode=o.kiroKF==='on'?'on':'off';
-  if(typeof o.kiroFx==='string')setFxMode(o.kiroFx);buildWard();buildArmor();buildAlly();buildBuffs();buildSeg();showMenu()}
+  if(typeof o.kiroFx==='string')setFxMode(o.kiroFx);if(typeof o.kiroMusicStyle==='string'){scoreStyle=o.kiroMusicStyle==='classic'?'classic':'anime';buildScoreStyle()}if(typeof o.kiroVol==='string'){const v=Number(o.kiroVol);if(Number.isFinite(v))musVol=clamp(v,0,1);buildMus()}buildWard();buildArmor();buildAlly();buildBuffs();buildSeg();showMenu()}
 function parseBackup(txt){txt=String(txt).trim();let o;try{o=JSON.parse(txt)}catch(e){o=JSON.parse(decodeURIComponent(escape(atob(txt))))}return o}
 let cdb=null,cuid=null,cloudBusy=false,cloudAgain=false,cloudLast=0,cloudOff=false;
 async function cloudPush(force){if(!cdb||cloudOff)return;if(!force&&Date.now()-cloudLast<20000)return;if(cloudBusy){cloudAgain=true;return}cloudBusy=true;cloudLast=Date.now();
@@ -5221,7 +5224,82 @@ function drawShowcase(){const oldTime=time,oldAnim=[kwS,kwN,azS,azN];time=perfor
     }else if(it[0]==='ember'){const ad=it[4];ctx.save();ctx.translate(x,y+h*.2);const k=(ad?1.25:.8)*fit;ctx.scale(k,k);ctx.translate(-x,-(y+h*.2));drawActor('ember',x,y,h*.55);ctx.restore()}else drawActor(it[0],x,y,h*.55*(PSZ[it[0]]||1)*fit);ctx.globalAlpha=1;
     ctx.font=n>4?'700 10.5px Fredoka,sans-serif':'700 12px Fredoka,sans-serif';ctx.textAlign='center';ctx.fillStyle=it[2];ctx.fillText(it[1],x,h-8)})})}finally{time=oldTime;[kwS,kwN,azS,azN]=oldAnim}}
 /* ---------- music (generated live, no files) ---------- */
-let sfxOn=true;try{sfxOn=localStorage.getItem('kiroSfx')!=='off'}catch(e){}let sfxOut=null,AC=null,mOut=null,mBus=null,mTheme='',mStep=0,mNext=0,mNoise=null,musVol=.5;try{const v=localStorage.getItem('kiroVol');musVol=v==null?.5:+v}catch(e){}
+let sfxOn=true;try{sfxOn=localStorage.getItem('kiroSfx')!=='off'}catch(e){}let sfxOut=null,AC=null,mOut=null,mBus=null,mTheme='',mStep=0,mNext=0,mNoise=null,musVol=.5;try{const v=localStorage.getItem('kiroVol');musVol=v==null||!Number.isFinite(Number(v))?.5:clamp(Number(v),0,1)}catch(e){}
+/* Original recorded anime/JRPG score, with the original synth music available as Classic. */
+let scoreStyle='anime';
+try{if(localStorage.getItem('kiroMusicStyle')==='classic')scoreStyle='classic'}catch(e){}
+let scoreWanted='',scoreToken=0,scoreActive=null;
+const scoreBuffers=new Map(),scorePending=new Map(),scoreFailed=new Set();
+function scoreTheme(w){
+ if(w==='final')return 'final';
+ if(['boss','bossHoly','bossHell','bossMem'].includes(w))return 'battle';
+ if(w==='tense')return 'dark';
+ if(['dream','dialog','trapped','lonely','ending','hearth'].includes(w))return 'memory';
+ if(['sky','cradle','origin','sgate','rise'].includes(w))return 'ethereal';
+ if(['hell','hgate','kings','dball'].includes(w))return 'hell';
+ if(['dark','void','abyss','lcave'].includes(w))return 'dark';
+ if(state==='play'||state==='pause'){
+  if(land==='balloonroom')return 'adventure';
+  if(land==='heartarena')return 'final';
+  if(land==='hearttrial'||land==='heartmirror')return 'battle';
+  if(land==='hollow'||land==='hostrealm')return 'dark';
+ }
+ return 'adventure';
+}
+function scoreFade(playing,seconds=.7){
+ if(!playing||!AC)return;
+ const t=AC.currentTime;
+ try{const g=playing.gain.gain;g.cancelScheduledValues(t);g.setValueAtTime(Math.max(0,g.value),t);g.linearRampToValueAtTime(0,t+seconds);playing.source.stop(t+seconds+.03)}catch(e){}
+}
+function scoreStop(){
+ if(scoreWanted){scoreWanted='';scoreToken++}
+ if(scoreActive){scoreFade(scoreActive);scoreActive=null}
+}
+function scoreBuffer(id,track){
+ if(scoreBuffers.has(id)){const b=scoreBuffers.get(id);scoreBuffers.delete(id);scoreBuffers.set(id,b);return Promise.resolve(b)}
+ if(scorePending.has(id))return scorePending.get(id);
+ const promise=Promise.resolve().then(()=>{
+  const raw=atob(track.mp3),bytes=new Uint8Array(raw.length);
+  for(let i=0;i<raw.length;i++)bytes[i]=raw.charCodeAt(i);
+  return new Promise((ok,fail)=>{const p=AC.decodeAudioData(bytes.buffer,ok,fail);if(p&&p.then)p.then(ok,fail)})
+ }).then(b=>{
+  if(!b||!Number.isFinite(b.duration)||b.duration<=0)throw Error('Invalid soundtrack');
+  scoreBuffers.set(id,b);
+  while(scoreBuffers.size>2)scoreBuffers.delete(scoreBuffers.keys().next().value);
+  return b
+ }).finally(()=>scorePending.delete(id));
+ scorePending.set(id,promise);return promise
+}
+function scoreStart(id,track,buffer){
+ const t=AC.currentTime,source=AC.createBufferSource(),gain=AC.createGain();
+ source.buffer=buffer;source.loop=true;source.loopStart=0;source.loopEnd=Math.min(buffer.duration,track.seconds||buffer.duration);
+ gain.gain.setValueAtTime(0,t);gain.gain.linearRampToValueAtTime(.86,t+.85);
+ source.connect(gain);gain.connect(mOut);
+ source.onended=()=>{try{source.disconnect();gain.disconnect()}catch(e){}};
+ source.start(t+.025);
+ const old=scoreActive;scoreActive={id,source,gain};scoreFade(old,.85);
+ if(mBus){const oldBus=mBus;oldBus.gain.setTargetAtTime(0,t,.3);setTimeout(()=>{try{oldBus.disconnect();if(oldBus.lp)oldBus.lp.disconnect()}catch(e){}},1800);mBus=null;mTheme=''}
+}
+function scoreTick(w){
+ const id=scoreTheme(w),track=window.KIRO_ANIME_SCORE?.[id];
+ if(scoreStyle!=='anime'||!track||scoreFailed.has(id)||musVol<=0){scoreStop();return false}
+ if(AC.state!=='running')return !!scoreActive;
+ if(scoreWanted!==id){
+  scoreWanted=id;const token=++scoreToken;
+  if(scoreActive?.id!==id)scoreBuffer(id,track).then(b=>{
+   if(token!==scoreToken||scoreWanted!==id||scoreStyle!=='anime'||musVol<=0)return;
+   scoreStart(id,track,b)
+  }).catch(()=>{scoreFailed.add(id);if(token===scoreToken)scoreStop()})
+ }
+ return !!scoreActive;
+}
+function buildScoreStyle(){
+ document.querySelectorAll('.scoreseg').forEach(el=>{
+  el.innerHTML=[['anime','Anime'],['classic','Classic']].map(([id,label])=>`<button data-v="${id}" class="${scoreStyle===id?'on':''}">${label}</button>`).join('');
+  el.querySelectorAll('button').forEach(b=>b.onclick=()=>{scoreStyle=b.dataset.v==='classic'?'classic':'anime';try{localStorage.setItem('kiroMusicStyle',scoreStyle)}catch(e){}initAudio();buildScoreStyle()})
+ })
+}
+
 const MSC={maj:[0,2,4,5,7,9,11],min:[0,2,3,5,7,8,10],dor:[0,2,3,5,7,9,10],lyd:[0,2,4,6,7,9,11],mix:[0,2,4,5,7,9,10],phr:[0,1,3,5,7,8,10],hmin:[0,2,3,5,7,8,11],pen:[0,2,4,7,9]};
 const THM={
  meadow:{r:261.63,sc:'maj',bpm:76,pr:[0,4,5,3],ar:[0,2,4,2],mel:.5,sd:1,soft:1},
@@ -5262,7 +5340,7 @@ function audioGo(){initAudio();unlockIOS()}
 addEventListener('pointerdown',audioGo,{passive:true});addEventListener('touchend',audioGo,{passive:true});addEventListener('click',audioGo);addEventListener('keydown',audioGo);
 document.addEventListener('visibilitychange',()=>{if(!AC)return;if(document.hidden)AC.suspend();else AC.resume()});
 function musWant(){if(state==='start')return'dream';if(state==='cine')return(cineList&&cineList.mood)||'ending';if(dlg){if(dlg.mood)return dlg.mood;const sp=(dlg.lines[dlg.i]||[])[0]||'';if((sp==='Aurelith'&&!O.on)||(sp==='Vaelzareth'&&!G.on)||(sp==='Dravoryn'&&!D.on))return'trapped';return TENSE.some(n=>sp.startsWith(n))?'tense':'dialog'}const b=bossList();if(b.length){if(b.some(e=>['father','shadow','devourer','god'].includes(e.boss)))return'final';if(b.some(e=>/^mem[OGD]$/.test(e.boss)))return'bossMem';const ct=(b[0].B&&b[0].B.cat)||'';return ct==='heaven'||b[0].boss==='angel'?'bossHoly':(ct==='hell'||ct==='fallen'||/demon|slime|lord/i.test(b[0].boss||''))?'bossHell':'boss'}return{unified:'world',mortal:'world',hearth:'hearth'}[land]||(THM[land]?land:'meadow')}
-function musTick(){if(!AC||!mOut)return;mOut.gain.setTargetAtTime(musVol*.48,AC.currentTime,.2);const w=musWant();if(w===mTheme)return;
+function musTick(){if(!AC||!mOut)return;mOut.gain.setTargetAtTime(musVol*.48,AC.currentTime,.2);const w=musWant();if(scoreTick(w))return;if(w===mTheme)return;
   const t=AC.currentTime;if(mBus){const ob=mBus;ob.gain.setTargetAtTime(0,t,.8);setTimeout(()=>{try{ob.disconnect()}catch(e){}},3000)}
   mBus=AC.createGain();mBus.gain.setValueAtTime(0,t);mBus.gain.setTargetAtTime(1,t+.1,.9);const lp=AC.createBiquadFilter();lp.type='lowpass';lp.frequency.value=THM[w].soft?1700:2800;mBus.connect(lp);lp.connect(mOut);mBus.lp=lp;
   mTheme=w;mStep=0;mNext=t+.15}
@@ -5302,7 +5380,7 @@ function updFx(dt){ultN=0;for(const b of[O,G,D]){if(!b.on)continue;if(b.hf>0)ult
  const tg=(ultN>3?(fxLow?.25:.35):1)*(fxLow?.6:1);FXA+=(tg-FXA)*Math.min(1,dt*4)}
 function sfxLevel(){if(!AC||!sfxOut||!sfxOn||AC.state!=='running')return;const t=AC.currentTime+.02,base=523.25,seq=[0,4,7,12,16];seq.forEach((st2,i)=>{const f=base*Math.pow(2,st2/12);tone(f,t+i*.085,.55,'triangle',.09,.005,sfxOut);tone(f*2,t+i*.085,.35,'sine',.03,.005,sfxOut)});tone(base*4,t+.45,1.2,'sine',.05,.01,sfxOut);tone(base*3,t+.45,1.4,'sine',.04,.02,sfxOut);noise(t+.42,.6,.03,6000,sfxOut)}
 function buildMus(){document.querySelectorAll('.musseg').forEach(el=>{const opts=[['Off',0],['Low',.25],['Med',.5],['High',.85]];el.innerHTML=opts.map(o=>`<button data-v="${o[1]}" class="${Math.abs(musVol-o[1])<.01?'on':''}">${o[0]}</button>`).join('');
-  el.querySelectorAll('button').forEach(b=>b.onclick=()=>{musVol=+b.dataset.v;try{localStorage.setItem('kiroVol',String(musVol))}catch(e){}initAudio();buildMus()})})}
+  el.querySelectorAll('button').forEach(b=>b.onclick=()=>{musVol=+b.dataset.v;try{localStorage.setItem('kiroVol',String(musVol))}catch(e){}initAudio();buildMus()})});buildScoreStyle()}
 function clearUlts(){ohT=0;gates=[];gdoom=[];hots=[];hbV=0;hbT=0;hbN=0;hadesT=0;hhT=0;shT=0;gspir=[];gminis=[];vblasts=[];waves=[];waveQ=null;sin=null;lava=null;roarM=null;runners=[];ezones=[];blasts=[];lasers=[];meteors=[];storm=null;dcloud=null;dclouds=[];zeusT=0}
 function startCine(list,end){if(dlg){dlgQ.unshift([dlg.lines.slice(dlg.i),dlg.cb]);dlg=null;$('dlgOv').hidden=true}clearUlts();cineList=list||CINE;cineEnd=end||null;cine={i:0,t:0};state='cine';document.body.classList.add('cine');$('cineSkip').hidden=false}
 function setNgpChoices(unifiedMilestone){const can=slot==='P'&&(ng%2===1?!!F.n4?.done:!!F.ngU||!!F.n4?.done);$('ngpOv').querySelector('h2').textContent=unifiedMilestone?'Congratulations, Kiro!':'A new world awaits';$('ngpGo').textContent=unifiedMilestone?`Be reborn · New Game+ ${ng+1}`:'Begin New Game+';$('ngpStay').textContent=unifiedMilestone?'Stay in the Unified World':'Stay in this world';$('ngpUni').hidden=unifiedMilestone||!infU;$('ngpGo').hidden=!can;return can}
