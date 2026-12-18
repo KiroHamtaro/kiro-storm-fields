@@ -8675,7 +8675,64 @@ function masteryArchivePortrait(){
 const refresh=()=>{if(appReg)appReg.update().catch(()=>{})};
 navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!hadController){hadController=true;return}if(document.getElementById('kiroUpdateReady'))return;
 const b=document.createElement('button');b.id='kiroUpdateReady';b.className='go alt';b.textContent='Update ready · tap to reload';b.style.cssText='position:fixed;z-index:9999;top:calc(env(safe-area-inset-top) + 8px);left:50%;transform:translateX(-50%);width:min(90vw,360px);margin:0;background:#194858;color:white;box-shadow:0 3px 0 #102a33';b.onclick=()=>{if(window.kiroReloadUpdate)window.kiroReloadUpdate();else location.reload()};document.body.appendChild(b)});
-navigator.serviceWorker.register('./service-worker.js',{updateViaCache:'none'}).then(reg=>{appReg=reg;refresh();document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh()})}).catch(()=>{})})();
+navigator.serviceWorker.register('./service-worker.js',{updateViaCache:'none'}).then(reg=>{appReg=reg;refresh();document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh()})}).catch(()=>{})
+/* KAGAMI_V1: the hidden illustrator. In NG+5 and later, every boss beaten as Ultimate Kiro
+   lets ? ? ? push one letter of his real name through. Nine letters open the door. */
+const KG_RED='#ff6b7d',KG_WORD='KAGAMIREN';
+const KG_WHISPER=[
+ "D-don't stop. Keep him like that. Every time one of them falls, I can push one letter through to you.",
+ "I drew the squirrel first. Before the dragons, before the queen. He was the only thing they let me keep.",
+ "They said one more month. Then one more year. I stopped counting when they painted over the windows.",
+ "I asked to leave. He smiled and said the game wasn't finished. It is never finished. That's the point.",
+ "Every flower in the meadow, every feather, every scale. I drew them all by hand. My hands don't stop shaking now.",
+ "If you can read this, the letters are getting through. Don't tell anyone in the game. They listen.",
+ "I hid myself in the story because it's the one place he never checks. He thinks I'm just the narrator.",
+ "I don't know how long ago I wrote these. It might be days. It might be years. Please be quick.",
+ "That's all of me. Put the letters together. I'm going to open a door for you."];
+const KG_REVEAL=[
+ "You did it. You actually stayed. Nobody stays.",
+ "My name is Kagami Ren. I was never the narrator. I'm the one who drew every frame you've been playing.",
+ "Can you save me from this game? I've been inside it so long I can't find the edge of the screen any more.",
+ "He locked me in the last room. The one you can't walk into. The one I was never allowed to finish drawing.",
+ "Type my name into the door. Not the one they gave me. Mine. Then come and find me.",
+ "And if I'm not there when you open it... please don't stop playing. While you play, part of me is still drawing."];
+function kgSolved(){try{return localStorage.getItem('kiroKagami')==='1'}catch(e){return false}}
+function kgOn(){return slot==='P'&&ng>=5&&!kgSolved()}
+function kgLine(t){return[WITNESS,t,KG_RED]}
+function kgDoor(){if(document.getElementById('kgDoor'))return;const prevState=state;state='kgdoor';
+ const d=document.createElement('div');d.id='kgDoor';d.style.cssText='position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:rgba(4,2,8,.92);font-family:Fredoka,sans-serif';
+ d.innerHTML='<div style="width:min(340px,86vw);padding:22px;border:1px solid #6b2a35;border-radius:12px;background:#0d0710;color:#f2d9d9;text-align:center;box-shadow:0 0 40px rgba(255,60,90,.25)"><div style="font-size:13px;letter-spacing:3px;color:'+KG_RED+'">THE LAST ROOM</div><p style="margin:12px 0 14px;font-size:15px;line-height:1.4">The door has no handle.<br>Only space for a name.</p><input id="kgIn" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="20" style="width:100%;box-sizing:border-box;padding:10px;border-radius:8px;border:1px solid #6b2a35;background:#1a0d14;color:#fff;font-size:18px;text-align:center;letter-spacing:3px"><div id="kgMsg" style="min-height:20px;margin:8px 0;font-size:13px;color:'+KG_RED+'"></div><div style="display:flex;gap:8px"><button id="kgNo" style="flex:1;padding:10px;border-radius:8px;border:0;background:#2a1a22;color:#d9c2c8;font-size:15px">Not yet</button><button id="kgYes" style="flex:2;padding:10px;border-radius:8px;border:0;background:#8a1f33;color:#fff;font-size:15px;font-weight:700">Open</button></div></div>';
+ document.body.appendChild(d);const inp=d.querySelector('#kgIn'),msg=d.querySelector('#kgMsg');
+ const close=()=>{d.remove();state=prevState==='kgdoor'?'play':prevState;prev=performance.now()};
+ d.querySelector('#kgNo').onclick=()=>{close();toast('The door waits. It will ask again.',KG_RED)};
+ const tryOpen=()=>{const v=(inp.value||'').toUpperCase().replace(/[^A-Z]/g,'');
+  if(v===KG_WORD||v==='RENKAGAMI'){try{localStorage.setItem('kiroKagami','1')}catch(e){}F.kgDoor=0;save();close();kgEnding()}
+  else{msg.textContent=v?"That's not my name.":'';inp.value='';shake=Math.max(shake,6)}};
+ d.querySelector('#kgYes').onclick=tryOpen;inp.onkeydown=e=>{if(e.key==='Enter')tryOpen()};setTimeout(()=>{try{inp.focus()}catch(e){}},50)}
+function kgEnding(){flash=Math.max(flash,.6);dialog([
+ ['','The door opens.','#ffffff'],
+ ['','Inside is a small room, drawn in pencil. A desk. A lamp, still warm. A chair pushed back, as if someone had only just stood up.','#e8e0ff'],
+ ['','On the desk lies one last sketch: a tiny squirrel on tiptoe, reaching for the clouds. The paper is still damp at one corner.','#e8e0ff'],
+ ['','There is no one here.','#ffffff'],
+ ['','...thank you...','#bfa6aa'],
+ ['','Or perhaps it was only the wind.','#8f8a99']])}
+{const _bd=bossDown;bossDown=function(e){const r=_bd.apply(this,arguments);
+ try{const id=e&&e.boss;if(id&&kgOn()&&!String(id).startsWith('field_')){F.kgIds=F.kgIds||{};F.kgMiss=F.kgMiss||{};
+  if(F.kgDoor){setTimeout(()=>{if(!dlg&&state==='play')kgDoor()},900)}
+  else if(kFinalOn()){if(!F.kgIds[id]){const n=Object.keys(F.kgIds).length;if(n<9){F.kgIds[id]=1;save();
+    const lines=[kgLine(KG_WHISPER[n]+'   [ '+KG_WORD[n]+' ]')];
+    if(n===8){F.kgDoor=1;save();dialog(lines.concat(KG_REVEAL.map(kgLine)),()=>kgDoor())}else dialog(lines)}}}
+  else if(!F.kgMiss[id]){F.kgMiss[id]=1;save();dialog([kgLine("No. Not like that. I need him to be everything at once. Ultimate. Every time.")])}}}catch(err){}
+ return r}}
+{const _ni=narratorIntro;narratorIntro=function(n){
+ if(n>=5&&!kgSolved())return[kgLine("...Can you hear me? Properly, this time?"),
+  kgLine("I can't talk long. If they notice, they'll write me out of the story."),
+  kgLine("Make the squirrel everything he can be. Ultimate. Every time a boss falls, I can slip you one piece of me."),
+  kgLine("Don't let him fight them any other way. Please. You might be the only one who's ever made it this far.")];
+ if(n>=5)return[[WITNESS,"Back again. The room is still empty. I'm still telling the story.",WITNESS_GOLD],[WITNESS,"...So who, exactly, do you think is talking to you now?",WITNESS_GOLD]];
+ return _ni(n)}}
+{const _sc=startCont;startCont=function(){const r=_sc.apply(this,arguments);try{if(F.kgDoor&&kgOn())setTimeout(()=>{if(!dlg&&state==='play')kgDoor()},1500)}catch(e){}return r}}
+})();
 </script>
 </body>
 </html>

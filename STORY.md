@@ -33,3 +33,10 @@ The narrator (previously named Aevyron in code) is shown only as **? ? ?** in bo
 - **NG+1:** tells the player its voice may feel familiar; only it and the player remember past runs.
 - **NG+2:** admits it is talking to the player ("you"), mentions the time of day where the player is.
 - **NG+3 and later:** borderline creepy fourth-wall lines: wonders if the player is really there, counts how many times it has told the story, asks who is watching the player.
+
+### The hidden illustrator (NG+5 and later)
+? ? ?'s real name is **Kagami Ren** (鏡 蓮, "mirror lotus"), the overworked illustrator who drew the game. His boss would not let him quit and hid him away to keep drawing it; he hid himself inside the story as the narrator.
+- NG+5 intro asks the player to keep Kiro in **Ultimate Kiro** form for every boss.
+- Each distinct boss beaten as Ultimate Kiro gives one red whisper and one letter: K A G A M I R E N. Beating a boss any other way earns a warning and no letter.
+- After the 9th letter he reveals his name in 6 lines and opens "The Last Room": the player types KAGAMI REN (or REN KAGAMI).
+- Ambiguous ending: an empty pencil-drawn room, a warm lamp, a last sketch of Kiro, a faint "...thank you...", "Or perhaps it was only the wind." Solved state is remembered on the device.
