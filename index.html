@@ -4060,7 +4060,13 @@ function drawVymorgath(face,o){
       ctx.globalAlpha=1;ctx.restore();
     }
   }
-  if(sh&&!st){ctx.shadowColor='#c77dff';ctx.shadowBlur=12;poly([[r*.84,-r*1.0],[r*.91,-r*.92],[r*.84,-r*.84],[r*.77,-r*.92]],'#d9a6ff');ctx.shadowBlur=0}
+  if(sh&&!st){if(rank===4&&o.fr){
+      // True Fruited: a small black prism with a subtle red glint.
+      const cx=r*.84,cy=-r*.92,w=r*.065,h=r*.085,gl=.55+.45*Math.sin(time*2.6);ctx.save();ctx.shadowColor='rgba(200,20,40,.55)';ctx.shadowBlur=5+3*gl;
+      poly([[cx,cy-h],[cx+w,cy],[cx,cy+h],[cx-w,cy]],'#08050a');ctx.shadowBlur=0;poly([[cx,cy-h],[cx+w,cy],[cx,cy]],'#1c0f14');
+      ctx.strokeStyle=`rgba(190,34,52,${.55+.3*gl})`;ctx.lineWidth=r*.008;ctx.beginPath();ctx.moveTo(cx,cy-h);ctx.lineTo(cx+w,cy);ctx.lineTo(cx,cy+h);ctx.lineTo(cx-w,cy);ctx.closePath();ctx.stroke();
+      ctx.fillStyle=`rgba(255,70,80,${.35+.35*gl})`;ctx.beginPath();ctx.moveTo(cx-w*.1,cy-h*.78);ctx.lineTo(cx-w*.5,cy-h*.2);ctx.lineTo(cx-w*.22,cy-h*.18);ctx.closePath();ctx.fill();ctx.restore()}
+    else{ctx.shadowColor='#c77dff';ctx.shadowBlur=12;poly([[r*.84,-r*1.0],[r*.91,-r*.92],[r*.84,-r*.84],[r*.77,-r*.92]],'#d9a6ff');ctx.shadowBlur=0}}
   {const ex=r*1.43,ey=-r*.9,ecol=st?'#5a5650':jawA>.05?'#ffffff':lkCol(LKd.eyeColor||LKd.eye,sh?'#ff6ad5':'#ffcc33'),farEx=ex-r*.43,farEy=ey+r*.015;
     if(rank>=3&&!st){
       const blink=Math.max(.12,1-.88*EB);
@@ -4079,6 +4085,8 @@ function drawVymorgath(face,o){
         if(rank===4&&o.fr){
           const live=Math.max(.12,1-.88*EB),lift=jawA>.05?.01:0;
           ctx.scale(r,r);
+          // The scarred eye is mirrored so its inner corner sits low and its outer corner high: a fiercer diagonal.
+          const mx=side===-1?-1:1;ctx.save();ctx.scale(mx,1);
           ctx.beginPath();ctx.moveTo(-.173,.014);ctx.lineTo(.169,-.091-lift);ctx.quadraticCurveTo(.144,.088,-.173,.014);ctx.fillStyle='#100912';ctx.fill();
           ctx.save();ctx.scale(1,live);
           ctx.beginPath();ctx.moveTo(-.136,.012);ctx.lineTo(.139,-.068-lift);ctx.quadraticCurveTo(.101,.067,-.136,.012);
@@ -4086,9 +4094,9 @@ function drawVymorgath(face,o){
           ctx.fillStyle='#a84a21';ctx.beginPath();ctx.ellipse(.025,-.006,.063,.076,0,0,TAU);ctx.fill();
           poly([[.026,-.085],[.040,.005],[.026,.073],[.012,.005]],'#17080b');
           ctx.fillStyle='#fff0cb';ctx.beginPath();ctx.ellipse(.004,-.030,.013,.008,0,0,TAU);ctx.fill();
-          ctx.restore();
+          ctx.restore();ctx.restore();
           if(side===-1){ctx.strokeStyle='#a95259';ctx.lineWidth=.024;ctx.beginPath();ctx.moveTo(-.06,-.19);ctx.lineTo(.02,-.055);ctx.moveTo(.012,.058);ctx.lineTo(.08,.17);ctx.stroke()}
-          ctx.strokeStyle='#6e3439';ctx.lineWidth=.022;ctx.beginPath();ctx.moveTo(-.17,-.009);ctx.quadraticCurveTo(-.01,-.055,.18,-.099);ctx.stroke();
+          ctx.strokeStyle='#6e3439';ctx.lineWidth=.022;ctx.beginPath();ctx.moveTo(-.17*mx,-.009);ctx.quadraticCurveTo(-.01*mx,-.055,.18*mx,-.099);ctx.stroke();
           ctx.restore();continue;
         }
         // A swept, angular reptilian eye with a narrow slit, not a round pupil.
