@@ -4074,6 +4074,22 @@ function drawVymorgath(face,o){
           ctx.strokeStyle='#f28a86';ctx.lineWidth=.019;ctx.beginPath();ctx.moveTo(-.06,-.175);ctx.lineTo(.034,-.057);ctx.lineTo(.005,.025);ctx.lineTo(.086,.182);ctx.stroke();ctx.restore();continue;
         }
 
+        // True Fruited: alert expression, the same reptilian slit and scar.
+        if(rank===4&&o.fr){
+          const live=Math.max(.12,1-.88*EB),lift=jawA>.05?.01:0;
+          ctx.scale(r,r);
+          ctx.beginPath();ctx.moveTo(-.173,.014);ctx.lineTo(.169,-.091-lift);ctx.quadraticCurveTo(.144,.088,-.173,.014);ctx.fillStyle='#100912';ctx.fill();
+          ctx.save();ctx.scale(1,live);
+          ctx.beginPath();ctx.moveTo(-.136,.012);ctx.lineTo(.139,-.068-lift);ctx.quadraticCurveTo(.101,.067,-.136,.012);
+          ctx.fillStyle=lkCol(LKd.eyeColor||LKd.eye,'#ffbe61');ctx.fill();ctx.clip();
+          ctx.fillStyle='#a84a21';ctx.beginPath();ctx.ellipse(.025,-.006,.063,.076,0,0,TAU);ctx.fill();
+          poly([[.026,-.085],[.040,.005],[.026,.073],[.012,.005]],'#17080b');
+          ctx.fillStyle='#fff0cb';ctx.beginPath();ctx.ellipse(.004,-.030,.013,.008,0,0,TAU);ctx.fill();
+          ctx.restore();
+          if(side===-1){ctx.strokeStyle='#a95259';ctx.lineWidth=.024;ctx.beginPath();ctx.moveTo(-.06,-.19);ctx.lineTo(.02,-.055);ctx.moveTo(.012,.058);ctx.lineTo(.08,.17);ctx.stroke()}
+          ctx.strokeStyle='#6e3439';ctx.lineWidth=.022;ctx.beginPath();ctx.moveTo(-.17,-.009);ctx.quadraticCurveTo(-.01,-.055,.18,-.099);ctx.stroke();
+          ctx.restore();continue;
+        }
         // A swept, angular reptilian eye with a narrow slit, not a round pupil.
         ctx.scale(r,r);
         ctx.beginPath();ctx.moveTo(-.168,.014);ctx.lineTo(.165,-.095);ctx.quadraticCurveTo(.12,.075,-.168,.014);ctx.fillStyle='#100912';ctx.fill();
