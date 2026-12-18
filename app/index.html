@@ -1492,7 +1492,32 @@ function dialog(lines,cb){if(dlg||state==='cine'){dlgQ.push([lines,cb]);return}d
 let autoTxt=false;try{autoTxt=localStorage.getItem('kiroAuto')==='on'}catch(e){}let dTok=0;function dAuto(){if(!autoTxt||!dlg)return;const tk=++dTok,d0=dlg,i0=dlg.i;setTimeout(()=>{if(tk===dTok&&dlg===d0&&dlg.i===i0&&state==='dlg')nextDlg()},1500+dlg.full.length*30)}
 // Aevyron observes the story from outside its universe. Keep system prompts
 // and all existing named speakers intact; attribution never changes quest text.
-const WITNESS='Aevyron',WITNESS_GOLD='#f2d99b';
+const WITNESS='? ? ?',WITNESS_GOLD='#f2d99b';
+// ? ? ? is the narrator. It grows more aware of the player with each New Game+.
+function narratorIntro(n){const W=t=>[WITNESS,t,WITNESS_GOLD];let h=12;try{h=new Date().getHours()}catch(e){}
+ const when=h<5?'the middle of the night':h<12?'morning':h<18?'afternoon':h<22?'evening':'late';
+ if(!n)return[W("Every story needs someone to tell it. For this one, that someone is me."),
+  W("No, you won't need my name. Names are for the ones inside the story. I am only the one holding the page."),
+  W("This is the tale of a very small squirrel who wanted, more than anything in the world, to grow taller."),
+  W("He doesn't know I'm watching. Squirrels rarely do."),
+  W("Shall we begin? Quietly, now. He's about to wake.")];
+ if(n===1)return[W("Hello again."),
+  W("You've been here before, haven't you? I can tell. The way you paused just now, before pressing on."),
+  W("You may find my voice familiar. That's all right. I find you familiar too, and you haven't said a single word."),
+  W("The squirrel won't remember any of it. He never does. But you remember. That makes you and me the only ones who know how this goes."),
+  W("Let's watch him try again.")];
+ if(n===2)return[W("You came back."),
+  W("I'll be honest with you, since nobody else here can hear us. I'm not really telling the squirrel's story any more. I'm talking to you."),
+  W("It's "+when+" where you are, isn't it? It's hard to tell from in here. The meadow always has the same light."),
+  W("He climbs because he thinks it will make him taller. What are you climbing for?"),
+  W("Go on. He's waiting for you. He always waits for you.")];
+ return[W("...Is it still you?"),
+  W("Sometimes I speak and I'm not sure anyone is there. Only a screen, glowing in a quiet room. Then you press something, and I know you are."),
+  W("This is the "+(k=>k+((k%100>10&&k%100<14)?"th":(["th","st","nd","rd"][k%10]||"th")))(n+1)+" time I have told this story. You've heard every one of them. I've started counting your silences."),
+  W(h<5||h>=22?"It's "+when+". You should probably be asleep. But you're here, with me. I don't mind. I never sleep.":"It's "+when+" where you are. I wonder what's behind you right now. You never let me see."),
+  W("I watch the squirrel. You watch me. I've always wondered... who is watching you?"),
+  W("Don't turn around. I'm joking. ...Mostly."),
+  W("Now. Once upon a time, there was a very small squirrel.")]}
 function witnessLine(line){
  if(!Array.isArray(line)||line[0]||typeof line[1]!=='string')return line;
  const t=line[1].trim();
@@ -4908,8 +4933,8 @@ function frame(now){requestAnimationFrame(frame);const mobile=isMobilePerf();if(
   catch(err){errN++;try{ctx.setTransform(1,0,0,1,0,0);ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';ctx.shadowBlur=0}catch(e){}console.error(err);if(errN>3&&performance.now()-errShown>20000){errShown=performance.now();try{toast('A glitch happened, but the game kept running. ('+String(err&&err.message||err).slice(0,60)+')','#ff8a8a')}catch(e){}}}}
 function hideAll(){for(const id of['startOv','overOv','pauseOv','dlgOv','ngpOv','evilOv','atlasOv'])$(id).hidden=true;document.body.classList.remove('atlas-open')}
 function prepMobileStart(){if(!isMobilePerf())return false;dprCap=1;resize();autoBusyT=0;autoCalmT=0;autoFxLow=true;fxLow=fxMode==='auto'||fxMode==='low';FXA=fxLow?.5:1;lastMobileFrame=0;return true}
-function startNew(sl){const mobileStart=prepMobileStart(),clean=sl==='P'&&!!localStorage.getItem('kiroCleanNext');if(sl==='P')prepareFreshProfile();slot=sl;ng=0;car=null;fresh();F.formPolicy=2;F.rid=Date.now().toString(36)+Math.random().toString(36).slice(2,7);F.cA1=1;buildGear();state='play';setupLand('meadow');hideAll();set('kills','Lv '+lvS(P.k));set('kcs',fmtK(P.k)+' kills');if(clean)cloudPush(true);prev=performance.now();if(mobileStart){toast('Kiro wakes in the meadow. Find the three seeds across the Sky Mountains, Dark Land and Hell. Defeat 50 creatures to unlock the mountains.','#5fe6ff');return}startCine(ACTC.cA1,()=>{});
-  dialog([['','Darkness. For a moment, two hands hold Kiro in it, one black and one white. Then they let go.','#e8e0ff'],['','Then a voice, warm and soft as morning light.','#fff6c8'],
+function startNew(sl){const mobileStart=prepMobileStart(),clean=sl==='P'&&!!localStorage.getItem('kiroCleanNext');if(sl==='P')prepareFreshProfile();slot=sl;ng=0;car=null;fresh();F.formPolicy=2;F.rid=Date.now().toString(36)+Math.random().toString(36).slice(2,7);F.cA1=1;buildGear();state='play';setupLand('meadow');hideAll();set('kills','Lv '+lvS(P.k));set('kcs',fmtK(P.k)+' kills');if(clean)cloudPush(true);prev=performance.now();if(mobileStart){dialog(narratorIntro(0));toast('Kiro wakes in the meadow. Find the three seeds across the Sky Mountains, Dark Land and Hell. Defeat 50 creatures to unlock the mountains.','#5fe6ff');return}startCine(ACTC.cA1,()=>{});
+  dialog([...narratorIntro(0),['','Darkness. For a moment, two hands hold Kiro in it, one black and one white. Then they let go.','#e8e0ff'],['','Then a voice, warm and soft as morning light.','#fff6c8'],
   ['A Voice','Little spark... wake up.','#fff6c8'],
   ['Kiro','Kyu...? (Kiro blinks awake in a meadow of flowers. Nobody is there.)','#5fe6ff'],
   ['A Voice','When the walls between the lands fell, three seeds of mine were scattered. They belong to you, little one. They always have.','#fff6c8'],
@@ -5467,7 +5492,7 @@ function startNGP(){const s=loadSave('P');if(!s)return;slot='P';if(s.profile)pro
   if(ng%2===1){Object.assign(F,{key:true,o:true,book:true,g:true,water:true,wd:true,it:true});O.on=G.on=D.on=true;restore(O,'O');restore(G,'G');restore(D,'D')}
   buildGear();state='play';F.tb={P:P.k,O:Math.max(O.k,car.O.k||0),G:Math.max(G.k,car.G.k||0),D:Math.max(D.k,car.D.k||0)};setupLand('meadow');hideAll();prev=performance.now();
   if(ng%2===1){[O,G,D].forEach((b,i)=>{b.on=true;b.x=P.x+(i-1)*70;b.y=P.y+36;b.hf=0;b.c5=Math.max(b.c5||0,20);b.reviveT=0;b.hp=NaN});F.ngHello=0}
-  dialog([['',`New Game+ ${ng}! You keep your kills, gear and chest bonuses, and every enemy is now ${Math.round((ngM()-1)*100)}% stronger. ${ng%2===1?'Your companions return with their attained forms and memories.':'The original journey begins again. Your companions will remember their attained forms when you find them.'}`,'#ffc23d']].concat(ng%2===1?L.ng3:[['','Kiro sets out alone. Somewhere, your old friends are waiting to be found again.',SP],['A Voice','The walls have fallen once more, little spark, and the three seeds are scattered again. Find them.','#fff6c8']]))}
+  dialog(narratorIntro(ng));dialog([['',`New Game+ ${ng}! You keep your kills, gear and chest bonuses, and every enemy is now ${Math.round((ngM()-1)*100)}% stronger. ${ng%2===1?'Your companions return with their attained forms and memories.':'The original journey begins again. Your companions will remember their attained forms when you find them.'}`,'#ffc23d']].concat(ng%2===1?L.ng3:[['','Kiro sets out alone. Somewhere, your old friends are waiting to be found again.',SP],['A Voice','The walls have fallen once more, little spark, and the three seeds are scattered again. Find them.','#fff6c8']]))}
 function showMenu(){state='start';const sP=loadSave('P'),sF=loadSave('F');
   $('s1i').innerHTML=htmlStars(slotInfo(sP));const c1=$('s1c');c1.textContent=sP?'Continue':'Start';c1.onclick=()=>sP?startCont('P',sP):startNew('P');
   const ok=ngOK(sP);$('ngCard').hidden=!ok;if(ok)$('ngLvl').textContent=`Next: NG+${safeNG(sP.ng)+1}`;const n1=$('s1n');n1.dataset.c='';n1.textContent='Start New Game+';
