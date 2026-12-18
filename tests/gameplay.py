@@ -879,7 +879,7 @@ cases['Abyssal Tempest 30s duration 45s cooldown and 0.75s 5N hits'] = "infU=fal
 
 cases['clean new saves without previous unlocks'] = "HERO={O:1};EMBS={egg:1,kFinal:1};titles={master:1};localStorage.setItem('kiroCleanNext','1');startNew('P');emberSync();return !F.egg&&!O.on&&!heroU('O')&&!titles.master&&!kfUnlocked()&&P.k===0"
 
-cases['new game retains only forms and titles'] = "HERO={O:1};EMBS={egg:1,kFinal:1};titles={master:1};F.shadow=true;save();startNew('P');emberSync();return !F.egg&&!O.on&&heroU('O')&&!!titles.master&&P.k===0&&!infU"
+cases['new game retains titles but resets forms'] = "HERO={O:1};EMBS={egg:1,kFinal:1};titles={master:1};F.shadow=true;save();startNew('P');emberSync();return !F.egg&&!O.on&&!heroU('O')&&!kfUnlocked()&&!!titles.master&&P.k===0&&!infU"
 
 cases['NG+2 starts alone and preserves progression'] = 'ng=1;F.shadow=F.father=true;P.k=1234;save();startNGP();dlg=null;keepNGPartyPresent();emberSync();return ng===2&&P.k===1234&&!O.on&&!G.on&&!D.on&&!F.egg&&!F.key'
 
@@ -1015,10 +1015,10 @@ showMenu();$('mLoad').onclick();$('mpDel').onclick();$('mpTxt').value='DELETE!';
 if(loadSave('M')||loadSave('P'))return false;
 $('mNew').onclick();return P.k===0&&!infM()&&$('kills').textContent==='Lv 1'&&loadSave('P').k===0
 """
-cases['New Game with completed save retains forms only and infinity does not carry'] = """
+cases['New Game with completed save retains titles only and infinity does not carry'] = """
 P.k=INFC*2;F.shadow=true;HERO.O=true;titles.complete=true;save();hud(.2);if(!infFlag)return false;
 showMenu();$('mNew').onclick();$('mpGo').onclick();
-return P.k===0&&ng===0&&!infM()&&!O.on&&!G.on&&!D.on&&HERO.O&&titles.complete&&$('kills').textContent==='Lv 1'
+return P.k===0&&ng===0&&!infM()&&!O.on&&!G.on&&!D.on&&!HERO.O&&titles.complete&&$('kills').textContent==='Lv 1'
 """
 cases['Infinity display stays in legitimate endgame and NG+ but not other saved slot'] = """
 P.k=INFC*2;F.shadow=true;save();hud(.2);const s=loadSave('P');if(!infM()||slotInfo({land:'meadow',k:1000000}).includes('∞'))return false;
@@ -1080,14 +1080,12 @@ if(P.k!==0||archivedSaves().length!==1||archivedSaves()[0].k!==123||loadSave('M'
 showMenu();$('mLoad').onclick();if(!$('mPanel').innerHTML.includes('Archived Games'))return false;
 $('mpArchiveLoad0').onclick();return P.k===123&&loadSave('P').k===123&&loadSave('M').k===999&&archivedSaves().length===2
 """
-cases['Completed replay retains all attained form unlocks and no grind'] = """
+cases['Completed New Game archives all progress but retains only titles'] = """
 P.k=2000;F.shadow=F.father=F.god=F.seneschalReached=true;F.o=F.g=F.it=true;F.pO=F.qO=F.pG=F.qG=F.pD=F.qD=true;F.vb=F.hb=8;F.demon=true;
 HERO={O:1,G:1,D:1};EMBS={egg:1,emberAdult:1,emberCrown:1,nimbus:1,kFinal:1};titles={complete:1};petU=infU=true;localStorage.setItem('kiroSeed','1');save();showMenu();$('mNew').onclick();$('mpGo').onclick();
-if(P.k!==0||ng!==0||O.on||G.on||D.on||F.egg||F.nimbus||infU||petU||F.pO||F.god||!titles.complete||!heroU('O')||!kfUnlocked()||archivedSaves()[0].k!==2000)return false;
-for(const k of ['K','O','G','D'])if(ccReach(k)!==5||ccCharLock(k)||ccLock(k,'transformed'))return false;
-for(const [k,f] of [['E','baby'],['E','adult'],['E','crown'],['C','elder'],['F','heart'],['F','summoned'],['T','summoned']])if(ccLock(k,f))return false;
-if(ccLookForm('K')!=='transformed'||kFinalOn())return false;
-startCont('P',loadSave('P'));return ccReach('K')===5&&ccLookForm('K')==='transformed'&&ccLock('E','adult')===''&&P.k===0&&!O.on&&!F.egg
+if(P.k!==0||ng!==0||O.on||G.on||D.on||F.egg||F.nimbus||infU||petU||F.pO||F.god||!titles.complete||heroU('O')||kfUnlocked()||seedU()||F.keptForms||archivedSaves()[0].k!==2000)return false;
+if(ccLookForm('K')!=='sprout'||ccReach('K')!==0||!ccLock('K','transformed')||!ccLock('E','crown'))return false;
+startCont('P',loadSave('P'));return ccReach('K')===0&&ccLookForm('K')==='sprout'&&!heroU('O')&&P.k===0&&!O.on&&!F.egg
 """
 cases['Delete and start fresh does not archive or retain remembered forms'] = """
 P.k=2000;F.shadow=F.god=true;HERO={O:1,G:1,D:1};EMBS={egg:1,kFinal:1};titles={complete:1};save();showMenu();$('mNew').onclick();$('mpClean').onclick();
@@ -1102,16 +1100,67 @@ cases['Archive storage failure leaves current game unchanged'] = """
 P.k=51;save();showMenu();$('mNew').onclick();const old=writeArchives;writeArchives=()=>false;
 try{$('mpGo').onclick();return state==='start'&&loadSave('P').k===51&&$('mpArchiveMsg').textContent.includes('Could not')}finally{writeArchives=old}
 """
-cases['Legacy titles-only replay restores proven forms without restoring stats'] = """
-const s=saveObj();s.k=0;s.F={rid:'old-replay',lineage:'old-replay',seen:{}};s.profile={...s.profile,HERO:{},EMBS:{},titles:{complete:1},seed:false,armorU:false,infU:false,petU:false};startCont('P',s);
-if(P.k!==0||infU||O.on||F.egg||!heroU('O')||!kfUnlocked()||ccReach('K')!==5||ccLock('C','elder')||ccLock('E','adult')||ccLock('F','heart'))return false;
-return ccLookForm('K')==='transformed'
+cases['Legacy titles-only replay does not unlock forms in ordinary New Game'] = """
+const s=saveObj();s.k=0;s.F={rid:'old-replay',lineage:'old-replay',seen:{},keptForms:{K:5,O:5,E:3,F:2}};s.profile={...s.profile,HERO:{O:1},EMBS:{egg:1,kFinal:1},titles:{complete:1},seed:true,armorU:false,infU:false,petU:false};startCont('P',s);
+return P.k===0&&!infU&&!O.on&&!F.egg&&!heroU('O')&&!kfUnlocked()&&!seedU()&&!F.keptForms&&ccReach('K')===0&&ccLookForm('K')==='sprout'&&!!titles.complete
 """
-cases['Remembered Fusion and Trinity become usable on recruitment without armor'] = """
-F.keptForms={F:1,T:1};infU=armorU=false;O.on=G.on=D.on=false;if(fusionReady())return false;
+cases['NG+1 keeps earned forms levels gear titles and three companions'] = """
+P.k=2000;O.k=301;G.k=302;D.k=303;O.shiny=G.shiny=D.shiny=true;F.shadow=F.father=F.god=true;F.vb=F.hb=8;F.demon=true;F.pO=F.qO=F.pG=F.qG=F.pD=F.qD=true;HERO={O:1,G:1,D:1};EMBS={egg:1,emberAdult:1,nimbus:1,kFinal:1};titles={complete:1};localStorage.setItem('kiroSeed','1');save();
+startNGP();dlg=null;keepNGPartyPresent();emberSync();
+if(ng!==1||P.k!==2000||O.k!==301||G.k!==302||D.k!==303||!O.on||!G.on||!D.on||!titles.complete||!heroU('O')||!seedU()||!kfUnlocked()||!F.keptForms||!O.shiny||!aLv3()||!dLv3()||!uL3()||!F.pO||!F.egg||!fusionReady())return false;
+startCont('P',loadSave('P'));return ng===1&&O.on&&G.on&&D.on&&heroU('O')&&seedU()&&kfUnlocked()&&F.pO&&fullDone(O)&&fullDone(G)&&fullDone(D)
+"""
+cases['NG+2 onward retains earned forms without joining companions early'] = """
+ng=1;P.k=2000;F.shadow=F.father=F.god=F.seneschalReached=true;F.vb=F.hb=8;F.demon=true;F.pO=F.qO=F.pG=F.qG=F.pD=F.qD=true;HERO={O:1,G:1,D:1};EMBS={egg:1,emberAdult:1,emberCrown:1,nimbus:1,kFinal:1};localStorage.setItem('kiroSeed','1');save();
+startNGP();dlg=null;emberSync();if(ng!==2||P.k!==2000||O.on||G.on||D.on||F.egg||!heroU('O')||!kfUnlocked()||ccReach('K')!==5||ccLock('E','crown')||!F.keptForms)return false;
+startCont('P',loadSave('P'));if(ng!==2||ccLookForm('K')!=='transformed'||O.on||!kfUnlocked())return false;
+F.shadow=F.father=true;save();startNGP();return ng===3&&O.on&&G.on&&D.on&&ccReach('K')===5&&kfUnlocked()
+"""
+cases['Remembered Fusion and Trinity become usable on recruitment from NG+2'] = """
+ng=2;F.keptForms={F:1,T:1};infU=armorU=false;O.on=G.on=D.on=false;if(fusionReady())return false;
 O.on=G.on=D.on=true;F.o=F.g=F.it=true;if(!fusionReady()||infOn()||armorOn())return false;
 toggleFuse();if(!fused)return false;unfuse(true);quickTmu();return tmu&&!infOn()
 """
+cases['Mini quest HUD shows progress below main story and hides when finished'] = """
+setupLand('hell',true,false);state='play';dlg=null;trans=null;P.x=P.y=C;F.fieldQ={cinder_approach:1};F.fieldKills={cinder_approach:4};
+const main=objective();syncFieldJournal();const j=$('fieldJournal');
+if(j.style.display!=='block'||!j.textContent.includes('Cinder Approach: clear creatures 4/12')||objective()!==main)return false;
+F.fieldQ.cinder_approach=2;syncFieldJournal();if(!j.textContent.includes('find and defeat'))return false;
+F.fieldQ.cinder_approach=3;syncFieldJournal();if(!j.textContent.includes('return to Rusk'))return false;
+F.fieldQ.cinder_approach=4;syncFieldJournal();if(j.style.display!=='none')return false;
+F.fieldQ.ashen_wastes=1;const z=ZONES.hell.find(z=>z.id==='ashen_wastes');P.x=C+z.x;P.y=C+z.y;F.fq2={ashen_wastes:{got:[1,0,0],t:20}};syncFieldJournal();if(!j.textContent.includes('waystones 1/3'))return false;
+setupLand('meadow',true,false);return j.style.display==='none'
+"""
+cases['Field boss does not replace the main story quest'] = """
+setupLand('dark',true,false);state='play';dlg=null;trans=null;F.book=F.g=true;enemies=[];const before=objective();
+const z=ZONES.dark[0];spawnBoss(z.fieldBoss,P.x+120,P.y);return objective()===before&&before.includes('Slime King')
+"""
+
+cases['mobile Void dialogue portraits retain exact earned evolution even with heroes hidden'] = """
+document.body.appendChild(dpc);dpc.style.cssText='display:block;width:244px;height:225px';
+land='void';ascMode='off';ascSet=false;HERO={};ng=0;car=null;
+F.o=F.g=F.it=true;const called=[];const sol0=drawSoltherion,az0=drawAzmodrath,vym0=drawVymorgath;
+drawSoltherion=(f,o)=>{called.push(['sol',o.rank]);return sol0(f,o)};
+drawAzmodrath=(...a)=>{called.push(['azm',a[6]]);return az0(...a)};
+drawVymorgath=(f,o)=>{called.push(['vym',o.rank]);return vym0(f,o)};
+for(let r=0;r<=4;r++){
+ for(const [k,b] of Object.entries({O,G,D})){b.on=false;b.shiny=r>=1;F['p'+k]=r>=3;F['q'+k]=r>=4}
+ F.vb=F.hb=r>=2?2:0;F.demon=r>=2;
+ for(const [name,kind] of [['Aurelith','sol'],['Vaelzareth','azm'],['Dravoryn','vym']]){
+  dlg={lines:[[name,'Test']],i:0};lastSpk=name;spkT=-1e5;called.length=0;drawPortrait();
+  if(!called.some(a=>a[0]===kind&&a[1]===r))throw Error(name+' rank '+r+' '+JSON.stringify(called));
+  const w=dpc.width,h=dpc.height,p=dpc.getContext('2d').getImageData(0,0,w,h).data;
+  let solid=0;for(let j=0;j<w*h;j++)if(p[j*4+3]>200){solid++;if(j<w||j>=w*(h-1)||j%w===0||j%w===w-1)throw Error(name+' rank '+r+' clipped')}if(solid<300)throw Error(name+' empty');
+ }
+}
+return true
+"""
+cases['NG+1 preserves only earned partial hero forms across reload'] = """
+P.k=100;HERO={};EMBS={};infU=false;O.shiny=true;F.vb=2;F.demon=false;F.hb=0;F.pO=true;F.qO=false;F.pG=F.qG=F.pD=F.qD=false;
+save();startNGP();if(ng!==1||lvOf(O)!==4||lvOf(G)!==1||lvOf(D)!==1||heroU('O'))return false;
+startCont('P',loadSave('P'));return lvOf(O)===4&&lvOf(G)===1&&lvOf(D)===1&&!heroU('O')
+"""
+
 failed = []
 with sync_playwright() as pw:
     browser = pw.chromium.launch(executable_path=shutil.which("chromium"))
