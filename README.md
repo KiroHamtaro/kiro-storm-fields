@@ -4,6 +4,8 @@ A top-down action RPG that runs in any browser, on phone or desktop. You play Ki
 
 ## Play
 
+- Install as an app (phone or computer): https://kirohamtaro.github.io/kiro-storm-fields/app/ (installable, works offline after the first load; built from the private kiro-storm-fields-app repo)
+
 - Online: https://claude.ai/artifact/VtYY7hxkSs14VYnTuNqKyb
 - Locally: download `index.html` and open it in a browser.
 - GitHub Pages: in this repo's Settings → Pages, choose "Deploy from a branch", branch `main`, folder `/ (root)`.
