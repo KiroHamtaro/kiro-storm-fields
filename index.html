@@ -185,7 +185,7 @@ body.cine .u5row,body.cine #pauseBtn,body.cine .hud,body.cine .ctrl,body.cine .u
     <div class="slotc"><div class="sh"><b>Slot 1 · Permanent</b><span id="s1i">Empty</span></div><p class="sn">Can't be erased. After defeating the Father, defeat 100,000 more monsters (1,000,000 in later runs) to unlock New Game+.</p><button class="go" id="s1c">Start</button></div>
     <div class="slotc"><div class="sh"><b>Slot 2 · Free play</b><span id="s2i">Empty</span></div><button class="go" id="s2c" hidden>Continue</button><button class="go alt" id="s2n">New game</button></div>
     </div>
-    <div id="setPanel" hidden><h2 style="margin:6px 0 10px">Settings</h2>
+    <div id="setPanel" hidden><h2 style="margin:6px 0 10px">Settings <span style="font-size:12px;color:#b9c7d9;font-weight:500">· Build 55</span></h2>
       <div class="spdrow"><span>Music volume (tap once on the screen if you hear nothing; on iPhone also check the silent switch)</span><div class="seg musseg"></div></div>
       <div class="spdrow"><span>Soundtrack</span><div class="seg scoreseg"></div></div>
       <div class="spdrow"><span>Graphics quality (Balanced adapts to busy battles)</span><div class="seg fxseg"></div></div>
@@ -247,7 +247,7 @@ body.cine .u5row,body.cine #pauseBtn,body.cine .hud,body.cine .ctrl,body.cine .u
       <div class="spdrow"><span>Kiro 2: use your Kiro 1 kills as strength</span><div class="seg bseg" data-b="Leg"></div></div>
       <div class="spdrow"><span>AtkSpd</span><div class="seg spdseg"></div></div>
     <div class="spdrow"><span>Party health bars</span><div class="seg partybarseg"></div></div>
-    <p>Your progress is saved.</p>
+    <p id="pauseSaveStatus" role="status" aria-live="polite">Saving progress…</p>
     <button class="go" id="resumeBtn">Resume</button>
     <div id="msRow"><button class="go alt" id="msBtn">Save game</button><p class="sn" id="msTxt" style="margin:6px 0 0;font-size:12px;opacity:.85"></p></div>
     <button class="go alt" id="menuBtn">Main menu</button>
@@ -451,11 +451,17 @@ const bossList=()=>enemies.filter(e=>e.boss&&!e.dead);
 function campaignId(s){return s?.F?.lineage||s?.car?.lineage||s?.lineage||s?.F?.rid||null}
 function saveObj(){if(F&&!F.rid)F.rid=Date.now().toString(36)+Math.random().toString(36).slice(2,7);if(F&&!F.lineage)F.lineage=F.rid;return {v:4,profile:profileSnapshot(),car,ng,lineage:F?.lineage||F?.rid||null,atkB:P.atkB,spdB:P.spdB||0,defB:P.defB||0,penB:P.penB||0,mvB:P.mvB||0,hpB:P.hpB||0,k:P.k,gear:P.gear,land,F,O:{k:O.k,s:O.shiny},G:{k:G.k,s:G.shiny},D:{k:D.k,s:D.shiny},ts:Date.now()}}
 let saveErrorAt=0;
-function save(){if(!P||state==='start')return false;try{localStorage.setItem(key(slot),JSON.stringify(saveObj()))}catch(e){const now=Date.now();if(!saveErrorAt||now-saveErrorAt>=20000){saveErrorAt=now;toast('Progress could not be saved. Free up storage before leaving the game.','#ff8a8a')}return false}saveErrorAt=0;try{localStorage.setItem('kiroLocalTs',String(Date.now()))}catch(e){}cloudPush(false);return true}
+function indicateSave(ok){const el=$('pauseSaveStatus');if(!el)return;el.textContent=ok?'Progress saved on this device.':'Progress NOT saved — free up storage, then retry. Your previous save is intact.';el.style.color=ok?'#9dff9a':'#ff8a8a'}
+function save(){if(!P||state==='start')return false;try{localStorage.setItem(key(slot),JSON.stringify(saveObj()))}catch(e){if(state==='pause')indicateSave(false);const now=Date.now();if(!saveErrorAt||now-saveErrorAt>=20000){saveErrorAt=now;toast('Progress could not be saved. Free up storage before leaving the game.','#ff8a8a')}return false}saveErrorAt=0;if(state==='pause')indicateSave(true);try{localStorage.setItem('kiroLocalTs',String(Date.now()))}catch(e){}cloudPush(false);return true}
 const BK_KEYS=['kiroArchivedSaves','sparkitSlotM','sparkitSlotP','sparkitSlotF','kiroSkins','kiroSkin','kiroLooks','sparkitAspd','kiroArmorU','kiroArmor','kiroAllyMode','kiroInfU','sparkitSlotK','kiroBRar','kiroBStar','kiroBLeg','kiroVol','kiroMusicStyle','kiroPet','kiroHostArm','kiroInfOff','kiroHero','kiroEmberS','kiroEmg','kiroEcho','kiroMemSeen','kiroTitles','kiroSeed','kiroAsc','kiroKF','kiroCleanNext','kiroFx'];
 function backupObj(){const o={kiroBackup:1,ts:Date.now()};try{for(const k of BK_KEYS){const v=localStorage.getItem(k);if(v!=null)o[k]=v}}catch(e){}return o}
 function backupCode(){return btoa(unescape(encodeURIComponent(JSON.stringify(backupObj()))))}
-function applyBackup(o){if(!o||o.kiroBackup!==1)throw new Error('bad');try{for(const k of BK_KEYS){if(typeof o[k]==='string')localStorage.setItem(k,o[k])}localStorage.setItem('kiroLocalTs',String(o.ts||Date.now()))}catch(e){}
+function applyBackup(o){if(!o||o.kiroBackup!==1)throw new Error('bad');
+  // Stage storage changes before updating live progression; a failed import must not report success.
+  const incoming=BK_KEYS.filter(k=>typeof o[k]==='string').map(k=>[k,o[k]]);
+  incoming.push(['kiroLocalTs',String(o.ts||Date.now())]);const before=new Map(),changed=[];
+  try{for(const [k] of incoming)before.set(k,localStorage.getItem(k));for(const [k,v] of incoming){localStorage.setItem(k,v);changed.push(k)}}
+  catch(e){let rollbackOK=true;for(const k of changed.reverse())try{const v=before.get(k);if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v)}catch(e){rollbackOK=false}const err=new Error(rollbackOK?'Backup could not be saved. Free up device storage and retry; previous data was restored.':'Backup restore was interrupted. Keep your original backup and free up storage before retrying.');err.kiroStorage=true;throw err}
   try{skinsU=JSON.parse(localStorage.getItem('kiroSkins')||'["base"]');skin=localStorage.getItem('kiroSkin')||'base';if(!SKINS[skin]||!skinsU.includes(skin))skin='base';aspd=+localStorage.getItem('sparkitAspd')||1;armorU=localStorage.getItem('kiroArmorU')==='1';infU=localStorage.getItem('kiroInfU')==='1';armorSet=localStorage.getItem('kiroArmor')!=='0';bRar=localStorage.getItem('kiroBRar')!=='0';bStar=localStorage.getItem('kiroBStar')!=='0';bLeg=localStorage.getItem('kiroBLeg')!=='0';allyMode=localStorage.getItem('kiroAllyMode')||'mine';if(allyMode==='auto')allyMode='mine'}catch(e){}
   // Restore the live unlock caches as well as localStorage; older backups may omit them.
   const readRecord=(k,previous)=>{if(typeof o[k]!=='string')return previous;try{const v=JSON.parse(o[k]);return v&&typeof v==='object'&&!Array.isArray(v)?v:previous}catch(e){return previous}};
@@ -467,7 +473,7 @@ async function cloudPush(force){if(!cdb||cloudOff)return;if(!force&&Date.now()-c
   try{await cdb.doc('data/users/'+cuid+'/kiroBackup').set({json:JSON.stringify(backupObj()),ts:Date.now()})}catch(e){if(e&&(e.code==='invalid_argument'||e.code==='revoked'||e.code==='not_granted'||e.code==='capability_disabled')){cloudOff=true;$('cloudSt').textContent='Cloud save is not available for your account on this link. Use a backup file or save code instead.'}}
   cloudBusy=false;if(cloudAgain){cloudAgain=false;cloudPush(true)}}
 async function cloudCheck(){if(!cdb)return;try{const sn=await cdb.doc('data/users/'+cuid+'/kiroBackup').get();if(!sn.exists)return;const d=sn.data(),lt=+(localStorage.getItem('kiroLocalTs')||0);
-  if(d&&typeof d.json==='string'&&+d.ts>lt+5000){const b=$('cloudRestore');b.hidden=false;b.textContent=`Restore cloud save from ${new Date(+d.ts).toLocaleString()}`;b.onclick=()=>{try{applyBackup(JSON.parse(d.json));b.hidden=true;$('bkMsg').textContent='Cloud save restored.'}catch(e){$('bkMsg').textContent='That cloud save could not be read.'}}}}catch(e){}}
+  if(d&&typeof d.json==='string'&&+d.ts>lt+5000){const b=$('cloudRestore');b.hidden=false;b.textContent=`Restore cloud save from ${new Date(+d.ts).toLocaleString()}`;b.onclick=()=>{try{applyBackup(JSON.parse(d.json));b.hidden=true;$('bkMsg').textContent='Cloud save restored.'}catch(e){$('bkMsg').textContent=e?.kiroStorage?e.message:'That cloud save could not be read.'}}}}catch(e){}}
 (async()=>{try{if(!window.claude||!window.claude.use)return;const db=await window.claude.use('db'),u=await window.claude.use('user');if(!db||!u)return;const id=await u.id();if(!id)return;cdb=db;cuid=id;$('cloudSt').textContent='Cloud save is on: your progress also syncs to your Claude account, so it follows you to any device where you open this game signed in. You can still download a backup file for Google Drive.';cloudCheck();cloudPush(true)}catch(e){}})();
 function markCleanStart(){localStorage.removeItem(SK);localStorage.setItem('kiroCleanNext','1');localStorage.setItem('kiroLocalTs',String(Date.now()));const b=$('cloudRestore');b.hidden=true;b.onclick=null;cloudPush(true)}
 function saveRecord(v){return !!(v&&typeof v==='object'&&!Array.isArray(v))}
@@ -4867,7 +4873,7 @@ function drawSin(z){const R=99,a=Math.min(1,z.t/.6,(45-z.t)/.6),jy=z.jmp>0?Math.
   }
   if(z.mode==='spin'){ctx.strokeStyle='rgba(255,45,68,.56)';ctx.lineWidth=8;ctx.beginPath();ctx.arc(0,0,(R+1.6*CM())*1.2*.85,time*14,time*14+4);ctx.stroke();ctx.strokeStyle='rgba(180,40,255,.72)';ctx.lineWidth=3;for(let v=0;v<8;v++){const vx=(v%2?1:-1)*R*(.16+.09*(v%3)),vy=-R*.36+(v>>1)*R*.17;ctx.beginPath();ctx.moveTo(vx,vy);ctx.lineTo(vx+(v%2?1:-1)*R*.13,vy+R*.08);ctx.lineTo(vx,vy+R*.2);ctx.stroke()}ctx.save();ctx.translate(R*.62,-R*.25);ctx.rotate(spin);ctx.translate(0,R*1.2);ctx.scale(1.6,1.6);ctx.translate(0,-R*1.2);ctx.strokeStyle='#ff536c';const blade=ctx.createLinearGradient(-R*.28,R*.55,R*.65,-R*.2);blade.addColorStop(0,'#26030a');blade.addColorStop(.48,'#941b31');blade.addColorStop(.78,'#321821');blade.addColorStop(1,'#e4a4a6');ctx.fillStyle=blade;ctx.lineWidth=5;ctx.beginPath();ctx.moveTo(0,R*1.2);ctx.quadraticCurveTo(R*.95,R*.5,R*.54,-R*.18);ctx.quadraticCurveTo(R*.38,R*.45,-R*.28,R*.55);ctx.quadraticCurveTo(R*.22,R*.65,0,R*1.2);ctx.fill();ctx.stroke();ctx.restore()}ctx.restore()}
 let errN=0,errShown=0,slowT=0,fastT=0,lastMobileFrame=0;
-function frame(now){requestAnimationFrame(frame);const mobile=isMobilePerf();if((fxMode==='low'||mobile&&fxMode==='auto'&&autoFxLow)&&now-lastMobileFrame<33)return;lastMobileFrame=now;const raw=(now-prev)/1000,dt=Math.min(.05,raw);prev=now;if(raw<1)fxFrameMs=raw*1000;
+function frame(now){requestAnimationFrame(frame);const mobile=isMobilePerf();if((fxMode==='low'||mobile&&fxMode==='auto'&&autoFxLow)&&now-lastMobileFrame<33)return;lastMobileFrame=now;const raw=Math.max(0,(now-prev)/1000),dt=Math.min(.05,raw);prev=now;if(raw<1)fxFrameMs=raw*1000;
   if(state==='play'&&raw<1){if(raw>.045)slowT+=raw;else slowT=Math.max(0,slowT-raw*.5);if(slowT>3&&dprCap>1.01){dprCap=Math.max(1,dprCap-.5);resize();slowT=0}}
   try{if(state==='start'){if(ccOpen){time+=dt;drawCC()}musTick();return}time+=state==='cine'?dt:0;if(state==='cine'&&cine){drawCine(dt);musTick();return}if(state==='play')update(dt);else if(trans&&state!=='pause')update(dt);if(P){draw();hud(dt)}document.body.classList.toggle('indlg',!!dlg||state==='ngp'||state==='evil');if(dlg&&!$('dlgOv').hidden)drawPortrait();if(ccOpen){time+=dt;drawCC()}if(state==='pause'){drawShowcase();pStatsT=(pStatsT||0)-dt;if(pStatsT<=0){pStatsT=.5;drawPStats();drawTitles()}}musTick()}
   catch(err){errN++;try{ctx.setTransform(1,0,0,1,0,0);ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';ctx.shadowBlur=0}catch(e){}console.error(err);if(errN>3&&performance.now()-errShown>20000){errShown=performance.now();try{toast('A glitch happened, but the game kept running. ('+String(err&&err.message||err).slice(0,60)+')','#ff8a8a')}catch(e){}}}}
@@ -5331,23 +5337,24 @@ const THM={
  dream:{r:261.63,sc:'lyd',bpm:52,pr:[0,4,1,4],ar:[0,4,7,11],mel:.3,sd:23,bell:1,soft:1},
  lonely:{r:220,sc:'min',bpm:54,pr:[0,5,3,6],ar:[0,2,4],mel:.3,sd:24,bell:1,soft:1}};
 let dlgMood='';const TENSE=['The Shadow','The Masked Host','Belial','Hades','The Seneschal','The Queen of Vengeance','Shemihaza','Lucifer'];
-function initAudio(){if(AC){if(AC.state==='suspended')AC.resume();return}try{AC=new(window.AudioContext||window.webkitAudioContext)()}catch(e){return}
+function initAudio(){if(AC){return}try{AC=new(window.AudioContext||window.webkitAudioContext)()}catch(e){return}
   const comp=AC.createDynamicsCompressor();comp.threshold.value=-20;comp.ratio.value=3;mOut=AC.createGain();mOut.gain.value=musVol*.48;mOut.connect(comp);comp.connect(AC.destination);try{const len=AC.sampleRate*2.6,ir=AC.createBuffer(2,len,AC.sampleRate);for(let c=0;c<2;c++){const d2=ir.getChannelData(c);for(let i=0;i<len;i++)d2[i]=(Math.random()*2-1)*Math.pow(1-i/len,2.6)}const cvb=AC.createConvolver();cvb.buffer=ir;const wet=AC.createGain();wet.gain.value=.22;mOut.connect(cvb);cvb.connect(wet);wet.connect(comp)}catch(e){}sfxOut=AC.createGain();sfxOut.gain.value=.5;sfxOut.connect(comp);
   const nb=AC.createBuffer(1,AC.sampleRate*.5,AC.sampleRate),d=nb.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;mNoise=nb;setInterval(musSched,60)}
-let silA=null;function unlockIOS(){try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}try{if(!silA){silA=new Audio('data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA=');silA.loop=true;silA.volume=0.01;silA.setAttribute('playsinline','')}const pr=silA.play();if(pr&&pr.catch)pr.catch(()=>{})}catch(e){}
- if(AC){if(AC.state!=='running')AC.resume();try{const b=AC.createBuffer(1,1,22050),s2=AC.createBufferSource();s2.buffer=b;s2.connect(AC.destination);s2.start(0)}catch(e){}}}
-function audioGo(){initAudio();unlockIOS()}
+let silA=null,audioPrimed=false;function unlockIOS(){try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}try{if(!silA){silA=new Audio('data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA=');silA.loop=true;silA.volume=0.01;silA.setAttribute('playsinline','')}if(silA.paused){const pr=silA.play();if(pr&&pr.catch)pr.catch(()=>{})}}catch(e){}
+ if(AC){const needsPrime=!audioPrimed||AC.state!=='running';if(AC.state!=='running')try{Promise.resolve(AC.resume()).catch(()=>{})}catch(e){}if(needsPrime)try{const b=AC.createBuffer(1,1,22050),s2=AC.createBufferSource();s2.buffer=b;s2.connect(AC.destination);s2.onended=()=>{try{s2.disconnect()}catch(e){}};s2.start(0);audioPrimed=true}catch(e){}}}
+function audioGo(){initAudio();if(!audioPrimed||AC?.state!=='running'||silA?.paused)unlockIOS()}
 addEventListener('pointerdown',audioGo,{passive:true});addEventListener('touchend',audioGo,{passive:true});addEventListener('click',audioGo);addEventListener('keydown',audioGo);
-document.addEventListener('visibilitychange',()=>{if(!AC)return;if(document.hidden)AC.suspend();else AC.resume()});
+document.addEventListener('visibilitychange',()=>{if(!AC)return;try{Promise.resolve(document.hidden?AC.suspend():AC.resume()).catch(()=>{})}catch(e){}});
 function musWant(){if(state==='start')return'dream';if(state==='cine')return(cineList&&cineList.mood)||'ending';if(dlg){if(dlg.mood)return dlg.mood;const sp=(dlg.lines[dlg.i]||[])[0]||'';if((sp==='Aurelith'&&!O.on)||(sp==='Vaelzareth'&&!G.on)||(sp==='Dravoryn'&&!D.on))return'trapped';return TENSE.some(n=>sp.startsWith(n))?'tense':'dialog'}const b=bossList();if(b.length){if(b.some(e=>['father','shadow','devourer','god'].includes(e.boss)))return'final';if(b.some(e=>/^mem[OGD]$/.test(e.boss)))return'bossMem';const ct=(b[0].B&&b[0].B.cat)||'';return ct==='heaven'||b[0].boss==='angel'?'bossHoly':(ct==='hell'||ct==='fallen'||/demon|slime|lord/i.test(b[0].boss||''))?'bossHell':'boss'}return{unified:'world',mortal:'world',hearth:'hearth'}[land]||(THM[land]?land:'meadow')}
-function musTick(){if(!AC||!mOut)return;mOut.gain.setTargetAtTime(musVol*.48,AC.currentTime,.2);const w=musWant();if(scoreTick(w))return;if(w===mTheme)return;
+let lastMusGain=null;
+function musTick(){if(!AC||!mOut||AC.state!=='running')return;const gain=musVol*.48;if(lastMusGain!==gain){mOut.gain.cancelScheduledValues(AC.currentTime);mOut.gain.setTargetAtTime(gain,AC.currentTime,.2);lastMusGain=gain}const w=musWant();if(scoreTick(w))return;if(w===mTheme)return;
   const t=AC.currentTime;if(mBus){const ob=mBus;ob.gain.setTargetAtTime(0,t,.8);setTimeout(()=>{try{ob.disconnect()}catch(e){}},3000)}
-  mBus=AC.createGain();mBus.gain.setValueAtTime(0,t);mBus.gain.setTargetAtTime(1,t+.1,.9);const lp=AC.createBiquadFilter();lp.type='lowpass';lp.frequency.value=THM[w].soft?1700:2800;mBus.connect(lp);lp.connect(mOut);mBus.lp=lp;
+  mBus=AC.createGain();mBus.gain.setValueAtTime(0,t);mBus.gain.setTargetAtTime(1,t+.1,.9);const lp=AC.createBiquadFilter();lp.type='lowpass';lp.frequency.value=(THM[w]||THM.meadow).soft?1700:2800;mBus.connect(lp);lp.connect(mOut);mBus.lp=lp;
   mTheme=w;mStep=0;mNext=t+.15}
 function frq(T,deg,oct){const sc=MSC[T.sc],L=sc.length,o=Math.floor(deg/L),i=((deg%L)+L)%L;return T.r*Math.pow(2,(sc[i]+12*(o+oct))/12)}
 function tone(f,t,dur,type,vol,att,dest,det){const o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.value=f;if(det)o.detune.value=det;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+att);g.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(g);g.connect(dest);o.start(t);o.stop(t+dur+.05)}
 function noise(t,dur,vol,hp,dest){const s2=AC.createBufferSource(),f=AC.createBiquadFilter(),g=AC.createGain();s2.buffer=mNoise;f.type='highpass';f.frequency.value=hp;g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.0001,t+dur);s2.connect(f);f.connect(g);g.connect(dest);s2.start(t);s2.stop(t+dur+.02)}
-function musSched(){if(!AC||!mBus||!mTheme||AC.state!=='running'||musVol<=0)return;const T=THM[mTheme],st=60/T.bpm/2;
+function musSched(){if(!AC||!mBus||!mTheme||AC.state!=='running'||musVol<=0)return;const T=THM[mTheme]||THM.meadow,st=60/T.bpm/2;
   if(mNext<AC.currentTime-.5)mNext=AC.currentTime+.05;
   while(mNext<AC.currentTime+.3){const i=mStep,bar=Math.floor(i/8),k=i%8,ch=T.pr[bar%T.pr.length],t=mNext,B=mBus,ph=bar%8;
     if(k===0){for(const dd of[0,2,4]){const f=frq(T,ch+dd,T.low?-1:0);tone(f,t,st*9.5,T.soft?'sine':'triangle',T.soft?.06:.05,st*3.2,B,-5);if(T.soft)tone(f,t,st*9.5,'sine',.025,st*3.5,B,7)}}
@@ -5443,12 +5450,12 @@ $('s1n').onclick=()=>{const b=$('s1n');if(!b.dataset.c){b.dataset.c='1';b.textCo
 $('s2n').onclick=()=>{const b=$('s2n');if(loadSave('F')&&!b.dataset.c){b.dataset.c='1';b.textContent='Tap again to erase slot 2';return}startNew('F')};
 $('againBtn').onclick=()=>{$('overOv').hidden=true;P.hp=pMax();setupLand(land);state='play';prev=performance.now()};
 function buildAtlas(){const seen=F&&F.zones||{};$('atlasRows').innerHTML=zoneList.map(z=>{const ok=!!seen[z.id];return `<div class="atlas-card ${ok?'':'unknown'}"><b>${z.name}</b><small>${z.desc}</small><div class="status">${ok?'Discovered':'Uncharted'}</div></div>`}).join('');const n=zoneList.filter(z=>seen[z.id]).length;$('atlasProgress').textContent=`${n} of ${zoneList.length} Dark and Hell territories discovered.`}
-function openAtlas(){if(state!=='play')return;save();buildAtlas();state='atlas';$('atlasOv').hidden=false;document.body.classList.add('atlas-open');prev=performance.now()}
+function openAtlas(){if(state!=='play')return;resetCombatInput();save();buildAtlas();state='atlas';$('atlasOv').hidden=false;document.body.classList.add('atlas-open');prev=performance.now()}
 function closeAtlas(){$('atlasOv').hidden=true;document.body.classList.remove('atlas-open');if(state==='atlas')state='play';prev=performance.now()}
-function pause(on){if(state!=='play'&&state!=='pause')return;state=on?'pause':'play';$('pauseOv').hidden=!on;if(on){save();msRefresh();buildOpts()}prev=performance.now()}
+function pause(on){if(state!=='play'&&state!=='pause'||!on&&state==='pause'&&$('pauseOv').hidden)return;resetCombatInput();state=on?'pause':'play';$('pauseOv').hidden=!on;if(on){save();msRefresh();buildOpts()}prev=performance.now()}
 $('resumeBtn').onclick=()=>pause(false);try{localStorage.removeItem('sparkitSlotK')}catch(e){}
 $('ccGo').onclick=openCC;$('dSkip').addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();skipDlg()});$('ccDone').onclick=closeCC;$('ccRand').onclick=ccRandom;$('ccReset').onclick=ccReset;$('ccEditDone').onclick=()=>{$('ccEditOv').hidden=true;saveLooks();buildCC()};$('ccEditOv').addEventListener('click',e=>{if(e.target===$('ccEditOv')){$('ccEditOv').hidden=true;saveLooks();buildCC()}});
-$('pauseBtn').onclick=()=>pause(state==='play');$('atlasBtn').onclick=openAtlas;$('atlasClose').onclick=closeAtlas;$('atlasOv').addEventListener('click',e=>{if(e.target===$('atlasOv'))closeAtlas()});$('menuBtn').onclick=()=>{save();cloudPush(true);showMenu()};
+$('pauseBtn').onclick=()=>pause(state==='play');$('atlasBtn').onclick=openAtlas;$('atlasClose').onclick=closeAtlas;$('atlasOv').addEventListener('click',e=>{if(e.target===$('atlasOv'))closeAtlas()});$('menuBtn').onclick=()=>{if(!save()){indicateSave(false);return}resetCombatInput();cloudPush(true);showMenu()};
 $('dlgOv').onclick=e=>{if(e.target&&e.target.id==='dSkip')return;advDlg()};
 const mm={p:$('mPanel')};const ngOK=s=>!!(s&&s.F&&(safeNG(s.ng)%2===1?s.F.n4?.done:s.F.n4?.done||s.F.father&&s.F.shadow));
 function mmShow(html){$('mMain').hidden=true;$('setPanel').hidden=true;mm.p.hidden=false;mm.p.innerHTML=html+'<button class="go alt" id="mpBack">Back</button>';$('mpBack').onclick=mmRefresh}
@@ -5498,12 +5505,14 @@ document.querySelectorAll('.ascrow').forEach(r=>r.classList.toggle('locked',!asc
  mk('.autoseg',[['on','On'],['off','Off']],autoTxt?'on':'off',v=>{autoTxt=v==='on';try{localStorage.setItem('kiroAuto',v)}catch(e){}});
  mk('.sfxseg',[['on','On'],['off','Off']],sfxOn?'on':'off',v=>{sfxOn=v==='on';try{localStorage.setItem('kiroSfx',v)}catch(e){}if(sfxOn)sfxLevel()})}
 const bkMsg=t=>{$('bkMsg').textContent=t};
-$('bkDown').onclick=async()=>{const data=JSON.stringify(backupObj(),null,1);try{const dl=window.claude&&window.claude.use?await window.claude.use('downloads'):null;if(dl){await dl.save({filename:'kiro-storm-fields-backup.json',data});bkMsg('Backup file saved. Upload it to Google Drive (or anywhere) to keep it safe.');return}}catch(e){bkMsg('The download was cancelled or blocked. Try Copy save code instead.');return}bkMsg('Downloads are not available here. Use Copy save code and paste it into a note or Google Doc.')};
+$('bkDown').onclick=async()=>{const data=JSON.stringify(backupObj(),null,1);try{const dl=window.claude&&window.claude.use?await window.claude.use('downloads'):null;if(dl){await dl.save({filename:'kiro-storm-fields-backup.json',data});bkMsg('Backup file saved. Keep it somewhere safe.');return}
+ const url=URL.createObjectURL(new Blob([data],{type:'application/json'})),a=document.createElement('a');a.href=url;a.download='kiro-storm-fields-backup-'+new Date().toISOString().slice(0,10)+'.json';document.body.appendChild(a);try{a.click();bkMsg('Backup download requested. Check Downloads or Files to confirm it saved.')}finally{a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000)}
+ }catch(e){bkMsg('The download was blocked. Try Copy save code instead.')}};
 $('bkCopy').onclick=async()=>{const c=backupCode();try{await navigator.clipboard.writeText(c);bkMsg('Save code copied. Paste it into a note, email or Google Doc to keep it.')}catch(e){$('bkPasteBox').hidden=false;$('bkText').value=c;$('bkText').select();bkMsg('Copy the code in the box above and keep it somewhere safe.')}};
 $('bkFile').onclick=()=>$('bkInput').click();
-$('bkInput').onchange=async e=>{const f=e.target.files&&e.target.files[0];if(!f)return;try{applyBackup(parseBackup(await f.text()));bkMsg('Backup loaded! Your slots, outfits and settings are restored.')}catch(err){bkMsg('That file is not a Kiro backup.')}e.target.value=''};
+$('bkInput').onchange=async e=>{const f=e.target.files&&e.target.files[0];if(!f)return;try{applyBackup(parseBackup(await f.text()));bkMsg('Backup loaded! Your slots, outfits and settings are restored.')}catch(err){bkMsg(err?.kiroStorage?err.message:'That file is not a Kiro backup.')}e.target.value=''};
 $('bkPaste').onclick=()=>{const b=$('bkPasteBox');b.hidden=!b.hidden;if(!b.hidden){$('bkText').value='';$('bkText').focus()}};
-$('bkLoad').onclick=()=>{try{applyBackup(parseBackup($('bkText').value));$('bkPasteBox').hidden=true;bkMsg('Save code loaded! Your slots, outfits and settings are restored.')}catch(err){bkMsg('That code did not work. Check that you pasted all of it.')}};
+$('bkLoad').onclick=()=>{try{applyBackup(parseBackup($('bkText').value));$('bkPasteBox').hidden=true;bkMsg('Save code loaded! Your slots, outfits and settings are restored.')}catch(err){bkMsg(err?.kiroStorage?err.message:'That code did not work. Check that you pasted all of it.')}};
 $('cineSkip').onclick=e=>{e.stopPropagation();if(cine)endCine()};
 cv.addEventListener('pointerdown',()=>{if(state!=='cine'||!cine)return;const sh=cineList[cine.i];if(!sh)return;if(cine.t<sh.d*.55)cine.t=sh.d*.55;else{cine.go=true;cine.t=Math.max(cine.t,sh.d-.4)}});
 L.egg=[['','In the long grass of the Unified World, something round and warm glows between the roots of a tree.',NR],['Dravoryn','...An EGG. A dragon egg! Abandoned! Who abandons a dragon egg?!',COL.D],['','The shell cracks. A tiny black dragon tumbles out. She sneezes a puff of purple fire and stares straight at Dravoryn.',NR],['Dravoryn','She thinks I am her father. Bird, what do I do? I ate everyone who ever looked at me like that!',COL.D],['Aurelith','You ask it questions. You let it disagree with you. You become the king your teacher hoped you would be.',COL.O],['Dravoryn','...Little one. Are you happy?',COL.D],['','The baby dragon squeaks and climbs onto Dravoryn\'s head, where she clearly intends to live. Far away at the Ember Peaks, flowers have begun to grow on Ashgrim\'s grave.',NR],['Dravoryn','HAHA! I will call you Nyxara. And you may argue with me whenever you like!',COL.D]];
@@ -5529,18 +5538,33 @@ function buildBuffs(){document.querySelectorAll('.bseg').forEach(el=>{const k=el
   el.querySelectorAll('button').forEach(b=>b.onclick=()=>{const v=b.dataset.v==='1';if(k==='Rar')bRar=v;else if(k==='Star')bStar=v;else bLeg=v;try{localStorage.setItem('kiroB'+k,v?'1':'0')}catch(e){}if(P){if(slot==='K')P.k=(F.k2||0)+(bLeg?(F.lk||0):0);P.smT=SM();P.hp=Math.min(P.hp,pMax())}buildBuffs()})})}
 function buildArmor(){document.querySelectorAll('.armseg').forEach(el=>{const row=el.parentElement;row.style.display=armorU||infU?'flex':'none';row.querySelector('span').textContent=infU&&!infOff?'Infernal Divine Armor (3x HP, damage and defense = 1.5x Divine Armor; walk 20% faster; instant skill cooldowns; Fusion All combines all four heroes\' stats plus 50%; Trinity Summon merges the three Seeds; 50% chance to resist each debuff, and debuffs that land are halved; each hit has a 0.5% chance to seal the enemy\'s skills for 0.5s)':'Divine Armor (2x HP, damage, speed, defense; 20% chance to resist each debuff, and debuffs that land are halved; each hit has a 0.5% chance to seal the enemy\'s skills for 0.5s)';el.innerHTML=infU?`<button data-v="i" class="${armorSet&&!infOff?'on':''}">Infernal</button><button data-v="1" class="${armorSet&&infOff?'on':''}">Divine</button><button data-v="0" class="${armorSet?'':'on'}">Off</button>`:`<button data-v="1" class="${armorSet?'on':''}">On</button><button data-v="0" class="${armorSet?'':'on'}">Off</button>`;el.querySelectorAll('button').forEach(b=>b.onclick=()=>{const v=b.dataset.v;armorSet=v!=='0';if(infU&&v!=='0')infOff=v==='1';try{localStorage.setItem('kiroArmor',armorSet?'1':'0');localStorage.setItem('kiroInfOff',infOff?'1':'0')}catch(e){}if(P){if(fused&&!fusionReady())unfuse(true);if(tmu&&!infOn())endTmu(true);P.hp=Math.min(P.hp,pMax())}buildArmor()})})}
 buildArmor();buildAlly();buildBuffs();buildMus();buildFx();
-document.addEventListener('visibilitychange',()=>{if(document.hidden){save();cloudPush(true);if(state==='play')pause(true)}});
-addEventListener('pagehide',save);
-addEventListener('keydown',e=>{keys[e.code]=true;if((e.code==='KeyE'||e.code==='KeyK'||e.code==='KeyQ')&&(!kFinalOn()||!e.repeat))thunderWant=true;if(e.code==='KeyR')release();if(e.code==='KeyF')toggleFuse();if(e.code==='KeyN')toggleCloudNine();if(e.code==='Digit1')ult4('O');if(e.code==='Digit2')ult4('G');if(e.code==='Digit3')ult4('D');if(e.code==='KeyP'||e.code==='Escape')pause(state==='play');if((e.code==='Enter'||e.code==='Space')&&state==='dlg'){advDlg();e.preventDefault()}if(e.code.startsWith('Arrow')||e.code==='Space')e.preventDefault()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){resetCombatInput();if(state==='play')pause(true);else if(state!=='start')save();if(state!=='start'&&!saveErrorAt)cloudPush(true)}});
+addEventListener('pagehide',()=>{resetCombatInput();save()});
+addEventListener('blur',resetCombatInput);
+function resetCombatInput(){for(const k of Object.keys(keys))delete keys[k];shockHeld=false;shockPointer=null;thunderWant=false;joyReset()}
+function gameKeyDown(e){
+ const t=e.target;if(e.isComposing||t?.isContentEditable||['INPUT','TEXTAREA','SELECT'].includes(t?.tagName)||e.ctrlKey||e.metaKey||e.altKey)return;
+ const c=e.code;
+ if(c==='Escape'&&state==='atlas'){if(!e.repeat)closeAtlas();e.preventDefault();return}
+ if((c==='KeyP'||c==='Escape')&&(state==='play'||state==='pause')){if(!e.repeat)pause(state==='play');e.preventDefault();return}
+ if(state==='dlg'&&(c==='Enter'||c==='Space')){if(!e.repeat)advDlg();e.preventDefault();return}
+ if(state!=='play')return;
+ keys[c]=true;
+ if(['KeyE','KeyK','KeyQ'].includes(c)&&(!kFinalOn()||!e.repeat))thunderWant=true;
+ if(!e.repeat){if(c==='KeyR')release();if(c==='KeyF')toggleFuse();if(c==='KeyN')toggleCloudNine();if(c==='Digit1')ult4('O');if(c==='Digit2')ult4('G');if(c==='Digit3')ult4('D')}
+ if(c.startsWith('Arrow')||c==='Space')e.preventDefault()
+}
+addEventListener('keydown',gameKeyDown);
 addEventListener('keyup',e=>{keys[e.code]=false});
 const jz=$('joyZone'),jb=$('jb'),jk=$('jk');
-jz.addEventListener('pointerdown',e=>{if(joy.id!==null)return;joy.id=e.pointerId;joy.x=e.clientX;joy.y=e.clientY;joy.vx=joy.vy=0;jz.setPointerCapture(e.pointerId);jb.style.left=e.clientX+'px';jb.style.top=e.clientY+'px';jb.style.display='block';jk.style.transform='';$('hint').style.display='none'});
+jz.addEventListener('pointerdown',e=>{if(joy.id!==null)return;if(state!=='play')return;joy.id=e.pointerId;joy.mv=performance.now();joy.x=e.clientX;joy.y=e.clientY;joy.vx=joy.vy=0;try{jz.setPointerCapture(e.pointerId)}catch(e){}jb.style.left=e.clientX+'px';jb.style.top=e.clientY+'px';jb.style.display='block';jk.style.transform='';$('hint').style.display='none'});
 jz.addEventListener('pointermove',e=>{if(e.pointerId!==joy.id)return;let dx=e.clientX-joy.x,dy=e.clientY-joy.y;const d=Math.hypot(dx,dy),m=50;if(d>m){dx=dx/d*m;dy=dy/d*m}joy.vx=dx/m;joy.vy=dy/m;jk.style.transform=`translate(${dx}px,${dy}px)`});
 const jend=e=>{if(e.pointerId!==joy.id)return;joy.id=null;joyEndT=performance.now();joy.vx=joy.vy=0;jb.style.display='none'};
 jz.addEventListener('pointerup',jend);jz.addEventListener('pointercancel',jend);
-const sb=$('shock');
-sb.addEventListener('pointerdown',e=>{e.preventDefault();shockHeld=true;sb.setPointerCapture(e.pointerId)});
-['pointerup','pointercancel','lostpointercapture'].forEach(n=>sb.addEventListener(n,()=>{shockHeld=false}));
+const sb=$('shock');let shockPointer=null;
+sb.addEventListener('pointerdown',e=>{e.preventDefault();if(state!=='play'||shockPointer!==null)return;shockPointer=e.pointerId;shockHeld=true;try{sb.setPointerCapture(e.pointerId)}catch(e){}});
+function endShock(e){if(e.pointerId!==shockPointer)return;shockPointer=null;shockHeld=false}
+['pointerup','pointercancel'].forEach(n=>window.addEventListener(n,endShock,true));sb.addEventListener('lostpointercapture',endShock);
 $('thunder').addEventListener('pointerdown',e=>{e.preventDefault();thunderWant=true});
 $('rel').addEventListener('pointerdown',e=>{e.preventDefault();release()});
 $('fuse').addEventListener('pointerdown',e=>{e.preventDefault();toggleFuse()});
@@ -6939,14 +6963,14 @@ function ccLock(id,form){const egg=!!((F&&F.egg)||(typeof EMBS!=='undefined'&&EM
 }catch(e){console.error(e)}}}
 
 /* Input reliability: the joystick never gets stuck on a lost finger; Settings and Map respond on touch-down */
-function joyReset(){if(joy.id===null)return;joy.id=null;joy.vx=joy.vy=0;try{joyEndT=performance.now()}catch(e){}const b=document.getElementById('jb');if(b)b.style.display='none';const k=document.getElementById('jk');if(k)k.style.transform=''}
+function joyReset(){const active=joy.id!==null;joy.id=null;joy.vx=joy.vy=0;if(active)try{joyEndT=performance.now()}catch(e){}const b=document.getElementById('jb');if(b)b.style.display='none';const k=document.getElementById('jk');if(k)k.style.transform=''}
 {const jzE=document.getElementById('joyZone');jzE.addEventListener('lostpointercapture',e=>{if(e.pointerId===joy.id)joyReset()});
  for(const n of['pointerup','pointercancel'])window.addEventListener(n,e=>{if(e.pointerId===joy.id)joyReset()},true);
  window.addEventListener('blur',joyReset);document.addEventListener('visibilitychange',()=>{if(document.hidden)joyReset()});
  jzE.addEventListener('pointerdown',e=>{if(joy.id!==null&&joy.id!==e.pointerId&&performance.now()-(joy.mv||0)>800){joyReset()}},true);
  jzE.addEventListener('pointermove',e=>{if(e.pointerId===joy.id)joy.mv=performance.now()},true)}
-{const _dl=dialog;dialog=function(){joyReset();return _dl.apply(this,arguments)}}
-{const _sc=startCine;startCine=function(){joyReset();return _sc.apply(this,arguments)}}
+{const _dl=dialog;dialog=function(){resetCombatInput();return _dl.apply(this,arguments)}}
+{const _sc=startCine;startCine=function(){resetCombatInput();return _sc.apply(this,arguments)}}
 {let lastTap=0;const fast=(id,fn)=>{const b=document.getElementById(id);if(!b)return;const oc=b.onclick;b.onclick=null;b.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();lastTap=performance.now();fn()});b.addEventListener('click',e=>{if(performance.now()-lastTap<700)return;fn()})};
  fast('pauseBtn',()=>{if(state==='play'||state==='pause')pause(state==='play')});fast('atlasBtn',()=>openAtlas())}
 
@@ -8394,7 +8418,7 @@ function drawPartyAvatar(k,b,H){const kind={O:'sol',G:'azm',D:'vym'}[k];if(kind)
   HW={flower:null,tr:null,lastPulse:0,pul:[],sent:false,arrived:false,boss:null};N2={boss:null,sent:0,tr:null,busy:0};N3={sent:0,boss:null,sp:0,saveT:0,busy:0};
   Object.assign(KF,{cd:0,pul:[],ccd:0,cT:0,hT:0,clones:[],inv:0,pcd:0,atk:0,lash:3});Object.assign(KRB,{age:6,count:0,face:1,bolts:[],land:null});
   QFX.length=0;partyTimer=0;kcl=null;emFx=[];emCd={fe:3,bv:6,kr:5,inh:30};
-  for(const k of Object.keys(keys))delete keys[k];joyReset();allyWin=0;scythes=[];zeusN=0;burnTick=0;cloudCrowd=0;mirage=null;mirageCd=8;UH={land:null,busy:0,boss:null,tk:null};N3R={t:2};window.__genieAsk=false;window.__wdAsk=false;
+  resetCombatInput();allyWin=0;scythes=[];zeusN=0;burnTick=0;cloudCrowd=0;mirage=null;mirageCd=8;UH={land:null,busy:0,boss:null,tk:null};N3R={t:2};window.__genieAsk=false;window.__wdAsk=false;
 }}
 /* ===== Age of Mastery: additive encounter, party, story and visual systems ===== */
 {const old=ccLookForm;ccLookForm=function(id){if(id==='K'&&(!ccOpen||ccId!=='K')){if(['play','pause'].includes(state)&&partyModeOn()&&!kFinalOn())return 'transformed';const live=old(id),rank=ng>=1?(F?.keptForms?.K||0):0;if(rank>CCORD.indexOf(live)&&rank<CCORD.length)return CCORD[rank]}return old(id)}}
