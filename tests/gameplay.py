@@ -1179,6 +1179,19 @@ if(solid<300)throw Error('empty')}
 return portraitKind('Aevyron')==='witness'
 """
 
+
+cases['mobile Aevyron detailed portrait frames preserve canvas state and fit'] = """
+document.body.appendChild(dpc);window.__port=true;
+try{for(const [w,h] of [[244,225],[300,250],[180,160]]){
+dpc.style.cssText='display:block;width:'+w+'px;height:'+h+'px;max-width:none;max-height:none';
+for(let i=0;i<12;i++){time=i*.68;onCanvas(dpc,(W,H)=>{ctx.globalAlpha=.86;const a=ctx.globalAlpha,m=ctx.getTransform().toString();drawActor('witness',W/2,H*.66,H);if(Math.abs(ctx.globalAlpha-a)>.0001||ctx.getTransform().toString()!==m)throw Error('canvas state leaked')});
+const W=dpc.width,H=dpc.height,p=dpc.getContext('2d').getImageData(0,0,W,H).data;let count=0;
+for(let j=0;j<W*H;j++)if(p[j*4+3]>200){count++;if(j<W||j>=W*(H-1)||j%W===0||j%W===W-1)throw Error('clipped '+i)}
+if(count<40)throw Error('empty')
+}}}finally{window.__port=false}
+return true
+"""
+
 failed = []
 with sync_playwright() as pw:
     browser = pw.chromium.launch(executable_path=shutil.which("chromium"))
