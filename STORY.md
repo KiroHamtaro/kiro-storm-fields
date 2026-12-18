@@ -40,3 +40,9 @@ The narrator (previously named Aevyron in code) is shown only as **? ? ?** in bo
 - Each distinct boss beaten as Ultimate Kiro gives one red whisper and one letter: K A G A M I R E N. Beating a boss any other way earns a warning and no letter.
 - After the 9th letter he reveals his name in 6 lines and opens "The Last Room": the player types KAGAMI REN (or REN KAGAMI).
 - Ambiguous ending: an empty pencil-drawn room, a warm lamp, a last sketch of Kiro, a faint "...thank you...", "Or perhaps it was only the wind." Solved state is remembered on the device.
+
+### Hints before NG+5
+- NG+1: once per run, after the first boss falls, ? ? ? slips in red: "—sorry. Wrong page. Forget that."
+- NG+2: during "I'm talking to you", the name box flickers to 鏡 (kagami) for a quarter second.
+- NG+3 and NG+4: bosses beaten as Ultimate Kiro show red text "...not yet... not yet...". The NG+4 intro adds: "Next time, keep him whole. Ultimate. Every time. I'll be ready."
+- All hints stop once the secret is solved.

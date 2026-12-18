@@ -8721,6 +8721,21 @@ function kgEnding(){flash=Math.max(flash,.6);dialog([
  if(n>=5)return[[WITNESS,"Back again. The room is still empty. I'm still telling the story.",WITNESS_GOLD],[WITNESS,"...So who, exactly, do you think is talking to you now?",WITNESS_GOLD]];
  return _ni(n)}}
 {const _sc=startCont;startCont=function(){const r=_sc.apply(this,arguments);try{if(F.kgDoor&&kgOn())setTimeout(()=>{if(!dlg&&state==='play')kgDoor()},1500)}catch(e){}return r}}
+
+/* KAGAMI_HINTS_V1: three quiet hints before NG+5.
+   NG+1: once per run, a stray red line after the first boss falls.
+   NG+2: the name box flickers to 鏡 during "I'm talking to you".
+   NG+3-4: bosses beaten as Ultimate Kiro whisper "...not yet..."; NG+4 intro asks to keep him Ultimate. */
+{const _bd=bossDown;bossDown=function(e){const r=_bd.apply(this,arguments);
+ try{const id=e&&e.boss;if(id&&slot==='P'&&!kgSolved()&&!String(id).startsWith('field_')){
+  if(ng===1&&!F.kgH1){F.kgH1=1;save();setTimeout(()=>dialog([kgLine("—sorry. Wrong page. Forget that.")]),700)}
+  if((ng===3||ng===4)&&kFinalOn()){texts.push({x:e.x,y:e.y-(e.r||60)-30,v:'...not yet... not yet...',t:2.6,c:KG_RED});}}}catch(err){}
+ return r}}
+{const _sd=showDlg;showDlg=function(){const r=_sd.apply(this,arguments);
+ try{const ln=dlg&&dlg.lines[dlg.i];if(ng===2&&slot==='P'&&!kgSolved()&&ln&&ln[0]===WITNESS&&/I'm talking to you/.test(ln[1])){const d0=dlg,i0=dlg.i,el=$('dSpk');
+  setTimeout(()=>{if(dlg===d0&&dlg.i===i0){el.textContent='鏡';el.style.color=KG_RED;setTimeout(()=>{el.textContent=WITNESS;el.style.color=''},260)}},900)}}catch(e){}
+ return r}}
+{const _ni=narratorIntro;narratorIntro=function(n){const l=_ni(n);if(n===4&&!kgSolved())l.splice(l.length-1,0,kgLine("Next time, keep him whole. Ultimate. Every time. I'll be ready."));return l}}
 }
 </script>
 </body>
