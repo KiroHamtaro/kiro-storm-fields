@@ -1,11 +1,12 @@
 """Run with python tests/gameplay.py after pip install playwright and playwright install chromium."""
 import shutil
+import sys
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 
-html = (Path(__file__).resolve().parents[1] / "index.html").read_text()
+html = (Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).resolve().parents[1] / "index.html").read_text()
 # Expose block-scoped game state only in the intercepted test document.
-head, tail = html.rsplit("}\n</script>", 1)
+head, tail = html.split("}\n</script>", 1)
 html = head + "window.scenario = code => eval(code);}\n</script>" + tail
 setup = """
 slot='P'; fresh(); setupLand('meadow'); state='play'; dlg=null; trans=null;
@@ -1229,6 +1230,99 @@ for(const mode of ['off','on']){
  if(solid<100||hood!==1||arms<6||fused) return false;
 }
 kfMode='off';F.partyOn=false;return !partyModeOn()&&!fused
+"""
+
+cases['Malformed gear and chest bonuses recover without invalid combat stats'] = """
+const s=saveObj();s.ng='2';s.atkB='Infinity';s.defB=-10;s.spdB='0.5';s.hpB='NaN';s.penB=9;s.mvB=-.1;
+s.gear=[{r:2,slot:0,def:12,hp:24,spd:.1},{r:999,hp:123},null,{r:1,def:'NaN',hp:-4,spd:'Infinity'},{}];
+applySave(s);buildGear();return ng===2&&P.atkB===0&&P.defB===0&&nearEq(P.spdB,.6)&&P.hpB===0&&P.penB===.99&&P.mvB===0&&P.gear.length===4&&P.gear[0].def===12&&P.gear[1]===null&&Number.isFinite(pMax())&&Number.isFinite(pDmg())
+"""
+cases['Unusable save records are not offered as Continue'] = """
+for(const v of ['[]','true','"bad"','{}','null']){localStorage.setItem(key('P'),v);if(loadSave('P')!==null)return false}
+const s=saveObj();localStorage.setItem(key('P'),JSON.stringify(s));return loadSave('P').v===4
+"""
+cases['Host arms are campaign scoped and restored with archived progress'] = """
+hostArmU=true;infU=true;localStorage.setItem('kiroHostArm','1');F.shadow=true;const old=saveObj();save();
+startNew('P');if(hostArmU||localStorage.getItem('kiroHostArm')==='1')return false;
+startCont('P',old);return hostArmU&&localStorage.getItem('kiroHostArm')==='1'
+"""
+cases['Manual save quota failure reports failure and leaves the old save'] = """
+save();const before=localStorage.getItem(key('P')),owner=Object.hasOwn(localStorage,'setItem')?localStorage:Object.getPrototypeOf(localStorage),write=owner.setItem;let alerted='';
+const orig=toast;toast=(m)=>{alerted=m};owner.setItem=function(k,v){if(k===key('M'))throw Error('quota');return write.call(this,k,v)};
+try{$('msBtn').onclick();return !loadSave('M')&&/could not|failed/i.test(alerted)&&localStorage.getItem(key('P'))===before}finally{owner.setItem=write;toast=orig}
+"""
+cases['Delayed effects cannot cross a map reload or a campaign reset'] = """
+const old=window.setTimeout,pending=[];window.setTimeout=fn=>{pending.push(fn);return pending.length};let hits=0;
+try{
+ worldLater(()=>hits++,1);setupLand('meadow',true,false);pending.splice(0).forEach(f=>f());if(hits)return false;
+ worldLater(()=>hits++,1);pending.splice(0).forEach(f=>f());if(hits!==1)return false;
+ worldLater(()=>hits++,1);fresh();pending.splice(0).forEach(f=>f());if(hits!==1)return false;
+ worldLater(()=>hits++,1);state='start';pending.splice(0).forEach(f=>f());return hits===1;
+}finally{window.setTimeout=old}
+"""
+cases['New campaign clears input, projectile and encounter state'] = """
+keys.KeyJ=true;joy.id=3;joy.vx=1;allyWin=9;scythes=[{t:5}];zeusN=4;mirage={t:3};mirageCd=0;UH.busy=1;UH.tk={k:'O'};N3R.t=0;
+fresh();return !keys.KeyJ&&joy.id===null&&joy.vx===0&&allyWin===0&&scythes.length===0&&zeusN===0&&!mirage&&mirageCd===8&&!UH.busy&&!UH.tk&&N3R.t===2
+"""
+cases['World changes clear old attack positions but retain cooldowns and party'] = """
+scythes=[{t:5}];zeusN=4;zeusT=1;CE.tem={t:30};CE.tcd=32;CE.dfb=[{}];CE.whirls=[{}];KF.pul=[{}];KF.cd=5;emFx=[{}];
+titles.complete=true;F.partyOn=true;setupLand('sky',true,false);
+return !scythes.length&&!zeusN&&!zeusT&&!CE.tem&&!CE.dfb.length&&!CE.whirls.length&&!KF.pul.length&&CE.tcd===32&&KF.cd===5&&!emFx.length&&partyModeOn()
+"""
+
+
+cases['Old boss delayed projectiles and meteor damage cannot reach another world'] = """
+const old=window.setTimeout,pending=[];window.setTimeout=fn=>{pending.push(fn);return pending.length};
+try{
+ const b=spawnBoss('father',P.x+100,P.y);fatherAbility(b,'hand',false);
+ const sh=spawnBoss('shadow',P.x+100,P.y);doomHit(sh,true);
+ setupLand('meadow',true,false);const hp=P.hp,enemyHP=b.hp;pending.splice(0).forEach(f=>f());hurtP(100,b);damage(b,100,P);
+ return b.hp===enemyHP&&P.hp===hp&&!eshots.length&&!P.frz;
+}finally{window.setTimeout=old}
+"""
+cases['Manual load protects current campaign and clears previous clean marker'] = """
+P.k=31;save();const s=loadSave('P');localStorage.setItem(key('M'),JSON.stringify(s));fresh();P.k=73;state='play';save();localStorage.setItem('kiroCleanNext','1');
+showMenu();$('mLoad').onclick();$('mpLoad').onclick();if(state!=='start')return false;
+$('mpLoad').onclick();return P.k===31&&!localStorage.getItem('kiroCleanNext')&&archivedSaves().some(a=>a.k===73)
+"""
+cases['Invalid land, profile and pending reunion save recover'] = """
+const s=saveObj();s.land='__proto__';s.F.seen='bad';s.F.uhQ=1;s.profile.skinsU='bad';s.profile.HERO=null;s.profile.EMBS=[];s.profile.memSeen=9;
+startCont('P',s);return land==='meadow'&&skin==='base'&&skinsU.includes('base')&&saveRecord(HERO)&&saveRecord(EMBS)&&saveRecord(F.seen)&&F.uhQ===0
+"""
+cases['NG NG+ NG+2 and Party On active combat across major worlds'] = """
+const maps=Object.keys(LANDS);
+for(const mode of ['NG','NG+','NG+2','party','ultimate'])for(const l of maps){
+ if(l.startsWith('heart')||l==='balloonroom'){if(mode!=='ultimate'&&mode!=='party')continue}
+ fresh();ng=mode==='NG'?0:mode==='NG+2'?2:1;slot='P';state='play';dlg=null;cine=null;trans=null;
+ P.k=ng?2400:25;F.o=F.g=F.it=O.on=G.on=D.on=ng===1;
+ titles={};HERO={};EMBS={};infU=armorU=false;ascMode='off';ascSet=false;kfMode='off';auto=true;allyMode='mine';
+ if(mode==='party'||mode==='ultimate'){titles.complete=true;F.partyOn=true;EMBS.kFinal=true;kfMode=mode==='ultimate'?'on':'off'}
+ if(l==='hearttrial'||l==='heartmirror')F.n4={a:l==='hearttrial'?9:10,st:'hunt',k:0,i:0};
+ if(l==='heartarena')F.n4={a:11,st:'trial',k:0,i:0};
+ if(l==='balloonroom')F.n4={a:11,st:'party',k:0,i:0};
+ try{setupLand(l,true,false)}catch(e){throw Error(mode+' '+l+' setup '+e.message)}for(let i=0;i<10;i++){
+  if(state==='play')update(.05);if(i%5===0)draw();
+  if(!Number.isFinite(P.x)||!Number.isFinite(P.y)||!Number.isFinite(P.hp)||!Number.isFinite(pMax()))throw Error(mode+' '+l+' invalid player');
+  if(enemies.some(e=>!e.dead&&(!Number.isFinite(e.x)||!Number.isFinite(e.y)||!Number.isFinite(e.hp))))throw Error(mode+' '+l+' invalid enemy');
+ }
+}
+return true
+"""
+
+
+cases['Odd NG+ cannot skip final trials and Celebration Garden in the menu'] = """
+ng=1;F.father=F.shadow=F.ngU=true;save();if(ngOK(loadSave('P'))||setNgpChoices(false))return false;
+F.n4={a:11,st:'party',done:true,k:10000};save();if(!ngOK(loadSave('P'))||!setNgpChoices(false))return false;
+ng=2;delete F.n4;save();return ngOK(loadSave('P'))
+"""
+
+
+cases['Failed autosave retains old progress and warns once until storage recovers'] = """
+P.k=15;if(!save())return false;const owner=Object.hasOwn(localStorage,'setItem')?localStorage:Object.getPrototypeOf(localStorage),old=owner.setItem,show=toast;
+let warnings=0;toast=m=>{if(/could not be saved/i.test(m))warnings++};
+owner.setItem=function(k,v){if(k===key('P'))throw Error('quota');return old.call(this,k,v)};
+try{P.k=31;if(save()!==false||save()!==false||warnings!==1||loadSave('P').k!==15)return false}finally{owner.setItem=old;toast=show}
+return save()===true&&loadSave('P').k===31&&saveErrorAt===0
 """
 
 failed = []
