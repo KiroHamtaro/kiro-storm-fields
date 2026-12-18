@@ -1161,6 +1161,24 @@ save();startNGP();if(ng!==1||lvOf(O)!==4||lvOf(G)!==1||lvOf(D)!==1||heroU('O'))r
 startCont('P',loadSave('P'));return lvOf(O)===4&&lvOf(G)===1&&lvOf(D)===1&&!heroU('O')
 """
 
+
+cases['Aevyron narrates existing story but not named speech or game instructions'] = """
+const narrative=[L.god[0],L.evil[0],L.ng3[0],ACTC.cA1[0].cap];
+for(const line of narrative){const v=witnessLine(line);if(v[0]!=='Aevyron'||v[1]!==line[1]||line[0]!=='')return false}
+for(const line of [['The Father','Come home.','#fff'],['A Voice','Listen.','#fff'],['','Defeat 50 creatures.','#fff'],['','Kiro reached Awakening IV: Fruited! New skill, Release.','#fff']])if(witnessLine(line)!==line)return false;
+let called=0;dialog([L.god[0],['Kiro','Kyu!',SP],['','Defeat 50 creatures.',SP]],()=>called++);if($('dSpk').textContent!=='Aevyron')return false;
+nextDlg();if($('dSpk').textContent!=='Kiro')return false;
+nextDlg();if($('dSpk').textContent!=='')return false;nextDlg();return called===1&&state==='play'
+"""
+cases['mobile Aevyron portrait renders and stays inside dialogue canvas'] = """
+document.body.appendChild(dpc);dpc.style.cssText='display:block;width:244px;height:225px';
+dialog([L.god[0]]);lastSpk='Aevyron';spkT=-1e5;
+for(let i=0;i<4;i++){drawPortrait();const w=dpc.width,h=dpc.height,p=dpc.getContext('2d').getImageData(0,0,w,h).data;let solid=0;
+for(let j=0;j<w*h;j++)if(p[4*j+3]>200){solid++;if(j<w||j>=w*(h-1)||j%w===0||j%w===w-1)throw Error('clipped')}
+if(solid<300)throw Error('empty')}
+return portraitKind('Aevyron')==='witness'
+"""
+
 failed = []
 with sync_playwright() as pw:
     browser = pw.chromium.launch(executable_path=shutil.which("chromium"))
