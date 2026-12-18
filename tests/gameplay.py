@@ -1192,6 +1192,23 @@ if(count<40)throw Error('empty')
 return true
 """
 
+
+cases['mobile Fusion All witness robe exclusive, animated, and canvas state safe'] = """
+const cv=$('ccPrev');document.body.appendChild(cv);cv.style.cssText='display:block;width:320px;height:240px';
+const old=fusionWitnessRobe,events=[];fusionWitnessRobe=(r,front)=>{events.push(front);const m=ctx.getTransform().toString(),a=ctx.globalAlpha;old(r,front);if(ctx.getTransform().toString()!==m||Math.abs(ctx.globalAlpha-a)>.001)throw Error('robe leaked canvas state')};
+const arm=bigArm,arms=[];bigArm=(...a)=>{arms.push(1);arm(...a)};
+ccOpen=true;ccId='F';ccForm='summoned';drawCC();if(events.join()!=='false,true'||arms.length!==6)return false;
+events.length=0;ccId='K';ccForm='transformed';drawCC();if(events.length)return false;
+ccId='F';ccForm='heart';drawCC();if(events.length)return false;
+ccOpen=false;fused=false;const origSkin=skin;
+for(const face of [-1,1])for(const moving of [0,1]){
+ events.length=0;P.face=face;P.mv=moving;onCanvas(cv,(w,h)=>{ctx.translate(w/2,h*.56);drawHero()});if(events.length)return false;
+ fused=true;for(let i=0;i<8;i++){events.length=0;time=i*.61;onCanvas(cv,(w,h)=>{ctx.translate(w/2,h*.56);ctx.scale(.8,.8);drawHero()});if(events.join()!=='false,true'||skin!==origSkin||!fused)throw Error('fused robe missing')}
+ fused=false;
+}
+events.length=0;cineActor('kiro',0,0,1,{form:'fusion-all'});return events.join()==='false,true'&&skin===origSkin&&!fused&&!visualKFormOverride
+"""
+
 failed = []
 with sync_playwright() as pw:
     browser = pw.chromium.launch(executable_path=shutil.which("chromium"))
