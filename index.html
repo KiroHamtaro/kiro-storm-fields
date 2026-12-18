@@ -1466,7 +1466,17 @@ const ARR={
 };
 function dialog(lines,cb){if(dlg||state==='cine'){dlgQ.push([lines,cb]);return}dlg={lines,i:0,cb};state='dlg';showDlg()}
 let autoTxt=false;try{autoTxt=localStorage.getItem('kiroAuto')==='on'}catch(e){}let dTok=0;function dAuto(){if(!autoTxt||!dlg)return;const tk=++dTok,d0=dlg,i0=dlg.i;setTimeout(()=>{if(tk===dTok&&dlg===d0&&dlg.i===i0&&state==='dlg')nextDlg()},1500+dlg.full.length*30)}
-let dTyp=null;function showDlg(){const [s,t,c]=dlg.lines[dlg.i];$('dSpk').textContent=s;dlg.full=t;dlg.n=0;$('dTxt').textContent='';clearInterval(dTyp);dTok++;dTyp=setInterval(()=>{if(!dlg||dlg.n>=dlg.full.length){clearInterval(dTyp);if(dlg)dAuto();return}dlg.n=Math.min(dlg.full.length,dlg.n+2);$('dTxt').textContent=dlg.full.slice(0,dlg.n)},28);$('dBox').style.setProperty('--dc',c||'#fff');$('dNext').textContent=dlg.i<dlg.lines.length-1?'Next':'Continue';$('dSkip').style.visibility=dlg.lines.length-dlg.i>2?'visible':'hidden';$('dlgOv').hidden=false}
+// Aevyron observes the story from outside its universe. Keep system prompts
+// and all existing named speakers intact; attribution never changes quest text.
+const WITNESS='Aevyron',WITNESS_GOLD='#f2d99b';
+function witnessLine(line){
+ if(!Array.isArray(line)||line[0]||typeof line[1]!=='string')return line;
+ const t=line[1].trim();
+ if(!t||/^(?:Act\s+\d+[: ]|Boss:|New Game\+|Defeat\b|Kill\b|Walk\b|Tap\b|Press\b|Click\b|Collect\b|Go to\b|Return to\b|Bring\b|Stand\b|Choose\b|You won\b|Rebirth is closed\b)/i.test(t)||
+ /\b(?:cooldown|damage|HP|DPS|attack speed|movement speed|new (?:skill|power|passive)|reached Awakening|evolved to|joined your team|rejoined with all|\d+ (?:more )?(?:creatures|enemies|seconds|kills|levels)|tap (?:swap|cloud|release)|in Settings)\b/i.test(t))return line;
+ return [WITNESS,line[1],WITNESS_GOLD,...line.slice(3)];
+}
+let dTyp=null;function showDlg(){const [s,t,c]=witnessLine(dlg.lines[dlg.i]);$('dSpk').textContent=s;dlg.full=t;dlg.n=0;$('dTxt').textContent='';clearInterval(dTyp);dTok++;dTyp=setInterval(()=>{if(!dlg||dlg.n>=dlg.full.length){clearInterval(dTyp);if(dlg)dAuto();return}dlg.n=Math.min(dlg.full.length,dlg.n+2);$('dTxt').textContent=dlg.full.slice(0,dlg.n)},28);$('dBox').style.setProperty('--dc',c||'#fff');$('dNext').textContent=dlg.i<dlg.lines.length-1?'Next':'Continue';$('dSkip').style.visibility=dlg.lines.length-dlg.i>2?'visible':'hidden';$('dlgOv').hidden=false}
 function skipDlg(){if(!dlg)return;dlg.i=dlg.lines.length-1;showDlg();dlg.n=dlg.full.length;$('dTxt').textContent=dlg.full}
 function advDlg(){if(!dlg)return;if(dlg.n<dlg.full.length){dlg.n=dlg.full.length;clearInterval(dTyp);$('dTxt').textContent=dlg.full;dAuto();return}nextDlg()}
 function nextDlg(){if(!dlg)return;dlg.i++;if(dlg.i<dlg.lines.length){showDlg();return}const cb=dlg.cb;dlg=null;$('dlgOv').hidden=true;state='play';prev=performance.now();if(cb)cb();if(!dlg&&dlgQ.length){const [l,c]=dlgQ.shift();dialog(l,c)}}
@@ -5002,7 +5012,7 @@ function qArrow(){const t=qTarget();if(!t)return;const [sx,sy]=scr(t.x,t.y),m=46
 /* ---------- dialogue portraits + pause showcase ---------- */
 const VILR={Tamsin:'#8a6a3a',Pip:'#d86a8a',Aeri:'#4a7ab0',Morrow:'#4a6a3a',Sora:'#e08a2a',Varn:'#6a3a2a',Elric:'#cfe8ff'};
 const PBOSS={'Demon Lord':'demon','Guardian Angel':'angel','Evil Slime King':'slimeking','Seneschal':'god','Echo of Aurelith':'echoO','Echo of Vaelzareth':'echoG','Echo of Dravoryn':'echoD'};
-function portraitKind(n){if(!n)return null;
+function portraitKind(n){if(!n)return null;if(n===WITNESS)return 'witness';
   for(const [id,role] of Object.entries(court))if(n===role.name)return 'court:'+id;
   if(n==='The Storm Elders')return 'boss:elders';
   if(n==='The Host')return 'host';
@@ -5022,7 +5032,28 @@ function heroPortraitRank(kind){
   return Math.max(earned,memory);
 }
 function heroPortraitOptions(kind){return window.__port?{raw:true,portraitRank:heroPortraitRank(kind)}:{}}
+// Original canvas portrait: a faceless celestial archivist, floating book,
+ // ivory-gold vestments, orbital halos and slowly drifting stars.
+function drawWitness(x,y,size){
+ ctx.save();try{
+ ctx.translate(x,y);ctx.scale(size,size);ctx.translate(0,Math.sin(time*1.4)*2);
+ const gold='#e9c47c',ivory='#fff5d8',dark='#16142c';
+ const glow=ctx.createRadialGradient(0,-27,3,0,-27,64);glow.addColorStop(0,'rgba(241,208,147,.28)');glow.addColorStop(1,'rgba(241,208,147,0)');ell(0,-27,64,64,glow);
+ for(let i=0;i<3;i++){ctx.save();ctx.translate(0,-35);ctx.rotate(time*.12*(i%2?1:-1)+i*.65);ctx.strokeStyle=['#f3d89d','#c3a8ff','#fff1ce'][i];ctx.lineWidth=1.1;ctx.beginPath();ctx.ellipse(0,0,37+i*6,18+i*4,0,.2,TAU-.2);ctx.stroke();ell((37+i*6)*Math.cos(time*.5+i),(18+i*4)*Math.sin(time*.5+i),1.9,1.9,ivory);ctx.restore()}
+ const robe=ctx.createLinearGradient(-40,-15,42,55);robe.addColorStop(0,'#a295b5');robe.addColorStop(.36,ivory);robe.addColorStop(.68,'#e4d1ac');robe.addColorStop(1,'#776789');
+ ctx.fillStyle=robe;ctx.strokeStyle=gold;ctx.lineWidth=1.6;ctx.beginPath();ctx.moveTo(-16,-16);ctx.quadraticCurveTo(-34,-9,-39,27);ctx.lineTo(-51,53);ctx.quadraticCurveTo(-27,49,-20,57);ctx.quadraticCurveTo(0,47,20,57);ctx.quadraticCurveTo(36,50,51,53);ctx.lineTo(39,27);ctx.quadraticCurveTo(34,-9,16,-16);ctx.closePath();ctx.fill();ctx.stroke();
+ poly([[-16,-13],[-8,17],[-3,54],[3,54],[8,17],[16,-13],[0,-3]],'#74648e');
+ ctx.strokeStyle=gold;ctx.lineWidth=1.1;for(const side of [-1,1]){ctx.beginPath();ctx.moveTo(side*16,-12);ctx.quadraticCurveTo(side*8,18,side*15,48);ctx.stroke();for(let i=0;i<4;i++){const yy=4+i*10,xx=side*(12+i);poly([[xx,yy-3],[xx+3,yy],[xx,yy+3],[xx-3,yy]],gold)}}
+ ctx.fillStyle=ivory;ctx.strokeStyle=gold;ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(-26,-13);ctx.quadraticCurveTo(-34,-50,0,-68);ctx.quadraticCurveTo(34,-50,26,-13);ctx.quadraticCurveTo(0,0,-26,-13);ctx.closePath();ctx.fill();ctx.stroke();
+ ctx.save();ctx.beginPath();ctx.ellipse(0,-36,19,24,0,0,TAU);ctx.clip();const sky=ctx.createRadialGradient(-6,-40,2,0,-36,32);sky.addColorStop(0,'#7657be');sky.addColorStop(.45,'#292143');sky.addColorStop(1,'#08091a');ell(0,-36,21,27,sky);
+ for(let i=0;i<25;i++){const a=i*2.399+time*.15,rr=3+i*.73;ell(Math.cos(a)*rr,-36+Math.sin(a)*rr*1.2,i%5===0?1.25:.65,i%5===0?1.25:.65,i%3===0?'#ffeac4':'#cbb9fc')}
+ ctx.strokeStyle='rgba(207,181,255,.65)';ctx.lineWidth=1.2;ctx.beginPath();ctx.ellipse(0,-36,13,6,-.45,time*.2,time*.2+Math.PI*1.55);ctx.stroke();ctx.restore();
+ const by=20+Math.sin(time*1.8)*2;ctx.save();ctx.translate(0,by);poly([[-29,-10],[-2,-4],[0,-2],[2,-4],[29,-10],[25,12],[0,18],[-25,12]],dark);poly([[-26,-12],[-3,-6],[0,-3],[3,-6],[26,-12],[22,8],[0,14],[-22,8]],ivory);ctx.strokeStyle=gold;ctx.lineWidth=.9;for(let i=0;i<4;i++){const yy=-5+i*3;for(const side of [-1,1]){ctx.beginPath();ctx.moveTo(side*5,yy+4);ctx.lineTo(side*20,yy);ctx.stroke()}}ctx.restore();
+ for(let i=0;i<10;i++){const a=i*2.399+time*.35,rr=40+7*Math.sin(i*2);ell(Math.cos(a)*rr,-12+Math.sin(a)*rr,1,1,i%2?gold:'#c3a8ff')}
+ }finally{ctx.restore()}
+}
 function drawActor0(kind,x,y,h){
+ if(kind==='witness'){drawWitness(x,y-h*.12,Math.min(h/185,(window.__port?dpc.clientWidth:h)/122));return}
   if(window.__port&&(kind==='father'||kind==='shadow')){
     const size=Math.min(dpc.clientWidth/4.7,h/3.9);
     ctx.save();ctx.translate(x+size*.22,y-h*.06);
@@ -5068,7 +5099,7 @@ function drawFinalFigure(kind,x,feet,scale){
     else drawKiroFinal({noAura:true});
   }finally{ctx.restore()}
 }
-function drawPortrait(){const sp=dlg&&dlg.lines[dlg.i]?dlg.lines[dlg.i][0]:'',kind=portraitKind(sp);dpc.style.visibility=kind?'visible':'hidden';if(!kind)return;
+function drawPortrait(){const sp=dlg&&dlg.lines[dlg.i]?witnessLine(dlg.lines[dlg.i])[0]:'',kind=portraitKind(sp);dpc.style.visibility=kind?'visible':'hidden';if(!kind)return;
   if(sp!==lastSpk){lastSpk=sp;spkT=performance.now()}const ap=Math.min(1,(performance.now()-spkT)/250),pn=performance.now()/1000,bob=Math.sin(pn*2.2)*3,talk=Math.max(0,1-(pn-spkT/1000)/2.2)*Math.abs(Math.sin(pn*11))*3;
   onCanvas(dpc,(w,h)=>{const g=ctx.createRadialGradient(w/2,h*.54,4,w/2,h*.54,Math.min(w,h)*.45);g.addColorStop(0,'rgba(255,240,200,.28)');g.addColorStop(1,'rgba(255,240,200,0)');ctx.fillStyle=g;ctx.fillRect(0,0,w,h);
     ctx.globalAlpha=ap;const t0=time,kv=[kwS,kwN,azS,azN];time=pn;try{ctx.save();ctx.translate(w/2,h*.92);ctx.scale(1+Math.sin(pn*1.6)*.012,1+Math.sin(pn*1.6)*.02+talk*.004);ctx.rotate(Math.sin(pn*.9)*.02);ctx.translate(-w/2,-h*.92);window.__port=true;try{drawActor(kind,w/2,h*.66+bob-talk+(1-ap)*(kind==='kiroF'||kind==='emberC'||kind==='trinity'?4:20),h)}finally{window.__port=false}ctx.restore()}finally{time=t0;[kwS,kwN,azS,azN]=kv}})}
@@ -5199,8 +5230,9 @@ function drawCine(dt){
   else{ctx.shadowColor='#fff3c0';ctx.shadowBlur=40;ell(VW*.5,VH*.42,40,40,'#fff6d8');ctx.shadowBlur=0}
   const sc=Math.min(VW,VH)/420,cx=VW/2,cy=VH*.5;
   sh.draw(t,(k,x,y,s2,o)=>cineActor(k,cx+x*sc,cy+y*sc,s2*sc,o),(k,x,y,h)=>drawActor(k,cx+x*sc,cy+y*sc,h*sc));
+  if(witnessLine(sh.cap)[0]===WITNESS){const z=Math.min(VW,VH)*.085;drawWitness(z+12,VH*.11+z*1.3,z/64)}
   const bar=VH*.11;ctx.fillStyle='#000';ctx.fillRect(0,0,VW,bar);ctx.fillRect(0,VH-bar,VW,bar);
-  const [sp,txF,col]=sh.cap,a=Math.min(1,cine.t*2.5),tx=txF.slice(0,Math.ceil(txF.length*Math.min(1,cine.t/(sh.d*.55))));ctx.globalAlpha=a;ctx.textAlign='center';ctx.textBaseline='top';
+  const [sp,txF,col]=witnessLine(sh.cap),a=Math.min(1,cine.t*2.5),tx=txF.slice(0,Math.ceil(txF.length*Math.min(1,cine.t/(sh.d*.55))));ctx.globalAlpha=a;ctx.textAlign='center';ctx.textBaseline='top';
   ctx.font='600 15px Fredoka,sans-serif';const words=txF.split(' '),fl=[];let ln='';for(const w of words){const t2=ln?ln+' '+w:w;if(ctx.measureText(t2).width>Math.min(VW-40,560)){fl.push(ln);ln=w}else ln=t2}fl.push(ln);let left=tx.length;const lines=fl.map(l=>{const o=l.slice(0,Math.max(0,left));left-=l.length+1;return o});
   const top=VH-bar-lines.length*20-(sp?26:6);ctx.fillStyle='rgba(0,0,0,.55)';const bw2=Math.min(VW-20,600);rr(VW/2-bw2/2,top-8,bw2,lines.length*20+(sp?24:0)+14,12);ctx.fill();if(sp){ctx.font='700 15px Fredoka,sans-serif';ctx.fillStyle=col;ctx.fillText(sp,VW/2,top)}ctx.font='600 15px Fredoka,sans-serif';ctx.fillStyle='#fff';lines.forEach((l,i)=>{ctx.fillStyle='rgba(0,0,0,.6)';ctx.fillText(l,VW/2+1,top+(sp?22:0)+i*20+1);ctx.fillStyle='#fff';ctx.fillText(l,VW/2,top+(sp?22:0)+i*20)});
   ctx.globalAlpha=1;const fd=Math.max(0,1-cine.t/.4,1-(sh.d-cine.t)/.4);if(fd>0){ctx.fillStyle=`rgba(0,0,0,${fd*.8})`;ctx.fillRect(0,0,VW,VH)}
@@ -8348,7 +8380,7 @@ function masteryReplayRender(){
  const a=masteryReplayScene,canvas=$('masteryReplayCanvas'),controls=$('masteryReplayControls');
  canvas.hidden=controls.hidden=!a;
  if(!a)return;
- const line=a.lines[masteryReplayIndex];$('masteryArchiveText').textContent=(line[0]?line[0]+'\n\n':'')+line[1];
+ const line=witnessLine(a.lines[masteryReplayIndex]);$('masteryArchiveText').textContent=(line[0]?line[0]+'\n\n':'')+line[1];
  $('masteryReplayPrev').disabled=masteryReplayIndex===0;$('masteryReplayNext').disabled=masteryReplayIndex===a.lines.length-1;
  $('masteryReplayCounter').textContent=(masteryReplayIndex+1)+' / '+a.lines.length;
 }
@@ -8358,7 +8390,7 @@ $('masteryReplayPrev').onclick=()=>{if(masteryReplayScene&&masteryReplayIndex>0)
 $('masteryReplayNext').onclick=()=>{if(masteryReplayScene&&masteryReplayIndex+1<masteryReplayScene.lines.length){masteryReplayIndex++;masteryReplayRender()}};
 function masteryArchivePortrait(){
  const cv=$('masteryReplayCanvas'),a=masteryReplayScene;if(!a||$('masteryArchive').hidden)return;
- const line=a.lines[masteryReplayIndex],kind=line[3]||portraitKind(line[0]);if(!kind){cv.hidden=true;return}cv.hidden=false;
+ const line=witnessLine(a.lines[masteryReplayIndex]),kind=line[3]||portraitKind(line[0]);if(!kind){cv.hidden=true;return}cv.hidden=false;
  const now=time,flags=[kwS,kwN,azS,azN],prevPort=window.__port;
  try{time=performance.now()/1000;window.__port=true;onCanvas(cv,(w,h)=>{const g=ctx.createRadialGradient(w/2,h*.5,3,w/2,h*.5,Math.min(w,h)*.47);g.addColorStop(0,'rgba(225,197,255,.28)');g.addColorStop(1,'rgba(225,197,255,0)');ctx.fillStyle=g;ctx.fillRect(0,0,w,h);drawActor(kind,w/2,h*.66+2*Math.sin(time*2),h)})}
  finally{time=now;[kwS,kwN,azS,azN]=flags;window.__port=prevPort}
