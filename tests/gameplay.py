@@ -1196,17 +1196,39 @@ return true
 cases['mobile Fusion All witness robe exclusive, animated, and canvas state safe'] = """
 const cv=$('ccPrev');document.body.appendChild(cv);cv.style.cssText='display:block;width:320px;height:240px';
 const old=fusionWitnessRobe,events=[];fusionWitnessRobe=(r,front)=>{events.push(front);const m=ctx.getTransform().toString(),a=ctx.globalAlpha;old(r,front);if(ctx.getTransform().toString()!==m||Math.abs(ctx.globalAlpha-a)>.001)throw Error('robe leaked canvas state')};
+const hood=fusionWitnessHood;fusionWitnessHood=r=>{events.push('hood');const m=ctx.getTransform().toString(),a=ctx.globalAlpha;hood(r);if(ctx.getTransform().toString()!==m||Math.abs(ctx.globalAlpha-a)>.001)throw Error('hood leaked canvas state')};
 const arm=bigArm,arms=[];bigArm=(...a)=>{arms.push(1);arm(...a)};
-ccOpen=true;ccId='F';ccForm='summoned';drawCC();if(events.join()!=='false,true'||arms.length!==6)return false;
+ccOpen=true;ccId='F';ccForm='summoned';drawCC();if(events.join()!=='false,true,hood'||arms.length!==6)return false;
 events.length=0;ccId='K';ccForm='transformed';drawCC();if(events.length)return false;
 ccId='F';ccForm='heart';drawCC();if(events.length)return false;
 ccOpen=false;fused=false;const origSkin=skin;
 for(const face of [-1,1])for(const moving of [0,1]){
  events.length=0;P.face=face;P.mv=moving;onCanvas(cv,(w,h)=>{ctx.translate(w/2,h*.56);drawHero()});if(events.length)return false;
- fused=true;for(let i=0;i<8;i++){events.length=0;time=i*.61;onCanvas(cv,(w,h)=>{ctx.translate(w/2,h*.56);ctx.scale(.8,.8);drawHero()});if(events.join()!=='false,true'||skin!==origSkin||!fused)throw Error('fused robe missing')}
+ fused=true;for(let i=0;i<8;i++){events.length=0;time=i*.61;onCanvas(cv,(w,h)=>{ctx.translate(w/2,h*.56);ctx.scale(.8,.8);drawHero()});if(events.join()!=='false,true,hood'||skin!==origSkin||!fused)throw Error('fused robe missing')}
  fused=false;
 }
-events.length=0;cineActor('kiro',0,0,1,{form:'fusion-all'});return events.join()==='false,true'&&skin===origSkin&&!fused&&!visualKFormOverride
+events.length=0;cineActor('kiro',0,0,1,{form:'fusion-all'});return events.join()==='false,true,hood'&&skin===origSkin&&!fused&&!visualKFormOverride
+"""
+
+
+cases['Party On hooded Fusion companion retains all six arms and wings with either leader'] = """
+titles.complete=true;F.partyOn=true;EMBS.kFinal=true;F.o=F.g=F.it=O.on=G.on=D.on=false;fused=false;
+const originalArm=bigArm,oldWing=fuseWings,oldHood=fusionWitnessHood,oldRobe=fusionWitnessRobe;let arms=0,wings=0,hood=0,robes=0;
+bigArm=(...a)=>{arms++;return originalArm(...a)};fuseWings=r=>{wings++;return oldWing(r)};fusionWitnessHood=r=>{hood++;return oldHood(r)};fusionWitnessRobe=(r,f)=>{robes++;return oldRobe(r,f)};
+const origFace=P.face,origSkin=skin;
+for(const mode of ['off','on']){
+ kfMode=mode;if(!partyModeOn()||!!kFinalOn()!==(mode==='on'))return false;
+ for(const face of [-1,1]){
+  arms=wings=hood=robes=0;drawPartyAvatar('F',{x:0,y:0,face},75);
+  if(arms!==6||wings!==1||hood!==1||robes!==2||fused||P.face!==origFace||skin!==origSkin||visualKFormOverride)throw Error(mode+' companion state '+[arms,wings,hood,robes]);
+ }
+ arms=wings=hood=robes=0;drawHero();if(hood||robes)throw Error(mode+' leader has Fusion robe');
+ fxLow=true;fxMode='low';masteryCache.clear();masteryPartySprite('F',{x:P.x,y:P.y,face:1},75);
+ const cv=[...masteryCache.values()][0].cv,buf=cv.getContext('2d').getImageData(0,0,cv.width,cv.height).data;
+ let solid=0;for(let j=0;j<cv.width*cv.height;j++)if(buf[j*4+3]>200){solid++;if(j<cv.width||j>=cv.width*(cv.height-1)||j%cv.width===0||j%cv.width===cv.width-1)throw Error('cached companion clipped')}
+ if(solid<100||hood!==1||arms<6||fused) return false;
+}
+kfMode='off';F.partyOn=false;return !partyModeOn()&&!fused
 """
 
 failed = []
