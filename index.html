@@ -447,7 +447,8 @@ const bossList=()=>enemies.filter(e=>e.boss&&!e.dead);
 /* ---------- save ---------- */
 function campaignId(s){return s?.F?.lineage||s?.car?.lineage||s?.lineage||s?.F?.rid||null}
 function saveObj(){if(F&&!F.rid)F.rid=Date.now().toString(36)+Math.random().toString(36).slice(2,7);if(F&&!F.lineage)F.lineage=F.rid;return {v:4,profile:profileSnapshot(),car,ng,lineage:F?.lineage||F?.rid||null,atkB:P.atkB,spdB:P.spdB||0,defB:P.defB||0,penB:P.penB||0,mvB:P.mvB||0,hpB:P.hpB||0,k:P.k,gear:P.gear,land,F,O:{k:O.k,s:O.shiny},G:{k:G.k,s:G.shiny},D:{k:D.k,s:D.shiny},ts:Date.now()}}
-function save(){if(!P||state==='start')return;try{localStorage.setItem(key(slot),JSON.stringify(saveObj()));localStorage.setItem('kiroLocalTs',String(Date.now()))}catch(e){}cloudPush(false)}
+let saveErrorAt=0;
+function save(){if(!P||state==='start')return false;try{localStorage.setItem(key(slot),JSON.stringify(saveObj()))}catch(e){const now=Date.now();if(!saveErrorAt||now-saveErrorAt>=20000){saveErrorAt=now;toast('Progress could not be saved. Free up storage before leaving the game.','#ff8a8a')}return false}saveErrorAt=0;try{localStorage.setItem('kiroLocalTs',String(Date.now()))}catch(e){}cloudPush(false);return true}
 const BK_KEYS=['kiroArchivedSaves','sparkitSlotM','sparkitSlotP','sparkitSlotF','kiroSkins','kiroSkin','kiroLooks','sparkitAspd','kiroArmorU','kiroArmor','kiroAllyMode','kiroInfU','sparkitSlotK','kiroBRar','kiroBStar','kiroBLeg','kiroVol','kiroPet','kiroHostArm','kiroInfOff','kiroHero','kiroEmberS','kiroEmg','kiroEcho','kiroMemSeen','kiroTitles','kiroSeed','kiroAsc','kiroKF','kiroCleanNext','kiroFx'];
 function backupObj(){const o={kiroBackup:1,ts:Date.now()};try{for(const k of BK_KEYS){const v=localStorage.getItem(k);if(v!=null)o[k]=v}}catch(e){}return o}
 function backupCode(){return btoa(unescape(encodeURIComponent(JSON.stringify(backupObj()))))}
@@ -455,7 +456,7 @@ function applyBackup(o){if(!o||o.kiroBackup!==1)throw new Error('bad');try{for(c
   try{skinsU=JSON.parse(localStorage.getItem('kiroSkins')||'["base"]');skin=localStorage.getItem('kiroSkin')||'base';if(!SKINS[skin]||!skinsU.includes(skin))skin='base';aspd=+localStorage.getItem('sparkitAspd')||1;armorU=localStorage.getItem('kiroArmorU')==='1';infU=localStorage.getItem('kiroInfU')==='1';armorSet=localStorage.getItem('kiroArmor')!=='0';bRar=localStorage.getItem('kiroBRar')!=='0';bStar=localStorage.getItem('kiroBStar')!=='0';bLeg=localStorage.getItem('kiroBLeg')!=='0';allyMode=localStorage.getItem('kiroAllyMode')||'mine';if(allyMode==='auto')allyMode='mine'}catch(e){}
   // Restore the live unlock caches as well as localStorage; older backups may omit them.
   const readRecord=(k,previous)=>{if(typeof o[k]!=='string')return previous;try{const v=JSON.parse(o[k]);return v&&typeof v==='object'&&!Array.isArray(v)?v:previous}catch(e){return previous}};
-  HERO=readRecord('kiroHero',HERO);EMBS=readRecord('kiroEmberS',EMBS);EMS=readRecord('kiroEmg',EMS);ECH=readRecord('kiroEcho',ECH);memSeen=readRecord('kiroMemSeen',memSeen);titles=readRecord('kiroTitles',titles);LOOKS=readRecord('kiroLooks',LOOKS);if(typeof o.kiroPet==='string')petU=o.kiroPet==='1';
+  HERO=readRecord('kiroHero',HERO);EMBS=readRecord('kiroEmberS',EMBS);EMS=readRecord('kiroEmg',EMS);ECH=readRecord('kiroEcho',ECH);memSeen=readRecord('kiroMemSeen',memSeen);titles=readRecord('kiroTitles',titles);LOOKS=readRecord('kiroLooks',LOOKS);if(typeof o.kiroPet==='string')petU=o.kiroPet==='1';if(typeof o.kiroHostArm==='string')hostArmU=o.kiroHostArm==='1';if(typeof o.kiroAsc==='string'){ascMode=['on','auto','off'].includes(o.kiroAsc)?o.kiroAsc:'off';ascSet=ascMode!=='off'}if(typeof o.kiroKF==='string')kfMode=o.kiroKF==='on'?'on':'off';
   if(typeof o.kiroFx==='string')setFxMode(o.kiroFx);buildWard();buildArmor();buildAlly();buildBuffs();buildSeg();showMenu()}
 function parseBackup(txt){txt=String(txt).trim();let o;try{o=JSON.parse(txt)}catch(e){o=JSON.parse(decodeURIComponent(escape(atob(txt))))}return o}
 let cdb=null,cuid=null,cloudBusy=false,cloudAgain=false,cloudLast=0,cloudOff=false;
@@ -466,7 +467,8 @@ async function cloudCheck(){if(!cdb)return;try{const sn=await cdb.doc('data/user
   if(d&&typeof d.json==='string'&&+d.ts>lt+5000){const b=$('cloudRestore');b.hidden=false;b.textContent=`Restore cloud save from ${new Date(+d.ts).toLocaleString()}`;b.onclick=()=>{try{applyBackup(JSON.parse(d.json));b.hidden=true;$('bkMsg').textContent='Cloud save restored.'}catch(e){$('bkMsg').textContent='That cloud save could not be read.'}}}}catch(e){}}
 (async()=>{try{if(!window.claude||!window.claude.use)return;const db=await window.claude.use('db'),u=await window.claude.use('user');if(!db||!u)return;const id=await u.id();if(!id)return;cdb=db;cuid=id;$('cloudSt').textContent='Cloud save is on: your progress also syncs to your Claude account, so it follows you to any device where you open this game signed in. You can still download a backup file for Google Drive.';cloudCheck();cloudPush(true)}catch(e){}})();
 function markCleanStart(){localStorage.removeItem(SK);localStorage.setItem('kiroCleanNext','1');localStorage.setItem('kiroLocalTs',String(Date.now()));const b=$('cloudRestore');b.hidden=true;b.onclick=null;cloudPush(true)}
-function loadSave(sl){try{return JSON.parse(localStorage.getItem(key(sl))||'null')}catch(e){return null}}
+function saveRecord(v){return !!(v&&typeof v==='object'&&!Array.isArray(v))}
+function loadSave(sl){try{const s=JSON.parse(localStorage.getItem(key(sl))||'null');return saveRecord(s)&&(Object.prototype.hasOwnProperty.call(s,'k')||saveRecord(s.F))?s:null}catch(e){return null}}
 try{const old=localStorage.getItem(SK);if(old&&!localStorage.getItem(key('P')))localStorage.setItem(key('P'),old);localStorage.removeItem(SK)}catch(e){}
 // Archive only committed saves, without replacing the separate manual save.
 function archivedSaves(){try{const a=JSON.parse(localStorage.getItem('kiroArchivedSaves')||'[]');return Array.isArray(a)?a.filter(s=>s&&typeof s==='object'&&s.F):[]}catch(e){return[]}}
@@ -488,8 +490,8 @@ function savedFormMemory(s){
 
  return m
 }
-function profileSnapshot(){return {HERO:{...HERO},EMBS:{...EMBS},titles:{...titles},EMS:{...EMS},ECH:{...ECH},memSeen:{...memSeen},skinsU:[...skinsU],skin,armorU,infU,petU,seed:seedDone()}}
-function profileApply(p){if(!p)return;HERO=p.HERO||{};EMBS=p.EMBS||{};titles=p.titles||{};EMS=p.EMS||{};ECH=p.ECH||{};memSeen=p.memSeen||{};skinsU=p.skinsU||['base'];skin=skinsU.includes(p.skin)?p.skin:'base';armorU=!!p.armorU;infU=!!p.infU;petU=!!p.petU;for(const [k,v]of Object.entries({kiroHero:HERO,kiroEmberS:EMBS,kiroTitles:titles,kiroEmg:EMS,kiroEcho:ECH,kiroMemSeen:memSeen,kiroSkins:skinsU}))localStorage.setItem(k,JSON.stringify(v));for(const [k,v]of Object.entries({kiroSkin:skin,kiroArmorU:armorU?'1':'0',kiroInfU:infU?'1':'0',kiroPet:petU?'1':'0',kiroSeed:p.seed?'1':'0'}))localStorage.setItem(k,v)}
+function profileSnapshot(){return {HERO:{...HERO},EMBS:{...EMBS},titles:{...titles},EMS:{...EMS},ECH:{...ECH},memSeen:{...memSeen},skinsU:[...skinsU],skin,armorU,infU,petU,hostArmU,seed:seedDone()}}
+function profileApply(p){if(!p)return;HERO=saveRecord(p.HERO)?p.HERO:{};EMBS=saveRecord(p.EMBS)?p.EMBS:{};titles=saveRecord(p.titles)?p.titles:{};EMS=saveRecord(p.EMS)?p.EMS:{};ECH=saveRecord(p.ECH)?p.ECH:{};memSeen=saveRecord(p.memSeen)?p.memSeen:{};skinsU=Array.isArray(p.skinsU)?['base',...p.skinsU.filter(k=>k!=='base'&&Object.prototype.hasOwnProperty.call(SKINS,k))]:['base'];skin=skinsU.includes(p.skin)?p.skin:'base';armorU=!!p.armorU;infU=!!p.infU;petU=!!p.petU;hostArmU=!!(p.hostArmU??(p.infU&&localStorage.getItem('kiroHostArm')==='1'));for(const [k,v]of Object.entries({kiroHero:HERO,kiroEmberS:EMBS,kiroTitles:titles,kiroEmg:EMS,kiroEcho:ECH,kiroMemSeen:memSeen,kiroSkins:skinsU}))localStorage.setItem(k,JSON.stringify(v));for(const [k,v]of Object.entries({kiroSkin:skin,kiroArmorU:armorU?'1':'0',kiroInfU:infU?'1':'0',kiroPet:petU?'1':'0',kiroHostArm:hostArmU?'1':'0',kiroSeed:p.seed?'1':'0'}))localStorage.setItem(k,v)}
 function applyRememberedUnlocks(memory){
   if(memory.K>=5)localStorage.setItem('kiroSeed','1');
   for(const k of ['O','G','D'])if(memory[k]>=5)HERO[k]=1;
@@ -504,9 +506,9 @@ function prepareFreshProfile(){
  const m=loadSave('M');if(m&&!m.profile){m.profile=profileSnapshot();localStorage.setItem(key('M'),JSON.stringify(m))}
  const source=!localStorage.getItem('kiroCleanNext')?formSource():null;
  const retainedTitles=source?{...(source.profile?.titles||titles)}:{};
- for(const k of ['kiroSkins','kiroSkin','kiroArmorU','kiroInfU','kiroArmor','kiroPet','kiroEmg','kiroEcho','kiroMemSeen','kiroTitles','kiroCleanNext'])localStorage.removeItem(k);
+ for(const k of ['kiroSkins','kiroSkin','kiroArmorU','kiroInfU','kiroArmor','kiroPet','kiroEmg','kiroEcho','kiroMemSeen','kiroTitles','kiroHostArm','kiroCleanNext'])localStorage.removeItem(k);
  resetFormUnlocks();titles=retainedTitles;localStorage.setItem('kiroTitles',JSON.stringify(titles));
- skinsU=['base'];skin='base';armorU=infU=petU=false;EMS={};ECH={};memSeen={};
+ skinsU=['base'];skin='base';armorU=infU=petU=hostArmU=false;EMS={};ECH={};memSeen={};
  buildWard();buildArmor();buildBuffs()
 }
 function removeLegacyReplayForms(){
@@ -519,7 +521,9 @@ function removeLegacyReplayForms(){
  delete F.keptForms;F.formPolicy=2
 }
 // Infinity is a per-campaign display latch, never an account unlock.
-let runGeneration=0;
+let runGeneration=0,worldGeneration=0;
+function runLater(fn,ms){const r=runGeneration;return setTimeout(()=>{if(r===runGeneration&&state!=='start')fn()},ms)}
+function worldLater(fn,ms){const r=runGeneration,w=worldGeneration;return setTimeout(()=>{if(r===runGeneration&&w===worldGeneration&&state!=='start'&&!trans)fn()},ms)}
 function fresh(){
   runGeneration++;infFlag=false;hudT=0;for(const k of Object.keys(last))delete last[k];
   lastKiroForm='';emQ=[];EMB=null;if(typeof EMT!=='undefined'&&EMT)EMT.hf=EMT.c5=0;if(typeof CE!=='undefined'&&CE){CE.tem=null;CE.tcd=0;CE.dfb=[];CE.whirls=[];CE.copies=[];CE.pillars=[];CE.shots=[];}if(typeof EMH!=='undefined'&&EMH){EMH.hp=null;EMH.rev=0;EMH.buff=0;}
@@ -530,9 +534,16 @@ function fresh(){
   F={st:0,key:false,o:false,angel:false,book:false,g:false,slime:false,water:false,wd:false,demon:false,it:false,hb:0,vb:0,god:false,seen:{},ngT:false,p666:false,rk:0};
   land='meadow';pets=[];heals=[];drags=[];relT=0;gathT=0;fused=false;tmu=false;cloudNine=false;dcloud=null;storm=null;ritualFx=null;qitems=[];dclouds=[];TB=null;
 }
-function safeKills(v){const n=Number(v);return Number.isFinite(n)&&n>=0?Math.floor(n):0}
-function applySave(s){fresh();if(s.profile)profileApply(s.profile);car=s.car||null;P.k=safeKills(s.k);P.atkB=s.atkB||0;ng=s.ng||0;if(Array.isArray(s.gear))P.gear=s.gear;{let m=0;for(const g of P.gear)if(g&&g.spd){m+=g.spd;g.spd=0}P.spdB=Math.min(UCAP,(s.spdB||0)+m);P.atkB=Math.min(UCAP,P.atkB||0);P.defB=Math.min(UCAP,s.defB||0);P.penB=Math.min(.99,s.penB||0);P.mvB=Math.min(UCAP,s.mvB||0);P.hpB=Math.min(UCAP,s.hpB||0)}
-  if(s.v>=4){land=LANDS[s.land]?s.land:'meadow';Object.assign(F,s.F||{});F.lineage=F.lineage||s.lineage||F.rid||null;F.rid=F.rid||F.lineage;F.seen=F.seen||{};
+function safeStat(v,cap=Number.MAX_VALUE){const n=typeof v==='number'||typeof v==='string'?Number(v):0;return Number.isFinite(n)&&n>=0?Math.min(n,cap):0}
+function safeKills(v){return Math.floor(safeStat(v,1e100))}
+function safeNG(v){return Math.floor(safeStat(v,1000))}
+function restoreCombatStats(s){
+ P.k=safeKills(s.k);P.gear=SLOTS.map((_,i)=>{const g=Array.isArray(s.gear)?s.gear[i]:null;if(!saveRecord(g)||g.r==null)return null;const r=Number(g.r);if(!Number.isInteger(r)||!RAR[r])return null;return {...g,slot:i,r,def:safeStat(g.def,1e12),hp:safeStat(g.hp,1e12),spd:safeStat(g.spd,UCAP)}});
+ let migrated=0;for(const g of P.gear)if(g){migrated+=g.spd;g.spd=0}
+ P.atkB=safeStat(s.atkB,UCAP);P.spdB=safeStat(safeStat(s.spdB,UCAP)+migrated,UCAP);P.defB=safeStat(s.defB,UCAP);P.penB=safeStat(s.penB,.99);P.mvB=safeStat(s.mvB,UCAP);P.hpB=safeStat(s.hpB,UCAP)
+}
+function applySave(s){fresh();if(s.profile)profileApply(s.profile);car=s.car||null;ng=safeNG(s.ng);restoreCombatStats(s);
+  if(s.v>=4){land=Object.prototype.hasOwnProperty.call(LANDS,s.land)?s.land:'meadow';Object.assign(F,saveRecord(s.F)?s.F:{});F.lineage=F.lineage||s.lineage||F.rid||null;F.rid=F.rid||F.lineage;F.seen=saveRecord(F.seen)?F.seen:{};if(!F.uh)F.uhQ=0;
     O.k=safeKills(s.O?.k);O.shiny=!!s.O?.s;G.k=safeKills(s.G?.k);G.shiny=!!s.G?.s;D.k=safeKills(s.D?.k);D.shiny=!!s.D?.s;O.on=F.o;G.on=F.g;D.on=F.it;if(s.F?.rk==null)F.rk=ng?0:P.k;if(ng===0&&(F.keptForms||!F.formPolicy&&!F.shadow&&hasLegacyReplay(s)))removeLegacyReplayForms();if(ng>=1&&F.keptForms)applyRememberedUnlocks(F.keptForms)}
   if(ng%2===1&&slot==='P'){F.o=F.g=F.it=true;O.on=G.on=D.on=true;}if(ng>=1&&F.keptForms)for(const [k,b] of Object.entries({O,G,D})){if(!b.on)continue;const r=F.keptForms[k]||0;if(r>=1)b.shiny=true;if(r>=3)F['p'+k]=true;if(r>=4)F['q'+k]=true}if(ng>=1&&F.ngOrbs!=null&&F.ngOrbs<3&&Array.isArray(F.ngOP))ngOrbHide();
   // Repair legacy progression synchronously, before setupLand or the first save.
@@ -546,14 +557,14 @@ function rollK(x=P.x,y=P.y){const L=LANDS[land],Z=zoneAt(x,y),b=P.k+(Z?Z.ka:L.ka
   return ri(Math.floor(b*1.4)+5,Math.floor(b*2)+8)}
 function viewR(){return Math.hypot(VW,VH)/2/cam.s}
 function spawnAt(x,y,t,k){if(MZ&&!mzFree(x,y)){const f=mzNear(x,y);x=f.x;y=f.y}const L=LANDS[land],Z=zoneAt(x,y),c=TC[t],hp=eHp(k)*(Z?Z.hm:L.hm)*ngM()*ngH();
-  enemies.push({runGeneration,id:++eid,x:clamp(x,40,WORLD-40),y:clamp(y,40,WORLD-40),k,hp,max:hp,t,col:pick(c),region:Z?Z.id:null,dm:(Z?Z.dm:L.dm)*ngM(),cd:rnd(0,5),slow:0,tgt:null,think:0,wx:0,wy:0,wt:0,hit:0,lg:0,lx:0,ly:0,ph:rnd(0,TAU),elite:k>=(P.k+L.ka)*1.5+5,face:1,dots:[],ch:[],fr:FR[t]||(Math.random()<.3?36:18)});return enemies[enemies.length-1]}
+  enemies.push({runGeneration,worldGeneration,id:++eid,x:clamp(x,40,WORLD-40),y:clamp(y,40,WORLD-40),k,hp,max:hp,t,col:pick(c),region:Z?Z.id:null,dm:(Z?Z.dm:L.dm)*ngM(),cd:rnd(0,5),slow:0,tgt:null,think:0,wx:0,wy:0,wt:0,hit:0,lg:0,lx:0,ly:0,ph:rnd(0,TAU),elite:k>=(P.k+L.ka)*1.5+5,face:1,dots:[],ch:[],fr:FR[t]||(Math.random()<.3?36:18)});return enemies[enemies.length-1]}
 function spawnEnemy(init){if(land==='dball')return;const a=rnd(0,TAU),vr=viewR(),dd=init?rnd(220,vr+250):rnd(vr+60,vr+320),x=clamp(P.x+Math.cos(a)*dd,40,WORLD-40),y=clamp(P.y+Math.sin(a)*dd,40,WORLD-40),Z=zoneAt(x,y),pool=Z?Z.enemies:(isUni()?LANDS[uniAt(x,y)[0]].e:LANDS[land].e);spawnAt(x,y,pick(pool),rollK(x,y))}
 function spawnBoss(kind,x,y){const B=BOSS[kind],k=kind==='god'?Math.floor((P.k+O.k+G.k+D.k)/(ng===0?5:1)):kind==='father'?P.k+O.k+G.k+D.k+100:Math.max(P.k+B.ka,B.km),hp=eHp(k)*B.hx*30*ngM()*ngH();
-  if(MZ&&!mzFree(x,y)){const f=mzNear(x,y);x=f.x;y=f.y}const BR=Math.max(B.R,90);const e={runGeneration,id:++eid,boss:kind,B,fr:BR,ch:[],x:clamp(x,120,WORLD-120),y:clamp(y,120,WORLD-120),k,hp,max:hp,R:BR,t:'boss',col:B.pal[2],dm:ngM(),cd:1,ab:2.5,slow:0,hit:0,lg:0,lx:0,ly:0,ph:rnd(0,TAU),face:-1,dots:[]};
+  if(MZ&&!mzFree(x,y)){const f=mzNear(x,y);x=f.x;y=f.y}const BR=Math.max(B.R,90);const e={runGeneration,worldGeneration,id:++eid,boss:kind,B,fr:BR,ch:[],x:clamp(x,120,WORLD-120),y:clamp(y,120,WORLD-120),k,hp,max:hp,R:BR,t:'boss',col:B.pal[2],dm:ngM(),cd:1,ab:2.5,slow:0,hit:0,lg:0,lx:0,ly:0,ph:rnd(0,TAU),face:-1,dots:[]};
   enemies.push(e);burst(e.x,e.y,B.pal[2],40);shake=10;flash=.25;return e}
 function setupLand(l,nosave,arrive){
   $('fieldJournal').style.display='none';
-  gathT=0;const run=runGeneration;setTimeout(()=>{if(run===runGeneration&&arrive!==false&&land===l&&state!=='start')actCine(l)},0);
+  gathT=0;const run=runGeneration,world=++worldGeneration;setTimeout(()=>{if(run===runGeneration&&world===worldGeneration&&arrive!==false&&land===l&&state!=='start')actCine(l)},0);
   storyForm={O:false,G:false,D:false};
   if(typeof heroClr==='function'&&O)heroClr();if(O&&F&&!SOLO[l]&&SOLO[land]){O.on=!!F.o;G.on=!!F.g;D.on=!!F.it}gate=null;lasers=[];roarM=null;waves=[];waveQ=null;sin=null;lava=null;gates=[];gdoom=[];hadesT=0;hhT=0;runners=[];ezones=[];blasts=[];land=l;WORLD=l==='unified'||l==='mortal'?10400:5200;C=WORLD/2;LM.spring={x:C+160,y:C+110};zoneNow='';MZ=buildMaze(l);chunks.clear();chunkQ=[];chunkLand=l;P.x=MZ.start.x;P.y=MZ.start.y;if(EMB){EMB.leaderX=null;EMB.x=P.x-52;EMB.y=P.y-60;EMB.wT=0}P.hp=pMax();P.mx=0;P.my=-1;P.hot=0;P.curse=null;P.sdot=null;ulws=[];spirits=[];frays=[];gwaves=[];P.dbT=0;parT=0;holes=[];P.slowT=0;P.tr=null;for(const b of[O,G,D])b.tr=null;
   enemies=[];shots=[];eshots=[];tele=[];skulls=[];zaps=[];beams=[];cones=[];clouds=[];pillars=[];rings=[];parts=[];texts=[];pets=[];heals=[];drags=[];voids=[];lorbs=[];meteorT=0;relT=0;
@@ -934,7 +945,7 @@ function bossSpecial(e){const dm=eDmg(e.k)*e.dm,B=e.B,id=e.boss,cat=B.cat,art=B.
   else if(cat==='heaven'||art==='angel'&&cat!=='fallen'){e.judg={n:5,k:0};say('Holy Smite','Five pillars of light chase you. Keep moving!')}
   else if(cat==='fallen'){for(let i=0;i<28;i++){const a=i/28*TAU;eshots.push({x:e.x,y:e.y,vx:Math.cos(a)*260,vy:Math.sin(a)*260,r:9,dmg:dm*.8,life:3.4,c:'#2a1a2a',src:e})}{const m=dbf();if(m){P.slowT=Math.max(P.slowT||0,3);P.slowF=m}}say('Fallen Feathers','Black feathers burst out and weigh you down!')}
   else if(art==='serpent'){hole(P.x,P.y);say('Constrict','It coils around you and drags you in!')}
-  else if(art==='beast'){const x2=e.x+Math.cos(an)*900,y2=e.y+Math.sin(an)*900;tele.push({k:'l',x1:e.x,y1:e.y,x2,y2,w:e.R*1.2,t:1,T:1,dmg:dm*3,src:e,c:glow});setTimeout(()=>{if(!e.dead){const f=MZ?mzNear(x2,y2):{x:x2,y:y2};e.x=clamp(f.x,120,WORLD-120);e.y=clamp(f.y,120,WORLD-120);burst(e.x,e.y,glow,30);shake=Math.max(shake,8)}},1000);say('Rampage Charge','It is about to charge straight through you!')}
+  else if(art==='beast'){const x2=e.x+Math.cos(an)*900,y2=e.y+Math.sin(an)*900;tele.push({k:'l',x1:e.x,y1:e.y,x2,y2,w:e.R*1.2,t:1,T:1,dmg:dm*3,src:e,c:glow});worldLater(()=>{if(!e.dead){const f=MZ?mzNear(x2,y2):{x:x2,y:y2};e.x=clamp(f.x,120,WORLD-120);e.y=clamp(f.y,120,WORLD-120);burst(e.x,e.y,glow,30);shake=Math.max(shake,8)}},1000);say('Rampage Charge','It is about to charge straight through you!')}
   else if(art==='god'){ringC(P.x,P.y,8,210,70,1.2,dm*2.5,glow);say('Judgement of the Dead','The ground around you erupts!')}
   else{for(let i=0;i<6;i++){const a=i/6*TAU;tele.push({k:'c',x:P.x+Math.cos(a)*170,y:P.y+Math.sin(a)*170,r:80,t:1.2,T:1.2,dmg:dm*2.5,src:e,c:'#ff5a1f'})}tele.push({k:'c',x:P.x,y:P.y,r:80,t:1.6,T:1.6,dmg:dm*2.5,src:e,c:'#ff5a1f'});say('Hellfire Pillars','Pillars of hellfire erupt around you!')}
 }
@@ -963,7 +974,7 @@ function bossSk(e,dt){if(e.buffT>0)e.buffT-=dt;if(e.spCd!=null){e.spCd-=dt;if(e.
 function ultCheck(e,amt){if(e.boss!=='father'&&e.boss!=='shadow')return false;if(e.ultW)return true;const n=e.ult||0;if(n>=2)return false;
   const fa=e.boss==='father';if(fa?e.hp-amt>0:(e.hp-amt>e.max*.01||e.saT>0))return false;
   e.ult=n+1;e.ultW=true;if(fa)F.fu=e.ult;else F.su=e.ult;save();e.hp=fa?Math.max(1,e.max*1e-9):e.max*.01;if(fa)F.fhp=e.hp/e.max;else F.shp=e.hp/e.max;
-  const lines=fa?(n?L.fUlt2:L.fUlt1):(n?L.sUlt2:L.sUlt1);setTimeout(()=>dialog(lines,()=>{ulws.push({e,x:P.x,y:P.y,r:300,t:2,T:2,fa});toast('Get out of the circle! The ultimate lands in 2 seconds!','#ff6a6a')}),0);return true}
+  const lines=fa?(n?L.fUlt2:L.fUlt1):(n?L.sUlt2:L.sUlt1);worldLater(()=>dialog(lines,()=>{ulws.push({e,x:P.x,y:P.y,r:300,t:2,T:2,fa});toast('Get out of the circle! The ultimate lands in 2 seconds!','#ff6a6a')}),0);return true}
 let ulws=[];
 function tickUlw(dt){for(const w of ulws){w.t-=dt;if(w.t<=0){w.e.ultW=false;doUlt(w.e,Math.hypot(P.x-w.x,P.y-w.y)<w.r+P.r*.5)}}ulws=ulws.filter(w=>w.t>0);
   const s2=P.sdot;if(s2){s2.t-=dt;s2.k-=dt;if(s2.k<=0){s2.k=2;if(!(bfOn('inv')&&Math.random()>=bIgnV)){P.hp-=pMax()*s2.r;P.hit=.15;texts.push({x:P.x,y:P.y-P.r-12,v:`-${+(s2.r*100).toFixed(2)}%`,t:.8,c:'#ff4a8a'});if(P.hp<=0){P.hp=0;P.sdot=null;playerDown();return}}}if(s2.t<=0)P.sdot=null}}
@@ -1494,7 +1505,7 @@ function skull(e){if(skulls.length<40)skulls.push({x:e.x+rnd(-er(e)*.5,er(e)*.5)
 function addDot(e,a,src,n,iv){if(e.dead||(fused&&(src===O||src===G||src===D||emDmgCtx)))return;if(e.dots.length>=30)e.dots.shift();iv=iv||1/3;e.dots.push({n:n||3,iv,t:iv,a,src,nyxara:!!emDmgCtx,trinity:!!trinityOwnHit})}
 function teamHit(e,amt,src){if(e.dead||(fused&&(src===O||src===G||src===D)))return;damage(e,amt,src);if(src===D&&D.shiny)skull(e);if(src===G&&G.shiny&&Math.random()<.5)ripple(e.x,e.y,er(e)+18)}
 function damage(e,amt,src,quiet){
-  if(e.runGeneration!==undefined&&e.runGeneration!==runGeneration)return;
+  if(e.runGeneration!==undefined&&e.runGeneration!==runGeneration||e.worldGeneration!==undefined&&e.worldGeneration!==worldGeneration)return;
   if((src===O||src===G||src===D)&&!trinityOwnHit){if(fused)return;if(tmu)amt*=.75}if(fused&&typeof emDmgCtx!=='undefined'&&emDmgCtx)return;
   if(e.dead||e.hd1>0)return;
   if(src&&src.id&&src!==P&&src!==O&&src!==G&&src!==D)amt*=kfWeakRatio(src);
@@ -1526,7 +1537,7 @@ function damage(e,amt,src,quiet){
   }
 }
 function hurtP(amt,e){
-  if(state!=='play')return;if(P.sgInv>0)return;P.lhT=time;if(ECH.L&&e&&!e.boss&&e.k<P.k*.5)return;const raw0=amt;let dbf=1;if(e&&e.wk>0)dbf*=.5;if(e&&e.bwT>0)dbf*=.5;if(e&&e.hdT>0)dbf*=.8;amt*=dbf;amt*=.45+.55*nbF();if(e&&e.buffT>0)amt*=1.1;if(bfOn('inv')&&Math.random()>=bIgnV){if(Math.random()<.2)texts.push({x:P.x,y:P.y-P.r-12,v:'INVINCIBLE',t:.5,c:'#fff3a0'});return}
+  if(state!=='play'||e?.runGeneration!==undefined&&e.runGeneration!==runGeneration||e?.worldGeneration!==undefined&&e.worldGeneration!==worldGeneration)return;if(P.sgInv>0)return;P.lhT=time;if(ECH.L&&e&&!e.boss&&e.k<P.k*.5)return;const raw0=amt;let dbf=1;if(e&&e.wk>0)dbf*=.5;if(e&&e.bwT>0)dbf*=.5;if(e&&e.hdT>0)dbf*=.8;amt*=dbf;amt*=.45+.55*nbF();if(e&&e.buffT>0)amt*=1.1;if(bfOn('inv')&&Math.random()>=bIgnV){if(Math.random()<.2)texts.push({x:P.x,y:P.y-P.r-12,v:'INVINCIBLE',t:.5,c:'#fff3a0'});return}
   if(F.pO&&O.on){if(e&&e.id&&!e.dead)e.cloudDb=true;if(cloudCrowd>3&&Math.random()<.5){texts.push({x:P.x,y:P.y-P.r-12,v:'MISS',t:.6,c:'#ffe9a0'});return}}
   {const pr=pRed(ePen()*kfWeakRatio(e)*(e&&e.bwT>0?.5:1)*(e&&e.ngU>time?.8:1));amt*=1-pr;
   if(e&&e.boss&&e.boss!=='father'&&e.boss!=='shadow'){const base=eDmg(e.k)*(e.dm||1),r=clamp(raw0/Math.max(1,base),.3,4),pct=r<=1.2?.05*r:.06+(r-1.2)*.13,floor=pMax()*pct*dbf*(e.buffT>0?1.1:1)*(1-pr*.5);if(floor>amt)amt=floor}}
@@ -1576,7 +1587,7 @@ function giveItem(ix,pre){pre=pre||'';
 const fH=x=>pMax()*x/Math.max(.05,1-pRed(ePen()));
 function fatherAbility(e,a,ph2){
   if(a==='meteor'){const n=ph2?16:11;for(let i=0;i<n;i++)tele.push({k:'c',x:P.x+(i?rnd(-260,260):0),y:P.y+(i?rnd(-260,260):0),r:58,t:1+i*.05,T:1+i*.05,dmg:fH(.2),src:e,c:'#ffe9a0'});toast('The Father: Rain of Creation!','#fff6c8');return}
-  if(a==='hand'){tele.push({k:'c',x:P.x,y:P.y,r:ph2?230:190,t:1.6,T:1.6,dmg:fH(.5),src:e,c:'#ffd34d'});setTimeout(()=>{if(e.dead||state!=='play')return;const n=20,off=rnd(0,TAU);for(let i=0;i<n;i++){const an=off+i/n*TAU;eshots.push({x:P.x+Math.cos(an)*230,y:P.y+Math.sin(an)*230,vx:-Math.cos(an)*150,vy:-Math.sin(an)*150,r:12,dmg:fH(.1),life:2.4,c:'#fff6c8',src:e})}},1650);toast('The Father: Hand of Creation! Get out of the circle!','#fff6c8');return}
+  if(a==='hand'){tele.push({k:'c',x:P.x,y:P.y,r:ph2?230:190,t:1.6,T:1.6,dmg:fH(.5),src:e,c:'#ffd34d'});worldLater(()=>{if(e.dead||state!=='play')return;const n=20,off=rnd(0,TAU);for(let i=0;i<n;i++){const an=off+i/n*TAU;eshots.push({x:P.x+Math.cos(an)*230,y:P.y+Math.sin(an)*230,vx:-Math.cos(an)*150,vy:-Math.sin(an)*150,r:12,dmg:fH(.1),life:2.4,c:'#fff6c8',src:e})}},1650);toast('The Father: Hand of Creation! Get out of the circle!','#fff6c8');return}
   if(a==='trident'){const n=ph2?5:3,base=Math.atan2(P.y-e.y,P.x-e.x);for(let i=0;i<n;i++){const an=base+(i-(n-1)/2)*.22;eshots.push({x:e.x,y:e.y-e.R*.5,vx:Math.cos(an)*300,vy:Math.sin(an)*300,r:14,dmg:fH(.25),life:3,c:'#ffd34d',src:e,kind:'trident'})}}
   else if(a==='beam'){const n=ph2?4:3,base=Math.atan2(P.y-e.y,P.x-e.x);for(let i=0;i<n;i++){const an=base+(i-(n-1)/2)*.38;tele.push({k:'l',x1:e.x,y1:e.y,x2:e.x+Math.cos(an)*1300,y2:e.y+Math.sin(an)*1300,w:30,t:1.1,T:1.1,dmg:fH(.35),src:e,c:'#fff6c8'})}}
   else if(a==='dark'){for(let i=0;i<(ph2?3:2);i++){const an=rnd(0,TAU),ox=P.x+Math.cos(an)*500,oy=P.y+Math.sin(an)*500;tele.push({k:'l',x1:ox,y1:oy,x2:P.x*2-ox,y2:P.y*2-oy,w:40,t:1.3,T:1.3,dmg:fH(.4),src:e,c:'#6a1a9a'})}}
@@ -1611,7 +1622,7 @@ function bossAI(e,dt){
   if(e.ab<=0&&d<900){e.ab=ph2?2.2:3;bossAbility(e,pick(e.B.ab),ph2)}
 }
 function spawnShadow(){const b=spawnBoss('shadow',P.x+rnd(-150,150),P.y-520);const base=FM();b.max=b.hp=100*pMax()/base;b.revMax=3+ng;b.rev=F.shRev||0;b.doomCd=12;const d=gs().d*AM()*rM()*10;b.sdef=Math.min(.9,d/(d+60));if(F.shp>0)b.hp=b.max*F.shp;b.ult=F.su||0;b.cd=2;flash=.4;return b}
-function doomHit(e,last){const mx=P.x+rnd(-30,30),my=P.y+rnd(-30,30);meteors.push({x:mx,y:my,t:.35,T:.35});setTimeout(()=>{if(state!=='play')return;if(!bfOn('inv')){P.hp-=pMax()*.04;P.hit=.2;texts.push({x:P.x,y:P.y-P.r-14,v:'-4%',t:.8,c:'#ff4a5a'});if(P.hp<=0){P.hp=0;playerDown();return}}
+function doomHit(e,last){const mx=P.x+rnd(-30,30),my=P.y+rnd(-30,30);meteors.push({x:mx,y:my,t:.35,T:.35});worldLater(()=>{if(e.dead||state!=='play')return;if(!bfOn('inv')){P.hp-=pMax()*.04;P.hit=.2;texts.push({x:P.x,y:P.y-P.r-14,v:'-4%',t:.8,c:'#ff4a5a'});if(P.hp<=0){P.hp=0;playerDown();return}}
   burst(mx,my,'#ff6a3a',30);rings.push({x:mx,y:my,r:0,R:160,t:.5,T:.5,c:'255,90,60'});shake=Math.max(shake,12);flash=Math.max(flash,.25);if(last){const m=dbf();P.frz=4*m;toast('Kiro is frozen by the final meteor!','#9fd8ff')}},350)}
 function shadowAI(e,dt){if(e.pullT>0){e.pullT-=dt;const px=e.x-P.x,py=e.y-P.y,pd=Math.hypot(px,py)||1;if(pd>e.R+P.r+20){P.x+=px/pd*140*dt;P.y+=py/pd*140*dt}}const dx=P.x-e.x,dy=P.y-e.y,d=Math.hypot(dx,dy)||1,reach=e.R+P.r+8;e.face=dx<0?-1:1;F.shp=e.hp/e.max;
   if(d>reach*1.4){const sp=SPEED*1.15*(e.slow>0?.5:1);e.x+=dx/d*sp*dt;e.y+=dy/d*sp*dt}
@@ -1623,7 +1634,7 @@ function shadowAI(e,dt){if(e.pullT>0){e.pullT-=dt;const px=e.x-P.x,py=e.y-P.y,pd
   else if(a==='beam'){const base=Math.atan2(dy,dx);for(let i=0;i<3;i++){const an=base+(i-1)*.4;tele.push({k:'l',x1:e.x,y1:e.y,x2:e.x+Math.cos(an)*1300,y2:e.y+Math.sin(an)*1300,w:34,t:1.05,T:1.05,dmg:dm,src:e,c:'#8a2ad0'})}}
   else if(a==='rain'){for(let i=0;i<5;i++)tele.push({k:'c',x:P.x+(i?rnd(-180,180):0),y:P.y+(i?rnd(-180,180):0),r:80,t:1.2,T:1.2,dmg:dm,src:e,c:'#ff4fd8'})}
   else if(a==='eclipse'){e.pullT=1.8;for(let i=0;i<8;i++){const an=i/8*TAU;tele.push({k:'c',x:e.x+Math.cos(an)*(e.R+70),y:e.y+Math.sin(an)*(e.R+70),r:70,t:1.8,T:1.8,dmg:dm,src:e,c:'#2a0a3a'})}toast('The Shadow: Eclipse! It is pulling you in!','#d48bff')}
-  else if(a==='chains'){const L=900;for(const off of[0,Math.PI/4]){setTimeout(()=>{if(e.dead||state!=='play')return;for(let k=0;k<4;k++){const an=off+k*Math.PI/4*2;tele.push({k:'l',x1:P.x-Math.cos(an)*L,y1:P.y-Math.sin(an)*L,x2:P.x+Math.cos(an)*L,y2:P.y+Math.sin(an)*L,w:30,t:1.1,T:1.1,dmg:dm*.8,src:e,c:'#8a2ad0'})}},off?700:0)}toast('The Shadow: Void Chains!','#d48bff')}
+  else if(a==='chains'){const L=900;for(const off of[0,Math.PI/4]){worldLater(()=>{if(e.dead||state!=='play')return;for(let k=0;k<4;k++){const an=off+k*Math.PI/4*2;tele.push({k:'l',x1:P.x-Math.cos(an)*L,y1:P.y-Math.sin(an)*L,x2:P.x+Math.cos(an)*L,y2:P.y+Math.sin(an)*L,w:30,t:1.1,T:1.1,dmg:dm*.8,src:e,c:'#8a2ad0'})}},off?700:0)}toast('The Shadow: Void Chains!','#d48bff')}
   else{const n=16,off=rnd(0,TAU);for(let i=0;i<n;i++){const an=off+i/n*TAU;eshots.push({x:e.x,y:e.y,vx:Math.cos(an)*220,vy:Math.sin(an)*220,r:12,dmg:dm*.5,life:3.6,c:i%2?'#ff4fd8':'#2a0a3a',src:e})}}}
 function spawnAngel(){const b=spawnBoss('angel',P.x+rnd(-200,200),P.y-460);for(let i=0;i<8;i++){const m=spawnAt(b.x,b.y,'babyangel',Math.floor(P.k*.5));m.orb=b;m.oa=i/8*TAU}}
 function spawnSlime(){const b=spawnBoss('slimeking',P.x+rnd(-200,200),P.y-560);for(let i=0;i<20;i++){const a=i/20*TAU;spawnAt(b.x+Math.cos(a)*(b.R+60),b.y+Math.sin(a)*(b.R+60),'eyeslime',Math.floor(P.k*.5))}}
@@ -3954,7 +3965,7 @@ function soulPow(c,dt){const cm=CM(),i=c.idx||0,live=enemies.filter(e=>!e.dead&&
   if(i===0){c.pt=.5;const an=Math.atan2(near.y-c.y,near.x-c.x);harrows.push({x:c.x,y:c.y,vx:Math.cos(an)*2300,vy:Math.sin(an)*2300,life:.9,main:1,len:70,hit:new Set(),dm:a2d()*5})}
   else if(i===1){c.pt=10;songH={t:6,tk:0};cdCut(.07);if(P.tcd>0)P.tcd=Math.max(0,P.tcd-.56);c.sing=2;htoast('fsong','The Soul of Happiness sings! Kiro heals and cooldowns shorten.','#ffffff')}
   else if(i===2){c.pt=2.5;const pool=live.slice();for(let k=pool.length-1;k>0;k--){const j=ri(0,k);[pool[k],pool[j]]=[pool[j],pool[k]]}for(const e of pool.slice(0,20))for(let h=0;h<3;h++)hlances.push({e,d:h/3+rnd(0,.05),t:.25,x:e.x,y:e.y,m:1})}
-  else if(i===3){c.pt=2;const an=near.x<c.x?Math.PI:0;for(let k=0;k<2;k++)setTimeout(()=>{if(state==='play')hslash.push({x:c.x,y:c.y,a:an,v:2600,life:3,len:320,w:cm,hit:new Set(),dm:a2d()*4,cv:k?-1:1})},k*300);c.sl=(c.sl||0)+1;if(c.sl%3===0){hwaves.push({x:c.x,y:c.y,r:0,R:4*cm,t:1,T:1,hit:new Set(),dm:a2d()*4});shake=Math.max(shake,6)}}
+  else if(i===3){c.pt=2;const an=near.x<c.x?Math.PI:0;for(let k=0;k<2;k++)worldLater(()=>{if(state==='play')hslash.push({x:c.x,y:c.y,a:an,v:2600,life:3,len:320,w:cm,hit:new Set(),dm:a2d()*4,cv:k?-1:1})},k*300);c.sl=(c.sl||0)+1;if(c.sl%3===0){hwaves.push({x:c.x,y:c.y,r:0,R:4*cm,t:1,T:1,hit:new Set(),dm:a2d()*4});shake=Math.max(shake,6)}}
   else{c.pt=3;let n=0;for(const e of live)if(d2(e,c)<(3*cm)**2)n++;if(n>6){for(let k=0;k<5;k++){const R=3.2*cm;for(const e of enemies){if(!e.dead&&d2(e,c)<(R+er(e))**2)teamHit(e,a2d()*2,G)}hscy.push({x:c.x,y:c.y,R,t:.3,T:.3,a0:k*1.3,dir:k%2?-1:1})}}else{const R=5*cm;hspir.push({x:near.x,y:near.y,R,t:3,T:3,tk:.5,a:0,m:1});for(const e of enemies){if(e.dead||d2(e,near)>(R+er(e))**2)continue;teamHit(e,a2d()*6,G);e.lbT=5;if(e.boss){tele=tele.filter(q=>q.src!==e);e.judg=null;e.ab=Math.max(e.ab||0,3)}}}}}
 function heroClr(){hfxL=[];soulD=[];sflames=[];vcurses=[];tthq=[];harrows=[];queenArrows=[];songH=null;hwaves=[];hslash=[];hfires=[];hlances=[];icyD=[];hspir=[];hscy=[];htr=[];hnotes=[];for(const b of[O,G,D])if(b)b.hs=null}
 function haze(x,y,rw){
@@ -4873,7 +4884,7 @@ function startNew(sl){const mobileStart=prepMobileStart(),clean=sl==='P'&&!!loca
   ['','The voice fades. Kiro\'s ears crackle with lightning, and he looks up at the clouds.','#ffffff'],['','Kiro is the smallest squirrel in the whole meadow, and he has a secret plan. Far above the clouds stand the Sky Mountains. The higher he climbs, he is sure, the taller he will grow.','#5fe6ff'],['','Nobody taught him that. He simply feels it, the way he feels the wind. Little does he know, the feeling runs deeper than he thinks: Kiro is connected to the world itself.','#e8e0ff'],
   ['','Zap creatures to grow stronger. Defeat 50 creatures and the winds will carry you to the Sky Mountains.','#5fe6ff']])}
 function startCont(sl,s){prepMobileStart();slot=sl;applySave(s);buildGear();state='play';setupLand(land);hideAll();prev=performance.now()}
-function slotInfo(s){return s?`${LANDS[s.land]?.n||'Meadow Fields'} · ${fmtN(safeKills(s.k),false)} kills${s.ng?` · NG+${s.ng}`:''}`:'Empty'}
+function slotInfo(s){return s?`${LANDS[s.land]?.n||'Meadow Fields'} · ${fmtN(safeKills(s.k),false)} kills${safeNG(s.ng)?` · NG+${safeNG(s.ng)}`:''}`:'Empty'}
 let cine=null;
 const CINE=[
  {d:10.0,cap:['The Father','...You have grown so strong, my little spark.','#fff6c8'],draw:(t,A)=>{A('father',0,-110,1.5-.15*t,{a:1});A('kiro',0,50,1.6)}},
@@ -5294,7 +5305,7 @@ function buildMus(){document.querySelectorAll('.musseg').forEach(el=>{const opts
   el.querySelectorAll('button').forEach(b=>b.onclick=()=>{musVol=+b.dataset.v;try{localStorage.setItem('kiroVol',String(musVol))}catch(e){}initAudio();buildMus()})})}
 function clearUlts(){ohT=0;gates=[];gdoom=[];hots=[];hbV=0;hbT=0;hbN=0;hadesT=0;hhT=0;shT=0;gspir=[];gminis=[];vblasts=[];waves=[];waveQ=null;sin=null;lava=null;roarM=null;runners=[];ezones=[];blasts=[];lasers=[];meteors=[];storm=null;dcloud=null;dclouds=[];zeusT=0}
 function startCine(list,end){if(dlg){dlgQ.unshift([dlg.lines.slice(dlg.i),dlg.cb]);dlg=null;$('dlgOv').hidden=true}clearUlts();cineList=list||CINE;cineEnd=end||null;cine={i:0,t:0};state='cine';document.body.classList.add('cine');$('cineSkip').hidden=false}
-function setNgpChoices(unifiedMilestone){const can=slot==='P'&&(F.ngU||F.n4?.done);$('ngpOv').querySelector('h2').textContent=unifiedMilestone?'Congratulations, Kiro!':'A new world awaits';$('ngpGo').textContent=unifiedMilestone?`Be reborn · New Game+ ${ng+1}`:'Begin New Game+';$('ngpStay').textContent=unifiedMilestone?'Stay in the Unified World':'Stay in this world';$('ngpUni').hidden=unifiedMilestone||!infU;$('ngpGo').hidden=!can;return can}
+function setNgpChoices(unifiedMilestone){const can=slot==='P'&&(ng%2===1?!!F.n4?.done:!!F.ngU||!!F.n4?.done);$('ngpOv').querySelector('h2').textContent=unifiedMilestone?'Congratulations, Kiro!':'A new world awaits';$('ngpGo').textContent=unifiedMilestone?`Be reborn · New Game+ ${ng+1}`:'Begin New Game+';$('ngpStay').textContent=unifiedMilestone?'Stay in the Unified World':'Stay in this world';$('ngpUni').hidden=unifiedMilestone||!infU;$('ngpGo').hidden=!can;return can}
 function showNgp(){state='ngp';const milestone=land==='unified'&&!!F.ukP,can=setNgpChoices(milestone);$('ngpTxt').textContent=!can?'':milestone?(ng===0?'Your courage has brought the lands together—congratulations! Stay in the Unified World and keep exploring, or be reborn into New Game+ and seek a new friend: the Storm Cloud pet.':'Congratulations on another great journey, Kiro! Stay in the Unified World and keep protecting its people, or be reborn into New Game+ and begin again.'):`The world is cleansed. Begin New Game+ ${ng+1}? When Kiro is reborn, his remains become the Source, and the Father uses it to renew the world and wash away evil. You keep your kills, gear, chest bonuses, armor and Heir of Creation look. Enemies grow 50% stronger.`;$('ngpOv').hidden=false}
 function endCine(){cine=null;document.body.classList.remove('cine');$('cineSkip').hidden=true;if(cineEnd){const f=cineEnd;cineEnd=null;state='play';prev=performance.now();f();if(!dlg&&dlgQ.length&&state==='play'){const [l,c]=dlgQ.shift();dialog(l,c)}return}if(slot==='P'&&!F.ngU){state='play';prev=performance.now();dialog([['The Father',`You have done well, my child. But the world still carries the evil you fought through. Before you can be reborn, cleanse it: defeat ${ngNeed(ng).toLocaleString()} more monsters.`,'#fff6c8'],['','Keep fighting in any land. When the count is reached, New Game+ will open, and it will also appear at the top of the main menu. The count starts over each run.',NR]]);return}if(land!=='unified'){state='play';prev=performance.now();toast('New Game+ is unlocked. Its doorway opens in the Unified World, after the Shadow, so you can find Nyxara\'s egg first.','#ffc23d');return}state='ngp';const can=setNgpChoices(false);
   $('ngpTxt').textContent=can?`You defeated the Father. Begin New Game+ ${ng+1}? When Kiro is reborn, his remains become the Source, and the Father uses it to renew the world and wash away evil. You keep your kills, gear, chest attack, armor and Heir of Creation look. Enemies grow 50% stronger.`:'You defeated the Father! New Game+ lives in the Permanent slot, but this free-play world is yours to keep exploring.';
@@ -5333,11 +5344,11 @@ function drawCine(dt){
   const top=VH-bar-lines.length*20-(sp?26:6);ctx.fillStyle='rgba(0,0,0,.55)';const bw2=Math.min(VW-20,600);rr(VW/2-bw2/2,top-8,bw2,lines.length*20+(sp?24:0)+14,12);ctx.fill();if(sp){ctx.font='700 15px Fredoka,sans-serif';ctx.fillStyle=col;ctx.fillText(sp,VW/2,top)}ctx.font='600 15px Fredoka,sans-serif';ctx.fillStyle='#fff';lines.forEach((l,i)=>{ctx.fillStyle='rgba(0,0,0,.6)';ctx.fillText(l,VW/2+1,top+(sp?22:0)+i*20+1);ctx.fillStyle='#fff';ctx.fillText(l,VW/2,top+(sp?22:0)+i*20)});
   ctx.globalAlpha=1;const fd=Math.max(0,1-cine.t/.4,1-(sh.d-cine.t)/.4);if(fd>0){ctx.fillStyle=`rgba(0,0,0,${fd*.8})`;ctx.fillRect(0,0,VW,VH)}
 }
-function startNGP(){const s=loadSave('P');if(!s)return;slot='P';if(s.profile)profileApply(s.profile);const next=(s.ng||0)+1,memory=savedFormMemory(s);
+function startNGP(){const s=loadSave('P');if(!s)return;slot='P';if(s.profile)profileApply(s.profile);const next=safeNG(s.ng)+1,memory=savedFormMemory(s);
   const pc=s.car||{},o=s.O||{},g=s.G||{},d=s.D||{},f=s.F||{},lineage=campaignId(s)||Date.now().toString(36)+Math.random().toString(36).slice(2,7);
   car={lineage,O:{k:Math.max(safeKills(o.k),safeKills(pc.O?.k)),s:!!(o.s||pc.O?.s)},G:{k:Math.max(safeKills(g.k),safeKills(pc.G?.k)),s:!!(g.s||pc.G?.s)},D:{k:Math.max(safeKills(d.k),safeKills(pc.D?.k)),s:!!(d.s||pc.D?.s)},vb:Math.max(f.vb||0,pc.vb||0),hb:Math.max(f.hb||0,pc.hb||0),u3:!!(f.demon||pc.u3),pf:{K:!!(f.pK||pc.pf?.K),O:!!(f.pO||pc.pf?.O),G:!!(f.pG||pc.pf?.G),D:!!(f.pD||pc.pf?.D)}};
   car.qf=Object.fromEntries(['K','O','G','D'].map(k=>[k,!!(f['q'+k]||pc.qf?.[k]||(pc.qf==null&&pc.pf?.[k]))]));
-  fresh();F.rid=lineage;F.lineage=lineage;F.formPolicy=2;if(memory){F.keptForms=memory;applyRememberedUnlocks(memory)}if(Array.isArray(f.storyArchive))F.storyArchive=f.storyArchive.slice(-100);F.formation=f.formation||'guardian';ng=(s.ng||0)+1;P.k=safeKills(s.k);P.atkB=s.atkB||0;if(Array.isArray(s.gear))P.gear=s.gear;{let m=0;for(const g of P.gear)if(g&&g.spd){m+=g.spd;g.spd=0}P.spdB=Math.min(UCAP,(s.spdB||0)+m);P.atkB=Math.min(UCAP,P.atkB||0);P.defB=Math.min(UCAP,s.defB||0);P.penB=Math.min(.99,s.penB||0);P.mvB=Math.min(UCAP,s.mvB||0);P.hpB=Math.min(UCAP,s.hpB||0)}P.hp=pMax();
+  fresh();F.rid=lineage;F.lineage=lineage;F.formPolicy=2;if(memory){F.keptForms=memory;applyRememberedUnlocks(memory)}if(Array.isArray(f.storyArchive))F.storyArchive=f.storyArchive.slice(-100);F.formation=f.formation||'guardian';ng=safeNG(s.ng)+1;restoreCombatStats(s);P.hp=pMax();
   if(ng>=3&&ng%2===1)F.rebirthStory=1;if(ng%2===1)for(const k of['K','O','G','D']){F['p'+k]=!!(car.pf[k]||k!=='K'&&memory[k]>=3);F['q'+k]=!!(car.qf[k]||k!=='K'&&memory[k]>=4)}
   if(ng%2===1){Object.assign(F,{key:true,o:true,book:true,g:true,water:true,wd:true,it:true});O.on=G.on=D.on=true;restore(O,'O');restore(G,'G');restore(D,'D')}
   buildGear();state='play';F.tb={P:P.k,O:Math.max(O.k,car.O.k||0),G:Math.max(G.k,car.G.k||0),D:Math.max(D.k,car.D.k||0)};setupLand('meadow');hideAll();prev=performance.now();
@@ -5345,7 +5356,7 @@ function startNGP(){const s=loadSave('P');if(!s)return;slot='P';if(s.profile)pro
   dialog([['',`New Game+ ${ng}! You keep your kills, gear and chest bonuses, and every enemy is now ${Math.round((ngM()-1)*100)}% stronger. ${ng%2===1?'Your companions return with their attained forms and memories.':'The original journey begins again. Your companions will remember their attained forms when you find them.'}`,'#ffc23d']].concat(ng%2===1?L.ng3:[['','Kiro sets out alone. Somewhere, your old friends are waiting to be found again.',SP],['A Voice','The walls have fallen once more, little spark, and the three seeds are scattered again. Find them.','#fff6c8']]))}
 function showMenu(){state='start';const sP=loadSave('P'),sF=loadSave('F');
   $('s1i').innerHTML=htmlStars(slotInfo(sP));const c1=$('s1c');c1.textContent=sP?'Continue':'Start';c1.onclick=()=>sP?startCont('P',sP):startNew('P');
-  const ok=!!(sP&&sP.F&&sP.F.ngU);$('ngCard').hidden=!ok;if(ok)$('ngLvl').textContent=`Next: NG+${(sP.ng||0)+1}`;const n1=$('s1n');n1.dataset.c='';n1.textContent='Start New Game+';
+  const ok=ngOK(sP);$('ngCard').hidden=!ok;if(ok)$('ngLvl').textContent=`Next: NG+${safeNG(sP.ng)+1}`;const n1=$('s1n');n1.dataset.c='';n1.textContent='Start New Game+';
   {const sK=loadSave('K');$('k2Card').hidden=!infU;$('k2i').innerHTML=sK?htmlStars(`${fmtN((sK.F&&sK.F.k2)||0)} kills · Quest ${Math.min(QUESTS.length,((sK.F&&sK.F.q)||0)+1)}/${QUESTS.length}`):'New';$('k2Go').textContent=sK?'Continue Kiro 2':'Start Kiro 2';$('k2Go').onclick=()=>startK2(sK)}
   $('s2i').innerHTML=htmlStars(slotInfo(sF));const c2=$('s2c');c2.hidden=!sF;c2.onclick=()=>startCont('F',sF);
   const n2=$('s2n');n2.dataset.c='';n2.textContent='New game';n2.className=sF?'go alt':'go';
@@ -5361,11 +5372,11 @@ $('resumeBtn').onclick=()=>pause(false);try{localStorage.removeItem('sparkitSlot
 $('ccGo').onclick=openCC;$('dSkip').addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();skipDlg()});$('ccDone').onclick=closeCC;$('ccRand').onclick=ccRandom;$('ccReset').onclick=ccReset;$('ccEditDone').onclick=()=>{$('ccEditOv').hidden=true;saveLooks();buildCC()};$('ccEditOv').addEventListener('click',e=>{if(e.target===$('ccEditOv')){$('ccEditOv').hidden=true;saveLooks();buildCC()}});
 $('pauseBtn').onclick=()=>pause(state==='play');$('atlasBtn').onclick=openAtlas;$('atlasClose').onclick=closeAtlas;$('atlasOv').addEventListener('click',e=>{if(e.target===$('atlasOv'))closeAtlas()});$('menuBtn').onclick=()=>{save();cloudPush(true);showMenu()};
 $('dlgOv').onclick=e=>{if(e.target&&e.target.id==='dSkip')return;advDlg()};
-const mm={p:$('mPanel')};const ngOK=s=>!!(s&&s.F&&(s.F.n4?.done||s.F.father&&s.F.shadow));
+const mm={p:$('mPanel')};const ngOK=s=>!!(s&&s.F&&(safeNG(s.ng)%2===1?s.F.n4?.done:s.F.n4?.done||s.F.father&&s.F.shadow));
 function mmShow(html){$('mMain').hidden=true;$('setPanel').hidden=true;mm.p.hidden=false;mm.p.innerHTML=html+'<button class="go alt" id="mpBack">Back</button>';$('mpBack').onclick=mmRefresh}
 function mmRefresh(){mm.c=0;mm.p.hidden=true;$('setPanel').hidden=true;$('mMain').hidden=false;const sP=loadSave('P'),sM=loadSave('M'),archives=archivedSaves();
  $('mContI').textContent=sP?slotInfo(sP).replace(/<[^>]*>/g,''):'No game yet';$('mCont').classList.toggle('lock',!sP);
- const ok=ngOK(sP);$('mNgpI').textContent=ok?`Ready: NG+${(sP.ng||0)+1}`:'Locked: defeat the Father and the Shadow';$('mNgp').classList.toggle('lock',!ok);
+ const ok=ngOK(sP);$('mNgpI').textContent=ok?`Ready: NG+${safeNG(sP.ng)+1}`:(safeNG(sP?.ng)%2===1?'Locked: complete the Ultimate trials and Celebration Garden':'Locked: defeat the Father and the Shadow');$('mNgp').classList.toggle('lock',!ok);
  $('mLoadI').textContent=archives.length?`${archives.length} archived game${archives.length===1?'':'s'}`:sM?'Manual save available':sP?'Continue save available':'Empty';$('mLoad').classList.toggle('lock',!sM&&!sP&&!archives.length)}
 $('mNew').onclick=()=>{
  const sP=loadSave('P');if(!sP){startNew('P');return}
@@ -5375,8 +5386,8 @@ $('mNew').onclick=()=>{
  $('mpClean').onclick=()=>{localStorage.removeItem(key('P'));markCleanStart();startNew('P')};
 };
 $('mCont').onclick=()=>{const sP=loadSave('P');if(sP)startCont('P',sP);else mmShow('<div class="sh"><b>No game to continue</b></div><p class="sn">Start a New Game or load a manual save from Load Saved Data.</p>')};
-$('mNgp').onclick=()=>{const sP=loadSave('P');if(!ngOK(sP)){mmShow('<div class="sh"><b>New Game+ is locked</b></div><p class="sn">Defeat the Father, then the Shadow of the Father, and claim the Infernal Divine Armor to unlock New Game+.</p>');return}
- const n=(sP.ng||0)+1;mmShow(`<div class="sh"><b>New Game+ ${n}</b><span>You are at NG+${sP.ng||0}</span></div><p class="sn"><b>You keep:</b> your kills, gear, chest bonuses, armor and outfits. Your earned evolutions and their associated passive abilities return with your companions.<br><b>You lose:</b> story progress and other story-specific unlocks (earn them again). Enemies grow 50% stronger. Earned forms carry over in every New Game+. In odd-numbered runs your three companions join at the start; in even-numbered runs you reunite with them along the story.</p><button class="go" id="mpGo">Start New Game+ ${n}</button>`);$('mpGo').onclick=()=>startNGP()};
+$('mNgp').onclick=()=>{const sP=loadSave('P');if(!ngOK(sP)){mmShow('<div class="sh"><b>New Game+ is locked</b></div><p class="sn">'+(safeNG(sP?.ng)%2===1?'Finish the seven final-form trials and the Celebration Garden to begin the next New Game+.':'Defeat the Father, then the Shadow of the Father, and claim the Infernal Divine Armor to unlock New Game+.')+'</p>');return}
+ const n=safeNG(sP.ng)+1;mmShow(`<div class="sh"><b>New Game+ ${n}</b><span>You are at NG+${sP.ng||0}</span></div><p class="sn"><b>You keep:</b> your kills, gear, chest bonuses, armor and outfits. Your earned evolutions and their associated passive abilities return with your companions.<br><b>You lose:</b> story progress and other story-specific unlocks (earn them again). Enemies grow 50% stronger. Earned forms carry over in every New Game+. In odd-numbered runs your three companions join at the start; in even-numbered runs you reunite with them along the story.</p><button class="go" id="mpGo">Start New Game+ ${n}</button>`);$('mpGo').onclick=()=>startNGP()};
 $('mLoad').onclick=()=>{
  mm.c=0;const sM=loadSave('M'),sP=loadSave('P'),archives=archivedSaves();
  const dt=sM?.ts?new Date(sM.ts).toLocaleString():'';
@@ -5390,7 +5401,7 @@ $('mLoad').onclick=()=>{
  });
  if(sP)$('mpErase').onclick=()=>{if(!confirm('Permanently delete your Continue save? Your manual save will remain. The next New Game starts from Level 1 with no unlocks.'))return;localStorage.removeItem(key('P'));markCleanStart();$('mLoad').onclick()};
  if(!sM)return;
- $('mpLoad').onclick=()=>{const current=loadSave('P');if(current&&current.F&&sM.F&&campaignId(current)!==campaignId(sM)&&!mm.c){mm.c=1;$('mpLoad').textContent='This replaces your Continue progress. Tap again';return}mm.c=0;startCont('P',sM);save()};
+ $('mpLoad').onclick=()=>{const current=loadSave('P');if(current&&current.F&&sM.F&&campaignId(current)!==campaignId(sM)&&!mm.c){mm.c=1;$('mpLoad').textContent='Archive current game and load this save? Tap again';return}mm.c=0;if(current&&campaignId(current)!==campaignId(sM)&&!archiveSave(current)){$('mpArchiveMsg').textContent='Could not archive the current campaign. Nothing was changed.';return}localStorage.removeItem('kiroCleanNext');startCont('P',sM);save()};
  $('mpDel').onclick=()=>{const current=loadSave('P'),same=current&&campaignId(current)===campaignId(sM);mmShow(`<div class="sh"><b>Delete manual save?</b></div><p class="sn">This cannot be undone. ${same?'The matching Continue save will also be deleted. ':''}Type <b>DELETE!</b> below to confirm.</p><input id="mpTxt" autocomplete="off" placeholder="DELETE!"><p class="sn" id="mpMsg"></p><button class="go" id="mpDel2">Delete</button>`);
  $('mpDel2').onclick=()=>{if($('mpTxt').value.trim()!=='DELETE!'){$('mpMsg').textContent='Type DELETE! exactly (capital letters and the !) to delete.';return}try{localStorage.removeItem(key('M'));const cur=loadSave('P');if(cur&&campaignId(cur)===campaignId(sM)){localStorage.removeItem(key('P'));markCleanStart()}else if(!cur)markCleanStart()}catch(e){}$('mLoad').onclick()}
  };
@@ -5399,7 +5410,7 @@ $('mCC').onclick=()=>$('ccGo').click();
 $('mSet').onclick=()=>{$('mMain').hidden=true;mm.p.hidden=true;$('setPanel').hidden=false;buildOpts()};
 $('setBack').onclick=mmRefresh;
 function msRefresh(){const sM=loadSave('M'),can=slot==='P'&&(!sM||(campaignId(sM)&&F&&(campaignId(sM)===campaignId({F}))));$('msBtn').hidden=!can;$('msTxt').textContent=can?(sM?'Saved slot: '+slotInfo(sM).replace(/<[^>]*>/g,'')+' · '+new Date(sM.ts||Date.now()).toLocaleString():'Your manual save slot is empty.'):'The manual save slot belongs to another game. Delete it in Load Saved Data on the main menu to save this game there.'}
-$('msBtn').onclick=()=>{if(slot!=='P')return;const sM=loadSave('M');if(sM&&!(campaignId(sM)&&F&&(campaignId(sM)===campaignId({F}))))return;try{localStorage.setItem(key('M'),JSON.stringify(saveObj()))}catch(e){}save();msRefresh();toast('Game saved to the manual save slot.','#9dff9a')};
+$('msBtn').onclick=()=>{if(slot!=='P')return;const sM=loadSave('M');if(sM&&!(campaignId(sM)&&F&&(campaignId(sM)===campaignId({F}))))return;try{localStorage.setItem(key('M'),JSON.stringify(saveObj()))}catch(e){toast('Could not save the game. Free up storage and try again.','#ff8a8a');return}save();msRefresh();toast('Game saved to the manual save slot.','#9dff9a')};
 let ascSet=false,ascMode='off';try{ascMode=localStorage.getItem('kiroAsc')||'off';if(!['on','auto','off'].includes(ascMode))ascMode='off';ascSet=ascMode!=='off'}catch(e){}const ascU=()=>{try{return TITLES.slice(0,4).every(t=>titles[t[0]])}catch(e){return false}},ascOn=()=>ascSet&&ascU();
 let lblMode='auto',dmgNums=true;try{lblMode=localStorage.getItem('kiroLbl')||'auto';dmgNums=localStorage.getItem('kiroDN')!=='off'}catch(e){}
 function buildOpts(){const mk=(sel,opts,cur,fn)=>document.querySelectorAll(sel).forEach(el=>{el.innerHTML=opts.map(o=>`<button data-v="${o[0]}" class="${cur===o[0]?'on':''}">${o[1]}</button>`).join('');el.querySelectorAll('button').forEach(b=>b.onclick=()=>{fn(b.dataset.v);buildOpts()})});
@@ -5418,7 +5429,7 @@ $('bkLoad').onclick=()=>{try{applyBackup(parseBackup($('bkText').value));$('bkPa
 $('cineSkip').onclick=e=>{e.stopPropagation();if(cine)endCine()};
 cv.addEventListener('pointerdown',()=>{if(state!=='cine'||!cine)return;const sh=cineList[cine.i];if(!sh)return;if(cine.t<sh.d*.55)cine.t=sh.d*.55;else{cine.go=true;cine.t=Math.max(cine.t,sh.d-.4)}});
 L.egg=[['','In the long grass of the Unified World, something round and warm glows between the roots of a tree.',NR],['Dravoryn','...An EGG. A dragon egg! Abandoned! Who abandons a dragon egg?!',COL.D],['','The shell cracks. A tiny black dragon tumbles out. She sneezes a puff of purple fire and stares straight at Dravoryn.',NR],['Dravoryn','She thinks I am her father. Bird, what do I do? I ate everyone who ever looked at me like that!',COL.D],['Aurelith','You ask it questions. You let it disagree with you. You become the king your teacher hoped you would be.',COL.O],['Dravoryn','...Little one. Are you happy?',COL.D],['','The baby dragon squeaks and climbs onto Dravoryn\'s head, where she clearly intends to live. Far away at the Ember Peaks, flowers have begun to grow on Ashgrim\'s grave.',NR],['Dravoryn','HAHA! I will call you Nyxara. And you may argue with me whenever you like!',COL.D]];
-function actCine(l){if(F&&slot==='P'&&l==='unified'&&F.shadow&&!F.egg){F.egg=1;save();setTimeout(()=>dialog(L.egg),800)}if(!F||slot!=='P')return;const k={cradle:'cA2',lcave:'cA3',origin:'cA4'}[l];if(!k||F[k])return;if(l==='origin'&&!seedDone())return;F[k]=1;save();startCine(ACTC[k],()=>{})}
+function actCine(l){if(F&&slot==='P'&&l==='unified'&&F.shadow&&!F.egg){F.egg=1;save();runLater(()=>dialog(L.egg),800)}if(!F||slot!=='P')return;const k={cradle:'cA2',lcave:'cA3',origin:'cA4'}[l];if(!k||F[k])return;if(l==='origin'&&!seedDone())return;F[k]=1;save();startCine(ACTC[k],()=>{})}
 $('ngpGo').onclick=()=>{$('ngpOv').hidden=true;save();startNGP()};
 $('ngpStay').onclick=()=>{$('ngpOv').hidden=true;state='play';prev=performance.now();if(!infU&&!F.seen.stay){F.seen.stay=true;dialog(L.stayLore)}};
 $('ngpUni').onclick=()=>{$('ngpOv').hidden=true;state='play';prev=performance.now();goLand('unified')};
@@ -6349,7 +6360,7 @@ function emberStoryTick(dt){if(ng%2!==1||!F||slot!=='P'||state!=='play'||dlg||tr
  if(ng>=1&&F.egg&&!F.emberCloak){F.emberCloak=1;emsSet('emberCloak');save();dialog(L.emberCloak);return}
  if(ng>=1&&F.emberCloak&&!F.emberAdult){
   if(!F.emberAct&&land==='hell'){F.emberAct=1;save();dialog(L.emberAct1,()=>goLandNow('hollow'));return}
-  if(F.emberAct&&land==='hell'&&!HW.sent){HW.sent=true;toast("Nyxara: The Hollow is calling. Taking us there now.",'#c77dff');setTimeout(()=>{if(land==='hell')goLandNow('hollow')},1500)}}}
+  if(F.emberAct&&land==='hell'&&!HW.sent){HW.sent=true;toast("Nyxara: The Hollow is calling. Taking us there now.",'#c77dff');runLater(()=>{if(land==='hell')goLandNow('hollow')},1500)}}}
 
 // --- Adult Nyxara powers ---
 let emFx=[],emCd={fe:3,bv:6,kr:5,inh:30};
@@ -6678,7 +6689,7 @@ L.hwGrowN=[
  [['','FLASH. A cloud learns to make rainbows by accident, while sneezing.',NR],['Storm Cloud','I have learned that the sky is just the ground, looking up.',NMB]],
  [['','FLASH. The cloud swells into three great thunderheads, rumbles softly, and grows a magnificent moustache.',NR],['','The Storm Cloud has grown up: Elder Nimbus! New power: Mirage Trio. Passives: healing +25%, debuff resistance and +25% HP for the team; We Take the Damage!; Tutto Passa.','#ffe08a'],['Dravoryn','WHY DOES THE WEATHER HAVE A MOUSTACHE.',COL.D],['Nyxara','Do try to keep up, Father.',EMBC]]];
 let HW={flower:null,tr:null,lastPulse:0,pul:[],sent:false,arrived:false,boss:null};
-function hwFlashSeq(list,cb){let i=0;const nx=()=>{HW.finBusy=time;if(i>=list.length){cb&&cb();return}const st=list[i++];flash=.95;shake=Math.max(shake||0,12);if(P)burst(P.x,P.y-40,'#fff6d0',40);setTimeout(()=>dialog(st,nx),380)};nx()}
+function hwFlashSeq(list,cb){let i=0;const nx=()=>{HW.finBusy=time;if(i>=list.length){cb&&cb();return}const st=list[i++];flash=.95;shake=Math.max(shake||0,12);if(P)burst(P.x,P.y-40,'#fff6d0',40);runLater(()=>dialog(st,nx),380)};nx()}
 function hwSpawn(x,y,n,r0,r1,types){for(let i=0;i<n;i++){const a=rnd(0,TAU),d=rnd(r0,r1);spawnAt(clamp(x+Math.cos(a)*d,80,WORLD-80),clamp(y+Math.sin(a)*d,80,WORLD-80),pick(types||LANDS.hollow.e),rollK())}}
 function hwStartTrial(n){const s=hwS();if(HW.starting===n)return;HW.starting=n;s.tr=n;s.st='trial';save();const T=L.hwTrials[n];
   dialog(T[1].concat([['',T[0],'#ffe08a']]),()=>{const c={x:WORLD/2,y:WORLD/2};
@@ -6719,7 +6730,7 @@ function hwFinale(){const s=hwS();if(dlg||state!=='play')return;if(HW.finBusy&&t
   if(!F.nimbus&&!s.gn1){hwFlashSeq(L.hwGrowN.slice(0,2),()=>{s.gn1=1;save();HW.finBusy=0});return}
   if(!F.nimbus&&!hwBeat(s,'w4',20,"The Storm Cloud is crackling with too much power! Let it loose on 20 enemies.")){HW.finBusy=0;return}
   if(!F.nimbus){hwFlashSeq(L.hwGrowN.slice(2),()=>{F.nimbus=1;emsSet('nimbus');save();HW.finBusy=0});return}
-  s.st='done';save();toast('Nyxara\'s Act complete! A portal home is opening.','#ffe08a');setTimeout(()=>{if(land==='hollow')goLandNow('unified')},2500)}
+  s.st='done';save();toast('Nyxara\'s Act complete! A portal home is opening.','#ffe08a');runLater(()=>{if(land==='hollow')goLandNow('unified')},2500)}
 /* ---- drawing ---- */
 function drawBrazier(x,y,lit,i){ctx.save();ctx.translate(x,y);ctx.scale(1.6,1.6);ell(0,46,58,14,'rgba(0,0,0,.35)');
   const g=ctx.createLinearGradient(-40,0,40,0);g.addColorStop(0,'#2a2422');g.addColorStop(.5,'#6a5e58');g.addColorStop(1,'#231d1b');ctx.fillStyle=g;
@@ -7015,7 +7026,7 @@ function n2Tick(dt){if(seneschalHasFloor())return;if(!F||slot!=='P'||ng%2!==1||!
   if(s.st==='taken'){s.st='rescue';s.t=s.t||25;save();return}
   if(s.st==='rescue'){const A=n2Alt(),R=3*CM();N2.sp=(N2.sp||0)-dt;if(N2.sp<=0){N2.sp=1.8;if(enemies.filter(e=>!e.dead).length<34)hwSpawn(A.x,A.y,5,520,800,['wraith','gargoyle','hellhound','minidragon'])}
     if(d2(P,A)<R*R){s.t-=dt;N2.saveT=(N2.saveT||0)+dt;if(N2.saveT>2){N2.saveT=0;save()}}
-    if(s.t<=0){s.st='crowned';save();for(const e of enemies)if(!e.boss)e.dead=true;dialog(L.n2Choice,()=>hwFlashSeq(L.n2Crowned,()=>{F.emberCrown=1;emsSet('emberCrown');HW.finBusy=0;try{if(ascOn())emCrownStart();else EMT.hf=40}catch(e){}if(EMB)burst(EMB.x,EMB.y,'#ffd34d',70);s.st='void';save();setTimeout(()=>{if(land==='hollow'){goLandNow('void')}},2200)}))}return}
+    if(s.t<=0){s.st='crowned';save();for(const e of enemies)if(!e.boss)e.dead=true;dialog(L.n2Choice,()=>hwFlashSeq(L.n2Crowned,()=>{F.emberCrown=1;emsSet('emberCrown');HW.finBusy=0;try{if(ascOn())emCrownStart();else EMT.hf=40}catch(e){}if(EMB)burst(EMB.x,EMB.y,'#ffd34d',70);s.st='void';save();runLater(()=>{if(land==='hollow'){goLandNow('void')}},2200)}))}return}
   if(s.st==='crowned'){if(time-(HW.finBusy||0)>12){F.emberCrown=1;emsSet('emberCrown');s.st='void';save()}return}
   if(n2Act3(dt))return}
 {const _u=update;update=function(dt){_u(dt);try{n2Tick(dt)}catch(e){console.error(e)}}}
@@ -7273,7 +7284,7 @@ function n2Act3(dt){if(land!=='void'||seneschalHasFloor())return false;const s=n
       if(s.st==='final'&&b.hp<b.max*.5){s.st='final2';save();dialog(L.n2Half,()=>{b.fin=1;flash=.7;shake=14})}}
     else if(s.bossDefeated==='purged'||(N2.boss?.boss==='purged'&&N2.boss.dead&&enemies.includes(N2.boss))){N2.boss=null;delete s.bossDefeated;s.st='end';save()}
     return true}
-  if(s.st==='end'){if(time-N2.busy<6)return true;N2.busy=time;dialog(L.n2End,()=>{s.st='done';save();grantTitle('unmasked');if(seneschalDue())return;toast('The Hollow Crown is complete! A portal home is opening.','#ffe08a');setTimeout(()=>{if(land==='void'&&!seneschalDue())goLandNow('unified')},2500)});return true}
+  if(s.st==='end'){if(time-N2.busy<6)return true;N2.busy=time;dialog(L.n2End,()=>{s.st='done';save();grantTitle('unmasked');if(seneschalDue())return;toast('The Hollow Crown is complete! A portal home is opening.','#ffe08a');runLater(()=>{if(land==='void'&&!seneschalDue())goLandNow('unified')},2500)});return true}
   return false}
 // growth: the Purge keeps getting bigger
 {const _u=update;update=function(dt){_u(dt);try{for(const e of enemies){if(e.boss!=='purged'||e.dead)continue;const g=Math.min(2.4,(e.grow||0)*.06+((e.grow||0)>8?.3:0));e.R=e.fr=(e.baseR||100)*(1+g)}}catch(err){}}}
@@ -8029,7 +8040,7 @@ function fhPrism(x,y,h,k){try{const w=h*.58;ctx.save();ctx.translate(x,y);let c=
 /* ===== New Game+ rebirth: Kiro wakes with no memory; three lights bring his friends (and himself) back ===== */
 const NGOK=[['O','#ffd34d','255,211,77',-1],['G','#b04dff','176,77,255',0],['D','#ff3a2a','255,58,42',1]];
 function ngOrbStart(){if(!F||ng%2!==1)return;F.ngOrbs=0;F.ngHello=1;F.ngOP=NGOK.map(([k,c,rgb,i])=>({k,x:clamp(P.x+i*260,80,WORLD-80),y:clamp(P.y-180-(i===0?60:0),80,WORLD-80),got:0}));ngOrbHide();save();
-  setTimeout(()=>{try{dialog([['','Kiro wakes up in a meadow, tiny and brand new. He blinks at the sky. He does not know where he is... or who he is.',NR],['Kiro','Kyu...? (There is a pacifier in his paw. He does not remember where it came from either.)',SP],['','Somewhere nearby, three lights are glowing: one gold, one violet, one red. For some reason, his heart aches when he looks at them.',NR]])}catch(e){}},400)}
+  runLater(()=>{try{dialog([['','Kiro wakes up in a meadow, tiny and brand new. He blinks at the sky. He does not know where he is... or who he is.',NR],['Kiro','Kyu...? (There is a pacifier in his paw. He does not remember where it came from either.)',SP],['','Somewhere nearby, three lights are glowing: one gold, one violet, one red. For some reason, his heart aches when he looks at them.',NR]])}catch(e){}},400)}
 function ngOrbHide(){const got=k=>!!(F.ngOP&&F.ngOP.find(o=>o.k===k&&o.got));for(const [k,b] of[['O',O],['G',G],['D',D]]){if(got(k)){if(!b.on){b.on=true;b.x=P.x+30;b.y=P.y+30}continue}b.on=false;b.hf=0}F.o=got('O');F.g=got('G');F.it=got('D')}
 const NGOL={O:[['','Kiro touches the golden light. It is warm, like a sunrise he has seen a thousand times. The light unfolds into wings.',NR],['Aurelith','Kiro! Oh, you don’t know me yet. May I sit with you? We can watch the sunrise. I made this one especially pink.',COL.O]],
  G:[['','Kiro touches the violet light. It is quiet and deep, like a night he once spent holding someone\'s cloak in the dark.',NR],['Vaelzareth','I knew your heartbeat from a world away, little spark. You needn’t remember me to be loved. That was never the bargain.',COL.G]],
@@ -8099,10 +8110,10 @@ function uhToast(){const u=uhS();if(!u||u.st==='done')return;const m={archive:'U
 {const _st=startTmu;startTmu=function(){_st.apply(this,arguments);try{F.triCount=(F.triCount||0)+1;
   if(!EMBS.triIntro){emsSet('triIntro');uhWhenFree(()=>dialog(L.triIntro),700);return}
   if(ng>=1&&!F.uh&&!F.uhQ&&F.triCount>=2&&!(F.n2&&F.n2.st&&F.n2.st!=='done'&&F.n2.st!=='final')){F.uhQ=1;uhWhenFree(()=>dialog(L.uhStart,()=>{try{if(tmu)endTmu(true)}catch(e){}F.uh={st:'archive',t:{}};F.uhQ=0;save();uhToast()}),3500)}}catch(e){}}}
-function uhWhenFree(fn,delay){let n=0;const tryIt=()=>{n++;try{if(!dlg&&!trans&&state==='play'){fn();return}}catch(e){return}if(n<120)setTimeout(tryIt,500);else if(F)F.uhQ=0};setTimeout(tryIt,delay||0)}
+function uhWhenFree(fn,delay){let n=0;const tryIt=()=>{n++;try{if(!dlg&&!trans&&state==='play'){fn();return}}catch(e){return}if(n<120)runLater(tryIt,500);else if(F)F.uhQ=0};runLater(tryIt,delay||0)}
 let UH={land:null,busy:0,boss:null,tk:null};
 {const _u=updHfx;updHfx=function(dt){_u.apply(this,arguments);try{const u=uhS();if(!u||u.st==='done'||state!=='play'||dlg||trans||!P)return;
-  if(UH.land!==land){UH.land=land;UH.tk=null;setTimeout(uhToast,1200)}
+  if(UH.land!==land){UH.land=land;UH.tk=null;runLater(uhToast,1200)}
   if(u.st==='archive'&&land==='void'&&!UH.busy){UH.busy=1;dialog(L.uhArchive,()=>{u.st='trials';save();UH.busy=0;uhToast()});return}
   if(u.st==='trials'){const k=['O','G','D'].find(q=>!u.t[q]&&(UHT[q].land===land||UHT[q].alt===land));if(!k)return;const T=UHT[k];
     if(!UH.tk||UH.tk.k!==k){if(UH.busy)return;UH.busy=1;dialog(T.a,()=>{UH.tk={k,k0:P.k,lt:0,sh:0};UH.busy=0;toast('Defeat 40 shadows of the Severing!',T.c)});return}
@@ -8304,7 +8315,8 @@ function drawPartyAvatar(k,b,H){const kind={O:'sol',G:'azm',D:'vym'}[k];if(kind)
   shAskS=false;trialCD=0;idleAct=null;idleT=0;saveT=0;boostT=0;shockHeld=false;thunderWant=false;
   HW={flower:null,tr:null,lastPulse:0,pul:[],sent:false,arrived:false,boss:null};N2={boss:null,sent:0,tr:null,busy:0};N3={sent:0,boss:null,sp:0,saveT:0,busy:0};
   Object.assign(KF,{cd:0,pul:[],ccd:0,cT:0,hT:0,clones:[],inv:0,pcd:0,atk:0,lash:3});Object.assign(KRB,{age:6,count:0,face:1,bolts:[],land:null});
-  QFX.length=0;partyTimer=0;kcl=null;emFx=[];emCd={fe:3,bv:6,kr:5,inh:30};window.__genieAsk=false;window.__wdAsk=false;
+  QFX.length=0;partyTimer=0;kcl=null;emFx=[];emCd={fe:3,bv:6,kr:5,inh:30};
+  for(const k of Object.keys(keys))delete keys[k];joyReset();allyWin=0;scythes=[];zeusN=0;burnTick=0;cloudCrowd=0;mirage=null;mirageCd=8;UH={land:null,busy:0,boss:null,tk:null};N3R={t:2};window.__genieAsk=false;window.__wdAsk=false;
 }}
 /* ===== Age of Mastery: additive encounter, party, story and visual systems ===== */
 {const old=ccLookForm;ccLookForm=function(id){if(id==='K'&&(!ccOpen||ccId!=='K')){if(['play','pause'].includes(state)&&partyModeOn()&&!kFinalOn())return 'transformed';const live=old(id),rank=ng>=1?(F?.keptForms?.K||0):0;if(rank>CCORD.indexOf(live)&&rank<CCORD.length)return CCORD[rank]}return old(id)}}
@@ -8465,7 +8477,10 @@ $('masteryFormationNext').onclick=()=>{if(!partyModeOn())return;const modes=['gu
 {const old=drawEnvironmentDetails;drawEnvironmentDetails=function(){old();masteryFestivalDraw()}}
 function masteryReset(){masteryActors.clear();masteryCache.clear();masteryFx.length=masteryPulses.length=0;masteryCombo=0;masteryAnchor=masteryFocus=null;masteryFormation='guardian';}
 {const old=fresh;fresh=function(){old();masteryReset();particlePool.length=0;WTD={t:0,cd:0};emPT={g:2,s:1,n:2};crk=[];masteryReplayScene=null;masteryReplayList=[];$('masteryArchive').hidden=true}}
-{const old=setupLand;setupLand=function(){masteryReset();particlePool.length=0;return old.apply(this,arguments)}}
+{const old=setupLand;setupLand=function(){
+ masteryReset();particlePool.length=0;scythes=[];zeusT=zeusN=0;emFx=[];emberFB=[];CE.tem=null;CE.dfb=[];CE.whirls=[];CE.copies=[];CE.pillars=[];CE.shots=[];KF.pul=[];KF.waves=[];KF.minis=[];KF.booms=[];KF.clones=[];KRB.bolts=[];QFX.length=0;mirage=null;
+ return old.apply(this,arguments)
+}}
 /* Only recycle expired cosmetic particles; never recycle projectiles or enemies. */
 const particlePool=[];
 burst=function(x,y,c,n){if(fxLow||FXA<.5)n=Math.ceil(n*.35);const cap=fxLow?160:400;n=Math.min(n,cap-parts.length);for(let i=0;i<n;i++){const a=rnd(0,TAU),s=rnd(60,260),p=particlePool.pop()||{};p.x=x;p.y=y;p.vx=Math.cos(a)*s;p.vy=Math.sin(a)*s;p.t=rnd(.35,.7);p.c=c;p.r=rnd(2,5);p.sp=0;parts.push(p)}};
