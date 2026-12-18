@@ -5032,24 +5032,71 @@ function heroPortraitRank(kind){
   return Math.max(earned,memory);
 }
 function heroPortraitOptions(kind){return window.__port?{raw:true,portraitRank:heroPortraitRank(kind)}:{}}
-// Original canvas portrait: a faceless celestial archivist, floating book,
- // ivory-gold vestments, orbital halos and slowly drifting stars.
+// The Eternal Witness: layered translucent robes, a living nebula, and a
+// physically shaded floating chronicle. All motion is deterministic and visual.
 function drawWitness(x,y,size){
  ctx.save();try{
- ctx.translate(x,y);ctx.scale(size,size);ctx.translate(0,Math.sin(time*1.4)*2);
- const gold='#e9c47c',ivory='#fff5d8',dark='#16142c';
- const glow=ctx.createRadialGradient(0,-27,3,0,-27,64);glow.addColorStop(0,'rgba(241,208,147,.28)');glow.addColorStop(1,'rgba(241,208,147,0)');ell(0,-27,64,64,glow);
- for(let i=0;i<3;i++){ctx.save();ctx.translate(0,-35);ctx.rotate(time*.12*(i%2?1:-1)+i*.65);ctx.strokeStyle=['#f3d89d','#c3a8ff','#fff1ce'][i];ctx.lineWidth=1.1;ctx.beginPath();ctx.ellipse(0,0,37+i*6,18+i*4,0,.2,TAU-.2);ctx.stroke();ell((37+i*6)*Math.cos(time*.5+i),(18+i*4)*Math.sin(time*.5+i),1.9,1.9,ivory);ctx.restore()}
- const robe=ctx.createLinearGradient(-40,-15,42,55);robe.addColorStop(0,'#a295b5');robe.addColorStop(.36,ivory);robe.addColorStop(.68,'#e4d1ac');robe.addColorStop(1,'#776789');
- ctx.fillStyle=robe;ctx.strokeStyle=gold;ctx.lineWidth=1.6;ctx.beginPath();ctx.moveTo(-16,-16);ctx.quadraticCurveTo(-34,-9,-39,27);ctx.lineTo(-51,53);ctx.quadraticCurveTo(-27,49,-20,57);ctx.quadraticCurveTo(0,47,20,57);ctx.quadraticCurveTo(36,50,51,53);ctx.lineTo(39,27);ctx.quadraticCurveTo(34,-9,16,-16);ctx.closePath();ctx.fill();ctx.stroke();
- poly([[-16,-13],[-8,17],[-3,54],[3,54],[8,17],[16,-13],[0,-3]],'#74648e');
- ctx.strokeStyle=gold;ctx.lineWidth=1.1;for(const side of [-1,1]){ctx.beginPath();ctx.moveTo(side*16,-12);ctx.quadraticCurveTo(side*8,18,side*15,48);ctx.stroke();for(let i=0;i<4;i++){const yy=4+i*10,xx=side*(12+i);poly([[xx,yy-3],[xx+3,yy],[xx,yy+3],[xx-3,yy]],gold)}}
- ctx.fillStyle=ivory;ctx.strokeStyle=gold;ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(-26,-13);ctx.quadraticCurveTo(-34,-50,0,-68);ctx.quadraticCurveTo(34,-50,26,-13);ctx.quadraticCurveTo(0,0,-26,-13);ctx.closePath();ctx.fill();ctx.stroke();
- ctx.save();ctx.beginPath();ctx.ellipse(0,-36,19,24,0,0,TAU);ctx.clip();const sky=ctx.createRadialGradient(-6,-40,2,0,-36,32);sky.addColorStop(0,'#7657be');sky.addColorStop(.45,'#292143');sky.addColorStop(1,'#08091a');ell(0,-36,21,27,sky);
- for(let i=0;i<25;i++){const a=i*2.399+time*.15,rr=3+i*.73;ell(Math.cos(a)*rr,-36+Math.sin(a)*rr*1.2,i%5===0?1.25:.65,i%5===0?1.25:.65,i%3===0?'#ffeac4':'#cbb9fc')}
- ctx.strokeStyle='rgba(207,181,255,.65)';ctx.lineWidth=1.2;ctx.beginPath();ctx.ellipse(0,-36,13,6,-.45,time*.2,time*.2+Math.PI*1.55);ctx.stroke();ctx.restore();
- const by=20+Math.sin(time*1.8)*2;ctx.save();ctx.translate(0,by);poly([[-29,-10],[-2,-4],[0,-2],[2,-4],[29,-10],[25,12],[0,18],[-25,12]],dark);poly([[-26,-12],[-3,-6],[0,-3],[3,-6],[26,-12],[22,8],[0,14],[-22,8]],ivory);ctx.strokeStyle=gold;ctx.lineWidth=.9;for(let i=0;i<4;i++){const yy=-5+i*3;for(const side of [-1,1]){ctx.beginPath();ctx.moveTo(side*5,yy+4);ctx.lineTo(side*20,yy);ctx.stroke()}}ctx.restore();
- for(let i=0;i<10;i++){const a=i*2.399+time*.35,rr=40+7*Math.sin(i*2);ell(Math.cos(a)*rr,-12+Math.sin(a)*rr,1,1,i%2?gold:'#c3a8ff')}
+ ctx.translate(x,y);ctx.scale(size,size);ctx.translate(0,Math.sin(time*1.15)*1.6);
+ const baseAlpha=ctx.globalAlpha,gold='#e4c18a',pale='#fff0cb',violet='#b4a0ef',sway=Math.sin(time*.9)*2;
+ const grad=(x1,y1,x2,y2,stops)=>{const g=ctx.createLinearGradient(x1,y1,x2,y2);for(const [p,c]of stops)g.addColorStop(p,c);return g};
+ const path=(fill,stroke,w,fn)=>{ctx.beginPath();fn();if(fill){ctx.fillStyle=fill;ctx.fill()}if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=w;ctx.stroke()}};
+ const M=(x,y)=>ctx.moveTo(x,y),L=(x,y)=>ctx.lineTo(x,y),Q=(a,b,c,d)=>ctx.quadraticCurveTo(a,b,c,d),C=(a,b,c,d,e,f)=>ctx.bezierCurveTo(a,b,c,d,e,f),Z=()=>ctx.closePath();
+ const glow=ctx.createRadialGradient(0,-29,3,0,-20,62);glow.addColorStop(0,'rgba(130,117,236,.22)');glow.addColorStop(.48,'rgba(239,193,143,.12)');glow.addColorStop(1,'rgba(148,118,232,0)');ell(0,-20,62,62,glow);
+ // Engraved, moving orbital rings behind the hood.
+ for(let i=0;i<3;i++){ctx.save();ctx.translate(0,-34);ctx.rotate(i*.96+time*.11*(i%2?-1:1));const rx=33+i*6,ry=15+i*4;ctx.strokeStyle=['rgba(243,214,145,.72)','rgba(151,129,243,.67)','rgba(229,211,179,.43)'][i];ctx.lineWidth=.65;ctx.beginPath();ctx.ellipse(0,0,rx,ry,0,.04,TAU-.04);ctx.stroke();
+ ctx.lineWidth=.32;ctx.beginPath();ctx.ellipse(0,0,rx+1.7,ry+1.6,0,.22,TAU-.22);ctx.stroke();
+ for(let j=0;j<12;j++){const a=j*TAU/12;path(null,ctx.strokeStyle,.5,()=>{M(Math.cos(a)*rx,Math.sin(a)*ry);L(Math.cos(a)*(rx+3),Math.sin(a)*(ry+2))})}
+ const a=time*.6+i*2.1,ox=rx*Math.cos(a),oy=ry*Math.sin(a);ctx.shadowBlur=5;ctx.shadowColor=i%2?violet:pale;ell(ox,oy,1.6,1.6,i%2?violet:pale);ctx.restore()}
+ // Rear veil, falling away into starlight instead of becoming a solid silhouette.
+ const veil=grad(0,-20,0,60,[[0,'rgba(181,166,226,.44)'],[.52,'rgba(106,88,161,.37)'],[1,'rgba(141,111,185,.05)']]);
+ path(veil,'rgba(177,151,225,.23)',.5,()=>{M(-16,-17);C(-37,-14,-40,16,-46,31);C(-48,43,-55+sway,51,-46,58);C(-18,49,-10,60,0,53);C(10,60,25,53,44,58);C(52,47,43+sway,34,44,23);C(37,2,33,-11,16,-17);Z()});
+ // Inner tunic with folds concentrated around the waist.
+ const core=grad(-25,-5,25,49,[[0,'rgba(52,38,85,.78)'],[.42,'rgba(143,116,195,.76)'],[.64,'rgba(57,45,92,.81)'],[1,'rgba(30,23,60,.32)']]);
+ path(core,'rgba(166,132,196,.4)',.6,()=>{M(-16,-15);Q(-31,0,-25,24);Q(-19,35,-25,53);Q(0,58,25,53);Q(19,35,25,24);Q(31,0,16,-15);Z()});
+ // Individual robe panels, with fabric highlights and softly dissolving hems.
+ for(const side of [-1,1]){ctx.save();ctx.scale(side,1);
+ const fabric=grad(4,-8,37,48,[[0,'rgba(255,245,221,.86)'],[.22,'rgba(167,147,167,.68)'],[.42,'rgba(245,218,174,.85)'],[.66,'rgba(106,92,142,.65)'],[.85,'rgba(224,203,183,.49)'],[1,'rgba(185,159,181,.08)']]);
+ path(fabric,'rgba(249,216,157,.55)',.65,()=>{M(8,-17);C(16,-21,29,-13,32,-2);C(38,9,27,25,36,41);Q(41+sway,48,44+sway,55);C(29,47,21,61,12,56);C(14,38,2,27,5,11);Q(8,-1,8,-17);Z()});
+ path(grad(9,-11,23,38,[[0,'rgba(255,247,227,.7)'],[.45,'rgba(245,221,180,.44)'],[1,'rgba(225,198,166,.02)']]),null,0,()=>{M(10,-15);C(21,-17,21,5,17,17);C(14,30,25,46,22,53);C(12,39,8,27,10,15);Q(15,0,10,-15);Z()});
+ for(let j=0;j<4;j++){const xx=15+j*4;path(null,j%2?'rgba(37,28,65,.38)':'rgba(255,239,209,.37)',.48,()=>{M(xx,-7+j*4);C(xx-5,9,xx-9,30,xx+2+sway,48+j*.7)})}
+ // Fine golden border and embroidered symbols.
+ path(null,'rgba(255,226,168,.78)',.72,()=>{M(9,-14);C(12,0,8,8,9,19);Q(6,35,13,52)});
+ path(null,'rgba(240,198,126,.42)',.4,()=>{M(12,-14);C(15,0,11,8,12,19);Q(9,35,16,51)});
+ for(let j=0;j<5;j++){const yy=-2+j*9,xx=11+Math.sin(j)*1.5;path(null,'rgba(237,209,152,.64)',.5,()=>{M(xx,yy-2.2);L(xx+1.6,yy);L(xx,yy+2.2);L(xx-1.6,yy);Z()})}
+ // Shaped sleeve, forearm and visible, spectral fingers holding the chronicle.
+ const sleeve=grad(20,-9,46,24,[[0,'rgba(255,238,201,.73)'],[.35,'rgba(135,115,167,.77)'],[.68,'rgba(207,190,189,.68)'],[1,'rgba(73,62,113,.42)']]);
+ path(sleeve,'rgba(237,199,137,.47)',.65,()=>{M(23,-13);C(33,-13,39,3,42,14);Q(43,23,29,27);L(25,18);Q(34,16,32,10);Q(23,6,23,-13);Z()});
+ path(null,'rgba(255,230,179,.67)',1,()=>{M(26,18);Q(29,21,30,26)});
+ const hand=grad(24,17,34,29,[[0,'rgba(247,228,202,.88)'],[1,'rgba(158,147,210,.45)']]);
+ path(hand,'rgba(255,235,201,.4)',.45,()=>{M(27,19);Q(24,17,22,20);L(18,23);Q(17,25,20,26);L(26,24);Q(25,30,28,29);L(32,25);Z()});
+ for(let j=0;j<3;j++)path(null,'rgba(255,236,211,.54)',.46,()=>{M(24-j*1.5,24+j*.7);Q(23-j,25+j,21-j,25+j)});
+ ctx.restore()}
+ // Hood is folded, sculpted and shaded, not a flat outline.
+ const hood=grad(-25,-61,26,-6,[[0,'rgba(103,91,135,.78)'],[.23,'rgba(255,242,218,.94)'],[.4,'rgba(215,190,171,.83)'],[.63,'rgba(92,75,126,.89)'],[.85,'rgba(233,208,172,.87)'],[1,'rgba(118,96,149,.68)']]);
+ path(hood,'rgba(249,215,148,.7)',.8,()=>{M(0,-68);C(-12,-64,-27,-53,-28,-36);C(-31,-22,-24,-13,-16,-8);Q(0,-1,16,-8);C(24,-13,31,-22,28,-36);C(27,-53,12,-64,0,-68);Z()});
+ const rim=grad(-19,-59,21,-9,[[0,'rgba(255,236,189,.87)'],[.35,'rgba(107,75,106,.85)'],[.65,'rgba(49,36,75,.96)'],[1,'rgba(239,195,141,.85)']]);
+ path(rim,'rgba(255,237,194,.7)',.75,()=>{M(0,-60);C(-13,-57,-22,-45,-23,-35);C(-24,-22,-16,-9,0,-7);C(16,-9,24,-22,23,-35);C(22,-45,13,-57,0,-60);Z()});
+ // A living galaxy within the faceless hood, with several drifting nebula layers.
+ ctx.save();ctx.beginPath();ctx.moveTo(0,-56);ctx.bezierCurveTo(-21,-50,-22,-27,-13,-14);ctx.quadraticCurveTo(0,-5,13,-14);ctx.bezierCurveTo(22,-27,21,-50,0,-56);ctx.clip();
+ const sky=ctx.createRadialGradient(-4,-36,1,0,-34,34);sky.addColorStop(0,'rgba(75,62,134,.96)');sky.addColorStop(.55,'rgba(20,26,57,.96)');sky.addColorStop(1,'rgba(7,8,24,.98)');ell(0,-33,30,32,sky);
+ for(let j=0;j<8;j++){const a=j*2.399+time*.14,xx=Math.cos(a)*12,yy=-33+Math.sin(a)*16;const cloud=ctx.createRadialGradient(xx,yy,.1,xx,yy,10+j%3);cloud.addColorStop(0,j%2?'rgba(132,72,211,.31)':'rgba(75,176,220,.24)');cloud.addColorStop(1,'rgba(110,95,193,0)');ell(xx,yy,13,11,cloud)}
+ ctx.save();ctx.translate(0,-34);ctx.rotate(-.48+Math.sin(time*.2)*.12);for(let j=0;j<65;j++){const a=j*.7+time*.27,r=1+j*.205,xx=Math.cos(a)*r,yy=Math.sin(a)*r*.44;ell(xx,yy,j%7===0?.8:.3,j%7===0?.7:.3,j%4===0?'#f6dda9':'rgba(209,193,255,.63)')}ctx.restore();
+ for(let j=0;j<32;j++){const a=hsh(j,4,51)*TAU,rr=4+hsh(j,5,52)*16,xx=Math.cos(a)*rr,yy=-34+Math.sin(a)*rr*1.25,r=.3+hsh(j,6,53)*.55;ctx.globalAlpha=baseAlpha*(.48+.42*Math.sin(time*1.7+j)**2);ell(xx,yy,r,r,j%4===0?pale:violet)}
+ ctx.globalAlpha=baseAlpha;const st=ctx.createRadialGradient(-4,-36,0,-4,-36,6);st.addColorStop(0,'rgba(255,245,212,.9)');st.addColorStop(.25,'rgba(224,173,255,.65)');st.addColorStop(1,'rgba(172,99,240,0)');ell(-4,-36,6,6,st);ctx.restore();
+ for(const side of [-1,1]){ctx.save();ctx.scale(side,1);path(null,'rgba(255,238,206,.53)',.65,()=>{M(1,-65);C(14,-58,26,-46,26,-33);Q(27,-21,17,-13)});path(null,'rgba(42,30,67,.48)',.65,()=>{M(6,-62);C(21,-55,26,-44,25,-35)});ctx.restore()}
+ // The chronicle: leather covers, layered pages, gilded corners, moving runes.
+ ctx.save();ctx.translate(0,20+Math.sin(time*1.5)*1.9);ctx.rotate(Math.sin(time*.75)*.025);
+ const cover=grad(-29,-12,27,16,[[0,'#30244b'],[.35,'#655177'],[.7,'#271b43'],[1,'#4d3864']]);
+ path(cover,gold,.72,()=>{M(-31,-11);L(-4,-6);Q(0,-4,4,-6);L(31,-11);L(26,13);Q(10,14,0,19);Q(-10,14,-26,13);Z()});
+ for(let j=0;j<5;j++)path(null,'rgba(238,205,153,.60)',.45,()=>{M(-27,8+j*.65);Q(-12,9+j*.65,0,14+j*.65);Q(12,9+j*.65,27,8+j*.65)});
+ for(const side of [-1,1]){ctx.save();ctx.scale(side,1);const page=grad(0,-5,29,-2,[[0,'#a78168'],[.16,'#e8cb9b'],[.42,'#fff1c9'],[1,'#d8b783']]);
+ path(page,'rgba(255,229,173,.82)',.55,()=>{M(0,-4);Q(13,-14,28,-14);L(24,7);Q(11,6,0,13);Z()});
+ for(let j=0;j<5;j++){const yy=-5+j*2.7;for(let k=0;k<5;k++){const xx=5+k*3.5,yy2=yy-xx*.24;path(null,'rgba(108,75,94,.78)',.42,()=>{M(xx,yy2);L(xx+.8,yy2-1.2);L(xx+1.6,yy2);L(xx+.8,yy2+1.1);if((j+k)%2===0)L(xx,yy2);})}}
+ path(null,'rgba(164,95,156,.45)',.55,()=>{M(4,-3);Q(12,-8,23,-9);L(20,4);Q(11,4,4,9);Z()});ctx.restore()}
+ path(null,'rgba(255,244,206,.85)',.7,()=>{M(0,-4);L(0,13)});
+ for(let i=0;i<8;i++){const xx=(i%2?1:-1)*(4+i*2.4),yy=-6-((time*6+i*4)%13);ctx.globalAlpha=baseAlpha*(.5+.35*Math.sin(time*2+i)**2);path(null,'rgba(255,230,173,.85)',.54,()=>{M(xx,yy-1.4);L(xx+1.1,yy);L(xx,yy+1.4);L(xx-1.1,yy);Z()})}ctx.restore();
+ // Fading celestial dust below the robes keeps the entity visibly immaterial.
+ for(let i=0;i<18;i++){const rr=30+hsh(i,11,27)*17,a=i*2.399+time*.17,xx=Math.cos(a)*rr,yy=33+Math.sin(a)*21;ctx.globalAlpha=baseAlpha*(.2+.45*Math.sin(time*1.3+i)**2);ell(xx,yy,.45+hsh(i,9,40)*.55,.45,i%2?gold:violet)}
  }finally{ctx.restore()}
 }
 function drawActor0(kind,x,y,h){
