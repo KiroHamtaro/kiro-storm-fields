@@ -2156,7 +2156,8 @@ function progress(){
   if(seneschalDue())ensureSeneschal();
 }
 function seneschalDue(){
-  return land==='void'&&F&&!F.god&&F.vb>=VBN&&F.hb>=VBN;
+  // New Game+ keeps the heroes' Fruited forms, so the Seneschal senses them at once instead of waiting for 8 + 8 echoes again.
+  return land==='void'&&F&&!F.god&&((F.vb>=VBN&&F.hb>=VBN)||(ng>=1&&!!(F.pO&&F.pG&&F.pD)));
 }
 function seneschalSpot(){
   // Search outward along open corridors, keeping the fight on Kiro's side of walls.
@@ -6063,7 +6064,7 @@ function drawEmberCloud(){ctx.save();ctx.globalAlpha=.95;for(const [x,y,r] of[[-
 
 // Nyxara in the world: follows Dravoryn (or Kiro) and spits bouncing fireballs.
 let emberFB=[];
-const emberOn=()=>!!(!fused&&!kFinalOn()&&F&&F.egg&&P&&state!=='start'&&!(typeof EMH!=='undefined'&&EMH.rev>0));
+const emberOn=()=>!!(!(fused&&!tmu)&&!kFinalOn()&&F&&F.egg&&P&&state!=='start'&&!(typeof EMH!=='undefined'&&EMH.rev>0));
 function emberTick(dt){if(fused)return;if(!emberOn()){EMB=null;emberFB=[];return}
  // baby Nyxara stays at Kiro's side like the Storm Cloud; adult Nyxara roams out to hunt like the heroes
  const face=P.face||1;let tx=P.x-52*face,ty=P.y-60+(F.emberRide&&cloudNine?-8:0),fol=6;

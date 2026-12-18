@@ -12,8 +12,9 @@ After editing the game, edit `/home/claude/storm-fields.html`, then rerun the bu
 | `tn3.py` | New Game+ Acts 4–8 | last line `[]` |
 | `tn6.py` | Hollow Crown (Nyxara's Act II) | ends without errors |
 | `thw.py` | Nyxara's Act finale with fight beats | reaches `"st":"done"` |
-| `tngo.py` | New Game+ rebirth: three lights | `final {"orbs":3,...}` and `[]` |
 | `tuh2.py` | The Undivided Heart act | every step `True`, `done True` |
 | `tpet.py` | Storm Cloud only in New Game+ | cloud absent in first run, present in NG+ |
 | `rgem.py`, `rport.py`, `rps.py`, `rps2.py`, `msz.py` | renders (customisation, portraits, pause screen, human-form sizes) to PNGs in `/tmp` for visual checks | look at the images |
 | `ks.py key1 key2` | prints dialogue scenes from `L` | — |
+
+Also run the repo's own checks: `python3 tests/gameplay.py` (every line should say PASS) and `node tests/reliability.test.cjs`.

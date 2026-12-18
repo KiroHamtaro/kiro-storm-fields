@@ -5,6 +5,7 @@
 set -e
 mkdir -p /home/claude
 cp index.html /home/claude/storm-fields.html
+for f in anime-score.js icon.svg icon-180.png; do [ -f "$f" ] && cp "$f" /home/claude/ && cp "$f" /tmp/; done
 cp qa/*.py /tmp/
 python3 - <<'E'
 s=open('/home/claude/storm-fields.html').read()
