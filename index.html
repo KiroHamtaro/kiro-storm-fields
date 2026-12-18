@@ -2707,6 +2707,42 @@ function dullahanGuard(){
   }
   ctx.restore();
 }
+// A subtle visual echo of the Eternal Witness, exclusive to Fusion All.
+// Back and front layers are animated in Kiro's own coordinates (including
+// facing, hop and scale). No stat, outfit selection or attack state is changed.
+function fusionWitnessRobe(r,front){
+ ctx.save();try{
+ ctx.scale(r/24,r/24);ctx.lineJoin='round';ctx.lineCap='round';ctx.shadowBlur=0;
+ const wave=Math.sin(time*1.75)*1.5+(P.mv?Math.sin(time*7)*1.25:0),gold='rgba(247,218,160,.76)';
+ const path=(fill,edge,width,fn)=>{ctx.beginPath();fn();if(fill){ctx.fillStyle=fill;ctx.fill()}if(edge){ctx.strokeStyle=edge;ctx.lineWidth=width;ctx.stroke()}};
+ const M=(x,y)=>ctx.moveTo(x,y),L=(x,y)=>ctx.lineTo(x,y),Q=(a,b,c,d)=>ctx.quadraticCurveTo(a,b,c,d),C=(a,b,c,d,e,f)=>ctx.bezierCurveTo(a,b,c,d,e,f),Z=()=>ctx.closePath();
+ const fabric=(x,y,x2,y2,stops)=>{const g=ctx.createLinearGradient(x,y,x2,y2);for(const [p,c] of stops)g.addColorStop(p,c);return g};
+ for(const side of [-1,1]){
+ ctx.save();try{ctx.scale(side,1);const sw=side*wave;
+ if(!front){
+ const veil=fabric(8,-5,30,40,[[0,'rgba(255,240,215,.76)'],[.26,'rgba(164,139,187,.58)'],[.48,'rgba(239,208,173,.64)'],[.74,'rgba(139,115,187,.54)'],[1,'rgba(187,164,209,.18)']]);
+ // The split hem flows behind Kiro's existing tail, chest and spirit arms.
+ path(veil,'rgba(239,207,152,.48)',.65,()=>{M(9,-7);C(19,-9,22,4,22,12);C(22,24,26+sw,34,29+sw,39);Q(21+sw,34,15,41);Q(10,33,4,37);C(11,18,2,8,9,-7);Z()});
+ const fold=fabric(10,-5,22,31,[[0,'rgba(255,248,227,.6)'],[.48,'rgba(246,219,180,.36)'],[1,'rgba(246,219,180,0)']]);
+ path(fold,null,0,()=>{M(11,-6);C(17,-5,19,6,17,15);Q(18,27,22+sw,36);Q(16,30,14,18);C(12,8,13,0,11,-6);Z()});
+ path(null,'rgba(255,232,189,.57)',.55,()=>{M(11,-6);C(18,-4,14,17,22+sw,36)});
+ path(null,'rgba(137,105,174,.46)',.55,()=>{M(19,0);C(22,12,19,27,27+sw,36)});
+ if(!fxLow)for(let i=0;i<4;i++){const py=10+i*4,px=19+Math.sin(time+i)*1.4;ell(px,py,.42,.42,i%2?'rgba(198,156,249,.68)':'rgba(255,237,194,.68)')}
+ }else{
+ // Narrow embroidered lapels: leave the animated solar heart and shoulder
+ // galaxies of the old Fusion All armor clearly visible.
+ const silk=fabric(7,1,21,34,[[0,'rgba(255,246,220,.9)'],[.28,'rgba(205,179,174,.75)'],[.5,'rgba(252,223,171,.83)'],[.77,'rgba(151,124,177,.65)'],[1,'rgba(204,179,206,.27)']]);
+ path(silk,gold,.65,()=>{M(12,0);Q(8,4,8,9);C(10,15,11,24,7,31);Q(13,29,20+sw*.36,34);C(17,24,18,13,15,8);Q(16,3,19,1);Q(15,-1,12,0);Z()});
+ path(null,'rgba(255,241,208,.73)',.52,()=>{M(13,1);Q(10,4,10,9);C(12,15,13,23,9,30)});
+ path(null,'rgba(102,74,125,.55)',.4,()=>{M(16,2);Q(13,6,13,10);Q(15,18,16,30)});
+ for(let i=0;i<6;i++){const yy=6+i*4,xx=12+Math.sin(i*.8);path(null,gold,.48,()=>{M(xx,yy-1.25);L(xx+1,yy);L(xx,yy+1.25);L(xx-1,yy);Z()})}
+ // A small clasp repeats Aevyron's gold-rimmed violet aesthetic.
+ ell(14,3,1.6,1.3,'#e8ce9e');ell(14,3,.85,.67,'#8c71c7');
+ }
+ }finally{ctx.restore()}
+ }
+ }finally{ctx.restore()}
+}
 function solarPanoply(r){
   ctx.save();ctx.scale(r/24,r/24);ctx.lineJoin='round';
   const gold=ctx.createLinearGradient(0,-5,0,24);
@@ -2920,6 +2956,7 @@ function drawHero(){
    SDC.forEach((c,k)=>{ctx.strokeStyle=c;ctx.lineWidth=1.4;ctx.beginPath();ctx.moveTo(-r*(.3-k*.25),-r*.15);ctx.quadraticCurveTo(-r*(.35-k*.27),r*.45,-r*(.42-k*.3)+sw,r*.92);ctx.stroke()})}
   if(skin==='solar'){const f=Math.sin(time*8);for(const s2 of[1,-.6]){ctx.fillStyle=s2>0?'#fff6d6':'#ffe08a';ctx.beginPath();ctx.moveTo(-r*.2,-r*.05);ctx.quadraticCurveTo(-r*.6,-r*(.9*f*s2+.6),-r*1.15,-r*(.5*f*s2+.35));ctx.quadraticCurveTo(-r*.7,-r*.1,-r*.3,r*.15);ctx.fill()}}
   if(skin==='storm'){ctx.fillStyle='#e8f6ff';for(let k=0;k<4;k++)ell(-r*.4-k*r*.08,r*(.0+k*.25),r*.35,r*.28,'#e8f6ff')}
+  if(fusionLook&&!hostDraw)fusionWitnessRobe(r,false);
   // The tail sits behind both spirit pairs. Only Fusion All adds a third pair.
   if(!hostDraw&&(!fused||ccOpen)&&(paintingAscendedKiro||fusionLook)){
     ctx.save();
@@ -2940,7 +2977,7 @@ function drawHero(){
   if(armorOn()){poly([[-r*.55,r*.0],[r*.55,r*.0],[r*.45,r*.62],[0,r*.78],[-r*.45,r*.62]],(infOn()?'#1a1424':'#e6eaf4'));ctx.strokeStyle='#e8b84a';ctx.lineWidth=1.8;ctx.stroke();ctx.beginPath();ctx.moveTo(0,r*.02);ctx.lineTo(0,r*.74);ctx.stroke();ctx.shadowColor=(infOn()?'#d06bff':'#7fe6ff');ctx.shadowBlur=8;ell(0,r*.25,r*.09,r*.11,(infOn()?'#d06bff':'#7fe6ff'));ctx.shadowBlur=0;for(const sx2 of[-1,1]){ell(sx2*r*.58,r*.08,r*.24,r*.15,(infOn()?'#2a1f38':'#d6dbe8'));ctx.strokeStyle='#e8b84a';ctx.lineWidth=1.4;ctx.beginPath();ctx.ellipse(sx2*r*.58,r*.08,r*.24,r*.15,0,0,TAU);ctx.stroke()}}
   {const fc=skin==='star'?f2:f3;ell(-r*.3,r*.98,r*.26,r*.12,fc);ell(r*.32,r*.98,r*.26,r*.12,fc);if(skin==='star'){ctx.strokeStyle='rgba(200,190,255,.85)';ctx.lineWidth=1;for(const fx of[-r*.3,r*.32]){ctx.beginPath();ctx.ellipse(fx,r*.98,r*.26,r*.12,0,0,TAU);ctx.stroke()}}}if(!fxLow){for(const fx of[-r*.3,r*.32])for(let k=0;k<3;k++){ctx.fillStyle='rgba(250,245,235,.9)';ctx.beginPath();const cx=fx+r*.08+k*r*.07;ctx.moveTo(cx-r*.025,r*1.03);ctx.lineTo(cx+r*.045,r*1.07);ctx.lineTo(cx+r*.02,r*1.02);ctx.closePath();ctx.fill()}ctx.fillStyle=skin==='abyss'?'#b8a8c8':'#f6fbff';for(let k=0;k<5;k++){const x=r*(-.12+k*.11);ctx.beginPath();ctx.moveTo(x-r*.05,r*.18);ctx.lineTo(x+r*.01,r*.08-((k%2)*r*.04));ctx.lineTo(x+r*.06,r*.18);ctx.fill()}}
   ell(r*.48,r*.42,r*.13,r*.11,f2);ell(-r*.3,r*.45,r*.12,r*.1,f2);
-  if(fusionLook)solarPanoply(r);
+  if(fusionLook){solarPanoply(r);if(!hostDraw)fusionWitnessRobe(r,true);}
   else if(!hostDraw)seedHarness(r,growth,S);
   // big head
   const hy=-r*.42,hr=r*.74;
