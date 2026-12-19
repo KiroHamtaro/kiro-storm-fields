@@ -936,7 +936,7 @@ function finalHeadScale(span){const k=TRINITY_FACE*span/80;ctx.scale(k,k);ctx.tr
 function drawTB(){const T=TB;if(!T)return;ctx.save();ctx.translate(T.x,T.y);const ts=TRINITY_SCALE*pwS(O)*lkSize('O')*lkSize('T')*(1+.012*Math.sin(time*2.2));ctx.scale(ts,ts);ctx.translate(-T.x,-T.y);ctx.filter=lookFilter('T')||'none';drawHerald(T);drawAuraAt('T',tbCenter(T).x,tbCenter(T).y,70);ctx.restore()}
 
 /* armor protection: debuff resist and skill seal */
-function dbf(){if(!armorOn()&&!infOn())return 1;if(Math.random()<(infOn()?.5:.2)){texts.push({x:P.x,y:P.y-P.r-18,v:'RESIST',t:.9,c:'#ffe680'});return 0}return .5}
+const infDur=()=>infOn()?.5:1;function dbf(){if(!armorOn()&&!infOn())return 1;if(Math.random()<(infOn()?.5:.2)){texts.push({x:P.x,y:P.y-P.r-18,v:'RESIST',t:.9,c:'#ffe680'});return 0}return .5}
 function armSeal(e){if(!(armorOn()||infOn())||Math.random()>=.005)return;e.sil=.5;e.cd=Math.max(e.cd||0,.5);if(e.rc!=null)e.rc=Math.max(e.rc,.5);if(e.boss){e.ab=Math.max(e.ab||0,.5);if(e.spCd!=null)e.spCd=Math.max(e.spCd,.5);if(e.hlT!=null)e.hlT=Math.max(e.hlT,.5);if(e.csT!=null)e.csT=Math.max(e.csT,.5);if(e.doomCd!=null)e.doomCd=Math.max(e.doomCd,.5)}texts.push({x:e.x,y:e.y-er(e)-14,v:'SEALED',t:.6,c:'#e8d8ff'})}
 
 /* boss specials: first hit triggers, then every 25 s */
@@ -945,7 +945,7 @@ function bossSpecial(e){const dm=eDmg(e.k)*e.dm,B=e.B,id=e.boss,cat=B.cat,art=B.
   const ringC=(cx,cy,n,rr,r,dly,d,c)=>{for(let i=0;i<n;i++){const a=i/n*TAU+rnd(0,.3);tele.push({k:'c',x:cx+Math.cos(a)*rr,y:cy+Math.sin(a)*rr,r,t:dly+i*.05,T:dly+i*.05,dmg:d,src:e,c})}};
   const hole=(x,y,big)=>holes.push({x,y,r:(big?1.3:1)*2*CM(),t:2.6,T:2.6,src:e});
   if(id==='angel'){for(let i=0;i<10;i++){const a=i/10*TAU,m=spawnAt(e.x+Math.cos(a)*520,e.y+Math.sin(a)*520,'cupid',Math.floor(P.k*.4));m.cup=e;m.hp=m.max=m.max*.5}say('Cupids of Mercy','Ten heart cupids fly to her. Each one that reaches her heals 0.5%. Stop them!')}
-  else if(id==='slimeking'){{const m=dbf();if(m){P.slowT=5;P.slowF=m}}for(const b of[P,O,G,D])if(b===P||b.on)burst(b.x,b.y,'#7a4aa6',18);say('Sticky Flood','Your whole team moves 50% slower for 5 seconds.')}
+  else if(id==='slimeking'){{const m=dbf();if(m){P.slowT=5*infDur();P.slowF=m}}for(const b of[P,O,G,D])if(b===P||b.on)burst(b.x,b.y,'#7a4aa6',18);say('Sticky Flood','Your whole team moves 50% slower for 5 seconds.')}
   else if(id==='demon'){hole(P.x,P.y);for(let i=0;i<2;i++){const a=rnd(0,TAU),r=rnd(150,260);hole(P.x+Math.cos(a)*r,P.y+Math.sin(a)*r)}say('Abyssal Maw','Three suction holes drag your team in and hold them for 2 seconds!')}
   else if(id==='god'){ringC(P.x,P.y,12,240,70,1.1,dm*3,'#fff3a0');for(let i=0;i<4;i++){const a=an+i*Math.PI/2;tele.push({k:'l',x1:P.x-Math.cos(a)*700,y1:P.y-Math.sin(a)*700,x2:P.x+Math.cos(a)*700,y2:P.y+Math.sin(a)*700,w:30,t:1.6,T:1.6,dmg:dm*3,src:e,c:'#ffe066'})}say('Heavenly Decree','A ring of light and a cross of beams close in on you!')}
   else if(id==='father'){for(let i=0;i<8;i++){const a=an+i/8*TAU;tele.push({k:'l',x1:e.x,y1:e.y,x2:e.x+Math.cos(a)*1400,y2:e.y+Math.sin(a)*1400,w:40,t:1.3,T:1.3,dmg:fH(.25),src:e,c:'#fff6c8'})}say('Let There Be Light','Eight rays of creation burst outward!')}
@@ -959,7 +959,7 @@ function bossSpecial(e){const dm=eDmg(e.k)*e.dm,B=e.B,id=e.boss,cat=B.cat,art=B.
   else if(id==='echoG'){hole(P.x,P.y);say('Abyss Hands','Shadow hands pull you into the dark!')}
   else if(id==='echoD'){for(let i=1;i<=6;i++)tele.push({k:'c',x:e.x+Math.cos(an)*(e.R+i*85),y:e.y+Math.sin(an)*(e.R+i*85),r:50+i*8,t:.9+i*.08,T:.9+i*.08,dmg:dm*2,src:e,c:'#ff7a1f'});say('Hellfire Breath','A river of fire rolls toward you!')}
   else if(cat==='heaven'||art==='angel'&&cat!=='fallen'){e.judg={n:5,k:0};say('Holy Smite','Five pillars of light chase you. Keep moving!')}
-  else if(cat==='fallen'){for(let i=0;i<28;i++){const a=i/28*TAU;eshots.push({x:e.x,y:e.y,vx:Math.cos(a)*260,vy:Math.sin(a)*260,r:9,dmg:dm*.8,life:3.4,c:'#2a1a2a',src:e})}{const m=dbf();if(m){P.slowT=Math.max(P.slowT||0,3);P.slowF=m}}say('Fallen Feathers','Black feathers burst out and weigh you down!')}
+  else if(cat==='fallen'){for(let i=0;i<28;i++){const a=i/28*TAU;eshots.push({x:e.x,y:e.y,vx:Math.cos(a)*260,vy:Math.sin(a)*260,r:9,dmg:dm*.8,life:3.4,c:'#2a1a2a',src:e})}{const m=dbf();if(m){P.slowT=Math.max(P.slowT||0,3*infDur());P.slowF=m}}say('Fallen Feathers','Black feathers burst out and weigh you down!')}
   else if(art==='serpent'){hole(P.x,P.y);say('Constrict','It coils around you and drags you in!')}
   else if(art==='beast'){const x2=e.x+Math.cos(an)*900,y2=e.y+Math.sin(an)*900;tele.push({k:'l',x1:e.x,y1:e.y,x2,y2,w:e.R*1.2,t:1,T:1,dmg:dm*3,src:e,c:glow});worldLater(()=>{if(!e.dead){const f=MZ?mzNear(x2,y2):{x:x2,y:y2};e.x=clamp(f.x,120,WORLD-120);e.y=clamp(f.y,120,WORLD-120);burst(e.x,e.y,glow,30);shake=Math.max(shake,8)}},1000);say('Rampage Charge','It is about to charge straight through you!')}
   else if(art==='god'){ringC(P.x,P.y,8,210,70,1.2,dm*2.5,glow);say('Judgement of the Dead','The ground around you erupts!')}
@@ -986,7 +986,7 @@ const isDev=e=>{const c=e.B&&e.B.cat;return BOTHB.has(e.boss)||c==='hell'||c==='
 function bossSk(e,dt){if(e.buffT>0)e.buffT-=dt;if(e.spCd!=null){e.spCd-=dt;if(e.spCd<=0){e.spCd=25;bossSpecial(e)}}const h=isAng(e),c=isDev(e);if(!h&&!c)return;if(e.hlT==null){e.hlT=40;e.csT=40}
   if(h){e.hlT-=dt;if(e.hlT<=0){e.hlT=40;e.hreg=10;rings.push({x:e.x,y:e.y,r:0,R:e.R+120,t:.8,T:.8,c:'255,230,140'});burst(e.x,e.y,'#fff3b0',30);toast(`${e.B.s} casts Healing Light! It regenerates ${e.boss==='father'?1.5:1}% HP per second for 10 seconds.`,'#ffe9a0')}}
   if(e.hreg>0){e.hreg-=dt;e.hp=Math.min(e.max,e.hp+e.max*(e.boss==='father'?.015:.01)*dt);if(e.boss==='father')F.fhp=e.hp/e.max;if(e.boss==='shadow')F.shp=e.hp/e.max;if(parts.length<360&&Math.random()<.5)parts.push({x:e.x+rnd(-e.R,e.R),y:e.y+rnd(-e.R*.6,e.R*.6),vx:0,vy:-60,t:.8,c:'#fff3b0',r:rnd(3,6)})}
-  if(c){e.csT-=dt;if(e.csT<=0){e.csT=40;const r=e.boss==='shadow'?.015:.01,m=dbf();if(m)P.curse={t:10,r:r*m,k:0};burst(P.x,P.y,'#7a1a9a',24);toast(`${e.B.s} casts Demonic Curse! Kiro loses ${r*100}% HP per second for 10 seconds.`,'#c77dff')}}}
+  if(c){e.csT-=dt;if(e.csT<=0){e.csT=40;const r=e.boss==='shadow'?.015:.01,m=dbf();if(m)P.curse={t:10*infDur(),r:r*m,k:0};burst(P.x,P.y,'#7a1a9a',24);toast(`${e.B.s} casts Demonic Curse! Kiro loses ${r*100}% HP per second for 10 seconds.`,'#c77dff')}}}
 function ultCheck(e,amt){if(e.boss!=='father'&&e.boss!=='shadow')return false;if(e.ultW)return true;const n=e.ult||0;if(n>=2)return false;
   const fa=e.boss==='father';if(fa?e.hp-amt>0:(e.hp-amt>e.max*.01||e.saT>0))return false;
   e.ult=n+1;e.ultW=true;if(fa)F.fu=e.ult;else F.su=e.ult;save();e.hp=fa?Math.max(1,e.max*1e-9):e.max*.01;if(fa)F.fhp=e.hp/e.max;else F.shp=e.hp/e.max;
@@ -1001,8 +1001,8 @@ function doUlt(e,hit){if(e.dead)return;const fa=e.boss==='father',s2=!fa&&(e.ult
   else if(!hit)texts.push({x:P.x,y:P.y-P.r-16,v:'DODGED',t:1,c:'#7fe6ff'});
   for(const o of enemies){if(o.dead||o===e)continue;o.hp-=o.max*k;if(o.hp<=0){o.hp=1e-6;damage(o,1,null,true)}else if(!fa)o.frz=Math.max(o.frz||0,5)}
   if(fa){e.hp=Math.min(e.max,e.hp+e.max*k*2);F.fhp=e.hp/e.max;e.buffT=10;toast(`HARBINGER\'S END! The Father deals 25% damage to everything${hit?'':' (you dodged it)'}, heals 50% of his health and gains +10% to all stats for 10 seconds.`,'#fff3a0')}
-  else{e.hp=Math.min(e.max,e.hp+e.max*k/4);F.shp=e.hp/e.max;{const m=dbf();if(m){P.dbT=10;P.dbK=.1*m;if(hit)P.frz=Math.max(P.frz||0,5*m)}}parT=5;
-    if(s2&&hit){const m=dbf();if(m)P.sdot={t:20,k:2,r:.025*m}}
+  else{e.hp=Math.min(e.max,e.hp+e.max*k/4);F.shp=e.hp/e.max;{const m=dbf();if(m){P.dbT=10*infDur();P.dbK=.1*m;if(hit)P.frz=Math.max(P.frz||0,5*m)}}parT=5;
+    if(s2&&hit){const m=dbf();if(m)P.sdot={t:20*infDur(),k:2,r:.025*m}}
     toast(s2?`HARBINGER\'S DEMISE! The Shadow deals 25% damage to all${hit?' and burns Kiro for 2.5% every 2 seconds for 20 seconds':' (you dodged it)'}, heals 6.25% of its health, weakens your team by 10% and paralyses everything for 5 seconds.`:`HARBINGER\'S DEMISE! The Shadow deals 50% damage to all${hit?'':' (you dodged it)'}, heals 12.5% of its health, weakens your team by 10% for 10 seconds and paralyses everything for 5 seconds.`,'#ff6ab0')}
   if(P.hp<=0){P.hp=0;playerDown()}}
 function tickCurse(dt){if(P.dbT>0)P.dbT-=dt;if(parT>0)parT-=dt;const c=P.curse;if(!c)return;c.t-=dt;
@@ -2253,12 +2253,12 @@ function update(dt){
       allyWin=Math.max(allyWin,shockCd()+1);P.cd=shockCd()}}
   if(!kFinalOn()){
   if(thunderWant&&fused){darkCloudP();thunderWant=false}
-  if(thunderWant&&P.tcd<=0&&seedOn()){trinityThunder();P.tcd=infOn()?0:8*cdM();thunderWant=false}
+  if(thunderWant&&P.tcd<=0&&seedOn()){trinityThunder();P.tcd=8*cdM()*(infOn()?.5:1);thunderWant=false}
   if(thunderWant&&P.tcd<=0){if(infOn()){zeusT=.6;zeusN=4;zeusI=.6}else if(F.qK){zeusT=1;zeusN=2;zeusI=1}
     const hw=VW/2/cam.s,hh=VH/2/cam.s,zz=F.qK;
     for(const e of enemies){if(e.dead||(!zz&&(Math.abs(e.x-cam.x)>hw+er(e)||Math.abs(e.y-cam.y)>hh+er(e))))continue;
       e.slow=4.5;zap(e.x+rnd(-60,60),cam.y-hh-20,e.x,e.y,'#fff6a8',5);thImp(e,.5,'255,246,168');teamHit(e,pDmg()*2.5,P);if(isM())lightOrb(e.x,e.y,pDmg()*.25,isP()?3:2)}
-    P.tcd=infOn()?0:8*cdM();flash=.35;shake=10;
+    P.tcd=8*cdM()*(infOn()?.5:1);flash=.35;shake=10;
   }
   thunderWant=false;
   }
@@ -4837,7 +4837,7 @@ function solBlast(x,y,base,enh){if(blasts.length>40)return;const r=enh?1.2*CM():
 function enhFlap(t){if(ezones.length>=6)return;const sp=.4*CM(),pts=[[-1,-1],[1,-1],[-1,1],[1,1]].map(([a,b])=>({x:t.x+a*sp/2,y:t.y+b*sp/2,k:0}));ezones.push({x:t.x,y:t.y,t:4,pts,base:a2d()*1.25});
   const an=Math.atan2(t.y-O.y,t.x-O.x);for(const e of enemies){if(e.dead)continue;if(d2(e,t)<(1.2*CM()+er(e))**2)teamHit(e,a2d()*1.25,O)}cones.push({x:O.x,y:O.y,an,R:Math.hypot(t.x-O.x,t.y-O.y)+60,t:.3,T:.3,sh:true})}
 const u4ok=k=>!fused&&F&&F['p'+k]&&F['q'+k]&&(k==='O'?O.on&&aLv3():k==='G'?G.on&&uL3():D.on&&dLv3());
-function ult4(k){if(state!=='play'||!u4ok(k))return;const b={O,G,D}[k];if((b.c4||0)>0)return;b.c4={O:50,G:75,D:45}[k]*cdM();if(infOn())b.c4=Math.min(b.c4,1);
+function ult4(k){if(state!=='play'||!u4ok(k))return;const b={O,G,D}[k];if((b.c4||0)>0)return;b.c4={O:50,G:75,D:45}[k]*cdM();if(infOn())b.c4*=.5;
   ultCue(k,{O:'Holy Waves',G:'Arise, Seven Sins',D:'Gates of Hell'}[k]);
   if(k==='O'){waveQ={n:4,t:0};pwFlash(O)}
   else if(k==='G'){azGS=time;sin={hl:0,x:G.x,y:G.y-40,t:45,mode:'walk',mt:0,aura:0,sCd:0,pCd:0,dir:0,face:1};burst(G.x,G.y,'#7a2ac0',60);shake=14;flash=.4}
@@ -5593,7 +5593,7 @@ function buildAlly(){document.querySelectorAll('.allyseg').forEach(el=>{el.inner
 function buildBuffs(){document.querySelectorAll('.bseg').forEach(el=>{const k=el.dataset.b,on=k==='Rar'?bRar:k==='Star'?bStar:bLeg;el.parentElement.style.display=(k==='Leg'&&!infU)?'none':'flex';
   el.innerHTML=`<button data-v="1" class="${on?'on':''}">On</button><button data-v="0" class="${on?'':'on'}">Off</button>`;
   el.querySelectorAll('button').forEach(b=>b.onclick=()=>{const v=b.dataset.v==='1';if(k==='Rar')bRar=v;else if(k==='Star')bStar=v;else bLeg=v;try{localStorage.setItem('kiroB'+k,v?'1':'0')}catch(e){}if(P){if(slot==='K')P.k=(F.k2||0)+(bLeg?(F.lk||0):0);P.smT=SM();P.hp=Math.min(P.hp,pMax())}buildBuffs()})})}
-function buildArmor(){document.querySelectorAll('.armseg').forEach(el=>{const row=el.parentElement;row.style.display=armorU||infU?'flex':'none';row.querySelector('span').textContent=infU&&!infOff?'Infernal Divine Armor (3x HP, damage and defense = 1.5x Divine Armor; walk 20% faster; instant skill cooldowns; Fusion All combines all four heroes\' stats plus 50%; Trinity Summon merges the three Seeds; 50% chance to resist each debuff, and debuffs that land are halved; each hit has a 0.5% chance to seal the enemy\'s skills for 0.5s)':'Divine Armor (2x HP, damage, speed, defense; 20% chance to resist each debuff, and debuffs that land are halved; each hit has a 0.5% chance to seal the enemy\'s skills for 0.5s)';el.innerHTML=infU?`<button data-v="i" class="${armorSet&&!infOff?'on':''}">Infernal</button><button data-v="1" class="${armorSet&&infOff?'on':''}">Divine</button><button data-v="0" class="${armorSet?'':'on'}">Off</button>`:`<button data-v="1" class="${armorSet?'on':''}">On</button><button data-v="0" class="${armorSet?'':'on'}">Off</button>`;el.querySelectorAll('button').forEach(b=>b.onclick=()=>{const v=b.dataset.v;armorSet=v!=='0';if(infU&&v!=='0')infOff=v==='1';try{localStorage.setItem('kiroArmor',armorSet?'1':'0');localStorage.setItem('kiroInfOff',infOff?'1':'0')}catch(e){}if(P){if(fused&&!fusionReady())unfuse(true);if(tmu&&!infOn())endTmu(true);P.hp=Math.min(P.hp,pMax())}buildArmor()})})}
+function buildArmor(){document.querySelectorAll('.armseg').forEach(el=>{const row=el.parentElement;row.style.display=armorU||infU?'flex':'none';row.querySelector('span').textContent=infU&&!infOff?'Infernal Divine Armor (3x HP, damage and defense = 1.5x Divine Armor; walk 20% faster; skill cooldowns 50% shorter, including the heroes\' and Nyxara\'s ultimates; Fusion All combines all four heroes\' stats plus 50%; Trinity Summon merges the three Seeds; 50% chance to resist each debuff, and debuffs that land last half as long and deal half their damage over time; after 3 hits in one second, every further hit that second is nullified; each hit has a 0.5% chance to seal the enemy\'s skills for 0.5s)':'Divine Armor (2x HP, damage, speed, defense; 20% chance to resist each debuff, and debuffs that land are halved; each hit has a 0.5% chance to seal the enemy\'s skills for 0.5s)';el.innerHTML=infU?`<button data-v="i" class="${armorSet&&!infOff?'on':''}">Infernal</button><button data-v="1" class="${armorSet&&infOff?'on':''}">Divine</button><button data-v="0" class="${armorSet?'':'on'}">Off</button>`:`<button data-v="1" class="${armorSet?'on':''}">On</button><button data-v="0" class="${armorSet?'':'on'}">Off</button>`;el.querySelectorAll('button').forEach(b=>b.onclick=()=>{const v=b.dataset.v;armorSet=v!=='0';if(infU&&v!=='0')infOff=v==='1';try{localStorage.setItem('kiroArmor',armorSet?'1':'0');localStorage.setItem('kiroInfOff',infOff?'1':'0')}catch(e){}if(P){if(fused&&!fusionReady())unfuse(true);if(tmu&&!infOn())endTmu(true);P.hp=Math.min(P.hp,pMax())}buildArmor()})})}
 buildArmor();buildAlly();buildBuffs();buildMus();buildFx();
 document.addEventListener('visibilitychange',()=>{if(document.hidden){resetCombatInput();if(state==='play')pause(true);else if(state!=='start')save();if(state!=='start'&&!saveErrorAt)cloudPush(true)}});
 addEventListener('pagehide',()=>{resetCombatInput();save()});
@@ -7921,7 +7921,7 @@ function drawEmberFan(x,y,open,sw){ctx.save();ctx.translate(x,y);ctx.rotate(-1.2
 CE.tem=null;CE.tcd=0;CE.dfb=[];
 function ceTempest(manual){if(!manual||!ceOn()||!emberOn())return false;if(CE.tem)return false;if(CE.tcd>0){if(manual)toast(`Abyssal Tempest is still cooling down (${Math.ceil(CE.tcd)}s)`,'#b07aff');return false}
   if(!ceVis(16*CM()).length){if(manual)toast('Nyxara: no enemies in range.','#b07aff');return false}
-  CE.tem={x:EMB.x+(EMB.face||1)*3*CM(),y:EMB.y,t:30,T:30,R:3*CM(),pull:10*CM(),tk:0,fk:1,rt:0,tx:EMB.x,ty:EMB.y,ph:Math.random()*9};CE.tcd=45*cdM()*(infOn()?.2:1);CE.fanT=.6;EMB.puff=.4;
+  CE.tem={x:EMB.x+(EMB.face||1)*3*CM(),y:EMB.y,t:30,T:30,R:3*CM(),pull:10*CM(),tk:0,fk:1,rt:0,tx:EMB.x,ty:EMB.y,ph:Math.random()*9};CE.tcd=45*cdM()*(infOn()?.5:1);CE.fanT=.6;EMB.puff=.4;
   ultCue('E','Abyssal Tempest');flash=Math.max(flash,.35);shake=Math.max(shake,12);return true}
 {const _eu=emberUlt;emberUlt=function(manual){if(manual&&emberCrowned()&&EMB)return ceTempest(true);return _eu.apply(this,arguments)}}
 function ceTemTick(dt){CE.tcd=Math.max(0,CE.tcd-dt);if(fused||kFinalOn()||!emberOn()){CE.dfb=[];CE.tem=null;return}const w=CE.tem;
@@ -8841,6 +8841,11 @@ setInterval(()=>{try{const bc=document.body.classList;
    and its dialogue portrait shows the Fruited form (it used to reuse the first, sprout echo's portrait). */
 {for(const [i,id] of [[1,'echoO3'],[3,'echoG3'],[5,'echoD3']]){const nm=BOSS[id].n;PBOSS[nm]=id;
   for(const l of (L.echo[i]||[]))if(typeof l[0]==='string'&&/^Echo of (Aurelith|Vaelzareth|Dravoryn)$/.test(l[0]))l[0]=nm}}
+
+/* INF_ARMOR_V2: Infernal Divine Armor nullifies every hit beyond the 3rd within one second. */
+{const _hpI=hurtP;hurtP=function(amt,e){try{if(infOn()&&state==='play'&&amt>0){const w=P.__nullW||(P.__nullW=[]);while(w.length&&time-w[0]>=1)w.shift();
+  if(w.length>=3){if(!(P.__nullTxt>time)){texts.push({x:P.x,y:P.y-P.r-18,v:'NULLIFIED',t:.6,c:'#d9b8ff'});P.__nullTxt=time+.35}return}w.push(time)}}catch(err){}
+  return _hpI.apply(this,arguments)}}
 })();
 </script>
 </body>

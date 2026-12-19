@@ -1,6 +1,7 @@
 # Changelog
 
 ## 20 Dec 2026
+- Infernal Divine Armor rebalanced: skill cooldowns and the heroes' and Nyxara's ultimates are 50% shorter (were instant); debuffs that land last half as long and deal half their damage over time; after 3 hits in one second, further hits that second are nullified.
 - Nyxara no longer appears before her egg scene in the first playthrough; she joins when the scene ends.
 - The second echoes of Aurelith, Vaelzareth and Dravoryn now show their Fruited forms in dialogue (they used to look like sprouts) and speak as "…, Fruited".
 - Fixed: on-screen buttons could stay hidden after opening the World Atlas or pause menu on a phone, because their close buttons were far down a long list. Both now have an always-visible ✕, a pinned Resume / Return button, and a safety check that brings the buttons back if any screen is left stuck.
