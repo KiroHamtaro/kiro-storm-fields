@@ -2416,7 +2416,7 @@ function lit(x,y,R,fn,tex,glow,tint){
   const s=cam.s*DPR,px=Math.ceil(R*2*s);if(px<4)return;
   const ps=Math.min(px,640);if(sc.width<ps){sc.width=sc.height=640}
   const k=ps/(R*2);
-  sx.setTransform(1,0,0,1,0,0);sx.globalCompositeOperation='source-over';sx.clearRect(0,0,Math.min(sc.width,ps+4),Math.min(sc.height,ps+4));sx.setTransform(k,0,0,k,R*k,R*k);
+  sx.setTransform(1,0,0,1,0,0);sx.globalCompositeOperation='source-over';sx.clearRect(0,0,Math.min(sc.width,ps+4),Math.min(sc.height,ps+4));if(sx.__cl)sx.restore();sx.save();sx.__cl=1;sx.beginPath();sx.rect(0,0,ps,ps);sx.clip();sx.setTransform(k,0,0,k,R*k,R*k);
   {const bb=Math.sin(time*2.2+x*.013+y*.007);sx.translate(0,R*.4);sx.scale(1+.008*bb,1+.02*bb);sx.translate(0,-R*.4)}
   const old=ctx;sx.save();ctx=sx;try{fn()}finally{sx.restore();ctx=old}
   sx.globalCompositeOperation='source-atop';
@@ -2426,7 +2426,7 @@ function lit(x,y,R,fn,tex,glow,tint){
   const g=sx.createRadialGradient(-R*.28,-R*.42,R*.04,0,0,R*.85);g.addColorStop(0,`rgba(255,250,235,${hs?.12:glow?.18:.32})`);g.addColorStop(.4,'rgba(255,255,255,0)');g.addColorStop(.75,hs?`rgba(${hs},.12)`:'rgba(10,8,30,.22)');g.addColorStop(1,hs?`rgba(${hs},.3)`:'rgba(5,4,20,.5)');
   sx.fillStyle=g;sx.fillRect(-R,-R,R*2,R*2);
   const rim=sx.createLinearGradient(-R,-R,R*.2,R*.2);rim.addColorStop(0,'rgba(255,255,255,.2)');rim.addColorStop(.5,'rgba(255,255,255,0)');sx.fillStyle=rim;sx.fillRect(-R,-R,R*2,R*2);const rim2=sx.createLinearGradient(R,R*.2,R*.2,-R*.2);rim2.addColorStop(0,'rgba(255,200,150,.12)');rim2.addColorStop(.4,'rgba(255,200,150,0)');sx.fillStyle=rim2;sx.fillRect(-R,-R,R*2,R*2);if(tint){sx.fillStyle=tint;sx.fillRect(-R,-R,R*2,R*2)}
-  sx.globalCompositeOperation='source-over';
+  sx.globalCompositeOperation='source-over';sx.restore();sx.__cl=0;
   {const sf=f=>f&&f.includes('drop-shadow')?f.replace(/drop-shadow\(0 0 ([\d.]+)px/g,(m,v)=>`drop-shadow(0 0 ${(+v*Math.max(1.2,cam.s)).toFixed(2)}px`):f,bF=sf(litF),gF=sf(litG);
  if(litT){if(sc2.width<ps){sc2.width=sc2.height=640}sx2.setTransform(1,0,0,1,0,0);sx2.globalCompositeOperation='source-over';sx2.clearRect(0,0,Math.min(sc2.width,ps+4),Math.min(sc2.height,ps+4));sx2.filter=bF||'none';sx2.drawImage(sc,0,0,ps,ps,0,0,ps,ps);sx2.filter='none';sx2.globalCompositeOperation='source-atop';sx2.fillStyle=litT;sx2.fillRect(0,0,ps,ps);sx2.globalCompositeOperation='source-over';ctx.filter=gF||'none';ctx.drawImage(sc2,0,0,ps,ps,x-R,y-R,R*2,R*2)}
  else{const f=((bF||'')+' '+(gF||'')).trim();if(f)ctx.filter=f;ctx.drawImage(sc,0,0,ps,ps,x-R,y-R,R*2,R*2)}
