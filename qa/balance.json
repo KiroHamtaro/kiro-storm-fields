@@ -1,35 +1,86 @@
 {
  "angel": {
-  "hp0": 1173600,
+  "hp0": 1177200,
   "zr": 612,
-  "win": false,
-  "t": 600,
-  "dmgHP": 18.73,
+  "win": true,
+  "t": 37.8,
+  "dmgHP": 0.97,
   "deaths": 0,
-  "left": 65,
+  "trace": [
+   [
+    0,
+    "angel",
+    99.7,
+    0,
+    455,
+    10,
+    310
+   ],
+   [
+    30,
+    "angel",
+    27.6,
+    0,
+    116,
+    8,
+    315
+   ]
+  ],
+  "left": 0,
   "target": 60,
   "errors": [],
-  "flag": "NO WIN"
+  "flag": ""
  },
  "slimeking": {
-  "hp0": 2230200,
+  "hp0": 2226000,
   "zr": 666,
   "win": true,
-  "t": 31.4,
-  "dmgHP": 0.24,
+  "t": 32.3,
+  "dmgHP": 0.21,
   "deaths": 0,
+  "trace": [
+   [
+    0,
+    "slimeking",
+    99.7,
+    0,
+    571,
+    8,
+    512
+   ],
+   [
+    30,
+    "slimeking",
+    6.9,
+    0,
+    203,
+    8,
+    513
+   ]
+  ],
   "left": 0,
   "target": 75,
   "errors": [],
   "flag": ""
  },
  "demon": {
-  "hp0": 8283000,
+  "hp0": 8289600,
   "zr": 666,
   "win": true,
-  "t": 16.9,
-  "dmgHP": 0.06,
+  "t": 18.8,
+  "dmgHP": 0.04,
   "deaths": 0,
+  "trace": [
+   [
+    0,
+    "demon",
+    99.8,
+    0,
+    260,
+    8,
+    1201
+   ]
+  ],
   "left": 0,
   "target": 90,
   "errors": [],
@@ -39,9 +90,20 @@
   "hp0": 18060000,
   "zr": 666,
   "win": true,
-  "t": 9.8,
-  "dmgHP": 0.38,
+  "t": 9.5,
+  "dmgHP": 0.27,
   "deaths": 0,
+  "trace": [
+   [
+    0,
+    "god",
+    99.4,
+    0,
+    258,
+    8,
+    3001
+   ]
+  ],
   "left": 0,
   "target": 120,
   "errors": [],
@@ -51,9 +113,20 @@
   "hp0": 90207000,
   "zr": 666,
   "win": true,
-  "t": 3,
+  "t": 3.1,
   "dmgHP": 0,
   "deaths": 0,
+  "trace": [
+   [
+    0,
+    "echoO",
+    97,
+    0,
+    260,
+    8,
+    20001
+   ]
+  ],
   "left": 0,
   "target": 90,
   "errors": [],
@@ -63,36 +136,96 @@
   "hp0": 90657000,
   "zr": 666,
   "win": true,
-  "t": 3.9,
+  "t": 4.1,
   "dmgHP": 0.23,
   "deaths": 0,
+  "trace": [
+   [
+    0,
+    "echoD3",
+    97.7,
+    0,
+    260,
+    8,
+    20001
+   ]
+  ],
   "left": 0,
   "target": 90,
   "errors": [],
   "flag": "FAST"
  },
  "father": {
-  "hp0": 67531800,
+  "hp0": 70038600,
   "zr": 666,
   "win": true,
-  "t": 120.7,
-  "dmgHP": 5.85,
-  "deaths": 0,
+  "t": 53.1,
+  "dmgHP": 1.1,
+  "deaths": 1,
+  "trace": [
+   [
+    0,
+    "father",
+    99.6,
+    0,
+    260,
+    8,
+    98357
+   ],
+   [
+    30,
+    "father",
+    34.4,
+    0,
+    214,
+    8,
+    157610
+   ]
+  ],
   "left": 0,
   "target": 150,
   "errors": [],
-  "flag": ""
+  "flag": " DEATHS"
  },
  "shadow": {
-  "hp0": 210001500,
+  "hp0": 8400780000,
   "zr": 666,
-  "win": false,
-  "t": 1800,
-  "dmgHP": 0.71,
-  "deaths": 0,
-  "left": 1,
+  "win": true,
+  "t": 72.3,
+  "dmgHP": 1.47,
+  "deaths": 1,
+  "trace": [
+   [
+    0,
+    "shadow",
+    99.8,
+    0,
+    526,
+    0,
+    700000
+   ],
+   [
+    30,
+    "shadow",
+    6.7,
+    0,
+    236,
+    0,
+    700000
+   ],
+   [
+    60,
+    "shadow",
+    6.4,
+    0,
+    217,
+    0,
+    700000
+   ]
+  ],
+  "left": 0,
   "target": 180,
   "errors": [],
-  "flag": "NO WIN"
+  "flag": " DEATHS"
  }
 }

@@ -8,7 +8,7 @@
 - The second echoes of Aurelith, Vaelzareth and Dravoryn now show their Fruited forms in dialogue (they used to look like sprouts) and speak as "…, Fruited".
 - Fixed: on-screen buttons could stay hidden after opening the World Atlas or pause menu on a phone, because their close buttons were far down a long list. Both now have an always-visible ✕, a pinned Resume / Return button, and a safety check that brings the buttons back if any screen is left stuck.
 - Transformed Vaelzareth holds his scythe at his left, taller than him, so it no longer covers his face or horns in dialogue.
-- Automatic QA: new boss-difficulty bot (`qa/balance.py`) measures time-to-win and damage taken for each main boss. Measuring only; no game numbers changed.
+- Automatic QA: new boss-difficulty bot (`qa/balance.py`) measures time-to-win and damage taken for each main boss. Measuring only; no game numbers changed. Every main boss can be beaten (Guardian Angel about 40 s, the Shadow about 70 s).
 
 ## 19 Dec 2026
 - New opening for ? ? ?: the squirrel wants "to be more than small... to matter". The Father and Nyxara answer it in the endings.
