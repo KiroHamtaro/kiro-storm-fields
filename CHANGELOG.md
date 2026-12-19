@@ -1,5 +1,10 @@
 # Changelog
 
+## 20 Dec 2026 (pacing)
+- Portrait: the Hero column now sits above the ultimate row, so Holy Waves no longer covers Aurelith's Hero button.
+- New Game+ pacing: shorter opening (3 lines after the narrator), power talks wait for a quiet moment and arrive together with 2 lines each, short Guardian Angel scenes, and varied short field requests. NG+1 reading time in the first 10 minutes fell from 44% to 23%.
+- Hero-form unlock text now says 40 seconds every 60 seconds, matching the game.
+
 ## 20 Dec 2026
 - Hero transformations and Nyxara's Crown: 60 s cooldown, halved to 30 s by the Infernal Divine Armor. The Crown button shows the same cooldown sweep as the Hero buttons.
 - Portrait phones: all Hero buttons stack in one column on the far right with the Crown on top; the Crown no longer covers Gather during Trinity.
