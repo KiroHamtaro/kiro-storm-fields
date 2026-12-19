@@ -1,6 +1,7 @@
 # Changelog
 
 ## 20 Dec 2026
+- Seven Sins: spin attack now swings its hammer instead of a scythe. New skill Seven Sins Harassment: every 14 s, seven little coloured Seven Sins run around for 7 s and set enemies on fire in their colours (3 s, damage every second).
 - Fixed: with the Infernal Divine Armor, Fusion All now really combines Kiro's and all three heroes' strength plus 50% (x7.2); it used to make Kiro slightly weaker (x0.96).
 - Fixed: the Infernal Divine Armor's "walk 20% faster" bonus was described but never applied; it now works.
 - Infernal Divine Armor rebalanced: skill cooldowns and the heroes' and Nyxara's ultimates are 50% shorter (were instant); debuffs that land last half as long and deal half their damage over time; after 3 hits in one second, further hits that second are nullified.
