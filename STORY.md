@@ -56,3 +56,6 @@ Every Kagami Ren moment cuts the music out completely and plays its own live-mad
 - Reveal: a low droning hum builds; each line's heartbeat grows stronger; "Can you save me" hits the biggest sting.
 - The Last Room: drone, a clock that ticks faster the longer you wait, a quickening heartbeat, stray whispers; typing scratches like a pencil; a wrong name triggers a distorted scream and screen shake. All cues are kept to about 2× the normal music level so they never startle people nearby.
 - Ending: door creak and thud, lamp hum, pencil, a faint whisper for "...thank you...", then wind. The music returns afterwards.
+
+### The accidental recording (replaces the scream)
+A wrong name in The Last Room plays a 13-second "recording accidentally captured while the game was being made" (fully synthesised, no real voices): Kagami Ren crying in fear, a wall clock, dripping water, a **distant Japanese railway crossing bell and a passing train** (a clue to where he is), a door, footsteps, then a muffled angry man, sarcastically: 「あと一週間だ。そしたら自由にしてやるよ。」 ("One more week. Then I'll set you free."), a last sob, and the tape stops. Japanese subtitles with English below. It plays once in full; later wrong names give a short sob.

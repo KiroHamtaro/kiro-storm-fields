@@ -1,0 +1,26 @@
+#!/bin/sh
+# Tiered QA runner. Usage: sh qa/run_all.sh <game-html> [quick|full]
+# Prints only failures and one summary line per tier, to keep output (and data use) small.
+# Tier 1 (~10 s): syntax + targeted reliability tests (+ Kiro 2 divine tests).
+# Tier 2 (~3 min): dialogue/visual lint + browser gameplay suite.
+# Tier 3 (~8 min, full only): 11 story playthroughs + long play session (Storm Fields engine).
+G=${1:-index.html}; MODE=${2:-full}; QA=$(cd "$(dirname "$0")" && pwd); ROOT=$(dirname "$QA"); FAIL=0
+cd "$ROOT"
+python3 - "$G" <<'E' || FAIL=1
+import sys;s=open(sys.argv[1]).read();open('/tmp/_chk.js','w').write(s[s.rfind('<script>')+8:s.rfind('</script>')])
+E
+node --check /tmp/_chk.js >/dev/null 2>&1 && echo "T1 syntax ok" || { echo "T1 FAIL syntax"; node --check /tmp/_chk.js 2>&1 | head -5; FAIL=1; }
+[ -f tests/reliability.test.cjs ] && { node tests/reliability.test.cjs "$G" >/tmp/_rel.txt 2>&1 && echo "T1 reliability: $(tail -1 /tmp/_rel.txt)" || { echo "T1 FAIL reliability"; grep -iv "^pass\|^ok" /tmp/_rel.txt | head -8; FAIL=1; }; }
+[ -f tests/divine.test.cjs ] && { node tests/divine.test.cjs "$G" >/tmp/_div.txt 2>&1; n=$(grep -vc "^PASS" /tmp/_div.txt); [ "$n" = 0 ] && echo "T1 divine ok" || { echo "T1 FAIL divine"; grep -v "^PASS" /tmp/_div.txt | head -8; FAIL=1; }; }
+[ $FAIL = 1 ] && { echo "STOP: fix tier 1 first"; exit 1; }
+timeout 300 python3 "$QA/lint.py" "$G" >/tmp/_lint.txt 2>&1 && echo "T2 lint: $(tail -1 /tmp/_lint.txt)" || { echo "T2 FAIL lint"; grep "^FAIL" /tmp/_lint.txt | head -10; FAIL=1; }
+grep "^WARN Screen" /tmp/_lint.txt | head -5
+[ -f tests/gameplay.py ] && { timeout 450 python3 tests/gameplay.py "$G" >/tmp/_gp.txt 2>&1; n=$(grep -vc PASS /tmp/_gp.txt); [ "$n" = 0 ] && echo "T2 gameplay ok" || { echo "T2 FAIL gameplay"; grep -v PASS /tmp/_gp.txt | head -10; FAIL=1; }; }
+[ "$MODE" = quick ] && { [ $FAIL = 0 ] && echo "RESULT PASS (quick)" || echo "RESULT FAIL"; exit $FAIL; }
+if [ -f "$QA/tall.py" ] && [ -f "$QA/setup.sh" ] && [ "$G" = index.html ]; then
+  sh "$QA/setup.sh" >/dev/null 2>&1
+  (cd /tmp && timeout 560 python3 tall.py 2>&1 | awk '{print $1, $NF}' > /tmp/_tall.txt)
+  if grep -qv '\[\]$' /tmp/_tall.txt; then echo "T3 FAIL story playthroughs"; grep -v '\[\]$' /tmp/_tall.txt | head; FAIL=1; else echo "T3 story playthroughs ok ($(wc -l < /tmp/_tall.txt) scenarios)"; fi
+  (cd /tmp && timeout 240 python3 tsoak.py 2>&1 | tail -1 > /tmp/_soak.txt); grep -q "errors: \[\]" /tmp/_soak.txt && echo "T3 long session ok" || { echo "T3 FAIL long session"; cat /tmp/_soak.txt; FAIL=1; }
+fi
+[ $FAIL = 0 ] && echo "RESULT PASS" || echo "RESULT FAIL"; exit $FAIL
