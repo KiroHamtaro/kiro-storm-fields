@@ -13,7 +13,7 @@ Storm Fields artifact: slug `e9f23ff2-7b88-4946-9f79-c2c6080895aa` (shared publi
 The app copies differ from the main game only in the app shell (title, manifest, service-worker registration, update button). Apply every game fix as a small string-replacement patch to **all** copies, never by copying one file over another. When an app copy changes, bump the cache name in its `service-worker.js` (`kiro-storm-fields-…` / `kiro2-v…`).
 
 ## Step 1: is there anything new? (cheap exit)
-For each public repo: `git fetch origin main`, compare `origin/main` with tag `qa-pass`. Private app repo follows the public game. If all equal and no `qa/BACKLOG.md` item is open, stop and report "No changes".
+For each public repo: `git fetch origin main`, compare `origin/main` with branch `origin/qa-pass` (`git fetch origin qa-pass`). Private app repo follows the public game. If all equal and no `qa/BACKLOG.md` item is open, stop and report "No changes".
 
 ## Step 2: tiered checks (stop at the first failing tier)
 `sh qa/run_all.sh index.html` (Storm Fields) and `sh qa/run_all.sh dist/index.html` from the Kiro 2 repo. Tier 3 runs only for Storm Fields.
@@ -35,4 +35,4 @@ What the tiers catch (industry practice → our check):
 Take the top open item in `qa/BACKLOG.md` that fits in one run: smoothness, performance, readability, polish. No new story, characters or mechanics without the owner. Mark it done with the date.
 
 ## Step 5: upload and record
-Commit as KiroHamtaro (`366124586+KiroHamtaro@users.noreply.github.com`), rebase on `origin/main`, push, then move the tag: `git tag -f qa-pass origin/main && git push -f origin qa-pass`. Republish the artifact if Storm Fields changed. Report in 5 lines or fewer: what changed, what was checked, what was fixed, what is next.
+Commit as KiroHamtaro (`366124586+KiroHamtaro@users.noreply.github.com`), rebase on `origin/main`, push, then move the marker branch: `git push -f origin origin/main:refs/heads/qa-pass` (tags are blocked by the proxy). Republish the artifact if Storm Fields changed. Report in 5 lines or fewer: what changed, what was checked, what was fixed, what is next.
