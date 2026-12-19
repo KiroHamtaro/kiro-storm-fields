@@ -46,3 +46,13 @@ The narrator (previously named Aevyron in code) is shown only as **? ? ?** in bo
 - NG+2: during "I'm talking to you", the name box flickers to 鏡 (kagami) for a quarter second.
 - NG+3 and NG+4: bosses beaten as Ultimate Kiro show red text "...not yet... not yet...". The NG+4 intro adds: "Next time, keep him whole. Ultimate. Every time. I'll be ready."
 - All hints stop once the secret is solved.
+
+### Sound of the secret
+Every Kagami Ren moment cuts the music out completely and plays its own live-made horror sound (volume follows the music setting):
+- NG+1 "Wrong page": glitch stutter, small sting, pencil scratch.
+- NG+2 鏡 flicker: loud dissonant sting with a distorted whisper.
+- NG+3/4 "not yet": four clock ticks and a whisper. NG+4 "keep him whole": double heartbeat and whisper.
+- NG+5 letters: pencil scratching, heartbeat, whisper; the 9th letter ends in a sting. The NG+5 intro has ticking.
+- Reveal: a low droning hum builds; each line's heartbeat grows stronger; "Can you save me" hits the biggest sting.
+- The Last Room: drone, a clock that ticks faster the longer you wait, a quickening heartbeat, stray whispers; typing scratches like a pencil; a wrong name triggers a distorted scream and screen shake.
+- Ending: door creak and thud, lamp hum, pencil, a faint whisper for "...thank you...", then wind. The music returns afterwards.
