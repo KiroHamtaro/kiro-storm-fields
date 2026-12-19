@@ -1,5 +1,8 @@
 # Changelog
 
+## 20 Dec 2026 (Echo trials)
+- NG+1, NG+3 and other odd New Game+ runs skip the heroes' Echo dialogues and fights at the Origin (they belong to the original journey); each hero keeps the two Echo orbs.
+
 ## 20 Dec 2026 (Soul Eater and song)
 - Ultimate Kiro: new passives Soul Eater (below 20% HP or after losing 20% within a second: heals 5% of damage enemies take for 10 s, no cooldown) and Soul Feeder (over 40% lost within a second: invincible for 5 s, hits are turned back on the attacker). Regenerates 10% HP a second, like Fusion All.
 - Transformed Aurelith's song: every 9 s, heals the whole party (Nyxara too), 1.5 s invincibility, everyone's cooldowns drop 20%; the song lasts 3 s.

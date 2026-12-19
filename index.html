@@ -8920,6 +8920,11 @@ var SOUL={eat:0,feed:0,win:[],fx:0};
 {const _dm=damage;damage=function(e,amt,src,quiet){if(!(SOUL.eat>0)||!e||e.dead)return _dm.apply(this,arguments);const h0=e.hp,r=_dm.apply(this,arguments);try{const d=h0-(e.dead?Math.min(0,e.hp):e.hp);if(d>0&&isFinite(d)&&P.hp>0)P.hp=Math.min(pMax(),P.hp+d*.05)}catch(err){}return r}}
 {const _uS=update;update=function(dt){_uS(dt);try{if(!kFinalOn()){SOUL.eat=SOUL.feed=0;SOUL.win=[];return}if(state!=='play'||dlg||trans)return;if(SOUL.eat>0)SOUL.eat-=dt;if(SOUL.feed>0)SOUL.feed-=dt;
   SOUL.fx-=dt;if(SOUL.fx<=0&&(SOUL.eat>0||SOUL.feed>0)){SOUL.fx=.35;burst(P.x+rnd(-20,20),P.y-P.r+rnd(-16,16),SOUL.feed>0?'#c08bff':'#ff7ac0',6)}}catch(e){}}}
+
+/* NO_ECHO_ODD_V1: the heroes' Echo trials belong to the original journey (New Game, NG+2, NG+4...).
+   In NG+1, NG+3... the party arrives with its memories, so the Echo dialogues and fights are skipped
+   and each hero keeps the two Echo orbs they would have earned. */
+{const _uE=update;update=function(dt){try{if(F&&slot==='P'&&ng%2===1&&land==='origin'&&(F.tri||0)<6&&!dlg){F.tri=6;for(const k of ['O','G','D'])F['orb'+k]=Math.max(F['orb'+k]||0,2);for(const e of enemies)if(e.boss&&TRIAL.includes(e.boss))e.dead=true;save()}}catch(e){}return _uE.apply(this,arguments)}}
 }
 </script>
 </body>
