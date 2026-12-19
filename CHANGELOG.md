@@ -1,6 +1,7 @@
 # Changelog
 
 ## 20 Dec 2026
+- Fixed: with the Infernal Divine Armor, Fusion All now really combines Kiro's and all three heroes' strength plus 50% (x7.2); it used to make Kiro slightly weaker (x0.96).
 - Fixed: the Infernal Divine Armor's "walk 20% faster" bonus was described but never applied; it now works.
 - Infernal Divine Armor rebalanced: skill cooldowns and the heroes' and Nyxara's ultimates are 50% shorter (were instant); debuffs that land last half as long and deal half their damage over time; after 3 hits in one second, further hits that second are nullified.
 - Nyxara no longer appears before her egg scene in the first playthrough; she joins when the scene ends.

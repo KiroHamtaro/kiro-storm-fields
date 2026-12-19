@@ -430,7 +430,7 @@ let infU=false;try{infU=localStorage.getItem('kiroInfU')==='1'}catch(e){}
 let fused=false,tmu=false,cloudNine=false,dcloud=null,storm=null,ritualFx=null;
 let infOff=false;try{infOff=localStorage.getItem('kiroInfOff')==='1'}catch(e){}
 const armorOn=()=>(armorU||infU)&&armorSet,infOn=()=>infU&&armorSet&&!infOff,AM=()=>infOn()?3:armorOn()?2:1;
-const nBud=()=>(O&&O.on?1:0)+(G&&G.on?1:0)+(D&&D.on?1:0),FM=()=>fused?.2*(1+1.3+1+1.5):tmu?.2*((1+1.2+1.1)/3):1;
+const nBud=()=>(O&&O.on?1:0)+(G&&G.on?1:0)+(D&&D.on?1:0),FM=()=>fused?(infOn()?1.5*(1+1.3+1+1.5):.2*(1+1.3+1+1.5)):tmu?.2*((1+1.2+1.1)/3):1;
 let bRar=true,bStar=true,bLeg=true;try{bRar=localStorage.getItem('kiroBRar')!=='0';bStar=localStorage.getItem('kiroBStar')!=='0';bLeg=localStorage.getItem('kiroBLeg')!=='0'}catch(e){}
 const RARM={Common:1,Rare:1.05,Epic:1.1,Legendary:1.2,Mythical:1.25,Primordial:1.3};
 const SETB={Common:0,Rare:.08,Epic:.15,Legendary:.2,Mythical:.25,Primordial:.3},setB=()=>bRar?SETB[SK_().rar]||0:0,rM=()=>1+setB(),rMh=()=>1+setB()*1.8,isL=()=>rM()>=1.2,isP=()=>bRar&&SK_().rar==='Primordial',isM=()=>bRar&&(SK_().rar==='Mythical'||SK_().rar==='Primordial'),bM=()=>isP()?1.1:isM()?1.075:isL()?1.05:1,wkM=()=>isP()?1.15:isM()?1.10:isL()?1.05:1,cdM=()=>(isP()?.8:isM()?.85:isL()?.75:1)*cdrF()*(F&&F.shadow?.9:1);
