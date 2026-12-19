@@ -28,7 +28,7 @@ Kiro is the smallest squirrel. He feels that his size is tied to the height of t
 Kiro wakes with no memory and a pacifier. Three lights (gold, violet, red) bring back Aurelith, Vaelzareth and Dravoryn, then all his past lives. Later he gives the pacifier to the untamed Storm Cloud.
 
 ## The narrator: ? ? ?
-The narrator (previously named Aevyron in code) is shown only as **? ? ?** in both games. It introduces itself as the narrator of the story of a very small squirrel trying to grow taller, and does not give its name.
+The narrator (previously named Aevyron in code) is shown only as **? ? ?** in both games. It introduces itself as the narrator of "the tale of a very small squirrel who wanted, more than anything in the world, to be more than small... to matter", and does not give its name. (Kiro's literal goal is still to grow taller, as Vaelzareth tells the Seneschal; the narrator names the wish underneath it, which the epilogue answers: he never grows taller, but grows up.) In NG+2 it asks: "He climbs because he thinks it will finally make him matter. What are you climbing for?"
 - **New game:** introduces the tale, gently, before Kiro wakes.
 - **NG+1:** tells the player its voice may feel familiar; only it and the player remember past runs.
 - **NG+2:** admits it is talking to the player ("you"), mentions the time of day where the player is.
