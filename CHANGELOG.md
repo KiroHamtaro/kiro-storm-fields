@@ -1,6 +1,8 @@
 # Changelog
 
 ## 20 Dec 2026
+- The Masked Host's trial now comes before the New Game+ choice, so it can't be skipped by accident.
+- Ashgrim's Echo and Hades now look the same in dialogue as in their fights.
 - Nyxara's Crown is now a pink "⚔ Hero" button above the three heroes' Hero buttons. Her rotating ultimates and Abyssal Tempest share one spot: rotating ultimates as adult, Abyssal Tempest when crowned.
 - Fixed: Nyxara's Crown button (and similar ability buttons) no longer stay on screen during cutscenes, dialogue and menus.
 - New Game+ dialogue flows better: scenes that used to flash, pause and restart between pieces now play as one conversation; back-to-back talks continue in the same box; very long scenes pause after 8 lines and continue after 300 more enemies or any boss. No lines were removed.
