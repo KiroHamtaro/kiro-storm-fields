@@ -8892,6 +8892,8 @@ function storyGateToast(){const g=F&&F.sgate;if(!g)return;const n=Math.max(0,P.k
 
 /* HERO_COL_V1 also places the Crown at the top of the Hero column. NYX_HUD_V1: Nyxara's Crown is a pink Hero button that sits above the three heroes' Hero buttons. */
 {const old=uiEmberUlt;uiEmberUlt=function(){old.apply(this,arguments);try{const b=$('uEC');if(!b)return;b.classList.add('nyxhero');
+  /* HERO_COL_V2: in portrait the Hero column sits above the ultimate row (Holy Waves was covering Aurelith's Hero button) */
+  try{const row=document.querySelector('.u5row'),ur=$('u4O')&&$('u4O').parentNode;if(row){if(innerHeight>innerWidth){let bt=270;if(ur&&getComputedStyle(ur).display!=='none'){const r=ur.getBoundingClientRect();if(r.height>0)bt=Math.max(bt,Math.round(innerHeight-r.top+8))}row.style.setProperty('bottom',bt+'px','important')}else row.style.removeProperty('bottom')}}catch(e){}
   if(b.hidden||b.style.display==='none')return;
   const on=EMT.hf>0;b.classList.toggle('live',on);b.style.setProperty('--p',on?0:Math.max(0,Math.min(100,(EMT.c5||0)/heroCdT()*100)));b.textContent=on?'⚔ '+Math.ceil(EMT.hf)+'s':EMT.c5>0?Math.ceil(EMT.c5)+'s':'⚔ Hero';
   const port=innerHeight>innerWidth,vis=['u5D','u5G','u5O'].map(id=>$(id)).filter(x=>x&&!x.hidden&&x.offsetParent);
