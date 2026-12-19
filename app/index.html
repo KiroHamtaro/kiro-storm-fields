@@ -6848,7 +6848,7 @@ L.hwGrowN=[
  [['','FLASH. A cloud learns to make rainbows by accident, while sneezing.',NR],['Storm Cloud','I have learned that the sky is just the ground, looking up.',NMB]],
  [['','FLASH. The cloud swells into three great thunderheads, rumbles softly, and grows a magnificent moustache.',NR],['','The Storm Cloud has grown up: Elder Nimbus! New power: Mirage Trio. Passives: healing +25%, debuff resistance and +25% HP for the team; We Take the Damage!; Tutto Passa.','#ffe08a'],['Dravoryn','WHY DOES THE WEATHER HAVE A MOUSTACHE.',COL.D],['Nyxara','Do try to keep up, Father.',EMBC]]];
 let HW={flower:null,tr:null,lastPulse:0,pul:[],sent:false,arrived:false,boss:null};
-function hwFlashSeq(list,cb){let i=0;const nx=()=>{HW.finBusy=time;if(i>=list.length){cb&&cb();return}const st=list[i++];flash=.95;shake=Math.max(shake||0,12);if(P)burst(P.x,P.y-40,'#fff6d0',40);runLater(()=>dialog(st,nx),380)};nx()}
+function hwFlashSeq(list,cb){HW.finBusy=time;flash=.95;shake=Math.max(shake||0,12);if(P)burst(P.x,P.y-40,'#fff6d0',40);runLater(()=>dialog([].concat(...list),()=>{HW.finBusy=time;cb&&cb()}),380)}
 function hwSpawn(x,y,n,r0,r1,types){for(let i=0;i<n;i++){const a=rnd(0,TAU),d=rnd(r0,r1);spawnAt(clamp(x+Math.cos(a)*d,80,WORLD-80),clamp(y+Math.sin(a)*d,80,WORLD-80),pick(types||LANDS.hollow.e),rollK())}}
 function hwStartTrial(n){const s=hwS();if(HW.starting===n)return;HW.starting=n;s.tr=n;s.st='trial';save();const T=L.hwTrials[n];
   dialog(T[1].concat([['',T[0],'#ffe08a']]),()=>{const c={x:WORLD/2,y:WORLD/2};
@@ -8876,6 +8876,19 @@ function sinFlames(x,y,r,c,a,off){r=Math.max(r,16);ctx.save();ctx.globalAlpha=a;
     const f0=ctx.filter;if(canF)ctx.filter=`hue-rotate(${SIN_HUE[m.i]-353}deg) saturate(1.35) brightness(1.1)`;try{_ds(m)}finally{if(canF)ctx.filter=f0}ctx.restore()}}}catch(err){}
  return r}}
 {const _up=update;update=function(dt){_up(dt);try{if(state==='play')sinHarassTick(dt)}catch(e){}}}
+
+/* NG_DIALOG_FLOW_V1 (New Game+): conversations that arrive back to back continue in the same dialogue box instead of
+   closing and reopening, and very long scenes with nothing waiting on them pause after 8 lines; the rest continues
+   once Kiro defeats 300 more enemies or any boss. */
+function storyGateToast(){const g=F&&F.sgate;if(!g)return;const n=Math.max(0,P.k-g.k0);toast(`The story continues after ${Math.max(0,300-n)} more enemies or a boss.`,'#e8dcff')}
+{const _dlg=dialog;dialog=function(lines,cb){try{if(ng>=1&&slot==='P'&&Array.isArray(lines)){
+   if(dlg&&!dlg.cb&&state==='dlg'&&!cine&&!(window.__port)){dlg.lines.push(...lines);dlg.cb=cb||null;return}
+   if(!cb&&!dlg&&lines.length>12&&F&&!F.sgate){const rest=lines.slice(8);return _dlg(lines.slice(0,8),()=>{F.sgate={lines:rest,k0:P.k,boss:0};save();storyGateToast()})}}}catch(e){}
+  return _dlg.apply(this,arguments)}}
+{const _bdG=bossDown;bossDown=function(e){const r=_bdG.apply(this,arguments);try{if(F&&F.sgate&&e&&e.boss)F.sgate.boss=1}catch(err){}return r}}
+{const _upG=update;update=function(dt){_upG(dt);try{const g=F&&F.sgate;if(!g||state!=='play'||dlg||trans||cine||(typeof bigFight==='function'&&bigFight()))return;
+  const n=P.k-g.k0;if(n>=300||g.boss){F.sgate=null;save();dialog(g.lines)}
+  else{const st=Math.floor(n/100);if(st>(g.st||0)){g.st=st;storyGateToast()}}}catch(e){}}}
 })();
 </script>
 </body>
