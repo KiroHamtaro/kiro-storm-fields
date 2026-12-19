@@ -67,3 +67,4 @@ A wrong name in The Last Room plays a 13-second "recording accidentally captured
 - Dravoryn keeps his shouting for comedy and fury, but speaks softly in tender beats: finding the egg, naming Nyxara, and the farewell ("I am not crying. I am not.").
 - The Masked Host's name box is always "The Masked Host".
 - Long narration is split so no line runs past about 350 characters.
+- In the final choice scene, Crowned Nyxara answers the opening: "Small? Kiro, I only hatched because you taught my father to be kind. You mattered before I was even an egg." (canon: her egg formed when Dravoryn learned kindness).
