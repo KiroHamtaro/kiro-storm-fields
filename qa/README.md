@@ -15,6 +15,7 @@ After editing the game, edit `/home/claude/storm-fields.html`, then rerun the bu
 | `tuh2.py` | The Undivided Heart act | every step `True`, `done True` |
 | `tpet.py` | Storm Cloud only in New Game+ | cloud absent in first run, present in NG+ |
 | `rgem.py`, `rport.py`, `rps.py`, `rps2.py`, `msz.py` | renders (customisation, portraits, pause screen, human-form sizes) to PNGs in `/tmp` for visual checks | look at the images |
+| `balance.py [boss…]` (run from repo root) | bot fights each main boss; time-to-win, damage taken (× max HP); writes `qa/balance.json` when run for all bosses | each line has `win True`; flags NO WIN / SLOW / FAST against the target |
 | `ks.py key1 key2` | prints dialogue scenes from `L` | — |
 
 Also run the repo's own checks: `python3 tests/gameplay.py` (every line should say PASS) and `node tests/reliability.test.cjs`.
