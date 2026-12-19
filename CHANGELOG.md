@@ -1,5 +1,9 @@
 # Changelog
 
+## 20 Dec 2026 (QA)
+- Fix: in the installable app, the update-checker script had been inserted in the middle of the game, so everything after it (the Kagami secret, New Game+ field requests, Angel pacing and later story parts) either never ran or stopped with an error. The checker now sits after the game, and the app matches the web version.
+- The Storm Cloud and Nimbus now show the cloud portrait in dialogue and the story archive.
+
 ## 20 Dec 2026 (Echo trials)
 - NG+1, NG+3 and other odd New Game+ runs skip the heroes' Echo dialogues and fights at the Origin (they belong to the original journey); each hero keeps the two Echo orbs.
 

@@ -6601,7 +6601,7 @@ function drawEmberFx(){if(!emFx.length&&!mirage)return;ctx.save();ctx.setTransfo
  ctx.restore()}
 
 // Storm Cloud portrait: young cloud, or Elder Nimbus once grown.
-{const _pk=portraitKind;portraitKind=function(n){if(n==='Storm Cloud'||n==='Elder Nimbus')return'cloud';return _pk(n)}}
+{const _pk=portraitKind;portraitKind=function(n){if(n==='Storm Cloud'||n==='The Storm Cloud'||n==='Elder Nimbus'||n==='Nimbus')return'cloud';return _pk(n)}}
 {const _da=drawActor0;drawActor0=function(kind,x,y,h){if(kind==='hadesSin'){const s=h/240;ctx.save();ctx.translate(x-14*s,y+34*s);ctx.scale(.92*s,.92*s);ctx.filter='hue-rotate(-78deg) saturate(1.2) brightness(.48) contrast(1.35) drop-shadow(0 0 '+(2.5*s).toFixed(1)+'px rgba(205,130,255,.95))';const tS=time;time=Math.floor(time/2.25)*2.25+.001;drawHadesSprite(time);time=tS;ctx.filter='none';ctx.restore();return}if(kind==='cloud'){const s=h/240;ctx.save();ctx.translate(x,y-4*s);ctx.scale(2*s,2*s);drawNimbus({young:!nimbusOn()});ctx.restore();return}if(kind==='ember'&&emberAdult()){const s=h/240;ctx.save();ctx.translate(x+6*s,y+44*s);ctx.scale(1.02*s,1.02*s);drawEmberAdult({});ctx.restore();return}return _da(kind,x,y,h)}}
 
 {const _upE3=update;update=function(dt){_upE3(dt);try{emberSync();emberStoryTick(dt);emberAdultTick(dt);mirageTick(dt)}catch(e){console.error(e)}};const _drE3=draw;draw=function(){_drE3();try{drawEmberFx()}catch(e){}}}
