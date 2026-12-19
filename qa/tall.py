@@ -23,7 +23,7 @@ with sync_playwright() as p:
     for name,sv,extra in sc:
         if only and name not in only:continue
         pg=b.new_page(viewport={'width':390,'height':844},has_touch=True);pg.set_default_timeout(8000)
-        errs=[];pg.on('pageerror',lambda e:errs.append(str(e)[:160]));pg.on('console',lambda m:m.type=='error' and errs.append('c:'+m.text[:400]))
+        errs=[];pg.on('pageerror',lambda e:errs.append(str(e)[:160]));pg.on('console',lambda m:(m.type=='error' and not ('ERR_TUNNEL_CONNECTION_FAILED' in m.text and 'fonts.g' in (m.location or {}).get('url',''))) and errs.append('c:'+m.text[:400]))
         pg.goto('file:///home/claude/storm-fields.html');pg.evaluate("localStorage.clear();"+("localStorage.setItem('sparkitSlotP',%s);"%json.dumps(json.dumps(sv)) if sv else "")+extra);pg.reload();pg.wait_for_timeout(400)
         pg.evaluate("window.__gaps=[];let l=performance.now();(function f(n){__gaps.push(n-l);l=n;requestAnimationFrame(f)})(l)")
         if sv:pg.click('#mCont')
