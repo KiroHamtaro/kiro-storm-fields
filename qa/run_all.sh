@@ -15,6 +15,7 @@ node --check /tmp/_chk.js >/dev/null 2>&1 && echo "T1 syntax ok" || { echo "T1 F
 [ $FAIL = 1 ] && { echo "STOP: fix tier 1 first"; exit 1; }
 timeout 300 python3 "$QA/lint.py" "$G" >/tmp/_lint.txt 2>&1 && echo "T2 lint: $(tail -1 /tmp/_lint.txt)" || { echo "T2 FAIL lint"; grep "^FAIL" /tmp/_lint.txt | head -10; FAIL=1; }
 grep "^WARN Screen" /tmp/_lint.txt | head -5
+timeout 240 python3 "$QA/taps.py" "$G" >/tmp/_tp.txt 2>&1 && echo "T2 taps: $(tail -1 /tmp/_tp.txt)" || { echo "T2 FAIL icon taps"; grep "^FAIL" /tmp/_tp.txt | head -6; FAIL=1; }
 timeout 240 python3 "$QA/saves.py" "$G" >/tmp/_sv.txt 2>&1 && echo "T2 saves: $(tail -1 /tmp/_sv.txt)" || { echo "T2 FAIL old saves"; grep "^FAIL" /tmp/_sv.txt | head -6; FAIL=1; }
 [ -f tests/gameplay.py ] && { timeout 450 python3 tests/gameplay.py "$G" >/tmp/_gp.txt 2>&1; n=$(grep -vc PASS /tmp/_gp.txt); [ "$n" = 0 ] && echo "T2 gameplay ok" || { echo "T2 FAIL gameplay"; grep -v PASS /tmp/_gp.txt | head -10; FAIL=1; }; }
 [ "$MODE" = quick ] && { [ $FAIL = 0 ] && echo "RESULT PASS (quick)" || echo "RESULT FAIL"; exit $FAIL; }

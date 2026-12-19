@@ -27,7 +27,7 @@ canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
 [hidden].bud,[hidden].card,#trinityHealth[hidden]{display:none!important}
 
 #masteryArchive{z-index:25}#masteryArchive .box{width:min(94vw,560px);max-height:90dvh;overflow-y:auto}#masteryArchiveList{width:100%;padding:9px;color:#fff;background:#29223b;border:1px solid #ad93dc;border-radius:8px;font:inherit}#masteryReplayCanvas{display:block;width:min(100%,260px);height:min(27dvh,200px);margin:auto}#masteryReplayCanvas[hidden],#masteryReplayControls[hidden]{display:none!important}#masteryReplayControls{display:flex;align-items:center;justify-content:space-between;gap:6px}#masteryReplayControls button{width:auto;margin:0;padding:6px 9px}.masteryComplete{background:linear-gradient(115deg,#221728,#2e2639,#231823)}#masteryArchiveText{white-space:pre-wrap;text-align:left;line-height:1.55;max-height:44dvh;overflow:auto;padding:12px;color:#f6ecff;background:#171322;border-radius:10px;margin:10px 0}#masteryFormationNext{width:auto;min-width:78px;margin:0;padding:6px 10px}#masteryFormationRow[hidden]{display:none!important}.masteryComplete{border:2px solid #f9dc8c;border-radius:12px;box-shadow:0 0 14px #cfa65775,inset 0 0 10px #cfa65744;padding:8px;color:#fff6ce}.fxseg{flex-wrap:wrap;justify-content:flex-end}.fxseg button{font-size:11px}
-</style>
+#atlasX{position:sticky;top:0;float:right;z-index:3;width:44px;height:44px;margin:-6px -6px 0 8px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(20,14,30,.92);color:#fff;font:700 18px Fredoka,sans-serif;cursor:pointer}#atlasClose{position:sticky;bottom:0;z-index:3;box-shadow:0 -10px 18px rgba(10,6,18,.85)}#pauseX{position:sticky;top:0;float:right;z-index:3;width:44px;height:44px;margin:-6px -6px 0 8px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(20,14,30,.92);color:#fff;font:700 18px Fredoka,sans-serif;cursor:pointer}#resumeBtn{position:sticky;bottom:0;z-index:3;box-shadow:0 -10px 18px rgba(10,6,18,.85)}</style>
 <style>
 .uErow{bottom:calc(env(safe-area-inset-bottom) + 140px)}
 #uE{width:60px;height:60px;border-radius:50%;font-size:8.5px;line-height:1.05;padding:0 3px;background:radial-gradient(circle at 35% 30%,#ffd9a8,#c2361a 50%,#3a0a2a);box-shadow:0 0 0 2px rgba(60,10,40,.85),0 0 16px rgba(190,90,255,.8)!important}
@@ -233,6 +233,7 @@ body.cine .u5row,body.cine #pauseBtn,body.cine .hud,body.cine .ctrl,body.cine .u
 </div>
 <div class="ov" id="pauseOv" hidden>
   <div class="box" style="text-align:center">
+    <button id="pauseX" aria-label="Resume">✕</button>
     <h2>Paused</h2>
     <canvas id="pShow"></canvas>
     <div id="pTitles" style="margin:6px 2px 2px;font-size:13px;line-height:1.5"></div>
@@ -261,6 +262,7 @@ body.cine .u5row,body.cine #pauseBtn,body.cine .hud,body.cine .ctrl,body.cine .u
 <div class="ov" id="masteryArchive" hidden><div class="box"><h2>Memories of the journey</h2><p>Read past scenes without changing your progress.</p><select id="masteryArchiveList" aria-label="Recorded story scenes"></select><button class="go alt" id="masteryReplayStart">Replay scene</button><canvas id="masteryReplayCanvas" hidden></canvas><div id="masteryReplayControls" hidden><button class="go alt" id="masteryReplayPrev">Previous</button><span id="masteryReplayCounter"></span><button class="go alt" id="masteryReplayNext">Next</button></div><div id="masteryArchiveText" aria-live="polite"></div><button class="go" id="masteryArchiveClose">Back to pause</button></div></div>
 <div class="ov" id="atlasOv" hidden>
   <div class="box">
+    <button id="atlasX" aria-label="Close atlas">✕</button>
     <h2>World Atlas</h2>
     <p>Field notes from the Dark Land and Hell Land. Explore each territory to record its landmarks, creatures and secrets.</p>
     <div id="atlasRows"></div>
@@ -5508,9 +5510,9 @@ function buildAtlas(){const seen=F&&F.zones||{};$('atlasRows').innerHTML=zoneLis
 function openAtlas(){if(state!=='play')return;resetCombatInput();save();buildAtlas();state='atlas';$('atlasOv').hidden=false;document.body.classList.add('atlas-open');prev=performance.now()}
 function closeAtlas(){$('atlasOv').hidden=true;document.body.classList.remove('atlas-open');if(state==='atlas')state='play';prev=performance.now()}
 function pause(on){if(state!=='play'&&state!=='pause'||!on&&state==='pause'&&$('pauseOv').hidden)return;resetCombatInput();state=on?'pause':'play';$('pauseOv').hidden=!on;if(on){save();msRefresh();buildOpts()}prev=performance.now()}
-$('resumeBtn').onclick=()=>pause(false);try{localStorage.removeItem('sparkitSlotK')}catch(e){}
+$('resumeBtn').onclick=()=>pause(false);$('pauseX').onclick=()=>pause(false);try{localStorage.removeItem('sparkitSlotK')}catch(e){}
 $('ccGo').onclick=openCC;$('dSkip').addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();skipDlg()});$('ccDone').onclick=closeCC;$('ccRand').onclick=ccRandom;$('ccReset').onclick=ccReset;$('ccEditDone').onclick=()=>{$('ccEditOv').hidden=true;saveLooks();buildCC()};$('ccEditOv').addEventListener('click',e=>{if(e.target===$('ccEditOv')){$('ccEditOv').hidden=true;saveLooks();buildCC()}});
-$('pauseBtn').onclick=()=>pause(state==='play');$('atlasBtn').onclick=openAtlas;$('atlasClose').onclick=closeAtlas;$('atlasOv').addEventListener('click',e=>{if(e.target===$('atlasOv'))closeAtlas()});$('menuBtn').onclick=()=>{if(!save()){indicateSave(false);return}resetCombatInput();cloudPush(true);showMenu()};
+$('pauseBtn').onclick=()=>pause(state==='play');$('atlasBtn').onclick=openAtlas;$('atlasClose').onclick=closeAtlas;$('atlasX').onclick=closeAtlas;$('atlasOv').addEventListener('click',e=>{if(e.target===$('atlasOv'))closeAtlas()});$('menuBtn').onclick=()=>{if(!save()){indicateSave(false);return}resetCombatInput();cloudPush(true);showMenu()};
 $('dlgOv').onclick=e=>{if(e.target&&e.target.id==='dSkip')return;advDlg()};
 const mm={p:$('mPanel')};const ngOK=s=>!!(s&&s.F&&(safeNG(s.ng)%2===1?s.F.n4?.done:s.F.n4?.done||s.F.father&&s.F.shadow));
 function mmShow(html){$('mMain').hidden=true;$('setPanel').hidden=true;mm.p.hidden=false;mm.p.innerHTML=html+'<button class="go alt" id="mpBack">Back</button>';$('mpBack').onclick=mmRefresh}
@@ -8826,6 +8828,14 @@ function kgRecSubs(dur){const box=document.querySelector('#kgDoor > div');if(!bo
  const t0=performance.now();el.style.opacity=1;el.innerHTML='<span style="color:#ff6b7d;font-size:11px;letter-spacing:2px">● REC</span>';
  const iv=setInterval(()=>{const s=(performance.now()-t0)/1000,e=document.getElementById('kgSub');if(!e||s>dur+1.5){clearInterval(iv);if(e)e.style.opacity=0;return}
   let cur=null;for(const c of KG_REC_SUBS)if(s>=c[0])cur=c;if(cur&&e.dataset.k!==String(cur[0])){e.dataset.k=cur[0];e.innerHTML='<span style="color:#ff6b7d;font-size:11px;letter-spacing:2px">● REC</span><br>'+cur[1]+'<br><span style="color:#9a868c;font-size:12px">'+cur[2]+'</span>'}},120)}
+
+/* HUD_HEAL_V1: the on-screen buttons are hidden while a menu, the Atlas or a cutscene is open.
+   If any of those ends by an unusual route, put the buttons back instead of leaving them hidden until a restart. */
+setInterval(()=>{try{const bc=document.body.classList;
+ if(state!=='atlas'&&(bc.contains('atlas-open')||!$('atlasOv').hidden)){$('atlasOv').hidden=true;bc.remove('atlas-open')}
+ if(state!=='cine'&&!cine&&bc.contains('cine')){bc.remove('cine');$('cineSkip').hidden=true}
+ if(state==='play'&&!$('pauseOv').hidden)$('pauseOv').hidden=true;
+ if(state==='play'&&!dlg&&!$('dlgOv').hidden)$('dlgOv').hidden=true}catch(e){}},400);
 })();
 </script>
 </body>

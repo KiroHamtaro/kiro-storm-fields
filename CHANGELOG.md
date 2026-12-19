@@ -1,6 +1,8 @@
 # Changelog
 
 ## 20 Dec 2026
+- Fixed: on-screen buttons could stay hidden after opening the World Atlas or pause menu on a phone, because their close buttons were far down a long list. Both now have an always-visible ✕, a pinned Resume / Return button, and a safety check that brings the buttons back if any screen is left stuck.
+- Transformed Vaelzareth holds his scythe at his left, taller than him, so it no longer covers his face or horns in dialogue.
 - Automatic QA: new boss-difficulty bot (`qa/balance.py`) measures time-to-win and damage taken for each main boss. Measuring only; no game numbers changed.
 
 ## 19 Dec 2026
