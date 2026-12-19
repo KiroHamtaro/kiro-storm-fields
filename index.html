@@ -8742,7 +8742,7 @@ function kgEnding(){flash=Math.max(flash,.6);dialog([
 const KGA={bus:null,hushed:0,hushT:0,drone:null,loop:null,beat:null,ending:0,msg:'',doorT:0};
 function kgA(){if(typeof AC==='undefined'||!AC||AC.state!=='running'||!sfxOut||!mNoise)return false;
  if(!KGA.bus){KGA.bus=AC.createGain();KGA.shaper=AC.createWaveShaper();const c=new Float32Array(1024);for(let i=0;i<1024;i++){const x=i/512-1;c[i]=Math.tanh(x*3.2)}KGA.shaper.curve=c;KGA.dist=AC.createGain();KGA.dist.connect(KGA.shaper);KGA.shaper.connect(KGA.bus);KGA.bus.connect(sfxOut)}
- KGA.bus.gain.value=.55*Math.min(1,musVol*2);return musVol>0}
+ KGA.bus.gain.value=.26*Math.min(1,musVol*2);return musVol>0}
 function kgHush(ms){KGA.hushT=Math.max(KGA.hushT,performance.now()+ms)}
 function kgEnv(g,t,a,peak,hold,rel){g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(peak,t+a);g.gain.setValueAtTime(peak,t+a+hold);g.gain.exponentialRampToValueAtTime(.0001,t+a+hold+rel)}
 function kgNoise(t,dur,f,q,vol,type,dest){const n=AC.createBufferSource();n.buffer=mNoise;n.loop=true;const fl=AC.createBiquadFilter();fl.type=type||'bandpass';fl.frequency.value=f;fl.Q.value=q;const g=AC.createGain();kgEnv(g,t,.008,vol,dur*.3,dur*.7);n.connect(fl);fl.connect(g);g.connect(dest||KGA.bus);n.start(t,Math.random()*.4);n.stop(t+dur+.1);return{n,fl,g}}
@@ -8756,7 +8756,7 @@ const KGS={
   for(let x=0;x<=dur;x+=.12){fl.frequency.setValueAtTime(500+k*850+Math.random()*700,t+x);g.gain.setValueAtTime((.12+Math.random()*.25)*v*(x<.15?x/.15:1),t+x)}g.gain.linearRampToValueAtTime(.0001,t+dur+.1);
   n.connect(fl);fl.connect(g);g.connect(KGA.dist);n.start(t,Math.random()*.4);n.stop(t+dur+.2)}},
  sting(t,v){v=v||1;[196,207.6,277.2,293.7,415.3,440].forEach((f,i)=>kgOsc(t,1.8,f,'sawtooth',.07*v,KGA.dist,f*.94));kgOsc(t,1.6,90,'sine',1.1*v,null,30);kgNoise(t,.5,1800,.6,.9*v,'bandpass',KGA.dist)},
- scream(t){KGS.sting(t,1.2);const x=kgNoise(t,1.4,900,4,1,'bandpass',KGA.dist);x.fl.frequency.exponentialRampToValueAtTime(5200,t+1.2);kgOsc(t,1.2,620,'sawtooth',.18,KGA.dist,1900)},
+ scream(t){KGS.sting(t,.45);const x=kgNoise(t,1.4,900,4,.35,'bandpass',KGA.dist);x.fl.frequency.exponentialRampToValueAtTime(3800,t+1.2);kgOsc(t,1.2,620,'sawtooth',.06,KGA.dist,1500)},
  glitch(t){for(let i=0;i<6;i++){kgOsc(t+i*.06,.05,180+Math.random()*1400,'square',.12,KGA.dist)}kgNoise(t+.38,.12,800,.5,.8,'bandpass',KGA.dist);kgOsc(t+.4,.6,240,'sawtooth',.2,KGA.dist,40)},
  creak(t){const o=AC.createOscillator(),fl=AC.createBiquadFilter(),g=AC.createGain();o.type='sawtooth';fl.type='bandpass';fl.frequency.value=700;fl.Q.value=5;
   o.frequency.setValueAtTime(85,t);for(let x=.1;x<2;x+=.08)o.frequency.linearRampToValueAtTime(70+Math.random()*90,t+x);kgEnv(g,t,.05,.45,1.5,.5);o.connect(fl);fl.connect(g);g.connect(KGA.bus);o.start(t);o.stop(t+2.2);kgOsc(t+2,.7,55,'sine',1,null,28)},
@@ -8768,14 +8768,14 @@ function kgDrone(on){if(on&&!KGA.drone&&kgA()){const t=AC.currentTime,g=AC.creat
  else if(!on&&KGA.drone){const d=KGA.drone,t=AC.currentTime;KGA.drone=null;d.g.gain.cancelScheduledValues(t);d.g.gain.setTargetAtTime(0,t,.4);d.os.forEach(o=>{try{o.stop(t+2)}catch(e){}})}}
 function kgCue(name,arg){try{if(!kgA())return;const t=AC.currentTime+.03;
  if(name==='wrongpage'){kgHush(2600);KGS.glitch(t);KGS.pencil(t+.5,.7);KGS.sting(t+.05,.55)}
- else if(name==='mirror'){kgHush(1800);KGS.sting(t,1);KGS.whisper(t+.1,.7,1.2)}
+ else if(name==='mirror'){kgHush(1800);KGS.sting(t,.65);KGS.whisper(t+.1,.7,1.2)}
  else if(name==='notyet'){kgHush(2800);KGS.ticks(t,4,.42);KGS.whisper(t+.2,1.9,1)}
  else if(name==='whole'){KGS.heart(t);KGS.heart(t+1);KGS.whisper(t+.3,2.2,.9)}
  else if(name==='intro5'){KGS.ticks(t,6,.5);KGS.whisper(t+.4,1.6,.7)}
  else if(name==='miss'){KGS.sting(t,.6);KGS.heart(t+.4)}
  else if(name==='letter'){KGS.pencil(t,1.5);KGS.heart(t+.25);KGS.whisper(t+.4,1.8,1);if(arg===8)KGS.sting(t+2,.7)}
  else if(name==='reveal'){const i=arg;kgDrone(true);KGS.heart(t,.8+i*.08);
-  if(i===1)KGS.pencil(t+.3,2);if(i===2)KGS.sting(t+.2,1.15);if(i===3)KGS.ticks(t+.2,8,.32);if(i===4)KGS.whisper(t+.2,2.4,1.3);if(i===5){KGS.whisper(t+.4,3.4,1.1);KGS.heart(t+1.2,1.2)}}
+  if(i===1)KGS.pencil(t+.3,2);if(i===2)KGS.sting(t+.2,.4);if(i===3)KGS.ticks(t+.2,8,.32);if(i===4)KGS.whisper(t+.2,2.4,1.3);if(i===5){KGS.whisper(t+.4,3.4,1.1);KGS.heart(t+1.2,1.2)}}
  else if(name==='wrongname'){KGS.scream(t);shake=Math.max(shake,14);flash=Math.max(flash,.35)}
  else if(name==='end'){const i=arg;kgDrone(false);if(i===0)KGS.creak(t);if(i===1){KGS.hum(t,5);KGS.ticks(t+.6,3,1.1)}if(i===2)KGS.pencil(t+.3,2.2);if(i===4)KGS.whisper(t+.3,1.6,.35);if(i===5)KGS.wind(t,4.5)}
 }catch(e){}}

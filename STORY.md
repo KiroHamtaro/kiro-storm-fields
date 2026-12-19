@@ -54,5 +54,5 @@ Every Kagami Ren moment cuts the music out completely and plays its own live-mad
 - NG+3/4 "not yet": four clock ticks and a whisper. NG+4 "keep him whole": double heartbeat and whisper.
 - NG+5 letters: pencil scratching, heartbeat, whisper; the 9th letter ends in a sting. The NG+5 intro has ticking.
 - Reveal: a low droning hum builds; each line's heartbeat grows stronger; "Can you save me" hits the biggest sting.
-- The Last Room: drone, a clock that ticks faster the longer you wait, a quickening heartbeat, stray whispers; typing scratches like a pencil; a wrong name triggers a distorted scream and screen shake.
+- The Last Room: drone, a clock that ticks faster the longer you wait, a quickening heartbeat, stray whispers; typing scratches like a pencil; a wrong name triggers a distorted scream and screen shake. All cues are kept to about 2× the normal music level so they never startle people nearby.
 - Ending: door creak and thud, lamp hum, pencil, a faint whisper for "...thank you...", then wind. The music returns afterwards.
