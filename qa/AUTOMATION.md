@@ -36,3 +36,17 @@ Take the top open item in `qa/BACKLOG.md` that fits in one run: smoothness, perf
 
 ## Step 5: upload and record
 Commit as KiroHamtaro (`366124586+KiroHamtaro@users.noreply.github.com`), rebase on `origin/main`, push, then move the marker branch: `git push -f origin origin/main:refs/heads/qa-pass` (tags are blocked by the proxy). Republish the artifact if Storm Fields changed. Report in 5 lines or fewer: what changed, what was checked, what was fixed, what is next.
+
+## Owner's choices (19 Dec 2026), which override anything above
+- **Timing:** every 4 hours. **Notify only when something changed**: if nothing changed, end with exactly "KIRO QA: no changes" and nothing else.
+- **Scope:** bugs + polish + **approved ideas**. Build only ideas the owner approved (listed under "Approved ideas" in `qa/BACKLOG.md`). Never invent new story, characters or mechanics on your own.
+- **Big changes ask first:** a fix or idea over ~50 changed lines, or anything touching saves or the save format, goes on a branch `proposal/<short-name>`; push the branch, describe it in the report, and do not merge until the owner says yes.
+- **Old saves must load:** `qa/saves.py` (in tier 2). Only re-record fixtures with `--make` after an approved save-format change.
+- **Visual changes:** when `qa/lint.py` flags a screen, do not update the baseline yourself. Send the owner the before (baseline) and after images with SendUserFile and ask; record it under "Waiting for owner" in the backlog.
+- **Video for visual changes only:** when art, effects or UI changed, record a 10–20 s clip of the changed moment (step the page clock, capture canvas frames as JPEG, encode H.264 with ffmpeg at -preset veryfast, 390×844 or 844×390) and send it with SendUserFile.
+- **Sync games:** shared bugs and art fixes in Storm Fields are also applied to Kiro 2 when the same code exists there; story and combat changes stay separate unless the owner says so.
+- **Changelog:** add a dated entry to `CHANGELOG.md` in each repo you change (plain words, newest first).
+- **README:** keep play/install links current.
+- **Difficulty:** bot playtests (see backlog item) measure time-to-win and damage taken per boss; flag bosses far off target in the report, and change numbers only as an approved idea.
+- **Marketing drafts:** after a big update (new story, secret, mechanic or art), prepare a social caption and one screenshot and send them to the owner. Never post anything.
+- **Story notes:** keep `STORY.md` updated with every story or dialogue change.

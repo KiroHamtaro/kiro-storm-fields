@@ -12,3 +12,9 @@ Never change canon, names, approved art or numbers without the owner.
 - [ ] Check every menu and overlay fits phone landscape 844×390 (pause, settings, atlas, sanctuary), not just the dialogue box.
 - [ ] Offline check: both app links install, cache, and open with the network off after each cache-name bump.
 - [ ] Touch targets: every on-screen button at least 44×44 px on a 390-wide screen.
+
+## Approved ideas
+(The owner moves ideas here from `qa/IDEAS.md`. Build top first.)
+
+## Waiting for owner
+(Visual changes and proposals that need a yes.)
