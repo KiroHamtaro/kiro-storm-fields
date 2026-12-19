@@ -59,3 +59,11 @@ Every Kagami Ren moment cuts the music out completely and plays its own live-mad
 
 ### The accidental recording (replaces the scream)
 A wrong name in The Last Room plays a 13-second "recording accidentally captured while the game was being made" (fully synthesised, no real voices): Kagami Ren crying in fear, a wall clock, dripping water, a **distant Japanese railway crossing bell and a passing train** (a clue to where he is), a door, footsteps, then a muffled angry man, sarcastically: 「あと一週間だ。そしたら自由にしてやるよ。」 ("One more week. Then I'll set you free."), a last sob, and the tape stops. Japanese subtitles with English below. It plays once in full; later wrong names give a short sob.
+
+### Ending answer and voice rules (Dec 2026 dialogue pass)
+- The Father now closes the narrator's opening: after "...how much of the world you are connected to: all of it." he adds: "And you wanted to matter. Look around you, little spark. Every one of them is standing here because of you."
+- Nyxara is never called "Ember" as a name any more (Dravoryn shouts "NYXARA!"). "Little ember" stays as an affectionate nickname.
+- Vaelzareth is blind: he hears and feels, never watches or sees glowing things ("We heard him fall", "I have felt you be reborn", "what a father's pride would sound like... feel this warm"). Deliberate blind-sight lines ("to see without looking") stay.
+- Dravoryn keeps his shouting for comedy and fury, but speaks softly in tender beats: finding the egg, naming Nyxara, and the farewell ("I am not crying. I am not.").
+- The Masked Host's name box is always "The Masked Host".
+- Long narration is split so no line runs past about 350 characters.

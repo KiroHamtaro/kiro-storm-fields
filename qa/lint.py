@@ -31,7 +31,7 @@ for spk, q, txt, col in pat.findall(src):
     lines.append((spk, txt.replace("\\'", "'"), col))
 
 retired_speakers = {'Aevyron', 'Ember', 'Vymorgath'}
-retired_text = re.compile(r'\b(Aevyron|Vymorgath)\b')
+retired_text = re.compile(r'\b(Aevyron|Vymorgath|EMBER)\b|^Ember[!,.]')  # Nyxara was once called Ember
 colours = collections.defaultdict(collections.Counter)
 for spk, txt, col in lines:
     where = f'{spk or "(narration)"}: "{txt[:60]}"'
@@ -46,6 +46,8 @@ for spk, txt, col in lines:
     m = re.search(r'\b(\w{2,})\s+\1\b', txt, re.I)
     if m and m.group(1).lower() not in ('kyu', 'no', 'not', 'ha', 'very', 'so', 'run', 'go', 'that', 'had'):
         warns.append(f'Repeated word "{m.group(1)}" -> ' + where)
+    if spk in ('Vaelzareth', 'Young Vaelzareth') and re.search(r"\b(watched|looked at|glowing|glow)\b", txt, re.I):
+        warns.append('Vaelzareth is blind: check sight wording -> ' + where)
     if txt.count('(') != txt.count(')'):
         fails.append('Unbalanced brackets -> ' + where)
     if re.search(r'\w \.(?!\.)|\w ,', txt):
