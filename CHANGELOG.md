@@ -7,3 +7,4 @@
 - Dialogue pass: Nyxara is never called by her old name, Vaelzareth's lines fit his blindness, the Masked Host's name is consistent, long lines split.
 - Dialogue boxes fit phone landscape screens.
 - Automatic QA: checks every update for bugs, dialogue, visuals and old saves.
+- Automatic QA: long playthrough checks no longer fail on the blocked web-font request in the test sandbox.
