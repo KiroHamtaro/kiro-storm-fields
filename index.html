@@ -24,7 +24,7 @@ canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
 [hidden].bud,[hidden].card,#trinityHealth[hidden]{display:none!important}
 
 #masteryArchive{z-index:25}#masteryArchive .box{width:min(94vw,560px);max-height:90dvh;overflow-y:auto}#masteryArchiveList{width:100%;padding:9px;color:#fff;background:#29223b;border:1px solid #ad93dc;border-radius:8px;font:inherit}#masteryReplayCanvas{display:block;width:min(100%,260px);height:min(27dvh,200px);margin:auto}#masteryReplayCanvas[hidden],#masteryReplayControls[hidden]{display:none!important}#masteryReplayControls{display:flex;align-items:center;justify-content:space-between;gap:6px}#masteryReplayControls button{width:auto;margin:0;padding:6px 9px}.masteryComplete{background:linear-gradient(115deg,#221728,#2e2639,#231823)}#masteryArchiveText{white-space:pre-wrap;text-align:left;line-height:1.55;max-height:44dvh;overflow:auto;padding:12px;color:#f6ecff;background:#171322;border-radius:10px;margin:10px 0}#masteryFormationNext{width:auto;min-width:78px;margin:0;padding:6px 10px}#masteryFormationRow[hidden]{display:none!important}.masteryComplete{border:2px solid #f9dc8c;border-radius:12px;box-shadow:0 0 14px #cfa65775,inset 0 0 10px #cfa65744;padding:8px;color:#fff6ce}.fxseg{flex-wrap:wrap;justify-content:flex-end}.fxseg button{font-size:11px}
-#atlasX{position:sticky;top:0;float:right;z-index:3;width:44px;height:44px;margin:-6px -6px 0 8px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(20,14,30,.92);color:#fff;font:700 18px Fredoka,sans-serif;cursor:pointer}#atlasClose{position:sticky;bottom:0;z-index:3;box-shadow:0 -10px 18px rgba(10,6,18,.85)}#pauseX{position:sticky;top:0;float:right;z-index:3;width:44px;height:44px;margin:-6px -6px 0 8px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(20,14,30,.92);color:#fff;font:700 18px Fredoka,sans-serif;cursor:pointer}#resumeBtn{position:sticky;bottom:0;z-index:3;box-shadow:0 -10px 18px rgba(10,6,18,.85)}/* UB_HIDE_V1 */body.cine .ub,body.cine #uEC,body.indlg .ub,body.indlg #uEC,body.atlas-open .ub,body.atlas-open #uEC{display:none!important}/* NYX_HUD_V1 */#uEC.nyxhero{width:46px!important;height:46px!important;border-radius:50%!important;font-size:10px!important;line-height:1.05;padding:0;overflow:hidden;background:linear-gradient(160deg,#ffe3f2,#ff5fae 60%,#5a0a30)!important;color:#fff;border:3px solid #ffd34d!important;box-shadow:0 0 10px rgba(255,95,174,.55);text-shadow:0 1px 2px rgba(0,0,0,.6)}#uEC.nyxhero:disabled{filter:saturate(.7) brightness(.85)}</style>
+#atlasX{position:sticky;top:0;float:right;z-index:3;width:44px;height:44px;margin:-6px -6px 0 8px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(20,14,30,.92);color:#fff;font:700 18px Fredoka,sans-serif;cursor:pointer}#atlasClose{position:sticky;bottom:0;z-index:3;box-shadow:0 -10px 18px rgba(10,6,18,.85)}#pauseX{position:sticky;top:0;float:right;z-index:3;width:44px;height:44px;margin:-6px -6px 0 8px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(20,14,30,.92);color:#fff;font:700 18px Fredoka,sans-serif;cursor:pointer}#resumeBtn{position:sticky;bottom:0;z-index:3;box-shadow:0 -10px 18px rgba(10,6,18,.85)}/* UB_HIDE_V1 */body.cine .ub,body.cine #uEC,body.indlg .ub,body.indlg #uEC,body.atlas-open .ub,body.atlas-open #uEC{display:none!important}/* NYX_HUD_V1 */#uEC.nyxhero{width:46px!important;height:46px!important;border-radius:50%!important;font-size:10px!important;line-height:1.05;padding:0;overflow:hidden;background:linear-gradient(160deg,#ffe3f2,#ff5fae 60%,#5a0a30)!important;color:#fff;border:3px solid #ffd34d!important;box-shadow:0 0 10px rgba(255,95,174,.55);text-shadow:0 1px 2px rgba(0,0,0,.6)}#uEC.nyxhero:disabled{filter:saturate(.7) brightness(.85)}#uEC.nyxhero{position:fixed}#uEC.nyxhero::after{content:'';position:absolute;inset:0;border-radius:50%;pointer-events:none;background:conic-gradient(rgba(0,0,0,.82) calc(var(--p,0)*1%),transparent 0);box-shadow:inset 0 0 15px rgba(0,0,0,.88),0 0 8px rgba(0,0,0,.72)}#uEC.nyxhero.live{box-shadow:0 0 14px #ff8fc8,0 0 4px #fff}#uEC.nyxhero:disabled{filter:none}/* HERO_COL_V1: portrait phones stack every Hero button in one column on the far right */@media (orientation:portrait){.u5row{flex-direction:column;right:calc(env(safe-area-inset-right) + 12px)!important;left:auto!important;bottom:calc(env(safe-area-inset-bottom) + 270px)!important;gap:6px}}</style>
 <style>
 .uErow{bottom:calc(env(safe-area-inset-bottom) + 140px)}
 #uE{width:60px;height:60px;border-radius:50%;font-size:8.5px;line-height:1.05;padding:0 3px;background:radial-gradient(circle at 35% 30%,#ffd9a8,#c2361a 50%,#3a0a2a);box-shadow:0 0 0 2px rgba(60,10,40,.85),0 0 16px rgba(190,90,255,.8)!important}
@@ -976,7 +976,7 @@ function drawHoles(){for(const h of holes){const a=Math.min(1,(h.T-h.t)*3,h.t*2)
 
 /* boss skills: Healing Light, Demonic Curse, Harbinger ultimates */
 {const W=(fn,k)=>function(...a){const o=EB;EB=blinkOf(k);try{return fn.apply(this,a)}finally{EB=o}};drawHero=W(drawHero,'K');drawSoltherion=W(drawSoltherion,'O');drawAzmodrath=W(drawAzmodrath,'G');drawVymorgath=W(drawVymorgath,'D');drawSongstress=W(drawSongstress,'O');drawWarriorKing=W(drawWarriorKing,'D');drawArchmage=W(drawArchmage,'G');drawHerald=W(drawHerald,'T')}
-let dotHit=false,parT=0;const BOTHB=new Set(['god','echoO3','echoG3','echoD3','father','shadow']);
+/* HERO_CD_V1 */const heroCdT=()=>60*(typeof infOn==='function'&&infOn()?.5:1);let dotHit=false,parT=0;const BOTHB=new Set(['god','echoO3','echoG3','echoD3','father','shadow']);
 const isAng=e=>{const c=e.B&&e.B.cat;return BOTHB.has(e.boss)||c==='heaven'||e.boss==='angel'||e.boss==='echoO'};
 const isDev=e=>{const c=e.B&&e.B.cat;return BOTHB.has(e.boss)||c==='hell'||c==='fallen'||e.boss==='demon'||e.boss==='echoG'||e.boss==='echoD'};
 function bossSk(e,dt){if(e.buffT>0)e.buffT-=dt;if(e.spCd!=null){e.spCd-=dt;if(e.spCd<=0){e.spCd=25;bossSpecial(e)}}const h=isAng(e),c=isDev(e);if(!h&&!c)return;if(e.hlT==null){e.hlT=40;e.csT=40}
@@ -3329,7 +3329,7 @@ function heroReset(){harrows=[];queenArrows=[];queenArrowSource=false;songH=null
 const hH=(k,b)=>116*lkSize(k)*pwS(b);
 const wAway=b=>!!b&&b.lat!=null&&time-b.lat>8;
 function initHeroCombat(b){b.hs=null;b.hcd=.4;b.hsT=1.5;b.sing=0;b.ha=0;}
-function startHero(k){const b={O,G,D}[k];b.hf=40;b.lat=time;b.c5=60;initHeroCombat(b);htr.push({x:b.x,y:b.y,t:1.1,T:1.1,c:HCOL[k],k:1});pwUp(b,'HERO!');shake=Math.max(shake,8);burst(b.x,b.y,HCOL[k],50);ultCue(k,{O:'The Songstress',G:'The Archmage',D:'The Warrior King'}[k],true)}
+function startHero(k){const b={O,G,D}[k];b.hf=40;b.lat=time;b.c5=heroCdT();initHeroCombat(b);htr.push({x:b.x,y:b.y,t:1.1,T:1.1,c:HCOL[k],k:1});pwUp(b,'HERO!');shake=Math.max(shake,8);burst(b.x,b.y,HCOL[k],50);ultCue(k,{O:'The Songstress',G:'The Archmage',D:'The Warrior King'}[k],true)}
 function endHero(b,k){b.hf=0;b.hs=null;b.sing=0;htr.push({x:b.x,y:b.y,t:.8,T:.8,c:HCOL[k],k:0});burst(b.x,b.y,HCOL[k],30)}
 function cdCut(f){const m=cdM(),NOM={O:{c2:6},G:{c2:7,c3:6},D:{c2:8,c3:10}},C4={O:50,G:75,D:45};for(const [k,b] of[['O',O],['G',G],['D',D]]){if(!b.on)continue;for(const c in NOM[k])if(b[c]>0)b[c]=Math.max(0,b[c]-NOM[k][c]*m*f);if(b.c4>0)b.c4=Math.max(0,b.c4-C4[k]*m*f);}if(typeof CE!=='undefined'){for(const [k,n] of [['tcd',45],['wcd',8],['ecd',6]])CE[k]=Math.max(0,(CE[k]||0)-n*m*f)}if(typeof EMU!=='undefined')EMU.cd=EMU.cd.map(v=>Math.max(0,v-15*m*f))}
 const hslow=e=>{e.slow=Math.max(e.slow||0,2);e.hsl=2};
@@ -4809,7 +4809,7 @@ function hud(dt){
   $('thunder').style.setProperty('--p',Math.max(0,P.tcd/(6*cdM())*100));set('thunderTxt',fused?(dclouds.length?`Souls\n${dclouds.length}/5`:'Messiah\nSoul'):P.tcd>0?P.tcd.toFixed(1)+'s':seedOn()?'Trinity\nFusion':F.qK?'Zeus\nHammer':'Thunder');if(fused)$('thunder').style.setProperty('--p',dclouds.length?100:0);
   }
   const bs=bossList()[0];$('bossWrap').style.display=bs?'block':'none';if(bs){set('bossName',`${bs.B.n} · Lv ${lvS(bs.k)}`);$('bossFill').style.width=(bs.hp/bs.max*100).toFixed(1)+'%'}
-  for(const k of['O','G','D']){const b={O,G,D}[k],el=$('u5'+k),ok=heroU(k)&&b.on&&!fused&&!tmu;el.hidden=!ok;if(ok){const on=b.hf>0,cd=b.c5||0;el.classList.toggle('live',on);el.style.setProperty('--p',on?0:Math.max(0,Math.min(100,cd/60*100)));set('u5'+k+'t',on?'⚔ '+Math.ceil(b.hf)+'s':cd>0?Math.ceil(cd)+'s':'⚔ Hero')}}
+  for(const k of['O','G','D']){const b={O,G,D}[k],el=$('u5'+k),ok=heroU(k)&&b.on&&!fused&&!tmu;el.hidden=!ok;if(ok){const on=b.hf>0,cd=b.c5||0;el.classList.toggle('live',on);el.style.setProperty('--p',on?0:Math.max(0,Math.min(100,cd/heroCdT()*100)));set('u5'+k+'t',on?'⚔ '+Math.ceil(b.hf)+'s':cd>0?Math.ceil(cd)+'s':'⚔ Hero')}}
   for(const k of['O','G','D']){const b={O,G,D}[k],ok=u4ok(k),el=$('u4'+k);el.hidden=!ok;if(ok){const cd=b.c4||0,T={O:50,G:75,D:45}[k]*cdM();el.style.setProperty('--p',Math.max(0,cd/T*100));set('u4'+k+'t',cd>0?Math.ceil(cd)+'s':{O:'Holy\nWaves',G:'7 Sins',D:'Gates of\nHell'}[k])}}
   {const zc=shockCd(),cd=Math.max(0,P.cd),sb=$('shock');if(finalMoves){sb.style.opacity=auto?'.4':'';sb.classList.toggle('cool',auto);sb.style.setProperty('--p',0);set('shockTxt','Balance\nStrike')}else if(auto){sb.style.opacity='.4';sb.style.setProperty('--p',0);set('shockTxt',seedOn()?'Storm\n(auto)':'Zap\n(auto)')}else{sb.style.opacity='';sb.style.setProperty('--p',cd>0&&zc>=.4?Math.min(100,cd/zc*100):0);set('shockTxt',cd>0&&zc>=.4?cd.toFixed(1)+'s':'Zap')}}
   {const tb=$('tmuB');tb.hidden=slot==='K'||!fusionReady()||fused;if(fusionReady())set('tmuT',tmu?'Revert':'Trinity\nSummon')}
@@ -5257,7 +5257,7 @@ function drawActor0(kind,x,y,h){
   else if(kind==='father'||kind==='shadow')cineActor(kind,x,y+30*s,1.15*s,{});
   else if(kind==='iarmor')cineActor('iarmor',x,y-20*s,1.6*s,{});
   else if(kind.startsWith('npc:')){const n=kind.slice(4);ctx.save();ctx.translate(x,y);ctx.scale(5.5*s,5.5*s);if(n==='Elric')ctx.globalAlpha=.6;drawNpc(0,0,VILR[n],'#e8d8b0','');ctx.restore()}
-  else if(kind.startsWith('boss:')){const id=kind.slice(5);ctx.save();const bk=id.startsWith('echo')?.34:id==='slimeking'?.7:id==='elders'?.43:id==='god'||id==='angel'?.36:.62;ctx.translate(x,y-(id==='slimeking'?5:16)*s);ctx.scale(bk*s,bk*s);drawBoss({boss:id,B:BOSS[id],ph:0,hp:1,max:1,R:100,k:0,dots:[],face:1,ch:[],x:0,y:0},100);ctx.restore()}
+  else if(kind.startsWith('boss:')){const id=kind.slice(5);ctx.save();const bk=id.startsWith('echo')?.34:id==='ashecho'?.36:id==='slimeking'?.7:id==='elders'?.43:id==='god'||id==='angel'?.36:.62;ctx.translate(x,y-(id==='slimeking'?5:16)*s);ctx.scale(bk*s,bk*s);drawBoss({boss:id,B:BOSS[id],ph:0,hp:1,max:1,R:100,k:0,dots:[],face:1,ch:[],x:0,y:0},100);ctx.restore()}
   }finally{P.r=pr}}
 const dpc=$('dPort'),psc=$('pShow');let lastSpk=null,spkT=0;
 function drawFinalFigure(kind,x,feet,scale){
@@ -7644,7 +7644,7 @@ function buildKfSeg(){const el=document.querySelector('.kfseg');if(!el)return;co
 /* ===== Crowned Nyxara is Nyxara's transformed form: same 45 s form time and 90 s cooldown as the heroes, following the Ascended Forms setting ===== */
 var EMT={hf:0,c5:0},emWorldDraw=false;
 function emCrownUnlocked(){return !!(F&&F.emberAdult&&(F.emberCrown||F.keptForms?.E>=3))}
-function emCrownStart(){EMT.hf=40;EMT.c5=60;if(EMB){burst(EMB.x,EMB.y-60,'#ffd34d',60);htr&&htr.push({x:EMB.x,y:EMB.y,t:1.1,T:1.1,c:'#ffd34d',k:1})}shake=Math.max(shake,6);toast('Nyxara becomes Crowned Nyxara!','#ffd34d')}
+function emCrownStart(){EMT.hf=40;EMT.c5=heroCdT();if(EMB){burst(EMB.x,EMB.y-60,'#ffd34d',60);htr&&htr.push({x:EMB.x,y:EMB.y,t:1.1,T:1.1,c:'#ffd34d',k:1})}shake=Math.max(shake,6);toast('Nyxara becomes Crowned Nyxara!','#ffd34d')}
 function emCrownEnd(){EMT.hf=0;if(EMB)burst(EMB.x,EMB.y-60,'#c77dff',30)}
 function emCrownTick(dt){if(!emCrownUnlocked()||state!=='play')return;
   EMT.c5=Math.max(0,EMT.c5-dt);if(!EMB||EMH.rev>0||fused||kFinalOn()){if(EMT.hf>0)emCrownEnd();return}
@@ -8879,13 +8879,14 @@ function storyGateToast(){const g=F&&F.sgate;if(!g)return;const n=Math.max(0,P.k
   const n=P.k-g.k0;if(n>=300||g.boss){F.sgate=null;save();dialog(g.lines)}
   else{const st=Math.floor(n/100);if(st>(g.st||0)){g.st=st;storyGateToast()}}}catch(e){}}}
 
-/* NYX_HUD_V1: Nyxara's Crown is a pink Hero button that sits above the three heroes' Hero buttons. */
+/* HERO_COL_V1 also places the Crown at the top of the Hero column. NYX_HUD_V1: Nyxara's Crown is a pink Hero button that sits above the three heroes' Hero buttons. */
 {const old=uiEmberUlt;uiEmberUlt=function(){old.apply(this,arguments);try{const b=$('uEC');if(!b)return;b.classList.add('nyxhero');
   if(b.hidden||b.style.display==='none')return;
-  b.textContent=EMT.hf>0?Math.ceil(EMT.hf)+'s':EMT.c5>0?Math.ceil(EMT.c5)+'s':'⚔ Hero';
-  const ref=['u5G','u5O','u5D'].map(id=>$(id)).find(x=>x&&!x.hidden&&x.offsetParent);
-  if(ref){const r=ref.getBoundingClientRect();b.style.left=Math.round(r.left+r.width/2-23)+'px';b.style.top=Math.round(r.top-54)+'px';b.style.right='auto';b.style.bottom='auto'}
-  else{b.style.left='auto';b.style.top='auto';b.style.right='12px';b.style.bottom='250px'}}catch(e){}}}
+  const on=EMT.hf>0;b.classList.toggle('live',on);b.style.setProperty('--p',on?0:Math.max(0,Math.min(100,(EMT.c5||0)/heroCdT()*100)));b.textContent=on?'⚔ '+Math.ceil(EMT.hf)+'s':EMT.c5>0?Math.ceil(EMT.c5)+'s':'⚔ Hero';
+  const port=innerHeight>innerWidth,vis=['u5D','u5G','u5O'].map(id=>$(id)).filter(x=>x&&!x.hidden&&x.offsetParent);
+  if(port){const row=document.querySelector('.u5row'),rr=row.getBoundingClientRect(),slot=52,top=rr.bottom-3*slot-slot;b.style.left='auto';b.style.right=Math.round(innerWidth-rr.right+(vis.length?0:0))+'px';if(!vis.length)b.style.right='12px';b.style.top=Math.round(top)+'px';b.style.bottom='auto'}
+  else if(vis.length){const r=vis[Math.floor(vis.length/2)].getBoundingClientRect();b.style.left=Math.round(r.left+r.width/2-23)+'px';b.style.top=Math.round(r.top-54)+'px';b.style.right='auto';b.style.bottom='auto'}
+  else{b.style.left='auto';b.style.top='auto';b.style.right='12px';b.style.bottom='340px'}}catch(e){}}}
 
 /* HOST_FIRST_V1: the Masked Host's trial comes first; the New Game+ choice appears once his trial is over
    (after winning, or after choosing to return to the Unified World). */

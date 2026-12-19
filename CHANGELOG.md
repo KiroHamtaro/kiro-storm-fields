@@ -1,6 +1,8 @@
 # Changelog
 
 ## 20 Dec 2026
+- Hero transformations and Nyxara's Crown: 60 s cooldown, halved to 30 s by the Infernal Divine Armor. The Crown button shows the same cooldown sweep as the Hero buttons.
+- Portrait phones: all Hero buttons stack in one column on the far right with the Crown on top; the Crown no longer covers Gather during Trinity.
 - The Masked Host's trial now comes before the New Game+ choice, so it can't be skipped by accident.
 - Ashgrim's Echo and Hades now look the same in dialogue as in their fights.
 - Nyxara's Crown is now a pink "⚔ Hero" button above the three heroes' Hero buttons. Her rotating ultimates and Abyssal Tempest share one spot: rotating ultimates as adult, Abyssal Tempest when crowned.

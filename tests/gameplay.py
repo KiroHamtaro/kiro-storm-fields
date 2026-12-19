@@ -886,7 +886,7 @@ cases['NG+2 starts alone and preserves progression'] = 'ng=1;F.shadow=F.father=t
 
 cases['transformation Off never auto activates'] = "ascMode='off';ascSet=false;allyAtk=true;O.hf=0;O.c5=0;updHeroes(.1);return O.hf===0"
 
-cases['manual Nyxara transformation exact durations'] = "F.emberAdult=F.emberCrown=F.egg=true;EMB={x:P.x,y:P.y};ascMode='off';ascSet=false;emCrownStart();emCrownTick(1);return EMT.hf===39&&EMT.c5===59"
+cases['manual Nyxara transformation exact durations'] = "F.emberAdult=F.emberCrown=F.egg=true;EMB={x:P.x,y:P.y};ascMode='off';ascSet=false;emCrownStart();emCrownTick(1);return EMT.hf===39&&EMT.c5===heroCdT()-1"
 
 cases['final 3 acts persist and finish'] = "ng=1;F.n3={st:'done'};F.n2={st:'done'};a4Tick();dlg=null;state='play';F.n4.k=100;a4Tick();dlg=null;state='play';F.n4.k=250;a4Tick();dlg=null;state='play';for(let i=0;i<7;i++){a4Tick();const b=enemies.find(e=>e.boss===A4_TRIALS[i]&&!e.dead);if(!b)return false;b.dead=true;bossDown(b);save();startCont('P',loadSave('P'));state='play';dlg=null;if(F.n4.i!==i+1)return false}a4Tick();dlg=null;state='play';if(land!=='balloonroom'||!partyModeOn())return false;F.n4.k=10000;a4Tick();return !!titles.complete&&F.n4.done"
 
