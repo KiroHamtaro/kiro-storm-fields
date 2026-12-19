@@ -68,3 +68,4 @@ A wrong name in The Last Room plays a 13-second "recording accidentally captured
 - The Masked Host's name box is always "The Masked Host".
 - Long narration is split so no line runs past about 350 characters.
 - In the final choice scene, Crowned Nyxara answers the opening: "Small? Kiro, I only hatched because you taught my father to be kind. You mattered before I was even an egg." (canon: her egg formed when Dravoryn learned kindness).
+- Transformed Vaelzareth holds his Death Scythe at his left side, leaning left, blade facing outward and rising above his horns, so it never covers his face or horns (idle pose, used in dialogue portraits).
