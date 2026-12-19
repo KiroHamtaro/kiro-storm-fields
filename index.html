@@ -8825,6 +8825,11 @@ setInterval(()=>{try{const bc=document.body.classList;
  if(state!=='cine'&&!cine&&bc.contains('cine')){bc.remove('cine');$('cineSkip').hidden=true}
  if(state==='play'&&!$('pauseOv').hidden)$('pauseOv').hidden=true;
  if(state==='play'&&!dlg&&!$('dlgOv').hidden)$('dlgOv').hidden=true}catch(e){}},400);
+
+/* ECHO_FRUITED_V1: the second echo of each hero is the Fruited echo, so it speaks under its Fruited name
+   and its dialogue portrait shows the Fruited form (it used to reuse the first, sprout echo's portrait). */
+{for(const [i,id] of [[1,'echoO3'],[3,'echoG3'],[5,'echoD3']]){const nm=BOSS[id].n;PBOSS[nm]=id;
+  for(const l of (L.echo[i]||[]))if(typeof l[0]==='string'&&/^Echo of (Aurelith|Vaelzareth|Dravoryn)$/.test(l[0]))l[0]=nm}}
 }
 </script>
 </body>
