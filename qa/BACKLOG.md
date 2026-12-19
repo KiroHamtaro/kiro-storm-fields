@@ -8,6 +8,7 @@ Never change canon, names, approved art or numbers without the owner.
 - [ ] Frame-time follow-up: headless draw p95 is still above 20 ms (software rendering, not a real phone). Measure on a real iPhone/Android in the same fights before trimming anything else; next heaviest steps are hero sprite redraws (Dravoryn, Kiro's orbiting orbs with shadowBlur).
 - [x] QA tooling: tier 3 (tall.py / tsoak.py) counts the blocked fonts.googleapis.com request (`net::ERR_TUNNEL_CONNECTION_FAILED`) as a game error in network-restricted sandboxes, so it always reports FAIL there; ignore that one resource error. Also `run_all.sh` uses fixed /tmp files, so never run the two games' checks in parallel.
   Done 2026-12-19: tall.py and tsoak.py now skip only a tunnel-failed console error whose URL is Google Fonts; all other errors still count. Tier 3 passes in the sandbox (11 scenarios + long session). Parallel-run note still applies.
+- [ ] Bot playtests for difficulty: build `qa/balance.py` that fights each main boss with a fixed build and records time-to-win and damage taken; save results to `qa/balance.json` and report outliers. (Measuring only; no number changes.)
 - [ ] Give "Nimbus" and "The Storm Cloud" dialogue a portrait (reuse the existing cloud art), flagged by `qa/lint.py`.
 - [ ] Review speaker colour variants flagged by `qa/lint.py` (Aurelith, Nyxara, The Masked Host, The Shadow, A Voice); keep intentional ones, unify accidental ones.
 - [ ] Check every menu and overlay fits phone landscape 844×390 (pause, settings, atlas, sanctuary), not just the dialogue box.
