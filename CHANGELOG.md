@@ -1,5 +1,8 @@
 # Changelog
 
+## 20 Dec 2026 (baby cloud balance)
+- Elder Nimbus's baby clouds now deal 20% damage each (was 50%), and their slow (2.5 s) and freeze (1 s) last half as long. Measured: about 10-20% more damage than the old Elder Nimbus.
+
 ## 20 Dec 2026 (Hero buttons, Party On, Elder Nimbus)
 - The three Hero buttons now look like Crowned Nyxara's: white text with the swords above the number. Abyssal Tempest's text is black.
 - Party On: every hero walks around slowly and freely near Kiro and uses a signature skill every 7-10 s; Elder Nimbus stays at Kiro's side.

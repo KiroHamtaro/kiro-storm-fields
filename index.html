@@ -8954,8 +8954,10 @@ masteryFormationTick=function(dt){const mode=F?.formation||'guardian';masteryFor
     masteryAddFx(k,b,e,sk[1]*CM(),p[1]);texts.push({x:b.x,y:b.y-70,v:sk[0],t:1,c:p[1]})}}catch(err){}}}
 
 /* NIMBUS_BABY_V1: Elder Nimbus no longer strikes by itself. Five baby clouds (white, gold, red, purple, black; no pacifiers)
-   circle it, fly out and strike like the old Storm Cloud of their mood, each at 50% power. */
+   circle it, fly out and strike like the old Storm Cloud of their mood, each at 20% power. */
 var NB=[],NBM=0;
+/* NIMBUS_BABY_V2: babies deal 20% damage; their slow (5 s) and freeze (2 s) last half as long */
+{const _kh=kclHit;kclHit=function(e,T){if(!NBM||!e||!T||(T.k!=='purple'&&T.k!=='black'))return _kh.apply(this,arguments);const k=T.k==='purple'?'psl':'frz',b0=e[k]||0;_kh.apply(this,arguments);if(!e.dead)e[k]=Math.max(b0,T.k==='purple'?2.5:1)}}
 {const _ks=kclStrike;kclStrike=function(t){if(!window.__nbS&&typeof nimbusOn==='function'&&nimbusOn()&&!cloudNine&&kcl&&!kcl.cine)return;return _ks.apply(this,arguments)}}
 {const _th=teamHit;teamHit=function(e,d,s){if(NBM)d*=NBM;return _th.call(this,e,d,s)}}
 {const _ad=addDot;addDot=function(e,amt){if(NBM)amt*=NBM;const a=[...arguments];a[1]=amt;return _ad.apply(this,a)}}
@@ -8969,7 +8971,7 @@ function nbOn(){return !!(kcl&&!kcl.cine&&typeof nimbusOn==='function'&&nimbusOn
     let tx,ty;if(b.out){tx=b.out.x;ty=b.out.y-er(b.out)-60}else{const a=time*1.6+i/5*TAU;tx=cx+Math.cos(a)*62;ty=cy+Math.sin(a)*26+8}
     const dx=tx-b.x,dy=ty-b.y,d=Math.hypot(dx,dy)||1,v=Math.min(d,(b.out?kSpd()*1.1*T.sp:kSpd()*1.6+200)*dt);b.x+=dx/d*v;b.y+=dy/d*v;
     if(b.out&&b.k<=0&&Math.hypot(b.out.x-b.x,b.out.y-er(b.out)-60-b.y)<er(b.out)+120){b.k=T.iv;const sv={x:kcl.x,y:kcl.y,ci:kcl.ci,pf:kcl.pf};
-      try{kcl.x=b.x;kcl.y=b.y;kcl.ci=b.ci;window.__nbS=1;NBM=.5;kclStrike(b.out)}finally{NBM=0;window.__nbS=0;kcl.x=sv.x;kcl.y=sv.y;kcl.ci=sv.ci;kcl.pf=sv.pf}b.out=null}})}catch(e){NBM=0;window.__nbS=0}}}
+      try{kcl.x=b.x;kcl.y=b.y;kcl.ci=b.ci;window.__nbS=1;NBM=.2;kclStrike(b.out)}finally{NBM=0;window.__nbS=0;kcl.x=sv.x;kcl.y=sv.y;kcl.ci=sv.ci;kcl.pf=sv.pf}b.out=null}})}catch(e){NBM=0;window.__nbS=0}}}
 {const _dk=drawKCloud;drawKCloud=function(){_dk.apply(this,arguments);try{if(!NB.length||!nbOn())return;for(const b of NB){const T=KCL[b.ci],pal=kclPal(T);ctx.save();ctx.translate(b.x,b.y+Math.sin(time*3+b.ph)*3);ctx.scale(.42,.42);drawStormBody(pal,b.ph);drawClouds([{x:0,y:0,ph:b.ph,pal,paci:0,noBody:1}]);ctx.restore()}}catch(e){}}}
 }
 </script>
