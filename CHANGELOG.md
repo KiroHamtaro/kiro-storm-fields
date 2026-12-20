@@ -1,5 +1,8 @@
 # Changelog
 
+## 21 Dec 2026 (Nyxara from the start)
+- Once Nyxara is unlocked, she is in the team from the start of NG+2 and every later run, with the forms she has earned. Aurelith, Vaelzareth and Dravoryn still join along the way in even runs.
+
 ## 21 Dec 2026 (pet cloud, buttons, Ascended Forms)
 - The Storm Cloud pet now stays with Kiro in every form once unlocked (not only in Seed Form), except on the journeys he must walk alone.
 - Fusion All and Trinity Summon buttons are hidden on the solo journeys (Lightless Cave, Skeleton Gate, Grand Ball, Seed Origin gate) where they could not be used.

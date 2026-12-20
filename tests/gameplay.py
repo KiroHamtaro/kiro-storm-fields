@@ -882,7 +882,7 @@ cases['clean new saves without previous unlocks'] = "HERO={O:1};EMBS={egg:1,kFin
 
 cases['new game retains titles but resets forms'] = "HERO={O:1};EMBS={egg:1,kFinal:1};titles={master:1};F.shadow=true;save();startNew('P');emberSync();return !F.egg&&!O.on&&!heroU('O')&&!kfUnlocked()&&!!titles.master&&P.k===0&&!infU"
 
-cases['NG+2 starts alone and preserves progression'] = 'ng=1;F.shadow=F.father=true;P.k=1234;save();startNGP();dlg=null;keepNGPartyPresent();emberSync();return ng===2&&P.k===1234&&!O.on&&!G.on&&!D.on&&!F.egg&&!F.key'
+cases['NG+2 starts without the three heroes (Nyxara stays if unlocked) and preserves progression'] = 'ng=1;F.shadow=F.father=true;P.k=1234;save();startNGP();dlg=null;keepNGPartyPresent();emberSync();return ng===2&&P.k===1234&&!O.on&&!G.on&&!D.on&&(!!F.egg===!!EMBS.egg)&&!F.key'
 
 cases['transformation Off never auto activates'] = "ascMode='off';ascSet=false;allyAtk=true;O.hf=0;O.c5=0;updHeroes(.1);return O.hf===0"
 
@@ -1111,9 +1111,9 @@ startNGP();dlg=null;keepNGPartyPresent();emberSync();
 if(ng!==1||P.k!==2000||O.k!==301||G.k!==302||D.k!==303||!O.on||!G.on||!D.on||!titles.complete||!heroU('O')||!seedU()||!kfUnlocked()||!F.keptForms||!O.shiny||!aLv3()||!dLv3()||!uL3()||!F.pO||!F.egg||!fusionReady())return false;
 startCont('P',loadSave('P'));return ng===1&&O.on&&G.on&&D.on&&heroU('O')&&seedU()&&kfUnlocked()&&F.pO&&fullDone(O)&&fullDone(G)&&fullDone(D)
 """
-cases['NG+2 onward retains earned forms without joining companions early'] = """
+cases['NG+2 onward retains earned forms; Nyxara stays, the three heroes join later'] = """
 ng=1;P.k=2000;F.shadow=F.father=F.god=F.seneschalReached=true;F.vb=F.hb=8;F.demon=true;F.pO=F.qO=F.pG=F.qG=F.pD=F.qD=true;HERO={O:1,G:1,D:1};EMBS={egg:1,emberAdult:1,emberCrown:1,nimbus:1,kFinal:1};localStorage.setItem('kiroSeed','1');save();
-startNGP();dlg=null;emberSync();if(ng!==2||P.k!==2000||O.on||G.on||D.on||F.egg||!heroU('O')||!kfUnlocked()||ccReach('K')!==5||ccLock('E','crown')||!F.keptForms)return false;
+startNGP();dlg=null;emberSync();if(ng!==2||P.k!==2000||O.on||G.on||D.on||!F.egg||F.nimbus||!heroU('O')||!kfUnlocked()||ccReach('K')!==5||ccLock('E','crown')||!F.keptForms)return false;
 startCont('P',loadSave('P'));if(ng!==2||ccLookForm('K')!=='transformed'||O.on||!kfUnlocked())return false;
 F.shadow=F.father=true;save();startNGP();return ng===3&&O.on&&G.on&&D.on&&ccReach('K')===5&&kfUnlocked()
 """

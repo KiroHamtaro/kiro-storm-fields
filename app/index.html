@@ -6456,7 +6456,7 @@ function drawNimbus(o){o=o||{};const t=time,yg=!!o.young,bob=Math.sin(t*1.3)*1.6
 // Progress that survives NG+ (F is reset each cycle).
 let EMBS={};try{EMBS=JSON.parse(localStorage.getItem('kiroEmberS')||'{}')}catch(e){EMBS={}}
 function emsSet(k){if(EMBS[k])return;EMBS[k]=1;try{localStorage.setItem('kiroEmberS',JSON.stringify(EMBS))}catch(e){}}
-function emberSync(){if(!F)return;for(const k of['egg','emberRide','emberCloak','emberAdult','nimbus','emberCrown']){if(F[k])emsSet(k);else if(EMBS[k]&&ng>=1&&ng%2===1&&(!F.rebirthStory||k==='egg'))F[k]=1}}
+function emberSync(){if(!F)return;for(const k of['egg','emberRide','emberCloak','emberAdult','nimbus','emberCrown']){if(F[k])emsSet(k);else if(EMBS[k]&&ng>=1&&(ng%2===1||(ng>=2&&k!=='nimbus'))&&(!F.rebirthStory||k==='egg'||ng%2===0))F[k]=1}}/* NYX_NG2_V1: once Nyxara is unlocked she is in the team from the start of NG+2 and later, with the forms she has earned */
 const emberAdult=()=>!!(F&&F.emberAdult),nimbusOn=()=>!!(F&&F.nimbus);
 
 // --- Dialogue: Feathers and Shadows (NG+) ---
