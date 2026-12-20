@@ -27,4 +27,4 @@ Never change canon, names, approved art or numbers without the owner.
 
 ## Waiting for owner
 (Visual changes and proposals that need a yes.)
-- 2026-12-20 `proposal/app-sync-20dec` in kiro-storm-fields-app: the private app was still on 19 Dec (missing all 20 Dec game changes, and its update-checker script was spliced mid-game). The branch applies the public game's own diff since then, so its index.html matches the public app copy exactly; cache `v61-baby2`. ~300 lines, so waiting for a yes before merging to main.
+- 2026-12-20 `proposal/app-sync-20dec` in kiro-storm-fields-app: the private app was still on 19 Dec (missing all 20 Dec game changes, and its update-checker script was spliced mid-game). The branch applies the public game's own diff since then, so its index.html matches the public app copy exactly (updated 20 Dec evening with Party On Messiah Souls); cache `v62-mess1`. ~300 lines, so waiting for a yes before merging to main.
