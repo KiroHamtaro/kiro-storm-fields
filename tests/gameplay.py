@@ -689,10 +689,10 @@ if(hits.length!==1||!nearEq(hits[0],2.925)||dots.length!==1||!nearEq(dots[0],1.9
 hits=[];dots=[];emberFB=[{...f,t:e,fade:null,done:false,ad:0,mir:1,x:e.x,y:e.y-er(e)*.4,n:0,hit:new Set(),tr:[]}];emberTick(.01);
 return hits.length===1&&nearEq(hits[0]*emAtkK(),1.5)&&dots.length===1&&nearEq(dots[0]*emAtkK(),.75)
 """,
-    "Crowned Tempest manual only and shared ultimate cue": """
+    "Crowned Tempest first in rotation and shared ultimate cue": """
 F.egg=F.emberAdult=true;emFormForce='crown';EMB={x:P.x,y:P.y,face:1,cd:99,puff:0};e.x=P.x+3*CM();e.y=P.y;e.hd1=0;
 CE.tcd=0;auto=true;ucues=[];if(ceTempest(false)||CE.tem||ucues.length)return false;
-emberUlt(false);if(CE.tem||CE.tcd||ucues.length)return false;
+if(!emberUlt(false)||!CE.tem||CE.tcd!==45||ucues.length!==1||ucues[0].txt!=='Crowned Nyxara: Abyssal Tempest')return false;CE.tem=null;CE.tcd=0;ucues=[];
 const q={...e,id:124,x:e.x+2},r={...e,id:125,x:e.x+3};enemies=[e,q,r];
 for(let i=0;i<100;i++)ceTemTick(.01);
 if(CE.tem||CE.tcd)return false;
@@ -874,7 +874,7 @@ cases['NG+ rebirth and reload'] = "P.k=1234;F.ngU=true;save();const id=F.lineage
 
 cases['attack and skill rates'] = "\nquickTmu();\nfor(const b of party) Object.assign(b,{cd:2,c2:2,c3:2,c4:2,c5:2,hcd:2});\n[updSoltherion,updAzmodrath,updVymorgath].forEach((fn,i)=>partyRateTick(party[i],fn,.1));\nupdHeroes(.1); updUlts(.1);\nreturn party.every(b=>nearEq(b.cd,1.925)&&nearEq(b.hcd,1.925)&&\n ['c2','c3','c4'].every(k=>nearEq(b[k],1.92))&&nearEq(b.c5,1.9))\n"
 
-cases['Crowned Tempest manual only and shared ultimate cue'] = "infU=false;F.shadow=false;armorSet=false;skin='base';\nF.egg=F.emberAdult=true;emFormForce='crown';EMB={x:P.x,y:P.y,face:1,cd:99,puff:0};e.x=P.x+3*CM();e.y=P.y;e.hd1=0;\nCE.tcd=0;auto=true;ucues=[];if(ceTempest(false)||CE.tem||ucues.length)return false;\nemberUlt(false);if(CE.tem||CE.tcd||ucues.length)return false;\nconst q={...e,id:124,x:e.x+2},r={...e,id:125,x:e.x+3};enemies=[e,q,r];\nfor(let i=0;i<100;i++)ceTemTick(.01);\nif(CE.tem||CE.tcd)return false;\nif(!emberUlt(true)||CE.tcd!==45||ucues.length!==1||ucues[0].hero||ucues[0].txt!=='Crowned Nyxara: Abyssal Tempest')return false;\nif(emberUlt(true)||ucues.length!==1)return false;\nCE.tcd=0;CE.tem=null;fused=true;return !emberUlt(true)&&!CE.tem&&ucues.length===1;\n"
+cases['Crowned Tempest first in rotation and shared ultimate cue'] = "infU=false;F.shadow=false;armorSet=false;skin='base';\nF.egg=F.emberAdult=true;emFormForce='crown';EMB={x:P.x,y:P.y,face:1,cd:99,puff:0};e.x=P.x+3*CM();e.y=P.y;e.hd1=0;\nCE.tcd=0;auto=true;ucues=[];if(ceTempest(false)||CE.tem||ucues.length)return false;\nif(!emberUlt(false)||!CE.tem||CE.tcd!==45||ucues.length!==1||ucues[0].txt!=='Crowned Nyxara: Abyssal Tempest')return false;CE.tem=null;CE.tcd=0;ucues=[];\nconst q={...e,id:124,x:e.x+2},r={...e,id:125,x:e.x+3};enemies=[e,q,r];\nfor(let i=0;i<100;i++)ceTemTick(.01);\nif(CE.tem||CE.tcd)return false;\nif(!emberUlt(true)||CE.tcd!==45||ucues.length!==1||ucues[0].hero||ucues[0].txt!=='Crowned Nyxara: Abyssal Tempest')return false;\nif(emberUlt(true)||ucues.length!==1)return false;\nCE.tcd=0;CE.tem=null;fused=true;return !emberUlt(true)&&!CE.tem&&ucues.length===1;\n"
 
 cases['Abyssal Tempest 30s duration 45s cooldown and 0.75s 5N hits'] = "infU=false;F.shadow=false;armorSet=false;skin='base';\nF.egg=F.emberAdult=true;emFormForce='crown';EMB={x:P.x,y:P.y,face:1,cd:99,puff:0};e.x=P.x+3*CM();e.y=P.y;e.hd1=0;CE.tcd=0;\nif(!ceTempest(true)||CE.tem.T!==30||CE.tem.t!==30||CE.tcd!==45)return false;\nconst w=CE.tem;w.tx=w.x;w.ty=w.y;w.rt=999;w.fk=999;\nlet hits=[];teamHit=(q,d)=>hits.push(d/pDmg());\nfor(let i=0;i<2999;i++)ceTemTick(.01);\nif(!CE.tem||hits.length!==40||hits.some(d=>!nearEq(d,5)))return ['duration/hits',CE.tem?.t,hits.length,hits];\nceTemTick(.02);if(CE.tem||CE.tcd<14.97||CE.tcd>15.01||ceTempest(true))return ['cooldown',CE.tcd];\nceTemTick(15);return CE.tcd===0&&ceTempest(true)&&CE.tem.T===30&&CE.tcd===45\n"
 

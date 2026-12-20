@@ -1,5 +1,11 @@
 # Changelog
 
+## 21 Dec 2026 (Party ultimates, Purge, Nyxara levels)
+- Party On ultimates: Aurelith Holy Waves, Vaelzareth Arise Seven Sins (15 s), Dravoryn Gates of Hell, Nyxara Abyssal Tempest (10 s) every 45 s; Trinity Chains of Heaven (10x damage, bind 6 s, bosses 4 s) and Elder Nimbus Healing Rain (8 s, 12.5% a second, removes harmful effects) every 20 s. The Messiah Soul is Fusion All's only.
+- The Purge can no longer be missed: in odd New Game+ runs with adult Nyxara and Elder Nimbus, the Unified World's New Game+ milestone waits for it, and it starts sooner after the Seneschal.
+- Nyxara joins the levelling system: her kills raise her level (on her card), adding up to +50% damage and toughness. Heroes 1000+ levels above another share 60% of their new kills with the heroes below until the gap is under 1000.
+- Crowned Nyxara uses her Dusk Regent rotation while Abyssal Tempest is active or cooling down; Abyssal Tempest goes first whenever it is ready.
+
 ## 20 Dec 2026 (QA: offline check)
 - New automatic check that both app versions and Kiro 2 install, cache their files and open with the network off. All pass. No game changes.
 

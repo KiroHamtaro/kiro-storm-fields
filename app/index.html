@@ -778,7 +778,7 @@ let titles={};try{titles=JSON.parse(localStorage.getItem('kiroTitles')||'{}')}ca
 function grantTitle(k){if(titles[k])return;titles[k]=1;try{localStorage.setItem('kiroTitles',JSON.stringify(titles))}catch(e){}const t=TITLES.find(q=>q[0]===k);if(t&&state==='play')toast(`New title: ${t[1]}!${TITLES.every(q=>titles[q[0]])?' You hold every title. They now shine in rainbow colours.':''}`,'#ffe066')}
 let ukL=-1;
 function titleTick(){if(F&&(F.shadow||ng>=1)&&!infU){infU=true;armorU=true;try{localStorage.setItem('kiroInfU','1');localStorage.setItem('kiroArmorU','1')}catch(e){}buildArmor();buildBuffs()}if(!F||slot!=='P')return;if(ng>=1)grantTitle('master');if(F.father)grantTitle('son');if(F.shadow||infU)grantTitle('one');if(F.hostWin)grantTitle('faces');
-  if(land==='unified'){if((F.ub||0)>=1000&&!F.ukP&&state==='play'&&!dlg&&!bigFight()){F.ukP=true;F.ngU=true;save();if(F.hostSeen)showNgp();else F.ngpAfterHost=1}}}
+  if(land==='unified'){if((F.ub||0)>=1000&&!F.ukP&&state==='play'&&!dlg&&!bigFight()&&!(typeof purgePending==='function'&&purgePending())){F.ukP=true;F.ngU=true;save();if(F.hostSeen)showNgp();else F.ngpAfterHost=1}}}
 function drawTitles(){const el=$('pTitles');if(!el)return;const all=TITLES.every(q=>titles[q[0]]);
   el.innerHTML='<div style="opacity:.65;font-size:11px;margin-bottom:2px">Titles</div>'+TITLES.map(t=>titles[t[0]]?`<div><b class="${all?'rbw':''}" style="color:#ffe066">${t[1]}</b></div>`:`<div style="opacity:.4">Locked: ${t[2]}</div>`).join('')+(land==='unified'&&slot==='P'&&!F.ukP?`<div style="opacity:.6;font-size:11px">Unified World bosses defeated: ${fmtN(F.ub||0)} / 1,000 (unlocks New Game+)</div>`:'')}
 
@@ -6800,7 +6800,7 @@ for(const nm of['emberTick','emberAdultTick','emberPassTick']){try{const f=eval(
   if(hh)for(const k of['O','G','D']){const el=document.getElementById('bud'+k);if(el)el.classList.add('off')}
   const el=document.getElementById('budE');if(!el)return;const show=!!(!fused&&F&&F.egg);syncFusionPartyCards();el.classList.toggle('off',!show);el.style.display=show?'':'none';el.classList.toggle('hide-hp',partyBarMode!=='on');
   const mx=emberMax(),fr=EMH.rev>0?0:clamp((EMH.hp==null?mx:EMH.hp)/mx,0,1);const fl=el.querySelector('.bud-health i');if(fl)fl.style.width=(fr*100).toFixed(1)+'%';
-  const inf=document.getElementById('budEInfo');const t=EMH.rev>0?`Nyxara · back in ${Math.ceil(EMH.rev)}s`:`Nyxara · ${emberCrowned()?'Crowned':emberAdult()?'Dusk Regent':'Hatchling'}`;if(inf&&inf.textContent!==t)inf.textContent=t}}
+  const inf=document.getElementById('budEInfo');const t=EMH.rev>0?`Nyxara · back in ${Math.ceil(EMH.rev)}s`:`Nyxara Lv ${lvS(F.ek||0)} · ${emberCrowned()?'Crowned':emberAdult()?'Dusk Regent':'Hatchling'}`;if(inf&&inf.textContent!==t)inf.textContent=t}}
 
 /* =====================================================================
    ASHGRIM'S HOLLOW: Nyxara's act in New Game+
@@ -8984,7 +8984,7 @@ var PMS={Q:rnd(8,15),F:rnd(15,25)};
   if(fused&&dclouds.some(c=>c.party))dclouds=dclouds.filter(c=>!c.party);
   if(!fused&&dclouds.length&&dclouds.every(c=>c.party))P.dupT=8;
   if(state==='play'&&!dlg&&!trans&&typeof partyModeOn==='function'&&partyModeOn()&&allyMode!=='off'&&!fused){
-    for(const k of ['Q','F']){const i=partyExtra.findIndex(p=>p[0]===k);if(i<0)continue;PMS[k]-=dt;if(PMS[k]>0)continue;
+    for(const k of ['F']){const i=partyExtra.findIndex(p=>p[0]===k);if(i<0)continue;PMS[k]-=dt;if(PMS[k]>0)continue;
       if(!enemies.some(e=>!e.dead&&d2(e,P)<(14*CM())**2)){PMS[k]=2;continue}PMS[k]=45;
       const real=partyAvatarPresent(k);if(real&&k==='F')continue;const b=real?{x:P.x,y:P.y}:partyPos(i);
       dclouds.push({x:b.x,y:b.y-90,k:.3,th:8,ph:rnd(0,TAU),idx:k==='Q'?1:0,party:k,life:20});burst(b.x,b.y-90,'#3a1050',30);
@@ -8992,6 +8992,81 @@ var PMS={Q:rnd(8,15),F:rnd(15,25)};
   for(const c of dclouds)if(c.party){c.life-=dt;if(c.life<=0){c.gone=1;burst(c.x,c.y,'#b06bff',20)}}
   if(dclouds.some(c=>c.gone))dclouds=dclouds.filter(c=>!c.gone)}catch(e){}
   return _uc.apply(this,arguments)}}
+
+/* PARTY_ULT_V1: Party On ultimates. Every party hero uses their own ultimate; the Messiah Soul belongs to Fusion All only.
+   Aurelith Holy Waves, Vaelzareth Arise Seven Sins (15 s), Dravoryn Gates of Hell, Nyxara Abyssal Tempest (10 s): every 45 s.
+   Trinity Chains of Heaven (10x damage, bind 6 s, bosses 4 s) and Elder Nimbus Healing Rain (8 s, 12.5%/s, removes harmful effects): every 20 s. */
+var PU={t:{O:rnd(6,14),G:rnd(14,22),D:rnd(22,30),E:rnd(30,38),Q:rnd(4,10),C:rnd(10,16)},fx:[]};
+const PU_CD={O:45,G:45,D:45,E:45,Q:20,C:20},PU_N={O:'Holy Waves',G:'Arise, Seven Sins',D:'Gates of Hell',E:'Abyssal Tempest',Q:'Chains of Heaven',C:'Healing Rain'};
+const SIN7=['#ff3b3b','#ff9a2a','#ffe14a','#4cd964','#3aa0ff','#8a5cff','#ff5ad0'];
+function puCleanse(){for(const k of ['slowT','dbT','frz','stun','stunT','silT','sil','psn','burn','blind','blindT','bleed','rootT'])if(P[k])P[k]=0;P.curse=null;P.sdot=null;P.slowF=1}
+function puNear(x,y,R){const out=[];for(const e of enemies)if(!e.dead&&Math.hypot(e.x-x,e.y-y)<R+er(e))out.push(e);return out}
+function puHeal(f){P.hp=Math.min(pMax(),P.hp+pMax()*f);try{if(typeof EMH!=='undefined'&&EMH&&EMH.hp!=null&&!(EMH.rev>0))EMH.hp=Math.min(emberMax(),EMH.hp+emberMax()*f)}catch(e){}}
+function puPos(k){if(k==='C'&&kcl&&partyAvatarPresent('C'))return{x:kcl.x,y:kcl.y};if(partyAvatarPresent(k)){if(k==='O')return O;if(k==='G')return G;if(k==='D')return D;if(k==='E'&&EMB)return EMB}const i=partyExtra.findIndex(p=>p[0]===k);return i<0?null:partyPos(i)}
+function puCast(k){const b=puPos(k);if(!b)return false;const cm=CM(),dm=pDmg(),col=(partyExtra.find(p=>p[0]===k)||[0,'#fff'])[1];
+  texts.push({x:b.x,y:b.y-110,v:PU_N[k]+'!',t:1.4,c:col});
+  if(k==='O'){puHeal(.1);for(let w=0;w<3;w++)PU.fx.push({k:'wave',x:b.x,y:b.y,d:w*.4,t:.8,T:.8,R:3.5*cm,hit:0,dm:dm*8})}
+  else if(k==='G')PU.fx.push({k:'sins',x:b.x,y:b.y,t:15,T:15,tk:0,st:1.5,src:k});
+  else if(k==='D'){for(const e of puNear(b.x,b.y,3.5*cm))e.frz=Math.max(e.frz||0,1.5);rings.push({x:b.x,y:b.y,r:0,R:3.5*cm,t:.6,T:.6,c:'255,120,60'});shake=Math.max(shake,8);PU.fx.push({k:'lava',x:b.x,y:b.y,t:7.5,T:7.5,d:1.5,tk:0,R:3*cm,dm:dm*3})}
+  else if(k==='E')PU.fx.push({k:'tempest',x:b.x,y:b.y,t:10,T:10,tk:0,R:4*cm,dm:dm*3});
+  else if(k==='Q'){const hw=VW/(2*cam.s),hh=VH/(2*cam.s);for(const e of enemies){if(e.dead||Math.abs(e.x-cam.x)>hw+80||Math.abs(e.y-cam.y)>hh+80)continue;
+      e.frz=Math.max(e.frz||0,e.boss?4:6);teamHit(e,dm*10,P);if(zaps.length<160)zap(b.x,b.y-30,e.x,e.y,'#ffe680',3)}
+    flash=Math.max(flash,.35);toast('Trinity: Chains of Heaven! Every enemy on screen is bound.','#ffe680')}
+  else if(k==='C'){PU.fx.push({k:'rain',t:8,T:8,tk:0});puCleanse();toast('Elder Nimbus: Healing Rain! The party heals for 8 seconds.','#bdeaff')}
+  return true}
+function puTick(dt){const cm=CM();
+  for(const f of PU.fx){if(f.d>0){f.d-=dt;continue}f.t-=dt;
+    if(f.k==='wave'){const R=f.R*(1-f.t/f.T);for(const e of puNear(f.x,f.y,R)){if(e.puW===f)continue;e.puW=f;teamHit(e,f.dm,P)}}
+    else if(f.k==='sins'){const o=puPos(f.src);if(o){f.x=o.x;f.y=o.y}f.tk-=dt;f.st-=dt;if(f.tk<=0){f.tk=1;for(const e of puNear(f.x,f.y,2.5*cm))teamHit(e,pDmg()*4,P)}
+      if(f.st<=0){f.st=3;rings.push({x:f.x,y:f.y,r:0,R:3*cm,t:.5,T:.5,c:'160,90,255'});for(const e of puNear(f.x,f.y,3*cm))teamHit(e,pDmg()*10,P);shake=Math.max(shake,5)}}
+    else if(f.k==='lava'){f.tk-=dt;if(f.tk<=0){f.tk=.5;for(const e of puNear(f.x,f.y,f.R))teamHit(e,f.dm,P)}}
+    else if(f.k==='tempest'){f.tk-=dt;for(const e of puNear(f.x,f.y,f.R)){if(!e.boss){const dx=f.x-e.x,dy=f.y-e.y,d=Math.hypot(dx,dy)||1;e.x+=dx/d*Math.min(d,180*dt);e.y+=dy/d*Math.min(d,180*dt)}}
+      if(f.tk<=0){f.tk=.5;for(const e of puNear(f.x,f.y,f.R))teamHit(e,f.dm,P)}}
+    else if(f.k==='rain'){puHeal(.125*dt);f.tk-=dt;if(f.tk<=0){f.tk=1;puCleanse()}}}
+  PU.fx=PU.fx.filter(f=>f.d>0||f.t>0)}
+{const _pu=updClouds;updClouds=function(dt){try{const on=state==='play'&&!dlg&&!trans&&typeof partyModeOn==='function'&&partyModeOn()&&allyMode!=='off';
+  if(!on){if(!partyModeOn||!partyModeOn())PU.fx=[]}else{
+    for(const k in PU.t){const real=(k==='Q')&&partyAvatarPresent(k);if(real)continue;PU.t[k]-=dt;if(PU.t[k]>0)continue;
+      if(k!=='C'&&!enemies.some(e=>!e.dead&&d2(e,P)<(14*CM())**2)){PU.t[k]=2;continue}
+      if(k==='C'&&P.hp>=pMax()*.98&&!P.slowT&&!P.curse&&!P.sdot&&!P.dbT){PU.t[k]=2;continue}
+      PU.t[k]=puCast(k)?PU_CD[k]:2}}
+  if(PU.fx.length&&state==='play'&&!dlg)puTick(dt)}catch(e){}return _pu.apply(this,arguments)}}
+{const _dc=drawClouds;drawClouds=function(L){const r=_dc.apply(this,arguments);if(L||!PU.fx.length)return r;try{
+  for(const f of PU.fx){if(f.d>0)continue;const a=Math.min(1,f.t/.4);ctx.save();
+    if(f.k==='wave'){const R=f.R*(1-f.t/f.T);ctx.globalAlpha=f.t/f.T;ctx.strokeStyle='#fff1a8';ctx.lineWidth=14;ctx.shadowColor='#ffd36b';ctx.shadowBlur=18;ctx.beginPath();ctx.ellipse(f.x,f.y,R,R*.62,0,0,TAU);ctx.stroke()}
+    else if(f.k==='sins'){for(let i=0;i<7;i++){const an=time*1.8+i/7*TAU,x=f.x+Math.cos(an)*120,y=f.y-40+Math.sin(an)*50;ctx.globalAlpha=.9*a;ctx.fillStyle=SIN7[i];ctx.shadowColor=SIN7[i];ctx.shadowBlur=14;ctx.beginPath();ctx.arc(x,y,13,0,TAU);ctx.fill();ctx.fillStyle='#10060a';ctx.fillRect(x-6,y-3,4,3);ctx.fillRect(x+2,y-3,4,3)}}
+    else if(f.k==='lava'){ctx.globalAlpha=.45*a;const g=ctx.createRadialGradient(f.x,f.y,0,f.x,f.y,f.R);g.addColorStop(0,'#ffb040');g.addColorStop(.6,'#e2401a');g.addColorStop(1,'rgba(120,10,0,0)');ctx.fillStyle=g;ctx.beginPath();ctx.ellipse(f.x,f.y,f.R,f.R*.6,0,0,TAU);ctx.fill()}
+    else if(f.k==='tempest'){ctx.translate(f.x,f.y);ctx.scale(1,.6);for(let i=0;i<4;i++){ctx.globalAlpha=(.35-i*.06)*a;ctx.strokeStyle=i%2?'#6a2aa0':'#d9a2f6';ctx.lineWidth=10;ctx.beginPath();ctx.arc(0,0,f.R*(.3+i*.22),time*3+i,time*3+i+4.2);ctx.stroke()}}
+    else if(f.k==='rain'){ctx.globalAlpha=.7*a;ctx.strokeStyle='#bdeaff';ctx.lineWidth=2;for(let i=0;i<26;i++){const x=P.x+((i*97+time*40)%440)-220,y=P.y-200+((i*53+time*420)%300);ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x-3,y+14);ctx.stroke()}}
+    ctx.restore()}}catch(e){}return r}}
+
+/* PURGE_SURE_V1: the Purge (Nyxara's crown arc) can no longer be missed. In odd New Game+ runs with adult Nyxara and Elder Nimbus,
+   the Unified World's New Game+ milestone waits until the Purge is finished, and the arc starts sooner once the Seneschal is beaten. */
+function purgePending(){return !!(F&&slot==='P'&&ng%2===1&&F.emberAdult&&F.nimbus&&!(F.n2&&F.n2.st==='done'))}
+{const _ps=update;update=function(dt){try{if(state==='play'&&!dlg&&purgePending()){if(!F.n2){F.n2={st:'wait',k0:P.k};save()}const s=F.n2;
+  if(s.st==='wait'){const need=(land==='unified'&&(F.ub||0)>=1000)?500:F.god?400:0;if(need&&P.k-s.k0<need)s.k0=P.k-need}
+  if(land==='unified'&&(F.ub||0)>=1000&&!F.purgeHint){F.purgeHint=1;save();toast("Nyxara's mask is still waltzing somewhere. Finish her story before New Game+.",'#d48bff')}}}catch(e){}return _ps.apply(this,arguments)}}
+
+/* NYX_LEVEL_V1: Nyxara joins the levelling system once she has hatched. Her kills raise her level (shown on her card), and her level
+   adds up to +50% damage and toughness as it catches up with Kiro's.
+   LEVEL_SPREAD_V1: when a hero (Aurelith, Vaelzareth, Dravoryn or Nyxara) is 1000 or more levels above another, 60% of that hero's
+   new kills are shared among the heroes below; it stops once the gap is under 1000 levels. */
+function nyxLvK(){try{return 1+.5*Math.min(1,lvk(F.ek||0)/Math.max(1,lvk(P.k)))}catch(e){return 1}}
+{const _ak=emAtkK;emAtkK=function(){return _ak.apply(this,arguments)*nyxLvK()}}
+{const _eh2=emberHurt;emberHurt=function(amt){const a=[...arguments];a[0]=amt/nyxLvK();return _eh2.apply(this,a)}}
+function lvHeroes(){const L=[];for(const [k,b] of [['O',O],['G',G],['D',D]])if(b.on)L.push({k,get:()=>b.k||0,add:v=>{b.k=Math.max(0,(b.k||0)+v)}});
+  if(F&&F.egg)L.push({k:'E',get:()=>F.ek||0,add:v=>{F.ek=Math.max(0,(F.ek||0)+v)}});return L}
+function lvSpread(key,n){if(!(n>0))return;const L=lvHeroes(),me=L.find(h=>h.k===key);if(!me)return;const lv=lvk(me.get());
+  const low=L.filter(h=>h!==me&&lv-lvk(h.get())>=1000);if(!low.length)return;const give=n*.6;me.add(-give);for(const h of low)h.add(give/low.length)}
+{const _dmN=damage;damage=function(e,amt,src,quiet){if(!e||e.dead)return _dmN.apply(this,arguments);const nyx=typeof emDmgCtx!=='undefined'&&!!emDmgCtx;
+  const hb=(src===O||src===G||src===D)?(src.k||0):null;const r=_dmN.apply(this,arguments);
+  try{if(e.dead&&F&&slot==='P'){if(nyx&&F.egg){F.ek=(F.ek||0)+1;lvSpread('E',1)}if(hb!=null){const d=(src.k||0)-hb;if(d>0)lvSpread(src===O?'O':src===G?'G':'D',d)}}}catch(err){}return r}}
+
+/* CROWN_ROT_V1: Crowned Nyxara keeps her Dusk Regent rotation (Feather Eclipse, Blindsight Veil, Last King's Roar) while
+   Abyssal Tempest is on the field or cooling down. Abyssal Tempest has top priority: when it is ready, it is the next move in the rotation. */
+{const _eat=emberAdultTick;emberAdultTick=function(dt){if(!(typeof emberCrowned==='function'&&emberCrowned()&&typeof CE!=='undefined'))return _eat.apply(this,arguments);
+  const w=CE.wcd,e=CE.ecd;CE.wcd=Math.max(w||0,.01);CE.ecd=Math.max(e||0,.01);try{return _eat.apply(this,arguments)}finally{if(CE.wcd===Math.max(w||0,.01))CE.wcd=w;if(CE.ecd===Math.max(e||0,.01))CE.ecd=e}}}
+{const _eu2=emberUlt;emberUlt=function(manual){try{if(!manual&&emberCrowned()&&EMB&&!CE.tem&&CE.tcd<=0&&ceTempest(true)){emCd.rot=10*cdM();toast('Nyxara: Abyssal Tempest!','#b07aff');return true}}catch(e){}return _eu2.apply(this,arguments)}}
 }
 </script>
 <script>
