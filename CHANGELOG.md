@@ -1,5 +1,9 @@
 # Changelog
 
+## 21 Dec 2026 (QA: touch targets)
+- Settings option buttons and the cinematic Skip button are now 44 px tall (were 40 px), the minimum comfortable tap size on phones.
+- New automatic check (`qa/touch.py`) that every visible button on the main screens is at least 44×44 px on a phone. App cache updated to v59-touch1.
+
 ## 21 Dec 2026 (Party ultimates, Purge, Nyxara levels)
 - Party On ultimates: Aurelith Holy Waves, Vaelzareth Arise Seven Sins (15 s), Dravoryn Gates of Hell, Nyxara Abyssal Tempest (10 s) every 45 s; Trinity Chains of Heaven (10x damage, bind 6 s, bosses 4 s) and Elder Nimbus Healing Rain (8 s, 12.5% a second, removes harmful effects) every 20 s. The Messiah Soul is Fusion All's only.
 - The Purge can no longer be missed: in odd New Game+ runs with adult Nyxara and Elder Nimbus, the Unified World's New Game+ milestone waits for it, and it starts sooner after the Seneschal.

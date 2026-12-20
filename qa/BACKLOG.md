@@ -20,11 +20,12 @@ Never change canon, names, approved art or numbers without the owner.
   Done 2026-12-20: new `qa/fit.py` (tier 2) opens start menu, settings, pause, World Atlas, game over and New Game+ at 844×390 and 390×844 and fails if a button is off screen sideways, unreachable vertically without a scroll, or a panel top is cut off. All 12 pass in both games (there is no separate sanctuary overlay). Verified it flags a pause panel pushed off screen.
 - [x] Offline check: both app links install, cache, and open with the network off after each cache-name bump.
   Done 2026-12-20: new `qa/offline.py` (tier 2, Storm Fields runner) serves each app folder (Storm Fields `app/`, the private app, Kiro 2 `docs/`) on localhost, checks every file the service worker lists exists and is cached, then turns the network off and requires `/` and `/index.html` to open the game. All 3 pass (caches v58-mess1, v58-mess1, kiro2-v38). Verified it fails when the service worker has no fetch handler.
-- [ ] Touch targets: every on-screen button at least 44×44 px on a 390-wide screen.
+- [x] Touch targets: every on-screen button at least 44×44 px on a 390-wide screen.
+  Done 2026-12-21: new `qa/touch.py` (tier 2) checks menu, settings, play HUD, pause, World Atlas, a cinematic, game over and New Game+ at 390×844. Only the settings option buttons (40 px tall) and the cinematic Skip button (64×40) were short; both now 44 px in all copies. The play HUD buttons (pause, atlas, abilities, ultimates) already pass.
 
 ## Approved ideas
 (The owner moves ideas here from `qa/IDEAS.md`. Build top first.)
 
 ## Waiting for owner
 (Visual changes and proposals that need a yes.)
-- 2026-12-20 `proposal/app-sync-20dec` in kiro-storm-fields-app: the private app was still on 19 Dec (missing all 20 Dec game changes, and its update-checker script was spliced mid-game). The branch applies the public game's own diff since then, so its index.html matches the public app copy exactly (updated 20 Dec evening with Party On Messiah Souls); cache `v62-mess1`. ~300 lines, so waiting for a yes before merging to main.
+- 2026-12-20 `proposal/app-sync-20dec` in kiro-storm-fields-app: no longer needed. On 21 Dec the owner updated the private app's main, and QA added the two missing fixes (Shadow colour, touch targets), so its index.html and service worker now match the public app copy exactly (cache v59-touch1). The branch can be deleted; nothing to merge.
