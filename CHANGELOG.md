@@ -1,5 +1,10 @@
 # Changelog
 
+## 20 Dec 2026 (Hero buttons, Party On, Elder Nimbus)
+- The three Hero buttons now look like Crowned Nyxara's: white text with the swords above the number. Abyssal Tempest's text is black.
+- Party On: every hero walks around slowly and freely near Kiro and uses a signature skill every 7-10 s; Elder Nimbus stays at Kiro's side.
+- Elder Nimbus no longer strikes by itself: five baby clouds (white, gold, red, purple, black, no pacifiers) circle it and strike like the old Storm Cloud, each at 50% power.
+
 ## 20 Dec 2026 (QA: menus on phones)
 - Checked that the start menu, settings, pause, World Atlas, game over and New Game+ screens fit a phone in landscape (844×390) and portrait (390×844): every button is on screen or reachable by scrolling. All fit; no game changes. New check `qa/fit.py` (tier 2) keeps it that way.
 

@@ -1,5 +1,5 @@
 const CACHE_PREFIX = "kiro-storm-fields-";
-const CACHE_NAME = CACHE_PREFIX + "v57-qa-appfix";
+const CACHE_NAME = CACHE_PREFIX + "v58-nimb1";
 const APP_FILES = [
   "./",
   "./index.html",
