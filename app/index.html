@@ -197,7 +197,7 @@ body.cine .u5row,body.cine #pauseBtn,body.cine .hud,body.cine .ctrl,body.cine .u
       <div class="spdrow"><span>Damage numbers</span><div class="seg dnseg"></div></div>
       <div class="spdrow"><span>Auto text (dialogue and scenes move on by themselves)</span><div class="seg autoseg"></div></div>
       <div class="spdrow"><span>Sound effects (level-up chime)</span><div class="seg sfxseg"></div></div>
-      <div class="spdrow ascrow"><span><b style="color:#ffd36b">Ascended Forms</b> · On: Kiro and his friends stay transformed all the time, in battle, dialogue and scenes. Auto: they transform whenever ready and return to True Fruited when it ends. Off: they never ascend on their own<i class="asclk"> · Locked: earn the four original titles</i></span><div class="seg ascseg"></div></div>
+      <div class="spdrow ascrow"><span><b style="color:#ffd36b">Ascended Forms</b> · On: Kiro and his friends stay transformed all the time, in battle, dialogue and scenes. Auto: they transform whenever ready and return to True Fruited when it ends. Off: they never ascend on their own<i class="asclk"> · Locked: finish New Game+ 1</i></span><div class="seg ascseg"></div></div>
     <div class="slotc bk"><div class="sh"><b>Backup your saves</b></div>
       <p class="sn" id="cloudSt">Saves live in this browser. Download a backup file to keep it in Google Drive or anywhere you like, or copy a save code.</p>
       <button class="go alt" id="cloudRestore" hidden>Restore cloud save</button>
@@ -238,7 +238,7 @@ body.cine .u5row,body.cine #pauseBtn,body.cine .hud,body.cine .ctrl,body.cine .u
     <canvas id="pShow"></canvas>
     <div id="pTitles" style="margin:6px 2px 2px;font-size:13px;line-height:1.5"></div>
     <div class="wardrow"><span>Wardrobe</span><div class="ward"></div><p class="whint"></p></div>
-    <div class="spdrow ascrow" id="ascRow"><span><b style="color:#ffd36b">Ascended Forms</b> · On: Kiro and his friends stay transformed all the time, in battle, dialogue and scenes. Auto: they transform whenever ready and return to True Fruited when it ends. Off: they never ascend on their own<i class="asclk"> · Locked: earn the four original titles</i></span><div class="seg ascseg"></div></div>
+    <div class="spdrow ascrow" id="ascRow"><span><b style="color:#ffd36b">Ascended Forms</b> · On: Kiro and his friends stay transformed all the time, in battle, dialogue and scenes. Auto: they transform whenever ready and return to True Fruited when it ends. Off: they never ascend on their own<i class="asclk"> · Locked: finish New Game+ 1</i></span><div class="seg ascseg"></div></div>
     <div id="pStats" style="display:grid;grid-template-columns:1fr 1fr;gap:3px 12px;text-align:left;font-size:12px;line-height:1.35;margin:6px 2px 10px;padding:8px 10px;border:1px solid var(--line);border-radius:12px;background:rgba(0,0,0,.25)"></div>
     <div class="spdrow"><span>Music</span><div class="seg musseg"></div></div>
     <div class="spdrow"><span>Soundtrack</span><div class="seg scoreseg"></div></div>
@@ -1835,7 +1835,7 @@ const CLDC=[
  {d:10,cap:['The Storm Cloud','When that world ended, what was left of us fell as rain... and gathered here. This time I will not watch from the sky. Every storm will have to get through me first, my son.','#fff6c8'],draw:(t,A)=>{cineCloud(0,-80+t*40,2.1-.4*t,2,{bolt:Math.sin(t*22)>.75,sq:.04*Math.sin(t*20)});A('kiro',0,90,1.4)}},
  {d:9,cap:['','But it is still a wild thing, sparking and snapping at the air. Kiro digs into his fur and finds the little pacifier he woke up with in this new life. He has his memories back now. He does not need it anymore.','#ffffff'],draw:(t,A)=>{cineCloud(0,-50,1.8,2,{bolt:Math.sin(t*18)>.7,sq:.05*Math.sin(t*16)});A('kiro',0,90,1.4+.05*Math.sin(t*6))}},
  {d:9,cap:['','Kiro holds it up. The cloud huffs, turns pitch black with embarrassment... and takes it anyway. The storm goes quiet.','#ffffff'],draw:(t,A)=>{cineCloud(0,-40,1.7,t<.45?2:4,{paci:t>.45,sq:t>.45&&t<.6?.12*Math.sin((t-.45)*60):0});A('kiro',0,90,1.4)}},
- {d:7,cap:['','The Storm Cloud joins Kiro! It stays close in Seed Form and higher, and its mood changes every 5 seconds: white, gold, red, purple and black.','#bfe8ff'],draw:(t,A)=>{cineCloud(70,10+Math.sin(t*6)*6,1.3,Math.floor(t*5)%5,{paci:1});A('kiro',-20,70,1.5,{glow:.4})}}];
+ {d:7,cap:['','The Storm Cloud joins Kiro! It stays by his side from now on, and its mood changes every 5 seconds: white, gold, red, purple and black.','#bfe8ff'],draw:(t,A)=>{cineCloud(70,10+Math.sin(t*6)*6,1.3,Math.floor(t*5)%5,{paci:1});A('kiro',-20,70,1.5,{glow:.4})}}];
 
 /* ---- the Host's arms: revealed the first time Kiro uses Fusion All after the Shadow ---- */
 let hostArmU=false;try{hostArmU=localStorage.getItem('kiroHostArm')==='1'}catch(e){}
@@ -1861,7 +1861,7 @@ function updDust(dt){for(const d of dustL)d.t-=dt;dustL=dustL.filter(d=>d.t>0);i
 function drawDust(){if(!dustL.length)return;const hot=land==='hell'||land==='hgate',col=hot?'255,120,50':'210,195,170';ctx.save();if(hot)ctx.globalCompositeOperation='lighter';for(const d of dustL){const u=1-d.t/d.T;ctx.globalAlpha=(1-u)*.45;ell(d.x+u*6,d.y-u*8,6*d.s*(.6+u),3.5*d.s*(.6+u),`rgb(${col})`)}ctx.restore()}
 /* ---- thunder impact flash ---- */
 function thImp(e,cm,c){if(rings.length<90)rings.push({x:e.x,y:e.y,r:0,R:cm*CM(),t:.32,T:.32,c})}
-/* ---- Storm Cloud pet: follows Kiro in Seed Form or higher ---- */
+/* ---- Storm Cloud pet: follows Kiro in every form once unlocked ---- */
 let kcl=null,ccirc=[],petU=false;function petHave(){try{return !!(petU&&F&&(ng>=1||F.hostPet))}catch(e){return false}}try{petU=localStorage.getItem('kiroPet')==='1'}catch(e){}
 const KCL=[{k:'white',pi:1,iv:.8,sp:1,rc:'255,255,255'},{k:'gold',pi:0,iv:2,sp:1,rc:'255,215,80'},{k:'red',pi:3,iv:1,sp:1.5,rc:'255,60,80'},{k:'purple',pi:2,iv:1.2,sp:1.5,rc:'190,110,255'},{k:'black',pi:4,iv:5,sp:2,rc:'150,110,210'},{k:'rainbow',pi:5,iv:1.5,sp:1.5,rc:'255,255,255'}];
 const KPURP={n:'Sorrow',a:'rgba(92,36,160,.92)',b:'rgba(120,58,192,.94)',c:'rgba(150,92,218,.96)',g:'#b04dff',z:'#d8a8ff',f:'sad'};
@@ -1900,9 +1900,9 @@ function kclMood(cur){const hp=P.hp/pMax(),pick=w=>{let t=0;for(const v of w)t+=
   return[pick([.375,.05,.1,.1,.375]),5]}
 function updKCloud(dt){hostArmTick();
   for(const q of ccirc){q.t-=dt;q.k-=dt;if(q.k<=0){q.k=.5;if(d2(P,q)<q.R*q.R){const h=healP(.05);if(h>0&&texts.length<45)texts.push({x:P.x,y:P.y-P.r-18,v:'+5%',t:.7,c:'#ffe680'})}}}ccirc=ccirc.filter(q=>q.t>0);
-  if(!petU&&P&&ng>=1&&slot==='P'&&seedDone()&&seedOn()&&state==='play'&&!dlg&&!trans&&!bigFight()){petU=true;try{localStorage.setItem('kiroPet','1')}catch(e){}startCine(CLDC,()=>{toast('The Storm Cloud joins Kiro! It follows him in Seed Form and higher.','#bfe8ff')});return}
+  if(!petU&&P&&ng>=1&&slot==='P'&&seedDone()&&seedOn()&&state==='play'&&!dlg&&!trans&&!bigFight()){petU=true;try{localStorage.setItem('kiroPet','1')}catch(e){}startCine(CLDC,()=>{toast('The Storm Cloud joins Kiro! It stays by his side from now on.','#bfe8ff')});return}
   if(P&&cloudNine&&!petHave())cloudNine=false;
-  if(!P||!petHave()||(!seedOn()&&!cloudNine)){if(kcl){burst(kcl.x,kcl.y,'#ffffff',14);kcl=null}return}
+  if(!P||!petHave()||(!seedOn()&&!cloudNine&&soloL())){/* PET_ALWAYS_V1: once unlocked, the Storm Cloud stays with Kiro in every form, except on journeys he must walk alone */if(kcl){burst(kcl.x,kcl.y,'#ffffff',14);kcl=null}return}
   if(!kcl){const tm=LK('C').temper||'Auto',ci=tm==='Auto'?ri(0,5):Math.max(0,KCL.findIndex(q=>q.k===tm.toLowerCase()));kcl={x:P.x,y:cloudNine?P.y+P.r*.62:P.y-P.r-80-.4*CM(),ci,sw:5,k:.6,pf:0,ph:rnd(0,9)};burst(kcl.x,kcl.y,kclPal(KCL[kcl.ci]).z,18)}
   const c=kcl;c.sw-=dt;if(c.sw<=0){const tm=LK('C').temper||'Auto',[autoN,hold]=kclMood(c.ci),n=tm==='Auto'?autoN:Math.max(0,KCL.findIndex(q=>q.k===tm.toLowerCase()));c.sw=hold;if(n!==c.ci){c.ci=n;c.k=Math.min(c.k,.5);c.pf=.4;burst(c.x,c.y,kclPal(KCL[n]).z,16)}}
   const T=KCL[c.ci];c.pf=Math.max(0,c.pf-dt);
@@ -4814,9 +4814,9 @@ function hud(dt){
   for(const k of['O','G','D']){const b={O,G,D}[k],el=$('u5'+k),ok=heroU(k)&&b.on&&!fused&&!tmu;el.hidden=!ok;if(ok){const on=b.hf>0,cd=b.c5||0;el.classList.toggle('live',on);el.style.setProperty('--p',on?0:Math.max(0,Math.min(100,cd/heroCdT()*100)));set('u5'+k+'t',on?'⚔\n'+Math.ceil(b.hf)+'s':cd>0?'⚔\n'+Math.ceil(cd)+'s':'⚔\nHero')}}
   for(const k of['O','G','D']){const b={O,G,D}[k],ok=u4ok(k),el=$('u4'+k);el.hidden=!ok;if(ok){const cd=b.c4||0,T={O:50,G:75,D:45}[k]*cdM();el.style.setProperty('--p',Math.max(0,cd/T*100));set('u4'+k+'t',cd>0?Math.ceil(cd)+'s':{O:'Holy\nWaves',G:'7 Sins',D:'Gates of\nHell'}[k])}}
   {const zc=shockCd(),cd=Math.max(0,P.cd),sb=$('shock');if(finalMoves){sb.style.opacity=auto?'.4':'';sb.classList.toggle('cool',auto);sb.style.setProperty('--p',0);set('shockTxt','Balance\nStrike')}else if(auto){sb.style.opacity='.4';sb.style.setProperty('--p',0);set('shockTxt',seedOn()?'Storm\n(auto)':'Zap\n(auto)')}else{sb.style.opacity='';sb.style.setProperty('--p',cd>0&&zc>=.4?Math.min(100,cd/zc*100):0);set('shockTxt',cd>0&&zc>=.4?cd.toFixed(1)+'s':'Zap')}}
-  {const tb=$('tmuB');tb.hidden=slot==='K'||!fusionReady()||fused;if(fusionReady())set('tmuT',tmu?'Revert':'Trinity\nSummon')}
+  {const tb=$('tmuB');tb.hidden=slot==='K'||!fusionReady()||fused||(soloL()&&!tmu);if(fusionReady())set('tmuT',tmu?'Revert':'Trinity\nSummon')}
   const sw=$('swap');sw.hidden=slot!=='K';if(slot==='K')set('swapTxt','Swap\n'+({O:'Aurelith',G:'Vaelzareth',D:'Dravoryn'}[F.bud]||'').slice(0,5));
-  const fb=$('fuse');fb.hidden=slot==='K'||!fusionReady()||tmu;if(fusionReady())set('fuseTxt',fused?'Split':'Fusion\nAll');
+  const fb=$('fuse');fb.hidden=slot==='K'||!fusionReady()||tmu||(soloL()&&!fused);if(fusionReady())set('fuseTxt',fused?'Split':'Fusion\nAll');
   const rb=$('rel');rb.hidden=!(F.pK||fused||tmu);{rb.style.setProperty('--p',relT>0?0:Math.max(0,Math.min(100,P.c3/(15*cdM())*100)));set('relTxt',(tmu||fused)?(gathT>0?`Gather\n${Math.ceil(gathT)}s`:P.c3>0?Math.ceil(P.c3)+'s':'Gather'):relT>0?`Gather\n${Math.ceil(relT)}s`:gathT>0?'Gathered':P.c3>0?Math.ceil(P.c3)+'s':'Release')}
   hudT-=dt;if(hudT>0)return;hudT=.15;
   set('kills','Lv '+lvS(P.k));$('kills').style.fontSize=lvS(P.k).length>7?'17px':'';set('kcs',fmtK(P.k)+' kills');set('hpt',`${fmtQ(Math.ceil(P.hp))} / ${fmtQ(mx)}`);set('dmg','Dmg '+fmtQ(pDmg()));
@@ -5551,7 +5551,7 @@ $('mSet').onclick=()=>{$('mMain').hidden=true;mm.p.hidden=true;$('setPanel').hid
 $('setBack').onclick=mmRefresh;
 function msRefresh(){const sM=loadSave('M'),can=slot==='P'&&(!sM||(campaignId(sM)&&F&&(campaignId(sM)===campaignId({F}))));$('msBtn').hidden=!can;$('msTxt').innerHTML=htmlStars(can?(sM?'Saved slot: '+slotInfo(sM).replace(/<[^>]*>/g,'')+' · '+new Date(sM.ts||Date.now()).toLocaleString():'Your manual save slot is empty.'):'The manual save slot belongs to another game. Delete it in Load Saved Data on the main menu to save this game there.')}
 $('msBtn').onclick=()=>{if(slot!=='P')return;const sM=loadSave('M');if(sM&&!(campaignId(sM)&&F&&(campaignId(sM)===campaignId({F}))))return;try{localStorage.setItem(key('M'),JSON.stringify(saveObj()))}catch(e){toast('Could not save the game. Free up storage and try again.','#ff8a8a');return}save();msRefresh();toast('Game saved to the manual save slot.','#9dff9a')};
-let ascSet=false,ascMode='off';try{ascMode=localStorage.getItem('kiroAsc')||'off';if(!['on','auto','off'].includes(ascMode))ascMode='off';ascSet=ascMode!=='off'}catch(e){}const ascU=()=>{try{return TITLES.slice(0,4).every(t=>titles[t[0]])}catch(e){return false}},ascOn=()=>ascSet&&ascU();
+let ascSet=false,ascMode='off';try{ascMode=localStorage.getItem('kiroAsc')||'off';if(!['on','auto','off'].includes(ascMode))ascMode='off';ascSet=ascMode!=='off'}catch(e){}const ascU=()=>{try{if(typeof ng!=='undefined'&&ng>=2&&slot==='P'){if(localStorage.getItem('kiroAscU')!=='1')localStorage.setItem('kiroAscU','1');return true}return localStorage.getItem('kiroAscU')==='1'||TITLES.slice(0,4).every(t=>titles[t[0]])}catch(e){return false}},ascOn=()=>ascSet&&ascU();
 let lblMode='auto',dmgNums=true;try{lblMode=localStorage.getItem('kiroLbl')||'auto';dmgNums=localStorage.getItem('kiroDN')!=='off'}catch(e){}
 function buildOpts(){const mk=(sel,opts,cur,fn)=>document.querySelectorAll(sel).forEach(el=>{el.innerHTML=opts.map(o=>`<button data-v="${o[0]}" class="${cur===o[0]?'on':''}">${o[1]}</button>`).join('');el.querySelectorAll('button').forEach(b=>b.onclick=()=>{fn(b.dataset.v);buildOpts()})});
  mk('.lblseg',[['auto','Auto'],['on','Always'],['off','Off']],lblMode,v=>{lblMode=v;try{localStorage.setItem('kiroLbl',v)}catch(e){}});
@@ -8219,7 +8219,7 @@ function hwBeat(s,key,need,msg){let w=s[key];if(w&&w.done)return true;if(!w){w=s
   if(k>=need){w.done=1;for(const e of enemies)if(!e.boss)e.dead=true;toast('Cleared!','#ffe08a');save();return true}return false}
 
 /* ===== Trinity: her first summoning, and the New Game+ act "The Undivided Heart" ===== */
-TITLES.push(['undivided','Keeper of the Undivided Heart','Close the three wounds and let the heart rest with your friends']);
+/* The Undivided Heart title was removed at the owner's request; the act itself remains. */
 const TRC='#f2e6ff',SNC='#ffe9a0';
 L.triIntro=[['','Time stops. The three seeds slip out of Aurelith, Vaelzareth and Dravoryn, and circle Kiro as three lights: gold, violet and red.',NR],
  ['Aurelith','See what is true.',COL.O],['Vaelzareth','Understand it.',COL.G],['Dravoryn','And love it ANYWAY!',COL.D],

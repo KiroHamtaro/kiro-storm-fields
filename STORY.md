@@ -21,7 +21,7 @@ Kiro is the smallest squirrel. He feels that his size is tied to the height of t
 - **First summoning:** time stops; the three seeds leave the heroes ("See what is true." / "Understand it." / "And love it ANYWAY!") and fold into one white seed. Trinity steps out: gold and black wings, a split halo, and a voice Kiro somehow knows ("You still sleep with your tail over your nose, little spark.").
 - **Backstory:** in the first days the Father made one heart to keep the infant world company. It saw, understood and loved everything, and was too strong. On the Father's orders the Seneschal cut it into sight (Aurelith's Seed of Discernment), understanding (Vaelzareth's Boundless Knowledge) and love (Dravoryn's seed).
 - **Act "The Undivided Heart":** Trinity flickers apart; the Seneschal confesses in his Void archive; each hero faces the moment of the cut in their land (Sky, Dark Land, Hell or the Hollow); the Masked Host tries to take the whole heart; Kiro lets the seeds stay with his friends. Trinity: "I was never meant to replace them. Only to remember them."
-- **Reward:** title "Keeper of the Undivided Heart"; Trinity gets 50% more health, returns twice as fast, and gains the ultimate Undivided Light.
+- **Reward:** Trinity gets 50% more health, returns twice as fast, and gains the ultimate Undivided Light.
 
 ## New Game+ rebirth
 

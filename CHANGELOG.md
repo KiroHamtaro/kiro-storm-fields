@@ -1,5 +1,11 @@
 # Changelog
 
+## 21 Dec 2026 (pet cloud, buttons, Ascended Forms)
+- The Storm Cloud pet now stays with Kiro in every form once unlocked (not only in Seed Form), except on the journeys he must walk alone.
+- Fusion All and Trinity Summon buttons are hidden on the solo journeys (Lightless Cave, Skeleton Gate, Grand Ball, Seed Origin gate) where they could not be used.
+- The "Keeper of the Undivided Heart" title (close the three wounds) is removed; the act itself remains.
+- Ascended Forms unlock after finishing New Game+ 1 (from NG+2), and stay unlocked.
+
 ## 21 Dec 2026 (Fusion All in Party On)
 - Kiro can now use Fusion All during Party On, including the Celebration Garden. Party On no longer blocks or undoes the fusion; the Fusion All party member steps aside while Kiro is fused.
 
