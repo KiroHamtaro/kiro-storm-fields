@@ -15,7 +15,8 @@ Never change canon, names, approved art or numbers without the owner.
 - [x] QA tooling: add a check that `app/index.html` (and the app repo copy) loads with no page errors and has exactly one game `<script>` before the service-worker script. On 20 Dec the SW script had been spliced mid-game and the app copy threw "BOSS is not defined" unnoticed.
   Done 2026-12-20: `qa/appcheck.py` (tier 2 in `run_all.sh`, Storm Fields only) checks script layout + node syntax per inline script, then serves each app copy on localhost, starts a new game and requires no page/console errors and a registered service worker. Verified it flags the pre-fix app copy (2 game scripts, "BOSS is not defined").
 - [ ] Review speaker colour variants flagged by `qa/lint.py` (Aurelith, Nyxara, The Masked Host, The Shadow, A Voice); keep intentional ones, unify accidental ones.
-- [ ] Check every menu and overlay fits phone landscape 844×390 (pause, settings, atlas, sanctuary), not just the dialogue box.
+- [x] Check every menu and overlay fits phone landscape 844×390 (pause, settings, atlas, sanctuary), not just the dialogue box.
+  Done 2026-12-20: new `qa/fit.py` (tier 2) opens start menu, settings, pause, World Atlas, game over and New Game+ at 844×390 and 390×844 and fails if a button is off screen sideways, unreachable vertically without a scroll, or a panel top is cut off. All 12 pass in both games (there is no separate sanctuary overlay). Verified it flags a pause panel pushed off screen.
 - [ ] Offline check: both app links install, cache, and open with the network off after each cache-name bump.
 - [ ] Touch targets: every on-screen button at least 44×44 px on a 390-wide screen.
 

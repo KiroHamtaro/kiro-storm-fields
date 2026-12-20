@@ -1,5 +1,8 @@
 # Changelog
 
+## 20 Dec 2026 (QA: menus on phones)
+- Checked that the start menu, settings, pause, World Atlas, game over and New Game+ screens fit a phone in landscape (844×390) and portrait (390×844): every button is on screen or reachable by scrolling. All fit; no game changes. New check `qa/fit.py` (tier 2) keeps it that way.
+
 ## 20 Dec 2026 (QA tooling)
 - New automatic check (`qa/appcheck.py`, part of tier 2): both app copies must have exactly one game script with the update checker after it, and must load, start a new game and register for offline play with no errors. It catches the 20 Dec app bug. No game changes.
 
