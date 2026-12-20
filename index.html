@@ -31,7 +31,7 @@ canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
 #uE.cool{filter:saturate(.45) brightness(.75)}
 body.nohero #u4O,body.nohero #u4G,body.nohero #u4D,body.nohero #u5O,body.nohero #u5G,body.nohero #u5D{display:none!important}
 </style>
-<style id="heroIconV1">/* HERO_ICON_V1: the three Hero buttons match Crowned Nyxara's: white text, swords above the number; Abyssal Tempest in black */.u5row .ub,.nyxhero{color:#fff!important;font-weight:700!important;text-shadow:0 1px 2px rgba(0,0,0,.95),0 0 4px rgba(0,0,0,.8);white-space:pre-line!important}.u5row .ub span{white-space:pre-line;position:relative;z-index:1}.nyxhero{z-index:30}#uE.tempest,#uE.tempest span{color:#111!important;text-shadow:0 0 3px rgba(255,255,255,.95),0 0 6px rgba(255,230,250,.85)!important}</style></head>
+<style id="heroIconV1">/* HERO_ICON_V1: the three Hero buttons match Crowned Nyxara's: white text, swords above the number; Abyssal Tempest in black */.u5row .ub,.nyxhero{color:#fff!important;font-weight:700!important;text-shadow:0 1px 2px rgba(0,0,0,.95),0 0 4px rgba(0,0,0,.8);white-space:pre-line!important}.u5row .ub span{white-space:pre-line;position:relative;z-index:1}.nyxhero{z-index:30}#uE,#uE span{color:#111!important;text-shadow:0 0 3px rgba(255,255,255,.95),0 0 6px rgba(255,230,250,.85)!important}</style></head>
 <body>
 <canvas id="c"></canvas>
 
@@ -8973,6 +8973,22 @@ function nbOn(){return !!(kcl&&!kcl.cine&&typeof nimbusOn==='function'&&nimbusOn
     if(b.out&&b.k<=0&&Math.hypot(b.out.x-b.x,b.out.y-er(b.out)-60-b.y)<er(b.out)+120){b.k=T.iv;const sv={x:kcl.x,y:kcl.y,ci:kcl.ci,pf:kcl.pf};
       try{kcl.x=b.x;kcl.y=b.y;kcl.ci=b.ci;window.__nbS=1;NBM=.2;kclStrike(b.out)}finally{NBM=0;window.__nbS=0;kcl.x=sv.x;kcl.y=sv.y;kcl.ci=sv.ci;kcl.pf=sv.pf}b.out=null}})}catch(e){NBM=0;window.__nbS=0}}}
 {const _dk=drawKCloud;drawKCloud=function(){_dk.apply(this,arguments);try{if(!NB.length||!nbOn())return;for(const b of NB){const T=KCL[b.ci],pal=kclPal(T);ctx.save();ctx.translate(b.x,b.y+Math.sin(time*3+b.ph)*3);ctx.scale(.42,.42);drawStormBody(pal,b.ph);drawClouds([{x:0,y:0,ph:b.ph,pal,paci:0,noBody:1}]);ctx.restore()}}catch(e){}}}
+
+/* PARTY_MESSIAH_V1: in Party On, Trinity and Fusion All use their ultimate: every 45 s each calls a Messiah Soul
+   that fights for 20 s (it does not split). Party souls leave when Kiro fuses himself. */
+var PMS={Q:rnd(8,15),F:rnd(15,25)};
+{const _uc=updClouds;updClouds=function(dt){try{
+  if(fused&&dclouds.some(c=>c.party))dclouds=dclouds.filter(c=>!c.party);
+  if(!fused&&dclouds.length&&dclouds.every(c=>c.party))P.dupT=8;
+  if(state==='play'&&!dlg&&!trans&&typeof partyModeOn==='function'&&partyModeOn()&&allyMode!=='off'&&!fused){
+    for(const k of ['Q','F']){const i=partyExtra.findIndex(p=>p[0]===k);if(i<0)continue;PMS[k]-=dt;if(PMS[k]>0)continue;
+      if(!enemies.some(e=>!e.dead&&d2(e,P)<(14*CM())**2)){PMS[k]=2;continue}PMS[k]=45;
+      const real=partyAvatarPresent(k);if(real&&k==='F')continue;const b=real?{x:P.x,y:P.y}:partyPos(i);
+      dclouds.push({x:b.x,y:b.y-90,k:.3,th:8,ph:rnd(0,TAU),idx:k==='Q'?1:0,party:k,life:20});burst(b.x,b.y-90,'#3a1050',30);
+      texts.push({x:b.x,y:b.y-110,v:'Messiah Soul!',t:1.4,c:partyExtra[i][1]});toast((k==='Q'?'Trinity':'Fusion All')+' calls a Messiah Soul for 20 seconds!','#b06bff')}}
+  for(const c of dclouds)if(c.party){c.life-=dt;if(c.life<=0){c.gone=1;burst(c.x,c.y,'#b06bff',20)}}
+  if(dclouds.some(c=>c.gone))dclouds=dclouds.filter(c=>!c.gone)}catch(e){}
+  return _uc.apply(this,arguments)}}
 }
 </script>
 </body>
