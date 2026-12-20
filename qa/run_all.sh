@@ -2,7 +2,7 @@
 # Tiered QA runner. Usage: sh qa/run_all.sh <game-html> [quick|full]
 # Prints only failures and one summary line per tier, to keep output (and data use) small.
 # Tier 1 (~10 s): syntax + targeted reliability tests (+ Kiro 2 divine tests).
-# Tier 2 (~4 min): dialogue/visual lint + old saves still load + browser gameplay suite.
+# Tier 2 (~4 min): dialogue/visual lint + old saves still load + app copies load cleanly + browser gameplay suite.
 # Tier 3 (~8 min, full only): 11 story playthroughs + long play session (Storm Fields engine).
 G=${1:-index.html}; MODE=${2:-full}; QA=$(cd "$(dirname "$0")" && pwd); ROOT=$(dirname "$QA"); FAIL=0
 cd "$ROOT"
@@ -17,6 +17,7 @@ timeout 300 python3 "$QA/lint.py" "$G" >/tmp/_lint.txt 2>&1 && echo "T2 lint: $(
 grep "^WARN Screen" /tmp/_lint.txt | head -5
 timeout 240 python3 "$QA/taps.py" "$G" >/tmp/_tp.txt 2>&1 && echo "T2 taps: $(tail -1 /tmp/_tp.txt)" || { echo "T2 FAIL icon taps"; grep "^FAIL" /tmp/_tp.txt | head -6; FAIL=1; }
 timeout 240 python3 "$QA/saves.py" "$G" >/tmp/_sv.txt 2>&1 && echo "T2 saves: $(tail -1 /tmp/_sv.txt)" || { echo "T2 FAIL old saves"; grep "^FAIL" /tmp/_sv.txt | head -6; FAIL=1; }
+[ -f "$QA/appcheck.py" ] && [ -f app/index.html ] && [ "$G" = index.html ] && { timeout 200 python3 "$QA/appcheck.py" >/tmp/_app.txt 2>&1 && echo "T2 $(tail -1 /tmp/_app.txt)" || { echo "T2 FAIL app copies"; grep "^FAIL" /tmp/_app.txt | head -6; FAIL=1; }; }
 [ -f tests/gameplay.py ] && { timeout 450 python3 tests/gameplay.py "$G" >/tmp/_gp.txt 2>&1; n=$(grep -vc PASS /tmp/_gp.txt); [ "$n" = 0 ] && echo "T2 gameplay ok" || { echo "T2 FAIL gameplay"; grep -v PASS /tmp/_gp.txt | head -10; FAIL=1; }; }
 [ "$MODE" = quick ] && { [ $FAIL = 0 ] && echo "RESULT PASS (quick)" || echo "RESULT FAIL"; exit $FAIL; }
 if [ -f "$QA/tall.py" ] && [ -f "$QA/setup.sh" ] && [ "$G" = index.html ]; then
