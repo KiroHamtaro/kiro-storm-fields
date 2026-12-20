@@ -1,5 +1,8 @@
 # Changelog
 
+## 21 Dec 2026 (Nyxara level star)
+- Nyxara's card now shows the black level star like the other heroes, instead of an empty box.
+
 ## 21 Dec 2026 (QA: touch targets)
 - Settings option buttons and the cinematic Skip button are now 44 px tall (were 40 px), the minimum comfortable tap size on phones.
 - New automatic check (`qa/touch.py`) that every visible button on the main screens is at least 44×44 px on a phone. App cache updated to v59-touch1.

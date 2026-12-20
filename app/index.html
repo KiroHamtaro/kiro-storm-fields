@@ -6800,7 +6800,7 @@ for(const nm of['emberTick','emberAdultTick','emberPassTick']){try{const f=eval(
   if(hh)for(const k of['O','G','D']){const el=document.getElementById('bud'+k);if(el)el.classList.add('off')}
   const el=document.getElementById('budE');if(!el)return;const show=!!(!fused&&F&&F.egg);syncFusionPartyCards();el.classList.toggle('off',!show);el.style.display=show?'':'none';el.classList.toggle('hide-hp',partyBarMode!=='on');
   const mx=emberMax(),fr=EMH.rev>0?0:clamp((EMH.hp==null?mx:EMH.hp)/mx,0,1);const fl=el.querySelector('.bud-health i');if(fl)fl.style.width=(fr*100).toFixed(1)+'%';
-  const inf=document.getElementById('budEInfo');const t=EMH.rev>0?`Nyxara · back in ${Math.ceil(EMH.rev)}s`:`Nyxara Lv ${lvS(F.ek||0)} · ${emberCrowned()?'Crowned':emberAdult()?'Dusk Regent':'Hatchling'}`;if(inf&&inf.textContent!==t)inf.textContent=t}}
+  const inf=document.getElementById('budEInfo');const t=EMH.rev>0?`Nyxara · back in ${Math.ceil(EMH.rev)}s`:`Nyxara Lv ${lvS(F.ek||0)} · ${emberCrowned()?'Crowned':emberAdult()?'Dusk Regent':'Hatchling'}`;if(inf&&inf.dataset.t!==t){inf.dataset.t=t;inf.innerHTML=htmlStars(t)}}}
 
 /* =====================================================================
    ASHGRIM'S HOLLOW: Nyxara's act in New Game+
