@@ -14,7 +14,8 @@ Never change canon, names, approved art or numbers without the owner.
   Done 2026-12-20: both names map to the cloud portrait in all copies (lint now 5 warnings, colour variants only).
 - [x] QA tooling: add a check that `app/index.html` (and the app repo copy) loads with no page errors and has exactly one game `<script>` before the service-worker script. On 20 Dec the SW script had been spliced mid-game and the app copy threw "BOSS is not defined" unnoticed.
   Done 2026-12-20: `qa/appcheck.py` (tier 2 in `run_all.sh`, Storm Fields only) checks script layout + node syntax per inline script, then serves each app copy on localhost, starts a new game and requires no page/console errors and a registered service worker. Verified it flags the pre-fix app copy (2 game scripts, "BOSS is not defined").
-- [ ] Review speaker colour variants flagged by `qa/lint.py` (Aurelith, Nyxara, The Masked Host, The Shadow, A Voice); keep intentional ones, unify accidental ones.
+- [x] Review speaker colour variants flagged by `qa/lint.py` (Aurelith, Nyxara, The Masked Host, The Shadow, A Voice); keep intentional ones, unify accidental ones.
+  Done 2026-12-20: The Shadow's Heart Trial line used #c08bff, a near-copy of his usual #d48bff; now #d48bff in all copies. Kept as intentional: the finale scene's per-line palette (Aurelith #ffe0a0/#ffe2a0, Nyxara #ffb8e8), The Masked Host's lighter tones in his late talks, A Voice's warmer gold in the trial intro. Lint now 4 warnings.
 - [x] Check every menu and overlay fits phone landscape 844×390 (pause, settings, atlas, sanctuary), not just the dialogue box.
   Done 2026-12-20: new `qa/fit.py` (tier 2) opens start menu, settings, pause, World Atlas, game over and New Game+ at 844×390 and 390×844 and fails if a button is off screen sideways, unreachable vertically without a scroll, or a panel top is cut off. All 12 pass in both games (there is no separate sanctuary overlay). Verified it flags a pause panel pushed off screen.
 - [ ] Offline check: both app links install, cache, and open with the network off after each cache-name bump.
@@ -25,3 +26,4 @@ Never change canon, names, approved art or numbers without the owner.
 
 ## Waiting for owner
 (Visual changes and proposals that need a yes.)
+- 2026-12-20 `proposal/app-sync-20dec` in kiro-storm-fields-app: the private app was still on 19 Dec (missing all 20 Dec game changes, and its update-checker script was spliced mid-game). The branch applies the public game's own diff since then, so its index.html matches the public app copy exactly; cache `v61-baby2`. ~300 lines, so waiting for a yes before merging to main.

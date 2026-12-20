@@ -8438,7 +8438,7 @@ function partyModeOn(){return !!(F&&!soloL()&&((land==='balloonroom'&&a4S()?.st=
 {const old=objTarget;objTarget=function(){if(a4Active())return null;return old.apply(this,arguments)}}
 function a4Enter(a,st,l,lines){const s=a4S();s.a=a;s.st=st;s.k=0;setupLand(l,false,false);dialog(lines);save()}
 function a4Tick(){if(!F||slot!=='P'||ng%2!==1||state!=='play'||dlg||trans||cine)return;
- if(!F.n4&&F.n3?.st==='done'){F.n4={a:9,st:'hunt',k:0,i:0};a4Enter(9,'hunt','hearttrial',[['The Shadow','The Purge taught you to wield the balance. Now learn what your power weighs. A world of challengers awaits, each a thousand times stronger.','#c08bff'],['Kiro','Kyu! (He takes the first step. Power is a responsibility, not a crown.)',SP]]);return}
+ if(!F.n4&&F.n3?.st==='done'){F.n4={a:9,st:'hunt',k:0,i:0};a4Enter(9,'hunt','hearttrial',[['The Shadow','The Purge taught you to wield the balance. Now learn what your power weighs. A world of challengers awaits, each a thousand times stronger.','#d48bff'],['Kiro','Kyu! (He takes the first step. Power is a responsibility, not a crown.)',SP]]);return}
  const a=a4S();if(!a||a.done)return;
  const want=a.a===9?'hearttrial':a.a===10?'heartmirror':a.st==='party'?'balloonroom':'heartarena';
  if(land!==want){setupLand(want,false,false);return}
