@@ -1,5 +1,8 @@
 # Changelog
 
+## 21 Dec 2026 (Tempest button)
+- Crowned Nyxara's button: once Abyssal Tempest is summoned, it stays on the field and the button shows its cooldown sweep like Seven Sins ("Tempest 20s"). While it is out or cooling down, tapping the same button uses the Dusk Regent rotation (Feather Eclipse, Blindsight Veil, Last King's Roar).
+
 ## 21 Dec 2026 (Nyxara from the start)
 - Once Nyxara is unlocked, she is in the team from the start of NG+2 and every later run, with the forms she has earned. Aurelith, Vaelzareth and Dravoryn still join along the way in even runs.
 

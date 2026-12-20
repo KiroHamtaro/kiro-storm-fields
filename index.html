@@ -7917,7 +7917,7 @@ function ceTempest(manual){if(!manual||!ceOn()||!emberOn())return false;if(CE.te
   if(!ceVis(16*CM()).length){if(manual)toast('Nyxara: no enemies in range.','#b07aff');return false}
   CE.tem={x:EMB.x+(EMB.face||1)*3*CM(),y:EMB.y,t:30,T:30,R:3*CM(),pull:10*CM(),tk:0,fk:1,rt:0,tx:EMB.x,ty:EMB.y,ph:Math.random()*9};CE.tcd=45*cdM()*(infOn()?.5:1);CE.fanT=.6;EMB.puff=.4;
   ultCue('E','Abyssal Tempest');flash=Math.max(flash,.35);shake=Math.max(shake,12);return true}
-{const _eu=emberUlt;emberUlt=function(manual){if(manual&&emberCrowned()&&EMB)return ceTempest(true);return _eu.apply(this,arguments)}}
+{const _eu=emberUlt;emberUlt=function(manual){if(manual&&emberCrowned()&&EMB&&!CE.tem&&!(CE.tcd>0))return ceTempest(true);return _eu.apply(this,arguments)}}/* TEMPEST_BTN_V1: once Abyssal Tempest is out (active or cooling down), the same button uses the Dusk Regent rotation */
 function ceTemTick(dt){CE.tcd=Math.max(0,CE.tcd-dt);if(fused||kFinalOn()||!emberOn()){CE.dfb=[];CE.tem=null;return}const w=CE.tem;
   for(const f of CE.dfb){f.life-=dt;f.x+=f.vx*dt;f.y+=f.vy*dt;f.tr.push([f.x,f.y]);if(f.tr.length>6)f.tr.shift();
     for(const e of enemies){if(e.dead||e.hd1>0||f.hit.has(e.id))continue;if(d2(e,f)<(22+er(e))**2){f.hit.add(e.id);ceDmg(()=>teamHit(e,emDmg(3),P));if(f.hit.size>=12){f.life=0;break}}}}
@@ -7933,7 +7933,7 @@ function ceTemTick(dt){CE.tcd=Math.max(0,CE.tcd-dt);if(fused||kFinalOn()||!ember
   // dark fireballs in every direction
   w.fk-=dt;if(w.fk<=0){w.fk=2;const n=16,o=Math.random()*TAU;for(let i=0;i<n;i++){const a=o+i*TAU/n;CE.dfb.push({x:w.x,y:w.y-60,vx:Math.cos(a)*520,vy:Math.sin(a)*520*.75,life:2.6,hit:new Set(),tr:[]})}shake=Math.max(shake,5)}}
 {const _u=update;update=function(dt){_u(dt);try{if(state==='play'&&!dlg)ceTemTick(dt)}catch(e){console.error(e)}}}
-{const _ui=uiEmberUlt;uiEmberUlt=function(){const r=_ui.apply(this,arguments);try{const b=document.getElementById('uE');if(b&&!b.hidden&&emberCrowned()){const cd=CE.tcd,txt='Abyssal\nTempest\n'+(CE.tem?'Active '+Math.ceil(CE.tem.t)+'s':cd>0?Math.ceil(cd)+'s':'');if(b.dataset.t!==txt){b.dataset.t=txt;const s=document.getElementById('uEt');s.style.whiteSpace='pre-line';s.textContent=txt}b.classList.toggle('cool',cd>0&&!CE.tem);b.style.setProperty('--p',cd>0?Math.round(cd/45*100):0)}}catch(e){}return r}}
+{const _ui=uiEmberUlt;uiEmberUlt=function(){const r=_ui.apply(this,arguments);try{const b=document.getElementById('uE');if(b&&!b.hidden&&emberCrowned()){const cd=CE.tcd,out=!!CE.tem||cd>0;let txt;if(!out)txt='Abyssal\nTempest';else{const i=(EMB.rot||0)%3,rc=EMU.cd[i];txt=EMU.names[i].replace(' ','\n')+(rc>0?' '+Math.ceil(rc)+'s':'')+'\nTempest '+Math.ceil(cd)+'s'}if(b.dataset.t!==txt){b.dataset.t=txt;const s=document.getElementById('uEt');s.style.whiteSpace='pre-line';s.textContent=txt}b.classList.toggle('cool',cd>0);b.style.setProperty('--p',cd>0?Math.round(cd/(45*cdM()*(infOn()?.5:1))*100):0)}}catch(e){}return r}}
 function drawTempest(){const w=CE.tem;if(!w&&!CE.dfb.length)return;ctx.save();ctx.setTransform(DPR*cam.s,0,0,DPR*cam.s,DPR*(VW/2-cam.x*cam.s),DPR*(VH/2-cam.y*cam.s));const t=time;
   if(w){const a=Math.min(1,w.t/.6,(w.T-w.t)/.4+.2),R=w.R;ctx.save();ctx.translate(w.x,w.y);ctx.globalAlpha=a;
     // pull field on the ground
