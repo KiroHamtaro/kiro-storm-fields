@@ -5513,9 +5513,9 @@ $('ccGo').onclick=openCC;$('dSkip').addEventListener('pointerdown',e=>{e.prevent
 $('pauseBtn').onclick=()=>pause(state==='play');$('atlasBtn').onclick=openAtlas;$('atlasClose').onclick=closeAtlas;$('atlasX').onclick=closeAtlas;$('atlasOv').addEventListener('click',e=>{if(e.target===$('atlasOv'))closeAtlas()});$('menuBtn').onclick=()=>{if(!save()){indicateSave(false);return}resetCombatInput();cloudPush(true);showMenu()};
 $('dlgOv').onclick=e=>{if(e.target&&e.target.id==='dSkip')return;advDlg()};
 const mm={p:$('mPanel')};const ngOK=s=>!!(s&&s.F&&(safeNG(s.ng)%2===1?s.F.n4?.done:s.F.n4?.done||s.F.father&&s.F.shadow));
-function mmShow(html){$('mMain').hidden=true;$('setPanel').hidden=true;mm.p.hidden=false;mm.p.innerHTML=html+'<button class="go alt" id="mpBack">Back</button>';$('mpBack').onclick=mmRefresh}
+function mmShow(html){html=String(html).replace(/\uE010/g,'<span style="color:#ff3030">★</span>').replace(/\uE011/g,'<span style="color:#000;-webkit-text-stroke:1px #fff">★</span>');$('mMain').hidden=true;$('setPanel').hidden=true;mm.p.hidden=false;mm.p.innerHTML=html+'<button class="go alt" id="mpBack">Back</button>';$('mpBack').onclick=mmRefresh}
 function mmRefresh(){mm.c=0;mm.p.hidden=true;$('setPanel').hidden=true;$('mMain').hidden=false;const sP=loadSave('P'),sM=loadSave('M'),archives=archivedSaves();
- $('mContI').textContent=sP?slotInfo(sP).replace(/<[^>]*>/g,''):'No game yet';$('mCont').classList.toggle('lock',!sP);
+ $('mContI').innerHTML=sP?htmlStars(slotInfo(sP).replace(/<[^>]*>/g,'')):'No game yet';$('mCont').classList.toggle('lock',!sP);
  const ok=ngOK(sP);$('mNgpI').textContent=ok?`Ready: NG+${safeNG(sP.ng)+1}`:(safeNG(sP?.ng)%2===1?'Locked: complete the Ultimate trials and Celebration Garden':'Locked: defeat the Father and the Shadow');$('mNgp').classList.toggle('lock',!ok);
  $('mLoadI').textContent=archives.length?`${archives.length} archived game${archives.length===1?'':'s'}`:sM?'Manual save available':sP?'Continue save available':'Empty';$('mLoad').classList.toggle('lock',!sM&&!sP&&!archives.length)}
 $('mNew').onclick=()=>{
@@ -5549,7 +5549,7 @@ $('mLoad').onclick=()=>{
 $('mCC').onclick=()=>$('ccGo').click();
 $('mSet').onclick=()=>{$('mMain').hidden=true;mm.p.hidden=true;$('setPanel').hidden=false;buildOpts()};
 $('setBack').onclick=mmRefresh;
-function msRefresh(){const sM=loadSave('M'),can=slot==='P'&&(!sM||(campaignId(sM)&&F&&(campaignId(sM)===campaignId({F}))));$('msBtn').hidden=!can;$('msTxt').textContent=can?(sM?'Saved slot: '+slotInfo(sM).replace(/<[^>]*>/g,'')+' · '+new Date(sM.ts||Date.now()).toLocaleString():'Your manual save slot is empty.'):'The manual save slot belongs to another game. Delete it in Load Saved Data on the main menu to save this game there.'}
+function msRefresh(){const sM=loadSave('M'),can=slot==='P'&&(!sM||(campaignId(sM)&&F&&(campaignId(sM)===campaignId({F}))));$('msBtn').hidden=!can;$('msTxt').innerHTML=htmlStars(can?(sM?'Saved slot: '+slotInfo(sM).replace(/<[^>]*>/g,'')+' · '+new Date(sM.ts||Date.now()).toLocaleString():'Your manual save slot is empty.'):'The manual save slot belongs to another game. Delete it in Load Saved Data on the main menu to save this game there.')}
 $('msBtn').onclick=()=>{if(slot!=='P')return;const sM=loadSave('M');if(sM&&!(campaignId(sM)&&F&&(campaignId(sM)===campaignId({F}))))return;try{localStorage.setItem(key('M'),JSON.stringify(saveObj()))}catch(e){toast('Could not save the game. Free up storage and try again.','#ff8a8a');return}save();msRefresh();toast('Game saved to the manual save slot.','#9dff9a')};
 let ascSet=false,ascMode='off';try{ascMode=localStorage.getItem('kiroAsc')||'off';if(!['on','auto','off'].includes(ascMode))ascMode='off';ascSet=ascMode!=='off'}catch(e){}const ascU=()=>{try{return TITLES.slice(0,4).every(t=>titles[t[0]])}catch(e){return false}},ascOn=()=>ascSet&&ascU();
 let lblMode='auto',dmgNums=true;try{lblMode=localStorage.getItem('kiroLbl')||'auto';dmgNums=localStorage.getItem('kiroDN')!=='off'}catch(e){}

@@ -1,5 +1,8 @@
 # Changelog
 
+## 21 Dec 2026 (level stars in menus)
+- The main menu's Continue line, the pause menu's manual save line, and the Load Saved Data panels now show level stars instead of empty boxes at very high levels.
+
 ## 21 Dec 2026 (Nyxara level star)
 - Nyxara's card now shows the black level star like the other heroes, instead of an empty box.
 
