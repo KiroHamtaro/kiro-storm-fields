@@ -1,5 +1,8 @@
 # Changelog
 
+## 21 Dec 2026 (Fusion All in Party On)
+- Kiro can now use Fusion All during Party On, including the Celebration Garden. Party On no longer blocks or undoes the fusion; the Fusion All party member steps aside while Kiro is fused.
+
 ## 21 Dec 2026 (level stars in menus)
 - The main menu's Continue line, the pause menu's manual save line, and the Load Saved Data panels now show level stars instead of empty boxes at very high levels.
 
