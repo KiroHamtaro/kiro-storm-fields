@@ -1,5 +1,8 @@
 # Changelog
 
+## 20 Dec 2026 (QA: offline check)
+- New automatic check that both app versions and Kiro 2 install, cache their files and open with the network off. All pass. No game changes.
+
 ## 20 Dec 2026 (Party On Messiah Souls)
 - Adult Nyxara's rotating ultimates button now uses black text, like Abyssal Tempest.
 - Party On: Trinity and Fusion All use their ultimate. Every 45 s each calls a Messiah Soul that fights for 20 s (it does not split, and leaves if Kiro fuses himself).
