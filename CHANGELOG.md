@@ -1,5 +1,9 @@
 # Changelog
 
+## 22 Dec 2026 (QA: left-handed layout in landscape)
+- Left-handed button side, phone landscape: the Trinity Summon and Fusion All buttons moved to the right and covered the Atlas and pause buttons. They now sit lower, below Atlas and pause, at every button size.
+- Left-handed: the "Drag here to move" hint now follows the movement area to the right side instead of sitting under the Auto button.
+
 ## 21 Dec 2026 (new settings)
 - New settings: Button size (Normal, Large, Extra large), High-contrast buttons, Cooldown numbers (Show or Sweep only), Screen shake (Full, Low, Off), Flash effects (Full or Reduced), Party On effects (Full or Simple), Button side (Right- or Left-handed), Dialogue text size (Normal or Large), Story pace in New Game+ (Full, Short, Minimal). Saved on this device.
 - With big buttons, the Crown moves beside the Hero column instead of covering the pause button.
