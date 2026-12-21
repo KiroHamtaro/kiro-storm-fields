@@ -1,5 +1,8 @@
 # Changelog
 
+## 21 Dec 2026 (QA: Nyxara button in landscape)
+- Phone landscape: the Crowned Nyxara button is smaller there (60 px), so the move name, Tempest countdown and "Tempest" label spilled out of the circle and the label was cut off. They now use slightly smaller text in landscape and fit inside the button. Portrait is unchanged.
+
 ## 21 Dec 2026 (Nyxara button readability)
 - Crowned Nyxara's button while Tempest is out: the move name sits on top in small text, the Tempest countdown is big and bold (19 px), with a small "Tempest" label, all in white on the dark cooldown sweep.
 - How to Play now says Ascended Forms unlock after New Game+ 1, and that Nyxara stays in even runs once unlocked.
