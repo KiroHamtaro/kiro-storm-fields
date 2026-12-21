@@ -1,5 +1,9 @@
 # Changelog
 
+## 21 Dec 2026 (Nyxara button readability)
+- Crowned Nyxara's button while Tempest is out: the move name sits on top in small text, the Tempest countdown is big and bold (19 px), with a small "Tempest" label, all in white on the dark cooldown sweep.
+- How to Play now says Ascended Forms unlock after New Game+ 1, and that Nyxara stays in even runs once unlocked.
+
 ## 21 Dec 2026 (Tempest button)
 - Crowned Nyxara's button: once Abyssal Tempest is summoned, it stays on the field and the button shows its cooldown sweep like Seven Sins ("Tempest 20s"). While it is out or cooling down, tapping the same button uses the Dusk Regent rotation (Feather Eclipse, Blindsight Veil, Last King's Roar).
 
