@@ -1,5 +1,10 @@
 # Changelog
 
+## 21 Dec 2026 (new settings)
+- New settings: Button size (Normal, Large, Extra large), High-contrast buttons, Cooldown numbers (Show or Sweep only), Screen shake (Full, Low, Off), Flash effects (Full or Reduced), Party On effects (Full or Simple), Button side (Right- or Left-handed), Dialogue text size (Normal or Large), Story pace in New Game+ (Full, Short, Minimal). Saved on this device.
+- With big buttons, the Crown moves beside the Hero column instead of covering the pause button.
+- Nyxara's ultimate button is now the same size as the other heroes' ultimates; while Abyssal Tempest cools down it shows the next Dusk Regent move and the Tempest countdown only.
+
 ## 21 Dec 2026 (QA: Nyxara button in landscape)
 - Phone landscape: the Crowned Nyxara button is smaller there (60 px), so the move name, Tempest countdown and "Tempest" label spilled out of the circle and the label was cut off. They now use slightly smaller text in landscape and fit inside the button. Portrait is unchanged.
 
