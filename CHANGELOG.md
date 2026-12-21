@@ -1,5 +1,8 @@
 # Changelog
 
+## 22 Dec 2026 (more settings)
+- New settings: Auto-use ultimates (Off, Heroes, All), Hint arrows (On, Faint, Off), Confirm before New Game+ (tap the button twice), Night mode (dimmer screen).
+
 ## 22 Dec 2026 (QA: left-handed layout in landscape)
 - Left-handed button side, phone landscape: the Trinity Summon and Fusion All buttons moved to the right and covered the Atlas and pause buttons. They now sit lower, below Atlas and pause, at every button size.
 - Left-handed: the "Drag here to move" hint now follows the movement area to the right side instead of sitting under the Auto button.

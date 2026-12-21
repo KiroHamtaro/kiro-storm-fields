@@ -46,7 +46,7 @@ body.ux-left #joyZone{left:auto!important;right:0!important}
 body.ux-left .hint{left:auto!important;right:calc(env(safe-area-inset-right) + 22px)!important}
 @media (orientation:landscape){body.ux-left .spc{bottom:calc(env(safe-area-inset-bottom) + 70px)!important}}
 body.ux-dlgl #dTxt{font-size:19.5px!important;line-height:1.5!important}
-</style><style id="nxSizeV1">/* NYX_SIZE_V1: Nyxara's ultimate button is the same size as the other heroes' ultimates */body #uE{width:54px!important;height:54px!important;font-size:9.5px!important;padding:0 2px!important}body #uE .nxm{font-size:7.5px!important;line-height:1!important}body #uE .nxc{font-size:15px!important;margin-top:0!important}body #uE .nxl{font-size:7px!important}</style></head>
+</style><style id="nxSizeV1">/* NYX_SIZE_V1: Nyxara's ultimate button is the same size as the other heroes' ultimates */body #uE{width:54px!important;height:54px!important;font-size:9.5px!important;padding:0 2px!important}body #uE .nxm{font-size:7.5px!important;line-height:1!important}body #uE .nxc{font-size:15px!important;margin-top:0!important}body #uE .nxl{font-size:7px!important}</style><style id="uxV2">/* UX_SETTINGS_V2: night mode */body.ux-night canvas{filter:brightness(.7) saturate(.88)}#ngpGo.uxconfirm{background:#ffcf4a!important;color:#2a1600!important;box-shadow:0 0 0 3px #fff,0 0 14px #ffcf4a!important}</style></head>
 <body>
 <canvas id="c"></canvas>
 
@@ -9100,6 +9100,20 @@ try{new MutationObserver(()=>{if(UX.cdn==='off')uxStrip()}).observe(document.bod
 {const _dU=dialog;dialog=function(lines,cb){try{if(UX.pace==='min'&&typeof ng!=='undefined'&&ng>=1&&!cb&&Array.isArray(lines)&&lines.length>2)lines=lines.slice(0,2)}catch(e){}return _dU.call(this,lines,cb)}}
 {const _er=emReady;emReady=function(){if(UX.pace==='full')return true;if(UX.pace==='min'&&ng>=1){emQ.length=0;return false}return _er.apply(this,arguments)}}
 {const _et=emTake;emTake=function(){if(UX.pace==='full')return emQ.shift();return _et.apply(this,arguments)}}
+uxApply();
+
+/* UX_SETTINGS_V2: auto-use ultimates, hint arrows, confirm before New Game+, night mode */
+Object.assign(UX,Object.assign({aut:'off',hint:'on',ngc:'on',night:'off'},(()=>{try{return JSON.parse(localStorage.getItem('kiroUX')||'{}')}catch(e){return{}}})()));
+UX_ROWS.push(['aut','Auto-use ultimates',[['off','Off'],['heroes','Heroes'],['all','All']]],['hint','Hint arrows',[['on','On'],['faint','Faint'],['off','Off']]],
+ ['ngc','Confirm before New Game+',[['on','On'],['off','Off']]],['night','Night mode (dimmer screen)',[['off','Off'],['on','On']]]);
+{const _ua=uxApply;uxApply=function(){document.body.classList.toggle('ux-night',UX.night==='on');return _ua.apply(this,arguments)}}
+var UXA=0;
+{const _uA=update;update=function(dt){const r=_uA.apply(this,arguments);try{if(UX.aut!=='off'&&state==='play'&&!dlg&&!trans&&!cine){UXA-=dt;if(UXA<=0){UXA=.5;
+  if(enemies.some(e=>!e.dead&&d2(e,P)<(12*CM())**2)){for(const [k,b] of [['O',O],['G',G],['D',D]])if(!((b.c4||0)>0)&&u4ok(k))ult4(k);
+   try{if(typeof emberCrowned==='function'&&emberCrowned()&&EMB&&!CE.tem&&!(CE.tcd>0))emberUlt(true)}catch(e){}
+   if(UX.aut==='all'&&!(P.tcd>0))thunderWant=true}}}}catch(e){}return r}}
+{const _nh=drawNavHud;drawNavHud=function(){if(UX.hint==='off')return;if(UX.hint==='faint'){ctx.save();ctx.globalAlpha*=.45;try{return _nh.apply(this,arguments)}finally{ctx.restore()}}return _nh.apply(this,arguments)}}
+{const g=$('ngpGo'),o=g.onclick;let armed=0,old='';g.onclick=function(e){if(UX.ngc==='on'&&performance.now()>armed){armed=performance.now()+4000;old=g.textContent;g.textContent='Tap again to confirm';g.classList.add('uxconfirm');setTimeout(()=>{if(performance.now()>=armed-50&&g.textContent==='Tap again to confirm'){g.textContent=old;g.classList.remove('uxconfirm')}},4000);return}armed=0;g.classList.remove('uxconfirm');if(old&&g.textContent==='Tap again to confirm')g.textContent=old;return o.call(this,e)}}
 uxApply();
 }
 </script>
