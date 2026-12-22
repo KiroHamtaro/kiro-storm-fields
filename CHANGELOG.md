@@ -1,5 +1,12 @@
 # Changelog
 
+## 23 Dec 2026 (cooldown card, Masked Host helpers, boss rush)
+- The Storm Cloud and Elder Nimbus's baby clouds now use every cooldown reduction.
+- Pause menu: a Cooldowns card shows your total cut and where it comes from.
+- Unified World: "Masked Host 37/100" progress in the top card; Boss rush (setting, on by default) spawns bosses twice as often after 50.
+- Masked Host: "Host weakened ×N (−X%)" shows in the fight and on the loss screen; "Retry the Masked Host now" restarts at once, with no pop-up.
+- Songs show a "−20%" pop-up over each button they shorten; Hero buttons and the Crown glow for 2 s when ready.
+
 ## 22 Dec 2026 (cooldowns and the Masked Host)
 - Cooldowns: every cooldown reduction now also shortens the Hero forms and the Crown; Infernal also halves Nyxara's Dusk Regent rotation; Party On ultimates use all reductions; songs also shorten Kiro's Thunder, Release/Gather and Omni Slash; Star power cuts cooldowns 5%, 10% or 15%; Elder Nimbus's Healing Rain cuts every cooldown 10%. Cooldowns can never be cut more than 95%.
 - The Masked Host now appears after 100 bosses in the Unified World (was 1000).
