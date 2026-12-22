@@ -1,5 +1,8 @@
 # Changelog
 
+## 23 Dec 2026 (Masked Host retry fix)
+- "Retry the Masked Host now" restores Kiro's health and counts as the Host's trial again. Before, Kiro started the retry with no health, fell at once, and the loss was not counted as a Host attempt (no weakening, no retry button).
+
 ## 23 Dec 2026 (tap alignment)
 - iPhone: button taps now line up with the drawn buttons. Big button sizes use transform scaling instead of zoom, and the page stays pinned to the top so fixed buttons can't drift below their touch areas.
 
