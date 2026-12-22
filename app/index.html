@@ -35,7 +35,7 @@ canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
 body.nohero #u4O,body.nohero #u4G,body.nohero #u4D,body.nohero #u5O,body.nohero #u5G,body.nohero #u5D{display:none!important}
 </style>
 <style id="heroIconV1">/* HERO_ICON_V1: the three Hero buttons match Crowned Nyxara's: white text, swords above the number; Abyssal Tempest in black */.u5row .ub,.nyxhero{color:#fff!important;font-weight:700!important;text-shadow:0 1px 2px rgba(0,0,0,.95),0 0 4px rgba(0,0,0,.8);white-space:pre-line!important}.u5row .ub span{white-space:pre-line;position:relative;z-index:1}.nyxhero{z-index:30}#uE,#uE span{color:#111!important;text-shadow:0 0 3px rgba(255,255,255,.95),0 0 6px rgba(255,230,250,.85)!important}</style><style id="nxBtnV1">/* NYX_BTN_READ_V1: easier-to-read Crowned Nyxara button while Tempest is out */#uE .nxm{display:block;font-size:9.5px;line-height:1.05;font-weight:700}#uE .nxc{display:block;font-size:19px;line-height:1;font-weight:900;margin-top:1px}#uE .nxl{display:block;font-size:8.5px;font-style:normal;letter-spacing:.3px;opacity:.9}@media (orientation:landscape) and (max-height:520px){#uE .nxm{font-size:7.5px;line-height:1}#uE .nxc{font-size:16px}#uE .nxl{font-size:7.5px;letter-spacing:0}}#uE.cool,#uE.cool span,#uE.cool b,#uE.cool i{color:#fff!important;text-shadow:0 1px 2px #000,0 0 4px #000!important}</style><style id="uxV1">/* UX_SETTINGS_V1 */
-body.ux-l .ctrl,body.ux-l .ult,body.ux-l .u5row,body.ux-l .spc{zoom:1.1}body.ux-xl .ctrl,body.ux-xl .ult,body.ux-xl .u5row,body.ux-xl .spc{zoom:1.2}
+/* UX_SCALE_V2: big buttons use transform scale (taps line up with the drawn buttons on iPhone; zoom did not) */
 body.ux-l #uEC{scale:1.1}body.ux-xl #uEC{scale:1.2}
 body.ux-hc .ctrl button,body.ux-hc .ult button,body.ux-hc .ub,body.ux-hc #uEC,body.ux-hc .spc button,body.ux-hc #uE{box-shadow:0 0 0 2px #000,0 0 0 4px #fff!important}
 body.ux-hc .ctrl button,body.ux-hc .ctrl button *,body.ux-hc .ult button,body.ux-hc .ult button *,body.ux-hc .ub,body.ux-hc .ub *,body.ux-hc #uEC,body.ux-hc .spc button,body.ux-hc .spc button *,body.ux-hc #uE,body.ux-hc #uE span,body.ux-hc #uE b,body.ux-hc #uE i{color:#fff!important;font-weight:800!important;text-shadow:-1px -1px 0 #000,1px -1px 0 #000,-1px 1px 0 #000,1px 1px 0 #000,0 0 4px #000!important}
@@ -9142,6 +9142,19 @@ var QOL={t:0,c5:{}};
   for(const el of document.querySelectorAll('.ult button.cool,.u5row .ub.live,.u5row .ub,#uE.cool,#uEC,#thunder,#rel')){if(n>=8)break;if(el.hidden||el.getBoundingClientRect().width===0)continue;
     const cool=el.classList.contains('cool')||/\d+s/.test(el.textContent);if(!cool)continue;const rc=el.getBoundingClientRect(),p=document.createElement('div');p.className='cdpop';p.textContent=pct;p.style.left=(rc.left+rc.width/2)+'px';p.style.top=(rc.top-4)+'px';document.body.appendChild(p);setTimeout(()=>p.remove(),950);n++}}}catch(e){}return r}}
 {const _ov=playerDown;playerDown=function(){const wasHost=F&&F.hostActive;const r=_ov.apply(this,arguments);try{if(wasHost){const n=F.hostDeaths||0;$('overTxt').innerHTML+='<br><b style="color:#ffcf8a">Host weakened ×'+n+' (−'+Math.round((1-Math.pow(.9,n))*100)+'% strength)</b>';$('againBtn').textContent='Retry the Masked Host now'}}catch(e){}return r}}
+
+/* UX_SCALE_V2: scale the button groups from the nearest bottom screen corner with transform, so touch areas match what is drawn */
+function uxScale(){const z=window.UXZ||1;for(const el of document.querySelectorAll('.ctrl,.ult,.u5row,.spc')){el.style.transform='';el.style.transformOrigin='';if(z===1)continue;const r=el.getBoundingClientRect();if(!r.width)continue;
+  const ox=(r.left+r.width/2>innerWidth/2)?innerWidth-r.left:-r.left,oy=innerHeight-r.top;el.style.transformOrigin=ox+'px '+oy+'px';el.style.transform='scale('+z+')'}}
+{const _ua2=uxApply;uxApply=function(){const r=_ua2.apply(this,arguments);try{uxScale()}catch(e){}return r}}
+addEventListener('resize',()=>{try{setTimeout(uxScale,120)}catch(e){}});var UXS=0;
+{const _us=update;update=function(dt){const r=_us.apply(this,arguments);UXS-=dt;if(UXS<=0){UXS=1.5;try{if((window.UXZ||1)!==1)uxScale()}catch(e){}}return r}}
+uxApply();
+
+/* TAP_ALIGN_V1: on iPhone, a page that was nudged by scrolling draws fixed buttons lower than where taps land. Keep the page pinned to the top. */
+function tapPin(){try{if(scrollX||scrollY)scrollTo(0,0);const se=document.scrollingElement;if(se&&(se.scrollTop||se.scrollLeft)){se.scrollTop=0;se.scrollLeft=0}if(document.body.scrollTop)document.body.scrollTop=0}catch(e){}}
+addEventListener('scroll',tapPin,{passive:true});try{visualViewport&&visualViewport.addEventListener('scroll',tapPin);visualViewport&&visualViewport.addEventListener('resize',()=>setTimeout(()=>{tapPin();try{uxScale()}catch(e){}},150))}catch(e){}
+addEventListener('focusout',()=>setTimeout(tapPin,60));addEventListener('orientationchange',()=>setTimeout(tapPin,300));setInterval(tapPin,800);
 }
 </script>
 <script>

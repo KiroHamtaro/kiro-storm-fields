@@ -1,5 +1,8 @@
 # Changelog
 
+## 23 Dec 2026 (tap alignment)
+- iPhone: button taps now line up with the drawn buttons. Big button sizes use transform scaling instead of zoom, and the page stays pinned to the top so fixed buttons can't drift below their touch areas.
+
 ## 23 Dec 2026 (cooldown card, Masked Host helpers, boss rush)
 - The Storm Cloud and Elder Nimbus's baby clouds now use every cooldown reduction.
 - Pause menu: a Cooldowns card shows your total cut and where it comes from.
