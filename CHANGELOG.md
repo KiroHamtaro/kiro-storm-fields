@@ -1,5 +1,10 @@
 # Changelog
 
+## 23 Dec 2026 (arrow safety pass, health bars option)
+- The guide arrow is now drawn in a final safety pass, so a problem earlier in the frame can no longer hide it.
+- The pause menu's "Party health bars" row now has its Show and Hide buttons (they were only filled in on the main settings screen).
+- The pause menu shows the build name at the bottom, so an old cached copy is easy to spot.
+
 ## 23 Dec 2026 (guide arrow under the top cards)
 - When the target is above Kiro and off screen, the guide arrow used to sit at a fixed height that was hidden behind the stats card, buffs line and hero cards. It now sits just below whatever is at the top of the screen.
 
