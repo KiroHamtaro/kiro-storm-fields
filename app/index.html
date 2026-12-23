@@ -49,7 +49,7 @@ body.ux-left #joyZone{left:auto!important;right:0!important}
 body.ux-left .hint{left:auto!important;right:calc(env(safe-area-inset-right) + 22px)!important}
 @media (orientation:landscape){body.ux-left .spc{bottom:calc(env(safe-area-inset-bottom) + 70px)!important}}
 body.ux-dlgl #dTxt{font-size:19.5px!important;line-height:1.5!important}
-</style><style id="nxSizeV1">/* NYX_SIZE_V1: Nyxara's ultimate button is the same size as the other heroes' ultimates */body #uE{width:54px!important;height:54px!important;font-size:9.5px!important;padding:0 2px!important}body #uE .nxm{font-size:7.5px!important;line-height:1!important}body #uE .nxc{font-size:15px!important;margin-top:0!important}body #uE .nxl{font-size:7px!important}</style><style id="uxV2">/* UX_SETTINGS_V2: night mode */body.ux-night canvas{filter:brightness(.7) saturate(.88)}#ngpGo.uxconfirm{background:#ffcf4a!important;color:#2a1600!important;box-shadow:0 0 0 3px #fff,0 0 14px #ffcf4a!important}</style><style id="b8V1">/* QOL8_V1 */#hostProg,#hostWeak{display:inline-block;margin-top:3px;background:rgba(40,20,70,.85);color:#f1e6ff;border:1px solid #b98cff;border-radius:9px;padding:1px 7px;font:700 11px system-ui;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}#hostWeak{border-color:#ffb36b;color:#ffe3c4}#hostProg[hidden],#hostWeak[hidden]{display:none!important}#cdCard{margin:8px auto 4px;max-width:330px;text-align:left;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.18);border-radius:10px;padding:7px 10px;font-size:12px;line-height:1.45}#cdCard b{color:#9fe8ff}.cdpop{position:fixed;z-index:60;pointer-events:none;font:900 14px system-ui;color:#fff6a8;text-shadow:0 1px 2px #000,0 0 6px #ff9a2a;animation:cdpop .9s ease-out forwards}@keyframes cdpop{0%{opacity:0;transform:translate(-50%,0) scale(.7)}20%{opacity:1;transform:translate(-50%,-8px) scale(1.1)}100%{opacity:0;transform:translate(-50%,-34px) scale(1)}}.rdyglow{animation:rdyglow 2s ease-out}@keyframes rdyglow{0%,60%{box-shadow:0 0 0 3px #fff,0 0 18px 6px #ffe27a}100%{box-shadow:none}}</style></head>
+</style><style id="nxSizeV1">/* NYX_SIZE_V1: Nyxara's ultimate button is the same size as the other heroes' ultimates */body #uE{width:54px!important;height:54px!important;font-size:9.5px!important;padding:0 2px!important}body #uE .nxm{font-size:7.5px!important;line-height:1!important}body #uE .nxc{font-size:15px!important;margin-top:0!important}body #uE .nxl{font-size:7px!important}</style><style id="uxV2">/* UX_SETTINGS_V2: night mode */body.ux-night canvas{filter:brightness(.7) saturate(.88)}#ngpGo.uxconfirm{background:#ffcf4a!important;color:#2a1600!important;box-shadow:0 0 0 3px #fff,0 0 14px #ffcf4a!important}</style><style id="b8V1">/* QOL8_V1 */#hostProg,#hostWeak{display:inline-block;margin-top:3px;background:rgba(40,20,70,.85);color:#f1e6ff;border:1px solid #b98cff;border-radius:9px;padding:1px 7px;font:700 11px system-ui;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}#hostWeak{border-color:#ffb36b;color:#ffe3c4}#hostProg[hidden],#hostWeak[hidden]{display:none!important}#cdCard{margin:8px auto 4px;max-width:330px;text-align:left;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.18);border-radius:10px;padding:7px 10px;font-size:12px;line-height:1.45}#cdCard b{color:#9fe8ff}.cdpop{position:fixed;z-index:60;pointer-events:none;font:900 14px system-ui;color:#fff6a8;text-shadow:0 1px 2px #000,0 0 6px #ff9a2a;animation:cdpop .9s ease-out forwards}@keyframes cdpop{0%{opacity:0;transform:translate(-50%,0) scale(.7)}20%{opacity:1;transform:translate(-50%,-8px) scale(1.1)}100%{opacity:0;transform:translate(-50%,-34px) scale(1)}}.rdyglow{animation:rdyglow 2s ease-out}@keyframes rdyglow{0%,60%{box-shadow:0 0 0 3px #fff,0 0 18px 6px #ffe27a}100%{box-shadow:none}}</style><style>/* PAUSE_DISPLAY_V1 */#pDisp{margin:14px 0 4px;padding:10px 12px 4px;border:1px solid rgba(255,255,255,.14);border-radius:12px;background:rgba(255,255,255,.04)}#pDisp .pdh{margin:0 0 6px;font-size:15px;color:#9fe8ff;letter-spacing:.5px}#bugBtn{margin-top:8px}</style><style>/* CHEST_SHORT_V1 */body.ux-nobuff #boost{display:none!important}</style></head>
 <body>
 <canvas id="c"></canvas>
 
@@ -4641,9 +4641,9 @@ function drawNavHud(ot){const T=ot[0],[tx,ty]=scr(T.x,T.y),cm=Math.hypot(T.x-P.x
   const nw=navStep(P.x,P.y,T.x,T.y),[wx2,wy2]=scr(nw.x,nw.y),[kx,ky]=scr(P.x,P.y),an=Math.atan2(wy2-ky,wx2-kx);
   const arrow=(x,y,a,sz,c)=>{ctx.save();ctx.translate(x,y);ctx.rotate(a);ctx.scale(sz*pul,sz*pul);ctx.shadowColor='rgba(0,0,0,.5)';ctx.shadowBlur=6;ctx.fillStyle=c;ctx.strokeStyle='#ffffff';ctx.lineWidth=2.2/sz;ctx.beginPath();ctx.moveTo(14,0);ctx.lineTo(-9,-11);ctx.lineTo(-4,0);ctx.lineTo(-9,11);ctx.closePath();ctx.fill();ctx.stroke();ctx.restore()};
   const pill=(x,y,txt,sub)=>{ctx.save();ctx.font='700 12px Fredoka,sans-serif';const w=Math.max(ctx.measureText(txt).width,sub?ctx.measureText(sub).width:0)+16,h=sub?32:20;x=clamp(x,w/2+6,VW-w/2-6);ctx.fillStyle='rgba(16,20,34,.82)';ctx.strokeStyle='rgba(255,194,61,.85)';ctx.lineWidth=1.5;ctx.beginPath();ctx.roundRect(x-w/2,y-h/2,w,h,9);ctx.fill();ctx.stroke();ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle='#ffc23d';ctx.fillText(txt,x,sub?y-7:y);if(sub){ctx.font='600 11px Fredoka,sans-serif';ctx.fillStyle='#e8ecff';ctx.fillText(sub,x,y+8)}ctx.restore()};
-  const on=tx>30&&tx<VW-30&&ty>(typeof navTop==='function'?navTop()-10:40)&&ty<VH-30;
+  const on=tx>30&&tx<VW-30&&ty>(typeof navTop==='function'?navTop()-10:40)&&ty<VH-30&&(typeof navClear!=='function'||navClear(tx,ty-20));
   if(!on){const m=40,top=(typeof navTop==='function'?navTop():130),ca=Math.cos(an),sa=Math.sin(an),bot=ca>.25?VH*.47:110;let t=Infinity;if(ca>0)t=Math.min(t,(VW-m-kx)/ca);if(ca<0)t=Math.min(t,(m-kx)/ca);if(sa>0)t=Math.min(t,(VH-bot-ky)/sa);if(sa<0)t=Math.min(t,(top-ky)/sa);
-    const ex=kx+ca*t,ey=ky+sa*t;arrow(ex,ey,an,1.45,'#ffc23d');pill(ex-ca*44,ey-sa*40+(sa<-.5?30:0),ot[1],dist)}
+    /* NAV_RING_V1: the arrow circles Kiro, clear of the button columns, and the name and distance ride beside Kiro */let RR=Math.min(118,Math.min(VW,VH)*.3);while(RR>56&&typeof navClear==='function'&&!navClear(clamp(kx+ca*RR,40,VW-40),clamp(ky+sa*RR,top,VH-60)))RR-=10;const ex=clamp(kx+ca*RR,40,VW-40),ey=clamp(ky+sa*RR,top,VH-60);arrow(ex,ey,an,1.45,'#ffc23d');pill(clamp(kx,80,VW-80),clamp(sa>.2?ky-RR*.72:ky+RR*.62,top+10,VH-50),ot[1],dist)}
   else{const by=ty-Math.max(46,60*cam.s)-Math.abs(Math.sin(time*4))*8;arrow(tx,by,Math.PI/2,1.1,'#ffc23d');pill(tx,by-26,ot[1],dist);ctx.save();ctx.strokeStyle=`rgba(255,194,61,${.5+.3*Math.sin(time*5)})`;ctx.lineWidth=2;ctx.beginPath();ctx.ellipse(tx,ty+8,26+6*Math.sin(time*4),10+2*Math.sin(time*4),0,0,TAU);ctx.stroke();ctx.restore()}
   if(cm>2.5){const rr=Math.max(46,P.r*cam.s*1.9);ctx.save();ctx.globalAlpha=.9;arrow(kx+Math.cos(an)*rr,ky+Math.sin(an)*rr,an,.8,'#ffe08a');ctx.restore()}}
 function objTarget(){
@@ -9174,8 +9174,61 @@ var navFrameOk=false,navErr='';
   if(!navFrameOk&&state==='play'&&!dlg){try{const ot=objTarget();if(ot){ctx.save();ctx.setTransform(DPR,0,0,DPR,0,0);ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';ctx.filter='none';ctx.shadowBlur=0;try{drawNavHud(ot)}finally{ctx.restore()}}}catch(e){navErr=String(e).slice(0,120)}}
   if(ex)throw ex}}
 /* BUILD_TAG_V1: the pause menu shows which build is running, so an old cached copy is easy to spot */
-var KIRO_BUILD='v58-nav2';
+var KIRO_BUILD='v58-chest1';
 {const _pzB=pause;pause=function(){const r=_pzB.apply(this,arguments);try{let t=document.getElementById('buildTag');const ov=document.getElementById('pauseOv');if(ov&&!t){t=document.createElement('p');t.id='buildTag';t.style.cssText='margin:6px 0 0;font-size:11px;opacity:.55;text-align:center';const ms=document.getElementById('msRow');(ms&&ms.parentNode===ov.firstElementChild?ms:null);(ms?ms.after(t):ov.appendChild(t))}if(t)t.textContent='Build '+KIRO_BUILD+(navErr?' · arrow note: '+navErr:'')}catch(e){}return r}}
+
+/* NAV_CLEAR_V1: a target only counts as "on screen" when no button or card covers it */
+function navClear(x,y){try{const el=document.elementFromPoint(x,y);if(!el)return false;return el===ctx.canvas||el===document.body||el===document.documentElement||el.id==='joyZone'||el.id==='hint'}catch(e){return true}}
+/* HERO_EDGE_V1: heroes who are off screen get a coloured marker on the screen edge, pointing to them */
+function drawHeroEdge(){if(state!=='play'||dlg)return;try{if(typeof heroesHidden==='function'&&heroesHidden())return;if(typeof soloL==='function'&&soloL())return}catch(e){}
+  const top=(typeof navTop==='function'?navTop():130),hs=[[O,'A',COL.O],[G,'V',COL.G],[D,'D',COL.D]];
+  for(const [h,lt,c] of hs){if(!h||!h.on||h.x==null)continue;const [sx,sy]=scr(h.x,h.y);if(sx>-10&&sx<VW+10&&sy>-10&&sy<VH+10)continue;
+    const [kx,ky]=scr(P.x,P.y),an=Math.atan2(sy-ky,sx-kx),ca=Math.cos(an),sa=Math.sin(an);let t=Infinity;const m=22;
+    if(ca>0)t=Math.min(t,(VW-m-kx)/ca);if(ca<0)t=Math.min(t,(m-kx)/ca);if(sa>0)t=Math.min(t,(VH-m-ky)/sa);if(sa<0)t=Math.min(t,(top-ky)/sa);
+    let x=clamp(kx+ca*t,m,VW-m),y=clamp(ky+sa*t,top,VH-m);for(let i=0;i<40&&!navClear(x,y);i++){const dd=Math.hypot(x-kx,y-ky);if(dd<70)break;x-=(x-kx)/dd*12;y-=(y-ky)/dd*12}
+    ctx.save();ctx.globalAlpha=.92;ctx.shadowColor='rgba(0,0,0,.6)';ctx.shadowBlur=5;ctx.fillStyle=c;ctx.beginPath();ctx.arc(x,y,11,0,TAU);ctx.fill();
+    ctx.beginPath();ctx.moveTo(x+ca*18,y+sa*18);ctx.lineTo(x+ca*10-sa*6,y+sa*10+ca*6);ctx.lineTo(x+ca*10+sa*6,y+sa*10-ca*6);ctx.closePath();ctx.fill();
+    ctx.shadowBlur=0;ctx.strokeStyle='#fff';ctx.lineWidth=1.5;ctx.beginPath();ctx.arc(x,y,11,0,TAU);ctx.stroke();
+    ctx.fillStyle='#141826';ctx.font='800 11px Fredoka,sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(lt,x,y+.5);ctx.restore()}}
+{const _drH=draw;draw=function(){let ex=null;try{_drH.apply(this,arguments)}catch(e){ex=e}try{ctx.save();ctx.setTransform(DPR,0,0,DPR,0,0);ctx.globalAlpha=1;ctx.filter='none';drawHeroEdge()}catch(e){}finally{ctx.restore()}if(ex)throw ex}}
+/* RELEASE_LEASH_V1: on lands with a goal, Release keeps heroes within about half a screen of Kiro */
+{const _upL=update;update=function(dt){const r=_upL.apply(this,arguments);try{if(state==='play'&&(relT>0||(typeof roamMode==='function'&&roamMode()))&&!(typeof soloL==='function'&&soloL())&&objTarget()){
+  const lim=Math.min(VW,VH)*.45/Math.max(.05,cam.s);for(const h of [O,G,D]){if(!h||!h.on||h.x==null)continue;const dx=h.x-P.x,dy=h.y-P.y,d=Math.hypot(dx,dy);if(d>lim){const k=Math.min(1,dt*4),nd=d+(lim-d)*k;h.x=P.x+dx/d*nd;h.y=P.y+dy/d*nd}}}}catch(e){}return r}}
+/* PAUSE_DISPLAY_V1 + BUG_REPORT_V1 + UPDATE_TOAST_V1 */
+function bugText(){let ot=null;try{ot=objTarget()}catch(e){}const ln=(LANDS[land]&&LANDS[land].n)||land;
+  return ['Kiro bug report','Build: '+KIRO_BUILD,'Land: '+ln,'New Game+: '+ng,'Objective: '+(ot?ot[1]:'none'),'Hint arrows: '+(UX.hint||'on'),'Arrow note: '+(navErr||'none'),'Screen: '+innerWidth+'x'+innerHeight+' '+(matchMedia('(orientation:landscape)').matches?'landscape':'portrait'),'Time: '+new Date().toLocaleString(),'Device: '+navigator.userAgent].join(String.fromCharCode(10))}
+function copyText(t){const done=()=>toast('Bug report copied. Paste it to me in the chat.','#9fe8ff');try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,()=>fallback());return}}catch(e){}fallback();
+  function fallback(){try{const a=document.createElement('textarea');a.value=t;a.setAttribute('readonly','');a.style.cssText='position:fixed;top:0;left:0;opacity:0';document.body.appendChild(a);a.select();a.setSelectionRange(0,t.length);const ok=document.execCommand('copy');a.remove();if(ok)done();else toast('Could not copy. Take a screenshot of the build line instead.','#ff9a9a')}catch(e){}}}
+function pauseDisplay(){const ov=document.getElementById('pauseOv');if(!ov)return;const box=ov.querySelector('.box')||ov;
+  let sec=document.getElementById('pDisp');if(!sec){sec=document.createElement('div');sec.id='pDisp';sec.innerHTML='<h3 class="pdh">Display</h3>';const anchor=box.querySelector('#pStats');if(anchor)anchor.after(sec);else box.appendChild(sec)}
+  let hr=document.getElementById('pHint');if(!hr){hr=document.createElement('div');hr.id='pHint';hr.className='spdrow';hr.innerHTML='<span>Hint arrows</span><div class="seg hintseg"></div>';sec.appendChild(hr)}
+  const sg=hr.querySelector('.hintseg');sg.innerHTML=[['on','On'],['faint','Faint'],['off','Off']].map(([v,n])=>`<button data-v="${v}" class="${(UX.hint||'on')===v?'on':''}">${n}</button>`).join('');
+  sg.querySelectorAll('button').forEach(b=>b.onclick=()=>{UX.hint=b.dataset.v;try{localStorage.setItem('kiroUX',JSON.stringify(UX))}catch(e){}pauseDisplay()});
+  const want=[box.querySelector('#ascRow'),box.querySelector('.fxseg')&&box.querySelector('.fxseg').closest('.spdrow'),box.querySelector('#partyRow'),box.querySelector('.partybarseg')&&box.querySelector('.partybarseg').closest('.spdrow')];
+  for(const r of want)if(r&&r.parentNode&&r.parentNode!==sec)sec.appendChild(r);
+  let bb=document.getElementById('bugBtn');if(!bb){bb=document.createElement('button');bb.id='bugBtn';bb.className='go alt';bb.textContent='Report a bug (copies details)';bb.onclick=()=>copyText(bugText());const t=document.getElementById('buildTag');if(t)t.after(bb);else box.appendChild(bb)}}
+{const _pzD=pause;pause=function(){const r=_pzD.apply(this,arguments);try{pauseDisplay()}catch(e){}return r}}
+{const _boD=buildOpts;buildOpts=function(){const r=_boD.apply(this,arguments);try{if(document.getElementById('pDisp'))pauseDisplay()}catch(e){}return r}}
+setTimeout(()=>{try{const last=localStorage.getItem('kiroLastBuild');if(last&&last!==KIRO_BUILD)toast('Updated to build '+KIRO_BUILD+'. You are on the newest version.','#9fe8ff');localStorage.setItem('kiroLastBuild',KIRO_BUILD)}catch(e){}},2500);
+
+/* CHEST_SHORT_V1: chest messages become one short line; settings to show them in full or hide them, and to hide the buff line */
+UX.chest=UX.chest||'short';UX.buffs=UX.buffs||'show';
+UX_ROWS.push(['chest','Chest messages',[['short','Short'],['full','Full'],['off','Hide']]],['buffs','Buff line under the stats card',[['show','Show'],['off','Hide']]]);
+function chestShort(m){let s=String(m);
+  s=s.replace(/\s*\((?:max|now)[^)]*\)/g,'').replace(/ for \d+(?:\.\d+)?s/g,'').replace(/All stats maxed:\s*/g,'').replace(/Your \w+ is better, so it became (\+\d+% HP)\.?/g,'$1');
+  const parts=s.split(/!\s*|\.\s+|,\s*| and /).map(x=>x.trim().replace(/\.$/,'')).filter(Boolean);
+  const out=parts.map(p=>p.replace(/^Cooldown\b/i,'CDwn').replace(/^regen\b/i,'Regen').replace(/^(\w+) chest$/i,'$1 chest').replace(/\bdef\b/,'Def'));
+  return out.slice(0,6).join(' · ')}
+function isChestMsg(m){return typeof m==='string'&&(/^\w+ chest! /.test(m)||/chest power from/.test(m))}
+{const _tsC=toast;toast=function(msg,c){if(isChestMsg(msg)){if(UX.chest==='off')return;if(UX.chest!=='full')msg=/chest power from/.test(msg)?'Chest power +1':chestShort(msg)}return _tsC.call(this,msg,c)}}
+function uxBuffs(){document.body.classList.toggle('ux-nobuff',UX.buffs==='off')}
+{const _uxA=uxApply;uxApply=function(){const r=_uxA.apply(this,arguments);try{uxBuffs()}catch(e){}return r}}
+uxBuffs();
+{const _pdC=pauseDisplay;pauseDisplay=function(){const r=_pdC.apply(this,arguments);try{const sec=document.getElementById('pDisp');if(!sec)return r;
+  for(const [k,label,opts] of [['chest','Chest messages',[['short','Short'],['full','Full'],['off','Hide']]],['buffs','Buff line',[['show','Show'],['off','Hide']]]]){
+    let row=document.getElementById('pUX_'+k);if(!row){row=document.createElement('div');row.id='pUX_'+k;row.className='spdrow';row.innerHTML='<span>'+label+'</span><div class="seg"></div>';sec.insertBefore(row,sec.children[2]||null)}
+    const sg=row.querySelector('.seg');sg.innerHTML=opts.map(([v,n])=>`<button data-v="${v}" class="${UX[k]===v?'on':''}">${n}</button>`).join('');
+    sg.querySelectorAll('button').forEach(b=>b.onclick=()=>{UX[k]=b.dataset.v;try{localStorage.setItem('kiroUX',JSON.stringify(UX))}catch(e){}uxBuffs();pauseDisplay()})}}catch(e){}return r}}
 }
 </script>
 <script>

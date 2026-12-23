@@ -1,5 +1,12 @@
 # Changelog
 
+## 24 Dec 2026 (arrow behind buttons, hero markers, Display section, short chest messages)
+- Fixed: after lighting a Memory Flame, the next flame was often on screen but hidden behind the buttons, so its arrow was hidden too. A target now only counts as visible when no button covers it; otherwise the arrow circles Kiro, clear of the buttons, with the name and distance beside him.
+- Off-screen heroes get a coloured marker (A, V, D) on the screen edge, kept clear of buttons.
+- Release keeps heroes within about half a screen of Kiro on lands with a goal.
+- Pause menu: new Display section (Hint arrows, Buff line, Chest messages, Ascended Forms, Graphics, Show on map, Party health bars), a Report a bug button that copies the details, and a toast when a new build loads.
+- Chest messages are now one short line (e.g. "Rare chest · CDwn -19% · Regen +2%/s · AttUp +10% · +15% HP"). Settings: Short, Full or Hide. The buff line under the stats card can be hidden.
+
 ## 23 Dec 2026 (arrow safety pass, health bars option)
 - The guide arrow is now drawn in a final safety pass, so a problem earlier in the frame can no longer hide it.
 - The pause menu's "Party health bars" row now has its Show and Hide buttons (they were only filled in on the main settings screen).
