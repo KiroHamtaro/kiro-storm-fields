@@ -225,7 +225,7 @@ body.cine .u5row,body.cine #pauseBtn,body.cine .hud,body.cine .ctrl,body.cine .u
       <div class="spdrow"><span>Allies attack (Auto: they attack whenever Kiro attacks)</span><div class="seg allyseg"></div></div>
       <div class="spdrow"><span>Outfit set bonus (AttUp, DefUp, HpUp x1.08 to x1.25)</span><div class="seg bseg" data-b="Rar"></div></div>
       <div class="spdrow"><span>Star power (x3.3 / x6.6 / x9.9)</span><div class="seg bseg" data-b="Star"></div></div>
-      <div class="spdrow"><span>Kiro 2: use your Kiro 1 kills as strength</span><div class="seg bseg" data-b="Leg"></div></div>
+      <div class="spdrow"><span>Second journey (Infernal Armour): count your first journey's kills as strength</span><div class="seg bseg" data-b="Leg"></div></div>
       <div class="spdrow"><span>AtkSpd</span><div class="seg spdseg"></div></div>
       <details class="how"><summary>How to play</summary><ul>
 <li><b>Combat:</b> Move, use Zap and Thunder, and collect chests. Auto attacks nearby enemies. Use Release and hero ultimates when they are ready.</li>
@@ -264,7 +264,7 @@ body.cine .u5row,body.cine #pauseBtn,body.cine .hud,body.cine .ctrl,body.cine .u
     <div class="spdrow" ><span>Divine Armor (2x HP, damage, speed, defense; resists debuffs)</span><div class="seg armseg"></div></div>
     <div class="spdrow"><span>Outfit set bonus (AttUp, DefUp, HpUp x1.08 to x1.25)</span><div class="seg bseg" data-b="Rar"></div></div>
       <div class="spdrow"><span>Star power (x3.3 / x6.6 / x9.9)</span><div class="seg bseg" data-b="Star"></div></div>
-      <div class="spdrow"><span>Kiro 2: use your Kiro 1 kills as strength</span><div class="seg bseg" data-b="Leg"></div></div>
+      <div class="spdrow"><span>Second journey (Infernal Armour): count your first journey's kills as strength</span><div class="seg bseg" data-b="Leg"></div></div>
       <div class="spdrow"><span>AtkSpd</span><div class="seg spdseg"></div></div>
     <div class="spdrow"><span>Party health bars</span><div class="seg partybarseg"></div></div>
     <p id="pauseSaveStatus" role="status" aria-live="polite">Saving progress…</p>
@@ -7051,13 +7051,13 @@ function bfClamp(){const B=P&&P.bf;if(!B)return;if(B.inv>BFCAP.inv)B.inv=BFCAP.i
 {const _u6=update;update=function(dt){_u6(dt);bfClamp()}}
 
 /* Ashgrim's Hollow: the guide arrow points to the next unlit Memory Flame, the flower, or the ring */
-{const _ot=objTarget;objTarget=function(){if(land==='hollow'&&F&&F.hw&&!gate){const s=F.hw;
+{const _ot=objTarget;objTarget=function(){if(land==='hollow'&&F&&(F.hw||(typeof hwS==='function'&&hwS()))&&(!gate||(F.hw&&F.hw.st==='flames')||HW.tr)){/* HOLLOW_ARROW_V2: the flames and trials keep their arrow even when a portal is open */const s=F.hw;
   if(s.st==='flames'){let b=null,bd=Infinity;for(let i=0;i<5;i++){if(s.b&(1<<i))continue;const p=hwPos(i),d=d2(p,P);if(d<bd){bd=d;b=p}}if(b){let n=0;for(let i=0;i<5;i++)if(s.b&(1<<i))n++;return[b,`Memory Flame (${n}/5 lit)`]}}
   if(HW.flower)return[HW.flower,'The dying flower'];if(HW.tr&&HW.tr.k==='hold')return[HW.tr,"Dravoryn's ring"]}
   return _ot.apply(this,arguments)}}
 
 /* Ashgrim's Hollow: the objective guide points to the nearest unlit Memory Flame, then to each trial */
-{const _ot=objTarget;objTarget=function(){if(land==='hollow'&&F&&F.hw&&!gate){const s=F.hw;
+{const _ot=objTarget;objTarget=function(){if(land==='hollow'&&F&&(F.hw||(typeof hwS==='function'&&hwS()))&&(!gate||(F.hw&&F.hw.st==='flames')||HW.tr)){/* HOLLOW_ARROW_V2: the flames and trials keep their arrow even when a portal is open */const s=F.hw;
   if(s.st==='flames'){let b=null,bd=Infinity,n=0;for(let i=0;i<5;i++){if(s.b&(1<<i)){n++;continue}const p=hwPos(i),d=d2(p,P);if(d<bd){bd=d;b=p}}if(b)return[b,`Memory Flame ${n+1}/5`]}
   if(HW.tr&&HW.tr.k==='flower'&&HW.flower)return[HW.flower,'Protect the flower'];
   if(HW.tr&&HW.tr.k==='hold')return[HW.tr,'Hold the ring'];}

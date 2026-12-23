@@ -1,5 +1,9 @@
 # Changelog
 
+## 23 Dec 2026 (Memory Flames arrow)
+- Ashgrim's Hollow: the guide arrow to the next Memory Flame (and the three lessons) now shows even when a portal is open in the land.
+- Settings: "Kiro 2: use your Kiro 1 kills as strength" is renamed "Second journey (Infernal Armour): count your first journey's kills as strength".
+
 ## 23 Dec 2026 (Masked Host retry fix)
 - "Retry the Masked Host now" restores Kiro's health and counts as the Host's trial again. Before, Kiro started the retry with no health, fell at once, and the loss was not counted as a Host attempt (no weakening, no retry button).
 
