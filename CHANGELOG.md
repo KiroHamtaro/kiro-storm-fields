@@ -1,5 +1,8 @@
 # Changelog
 
+## 23 Dec 2026 (Memory Flames arrow, part 2)
+- The Memory Flames arrow now takes priority over every other guide in Ashgrim's Hollow (Grey shard, portals, bosses), until all five flames are lit.
+
 ## 23 Dec 2026 (Memory Flames arrow)
 - Ashgrim's Hollow: the guide arrow to the next Memory Flame (and the three lessons) now shows even when a portal is open in the land.
 - Settings: "Kiro 2: use your Kiro 1 kills as strength" is renamed "Second journey (Infernal Armour): count your first journey's kills as strength".

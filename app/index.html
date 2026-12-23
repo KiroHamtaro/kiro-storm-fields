@@ -9155,6 +9155,11 @@ uxApply();
 function tapPin(){try{if(scrollX||scrollY)scrollTo(0,0);const se=document.scrollingElement;if(se&&(se.scrollTop||se.scrollLeft)){se.scrollTop=0;se.scrollLeft=0}if(document.body.scrollTop)document.body.scrollTop=0}catch(e){}}
 addEventListener('scroll',tapPin,{passive:true});try{visualViewport&&visualViewport.addEventListener('scroll',tapPin);visualViewport&&visualViewport.addEventListener('resize',()=>setTimeout(()=>{tapPin();try{uxScale()}catch(e){}},150))}catch(e){}
 addEventListener('focusout',()=>setTimeout(tapPin,60));addEventListener('orientationchange',()=>setTimeout(tapPin,300));setInterval(tapPin,800);
+
+/* HOLLOW_ARROW_V3: last word on the Memory Flames arrow. Whatever else is going on in the land, while flames are unlit the arrow points at the nearest one. */
+{const _otz=objTarget;objTarget=function(){let r=null;try{r=_otz.apply(this,arguments)}catch(e){r=null}
+  try{if(land==='hollow'&&F&&F.hw&&F.hw.st==='flames'&&!(F.hw.b>=31)&&!(typeof seneschalDue==='function'&&seneschalDue())){const s=F.hw;let b=null,bd=Infinity,n=0;for(let i=0;i<5;i++){if(s.b&(1<<i)){n++;continue}const p=hwPos(i),d=d2(p,P);if(d<bd){bd=d;b=p}}
+    if(b&&!(r&&/Memory Flame/.test(r[1])))return[b,`Memory Flame ${n+1}/5`]}}catch(e){}return r}}
 }
 </script>
 <script>
