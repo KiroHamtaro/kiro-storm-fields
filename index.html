@@ -4637,8 +4637,8 @@ function drawNavHud(ot){const T=ot[0],[tx,ty]=scr(T.x,T.y),cm=Math.hypot(T.x-P.x
   const nw=navStep(P.x,P.y,T.x,T.y),[wx2,wy2]=scr(nw.x,nw.y),[kx,ky]=scr(P.x,P.y),an=Math.atan2(wy2-ky,wx2-kx);
   const arrow=(x,y,a,sz,c)=>{ctx.save();ctx.translate(x,y);ctx.rotate(a);ctx.scale(sz*pul,sz*pul);ctx.shadowColor='rgba(0,0,0,.5)';ctx.shadowBlur=6;ctx.fillStyle=c;ctx.strokeStyle='#ffffff';ctx.lineWidth=2.2/sz;ctx.beginPath();ctx.moveTo(14,0);ctx.lineTo(-9,-11);ctx.lineTo(-4,0);ctx.lineTo(-9,11);ctx.closePath();ctx.fill();ctx.stroke();ctx.restore()};
   const pill=(x,y,txt,sub)=>{ctx.save();ctx.font='700 12px Fredoka,sans-serif';const w=Math.max(ctx.measureText(txt).width,sub?ctx.measureText(sub).width:0)+16,h=sub?32:20;x=clamp(x,w/2+6,VW-w/2-6);ctx.fillStyle='rgba(16,20,34,.82)';ctx.strokeStyle='rgba(255,194,61,.85)';ctx.lineWidth=1.5;ctx.beginPath();ctx.roundRect(x-w/2,y-h/2,w,h,9);ctx.fill();ctx.stroke();ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle='#ffc23d';ctx.fillText(txt,x,sub?y-7:y);if(sub){ctx.font='600 11px Fredoka,sans-serif';ctx.fillStyle='#e8ecff';ctx.fillText(sub,x,y+8)}ctx.restore()};
-  const on=tx>30&&tx<VW-30&&ty>40&&ty<VH-30;
-  if(!on){const m=40,top=130,ca=Math.cos(an),sa=Math.sin(an),bot=ca>.25?VH*.47:110;let t=Infinity;if(ca>0)t=Math.min(t,(VW-m-kx)/ca);if(ca<0)t=Math.min(t,(m-kx)/ca);if(sa>0)t=Math.min(t,(VH-bot-ky)/sa);if(sa<0)t=Math.min(t,(top-ky)/sa);
+  const on=tx>30&&tx<VW-30&&ty>(typeof navTop==='function'?navTop()-10:40)&&ty<VH-30;
+  if(!on){const m=40,top=(typeof navTop==='function'?navTop():130),ca=Math.cos(an),sa=Math.sin(an),bot=ca>.25?VH*.47:110;let t=Infinity;if(ca>0)t=Math.min(t,(VW-m-kx)/ca);if(ca<0)t=Math.min(t,(m-kx)/ca);if(sa>0)t=Math.min(t,(VH-bot-ky)/sa);if(sa<0)t=Math.min(t,(top-ky)/sa);
     const ex=kx+ca*t,ey=ky+sa*t;arrow(ex,ey,an,1.45,'#ffc23d');pill(ex-ca*44,ey-sa*40+(sa<-.5?30:0),ot[1],dist)}
   else{const by=ty-Math.max(46,60*cam.s)-Math.abs(Math.sin(time*4))*8;arrow(tx,by,Math.PI/2,1.1,'#ffc23d');pill(tx,by-26,ot[1],dist);ctx.save();ctx.strokeStyle=`rgba(255,194,61,${.5+.3*Math.sin(time*5)})`;ctx.lineWidth=2;ctx.beginPath();ctx.ellipse(tx,ty+8,26+6*Math.sin(time*4),10+2*Math.sin(time*4),0,0,TAU);ctx.stroke();ctx.restore()}
   if(cm>2.5){const rr=Math.max(46,P.r*cam.s*1.9);ctx.save();ctx.globalAlpha=.9;arrow(kx+Math.cos(an)*rr,ky+Math.sin(an)*rr,an,.8,'#ffe08a');ctx.restore()}}
@@ -9157,6 +9157,12 @@ addEventListener('focusout',()=>setTimeout(tapPin,60));addEventListener('orienta
 {const _otz=objTarget;objTarget=function(){let r=null;try{r=_otz.apply(this,arguments)}catch(e){r=null}
   try{if(land==='hollow'&&F&&F.hw&&F.hw.st==='flames'&&!(F.hw.b>=31)&&!(typeof seneschalDue==='function'&&seneschalDue())){const s=F.hw;let b=null,bd=Infinity,n=0;for(let i=0;i<5;i++){if(s.b&(1<<i)){n++;continue}const p=hwPos(i),d=d2(p,P);if(d<bd){bd=d;b=p}}
     if(b&&!(r&&/Memory Flame/.test(r[1])))return[b,`Memory Flame ${n+1}/5`]}}catch(e){}return r}}
+
+/* NAV_TOP_V1: the guide arrow never hides behind the top cards (stats card, buffs, hero cards, Atlas, messages) */
+var NAVT={t:-1,v:130};
+function navTop(){const now=performance.now();if(now-NAVT.t<400)return NAVT.v;NAVT.t=now;let b=130;try{const vh=innerHeight;
+  for(const el of document.body.children){if(el.tagName==='CANVAS'||el.hidden)continue;const cs=getComputedStyle(el);if(cs.display==='none'||cs.visibility==='hidden'||(cs.position!=='fixed'&&cs.position!=='absolute'))continue;
+    const r=el.getBoundingClientRect();if(!r.width||!r.height||r.height>vh*.5||r.top>vh*.4)continue;b=Math.max(b,r.bottom+28)}}catch(e){}NAVT.v=Math.min(b,innerHeight*.45);return NAVT.v}
 }
 </script>
 </body>

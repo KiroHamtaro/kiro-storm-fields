@@ -1,5 +1,8 @@
 # Changelog
 
+## 23 Dec 2026 (guide arrow under the top cards)
+- When the target is above Kiro and off screen, the guide arrow used to sit at a fixed height that was hidden behind the stats card, buffs line and hero cards. It now sits just below whatever is at the top of the screen.
+
 ## 23 Dec 2026 (Memory Flames arrow, part 2)
 - The Memory Flames arrow now takes priority over every other guide in Ashgrim's Hollow (Grey shard, portals, bosses), until all five flames are lit.
 
