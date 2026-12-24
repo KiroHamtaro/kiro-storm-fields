@@ -802,6 +802,14 @@ hollowTick(.016);if(F.hw.st!=='trial'||F.hw.tr!==1)return false;
 dlg=null;dlgQ=[];state='play';F.hw.st='done';F.n2={st:'shards',b:7};n2Tick(.016);
 return F.n2.st==='crown'&&!!dlg;
 """,
+    "Celebration Garden enemies still fall at infinite stats": """
+ng=1;P.k=Infinity;Object.assign(F,{egg:true,emberAdult:true,nimbus:true,god:true,hw:{st:'done'},n2:{st:'done'},n3:{st:'done'},a4Go:1,n4:{a:11,st:'party',k:0,i:7}});
+setupLand('balloonroom');state='play';dlg=trans=null;enemies=[];
+for(let i=0;i<4;i++)spawnAt(P.x+120+i*30,P.y,'imp',P.k);
+const list=enemies.filter(e=>!e.dead&&!e.boss);if(list.length<4)return ['spawn',list.length];
+for(const e of list){for(let j=0;j<3&&!e.dead;j++){damage(e,Infinity,P);update(.016)}}
+const bad=list.filter(e=>!e.dead);return bad.length===0&&F.n4.k>=4?true:['alive',bad.length,String(bad[0]&&bad[0].hp),F.n4.k];
+""",
     "NG+ boss respawn and saved victory through Hollow Crown": """
 ng=1;Object.assign(F,{egg:true,emberAdult:true,nimbus:true,god:true,hw:{st:'done'},n2:{st:'crown',b:7}});
 setupLand('hollow');state='play';dlg=trans=null;enemies=[];n2Tick(.016);
