@@ -1,5 +1,8 @@
 # Changelog
 
+## 25 Dec 2026 (Act IV travel button stays put)
+- The "Begin Act IX", "Visit the Unified World" and "Return to ..." button no longer jumps around. It flashes in the middle when it appears, then settles in the bottom-left corner, away from the text.
+
 ## 25 Dec 2026 (Unified World before the Celebration Garden, Atlas shortcut)
 - Odd New Game+: after Nyxara's Act you go to the Unified World first. Act IX starts when you tap "Begin Act IX" there.
 - During Act IV (Acts IX to XI and the Celebration Garden), a "Visit the Unified World" button appears when no boss is fighting, so you can hunt for the Masked Host; "Return to ..." takes you back.
