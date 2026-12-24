@@ -29,3 +29,4 @@ Never change canon, names, approved art or numbers without the owner.
 ## Waiting for owner
 (Visual changes and proposals that need a yes.)
 - 2026-12-20 `proposal/app-sync-20dec` in kiro-storm-fields-app: no longer needed. On 21 Dec the owner updated the private app's main, and QA added the two missing fixes (Shadow colour, touch targets), so its index.html and service worker now match the public app copy exactly (cache v59-touch1). The branch can be deleted; nothing to merge.
+- 2026-12-24 `proposal/app-sync-24dec` in kiro-storm-fields-app: the private app was 5 owner updates behind the public app copy (it still matched commit bb3e964, cache v58-host1). The branch brings it level with the public app copy exactly (arrow fixes, hero edge markers, Release leash, Display section, bug report, update toast, short chest messages, plus QA's chest-power fix; cache v58-chest2). 83 lines added, so it waits for a yes; offline check passes with it.

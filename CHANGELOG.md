@@ -1,5 +1,8 @@
 # Changelog
 
+## 24 Dec 2026 (QA: chest power message)
+- Fixed: taking several chest powers from a defeated enemy showed the long message even with Chest messages set to Short or Hide. It now shows one short line with the right count (e.g. "Chest power +3") and respects Hide. Build v58-chest2.
+
 ## 24 Dec 2026 (arrow behind buttons, hero markers, Display section, short chest messages)
 - Fixed: after lighting a Memory Flame, the next flame was often on screen but hidden behind the buttons, so its arrow was hidden too. A target now only counts as visible when no button covers it; otherwise the arrow circles Kiro, clear of the buttons, with the name and distance beside him.
 - Off-screen heroes get a coloured marker (A, V, D) on the screen edge, kept clear of buttons.
