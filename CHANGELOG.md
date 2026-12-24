@@ -1,5 +1,9 @@
 # Changelog
 
+## 24 Dec 2026 (QA: private app sync)
+- QA checked the cleaner-screen update in both games (all checks pass; settings save and reload, no errors).
+- The private app now has the chest-power count fix too, so it matches the public app exactly.
+
 ## 24 Dec 2026 (cleaner screen)
 - Guide arrow size setting: Normal, Large, Extra large.
 - The goal line in the stats card hides while the arrow is showing (setting).
