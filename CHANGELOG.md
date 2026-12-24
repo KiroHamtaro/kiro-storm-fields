@@ -1,5 +1,14 @@
 # Changelog
 
+## 24 Dec 2026 (cleaner screen)
+- Guide arrow size setting: Normal, Large, Extra large.
+- The goal line in the stats card hides while the arrow is showing (setting).
+- Chapter title cards: Full, Short (title only, about 2.5 s) or Off.
+- Buttons that cover the target turn see-through until you move away.
+- Other messages are shortened (asides in brackets removed, long ones cut at about 90 characters). Setting: Short or Full.
+- A soft chime plays once when you get close to the target (setting).
+- All of these are in the pause menu's Display section and the main Settings.
+
 ## 24 Dec 2026 (QA: chest power message)
 - Fixed: taking several chest powers from a defeated enemy showed the long message even with Chest messages set to Short or Hide. It now shows one short line with the right count (e.g. "Chest power +3") and respects Hide. Build v58-chest2.
 
