@@ -1,5 +1,8 @@
 # Changelog
 
+## 25 Dec 2026 (Masked Host counter timing)
+- The Masked Host counter only shows once the Unified World is unlocked (it appeared on a brand-new game).
+
 ## 25 Dec 2026 (Act IV travel button stays put)
 - The "Begin Act IX", "Visit the Unified World" and "Return to ..." button no longer jumps around. It flashes in the middle when it appears, then settles in the bottom-left corner, away from the text.
 
