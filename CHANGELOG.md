@@ -1,5 +1,16 @@
 # Changelog
 
+## 25 Dec 2026 (Unified World before the Celebration Garden, Atlas shortcut)
+- Odd New Game+: after Nyxara's Act you go to the Unified World first. Act IX starts when you tap "Begin Act IX" there.
+- During Act IV (Acts IX to XI and the Celebration Garden), a "Visit the Unified World" button appears when no boss is fighting, so you can hunt for the Masked Host; "Return to ..." takes you back.
+- Atlas: new Masked Host card with a progress bar and a "Go to the Unified World" button.
+- The big boss health bar fades when more than 5 bosses are alive.
+- IMMUNE, CURSED and similar floating words: at most 2 of each on screen.
+- The folded Forms button shakes once when a form becomes ready.
+- The Masked Host counter on the stats card fills as a progress bar.
+- Focus mode: one switch that turns on every clean-screen setting (and Off restores your previous choices).
+- Kiro 2: the mastery and relic rows no longer squeeze their text behind the +1 and Equip buttons.
+
 ## 24 Dec 2026 (less crowded fights)
 - Stats card: when every stat is ∞ it shows one line, "All stats ∞☆ · tap for details". The HP line shows ∞ instead of NaN.
 - Name tags setting: All, Kiro + 3 nearest bosses (default), or Kiro only.

@@ -73,3 +73,5 @@ A wrong name in The Last Room plays a 13-second "recording accidentally captured
 - Nyxara joins in the first playthrough only after her egg scene in the Unified World has finished (she is not on the field before or during it).
 - Vaelzareth's Seven Sins spins its flaming hammer (no scythe). New skill, Seven Sins Harassment: every 14 s its seven sin masks become seven one-third-size Seven Sins in their own colours (Wrath, Greed, Gluttony, Pride, Envy, Sloth, Lust) for 7 s, running at its walking speed; each touch wraps the enemy in that colour's flames for 3 s (1x Vaelzareth damage per second per colour); flames of a killing colour linger 1 s.
 - New Game+ pacing: no scene flashes and restarts between its pieces; conversations that follow each other continue in one box; scenes over 12 lines pause after 8 lines and resume after Kiro defeats 300 more enemies or a boss.
+
+- On odd New Game+ runs, after Nyxara's Act the story returns to the Unified World first. Act IX (and the road to the Celebration Garden) begins only when the player taps "Begin Act IX" there. During Act IV the player may visit the Unified World (for the Masked Host) and return.
