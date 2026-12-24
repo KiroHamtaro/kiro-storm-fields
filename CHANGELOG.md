@@ -1,5 +1,13 @@
 # Changelog
 
+## 24 Dec 2026 (less crowded fights)
+- Stats card: when every stat is ∞ it shows one line, "All stats ∞☆ · tap for details". The HP line shows ∞ instead of NaN.
+- Name tags setting: All, Kiro + 3 nearest bosses (default), or Kiro only.
+- Boss skill and SUPER ARMOR messages merge into one line ("Bosses · SUPER ARMOR! ×3"); at most 3 messages on screen.
+- Kiro's idle speech bubbles wait until no enemies are near.
+- "Drag here to move" only shows on the first land of a first journey.
+- When 3 or more form buttons show, they fold into one "Forms" button (setting: Folded or Always open).
+- Masked Host label: outside the Unified World it now says bosses only count there, and once ready it says "go to the Unified World".
 ## 24 Dec 2026 (QA: private app sync)
 - QA checked the cleaner-screen update in both games (all checks pass; settings save and reload, no errors).
 - The private app now has the chest-power count fix too, so it matches the public app exactly.
