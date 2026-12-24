@@ -467,6 +467,7 @@ const hp=boss.hp;damage(boss,hp*.05,P);
 if(!(boss.hp<hp))throw Error('no damage');
 for(let i=0;i<40;i++)update(.03);
 damage(boss,boss.max*4,P);
+if(!boss.dead){if(!boss.fbReady)throw Error('no final blow prompt');fbFinish(boss)}
 if(!boss.dead||!F.god||!loadSave('P').F.god)throw Error('victory not saved');
 // A level-up or party exchange may already be open when the boss falls.
 // Follow the dialogue queue to the victory callback and check the destination.
@@ -749,7 +750,7 @@ ng=0;car=null;fresh();slot='P';state='play';dlg=null;dlgQ=[];setupLand('meadow',
 const drain=()=>{for(let i=0;i<30&&dlg;i++){skipDlg();advDlg()}};
 const enter=l=>{setupLand(l,true,false);state='play';dlg=trans=null;dlgQ=[];enemies=[];};
 const expectGate=l=>{if((gate||trans)?.to!==l)throw Error('missing exit to '+l+' from '+land)};
-const win=id=>{const b=enemies.find(q=>q.boss===id&&!q.dead);if(!b)throw Error('missing '+id);b.t0=time-2;damage(b,b.max*4,P);if(!b.dead)throw Error('not defeated '+id);drain()};
+const win=id=>{const b=enemies.find(q=>q.boss===id&&!q.dead);if(!b)throw Error('missing '+id);b.t0=time-2;damage(b,b.max*4,P);if(!b.dead&&b.fbReady)fbFinish(b);if(!b.dead)throw Error('not defeated '+id);drain()};
 F.st=50;progress();expectGate('sky');enter('sky');F.st=50;progress();drain();if(!F.key)throw Error('key');P.x=LM.sky.x;P.y=LM.sky.y;progress();drain();if(!F.o||!O.on)throw Error('Aurelith');
 F.st=50;progress();drain();win('angel');expectGate('dark');enter('dark');F.st=50;progress();drain();if(!F.book)throw Error('book');
 P.x=LM.dark.x;P.y=LM.dark.y+70;progress();drain();if(!F.g||!G.on)throw Error('Vaelzareth');
@@ -763,7 +764,7 @@ return true;
 ng=0;F.god=true;F.angel=F.slime=F.demon=true;F.mem={};F.memAsk=true;
 const enter=l=>{setupLand(l,true,false);state='play';dlg=trans=null;dlgQ=[];enemies=[]};
 const drain=()=>{for(let i=0;i<30&&dlg;i++){skipDlg();advDlg()}};
-const win=id=>{const b=enemies.find(q=>q.boss===id&&!q.dead);if(!b)throw Error('missing '+id);b.t0=time-2;damage(b,b.max*4,P);if(!b.dead)throw Error('not defeated '+id);drain();enemies=[]};
+const win=id=>{const b=enemies.find(q=>q.boss===id&&!q.dead);if(!b)throw Error('missing '+id);b.t0=time-2;damage(b,b.max*4,P);if(!b.dead&&b.fbReady)fbFinish(b);if(!b.dead)throw Error('not defeated '+id);drain();enemies=[]};
 for(const l of ['cradle','kings','abyss']){enter(l);F.st=0;progress();drain();F.st=600;
  for(let i=0;i<3;i++){progress();drain()}
  if(F.mem[l]!==4)throw Error(l+' phase '+F.mem[l]);win(MEML[l].boss);
@@ -806,7 +807,7 @@ ng=1;Object.assign(F,{egg:true,emberAdult:true,nimbus:true,god:true,hw:{st:'done
 setupLand('hollow');state='play';dlg=trans=null;enemies=[];n2Tick(.016);
 const a=enemies.find(b=>b.boss==='hcrown');if(!a)return false;
 enemies=[];n2Tick(.016);const b=enemies.find(q=>q.boss==='hcrown');if(!b||a===b)return false;
-const before=F.hb;b.t0=time-2;damage(b,b.max*4,P);
+const before=F.hb;b.t0=time-2;damage(b,b.max*4,P);if(!b.dead){if(!b.fbReady)return ['no final blow prompt'];fbFinish(b)}
 if(!b.dead||F.hb!==before||F.n2.bossDefeated!=='hcrown')return ['death',b.dead,F.hb,before,F.n2];
 const saved=loadSave('P');startCont('P',saved);dlg=trans=null;dlgQ=[];state='play';n2Tick(.016);
 return F.n2.st==='taken'&&!enemies.some(q=>q.boss==='hcrown'&&!q.dead);

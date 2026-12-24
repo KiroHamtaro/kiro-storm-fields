@@ -1,5 +1,15 @@
 # Changelog
 
+## 25 Dec 2026 (final blow comes to Storm Fields, garden enemies fixed)
+- The Kiro 2 final-blow rule now applies here too: bosses stop at their last sliver and glow with a TAP ring until Kiro taps them. The narrator and Aurelith teach it once, and heroes remind you every 30 seconds. A "bosses ready" counter sits above Auto, and the final blow plays half a second of slow motion.
+- Celebration Garden fix: with infinite (∞) stats, the garden's enemies got infinite health, and infinite damage against infinite health gave "not a number", so they never fell (only the Fusion All seal kept showing). They now have a finite health and fall normally, and any enemy whose health becomes "not a number" falls.
+- Every boss now has its own two-beat final-blow line: Kiro's Kyu line, then a hero's reply (only heroes you have recruited speak). Echoes and final-trial versions of the heroes get gentle, loving lines.
+- In Party mode, one other hero cheers in their own voice after each final blow.
+- A gold trail flashes from Kiro to the boss on the final blow.
+- New setting: Final blow slow motion On or Off.
+- Atlas: a Final blows card with your total and how many different bosses you have finished.
+- Kiro's bracketed meaning is never cut by the Short messages setting.
+
 ## 25 Dec 2026 (Masked Host counter timing)
 - The Masked Host counter only shows once the Unified World is unlocked (it appeared on a brand-new game).
 
