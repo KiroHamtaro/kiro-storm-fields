@@ -1,5 +1,13 @@
 # Changelog
 
+## v58-qa9 (2026-12-26)
+- Infinite-health bosses (Celebration Garden) now get the gold ring, so Legion Blows work there.
+- Holy Waves: when the last wave ends, the phoenixes dive into enemies.
+- Gates of Hell: the comet cracks the ground with glowing lava cracks where it lands.
+- No-cooldown time: gold ring around every skill button.
+- Legion Blow card with the faces of every boss finished at once.
+- Party + Fusion All: each hero steps out with a light pillar, burst and name call.
+
 ## v58-qa8 (2026-12-26)
 - Party on + Fusion All: Aurelith, Vaelzareth, Dravoryn and Nyxara now fight alongside fused Kiro.
 - More than 3 golden rings: tapping any one finishes all of them as golden blows (Legion Blow).
