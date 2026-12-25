@@ -77,3 +77,5 @@ A wrong name in The Last Room plays a 13-second "recording accidentally captured
 - On odd New Game+ runs, after Nyxara's Act the story returns to the Unified World first. Act IX (and the road to the Celebration Garden) begins only when the player taps "Begin Act IX" there. During Act IV the player may visit the Unified World (for the Masked Host) and return.
 
 - Final blow: no boss falls on its own. At its last sliver it waits for Kiro's own strike (the player's tap). Kiro answers each boss with a Kyu line, and a hero replies.
+
+- Fivefold Judgement (Fusion All, 5 Messiah Souls): Kiro shouts "Kyu!!! (Five hearts, one storm. JUDGEMENT!)" and one hero answers: Aurelith "Every soul answers you, little one!", Vaelzareth "Even the void is afraid of this.", or Dravoryn "HAHA! Burn the whole map, Kiro!"

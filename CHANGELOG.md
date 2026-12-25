@@ -1,5 +1,8 @@
 # Changelog
 
+## 25 Dec 2026 (QA: lighter Messiah effects in low effects mode)
+- Messiah Soul glows and Fivefold Judgement effects drop their soft glow in low effects mode (Auto on a slow phone, or Low), like the rest of the game's effects. Full effects look the same.
+
 ## 25 Dec 2026 (softer lightning, boss stagger, soul sounds and names)
 - All lightning and attack lines (zaps from every hero, skill and soul) are drawn as smooth curves instead of sharp zigzags, and are a little see-through so the fight shows through them.
 - Messiah Soul lightning is softer; the Void soul's darkness spirals now curl smoothly and taper to thin tips. Fivefold Judgement's field and map lines are softer too.
