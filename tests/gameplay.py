@@ -802,6 +802,15 @@ hollowTick(.016);if(F.hw.st!=='trial'||F.hw.tr!==1)return false;
 dlg=null;dlgQ=[];state='play';F.hw.st='done';F.n2={st:'shards',b:7};n2Tick(.016);
 return F.n2.st==='crown'&&!!dlg;
 """,
+    "No enemy stays at 1 HP longer than 1 second in any land": """
+const bad=[];
+for(const k of Object.keys(LANDS)){try{setupLand(k);state='play';dlg=trans=null;fused=false;enemies=enemies.filter(e=>e.boss);
+  const made=[];for(let i=0;i<5;i++){spawnAt(P.x+300+i*40,P.y+200,'imp',1);made.push(enemies[enemies.length-1])}
+  const [a,b,c,d,e]=made;a.hp=1;a.frz=5;b.hp=1;b.hd1=2;b.frz=3;gdoom.push(b);c.hp=1;c.hd1=1;c.frz=1.1;c.icy=1;icyD.push(c);d.hp=1;d.sinHoldT=1;d.frz=2;e.hp=1;e.frz=8;
+  for(let i=0;i<30;i++){dlg=null;if(typeof dlgQ!=='undefined')dlgQ.length=0;trans=null;state='play';update(.05)}
+  const alive=made.filter(x=>!x.dead);if(alive.length)bad.push(k+':'+alive.length+' still alive after 1.5 s')}catch(err){bad.push(k+':'+String(err).slice(0,80))}}
+return bad.length?bad:true;
+""",
     "Fivefold Judgement works in every land": """
 const bad=[];const lands=Object.keys(LANDS);
 for(const k of lands){try{setupLand(k);state='play';dlg=trans=null;fused=true;dclouds=[];JF=null;JFcd=0;

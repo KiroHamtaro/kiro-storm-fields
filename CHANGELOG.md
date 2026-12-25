@@ -1,5 +1,14 @@
 # Changelog
 
+## 25 Dec 2026 (burn rings, Omni Slash seal, thaw bars, card swipe, judgement slow motion)
+- Every burning enemy shows a flickering flame ring in its burn's colour: holy burn gold, dragon fire orange, Seven Sins fire red, shadow burns violet, Fivefold Judgement's burn pink and gold. Rings are capped in size and softer on bosses.
+- Omni Slash now seals and freezes every enemy it hits for 2 seconds.
+- Frozen enemies show a small ice bar that shrinks until they thaw.
+- The final-blow card can be swiped away or tapped away; tapping it no longer lands a final blow on a boss underneath.
+- Half a second of slow motion and a flash when Fivefold Judgement floods the map (follows the slow-motion setting).
+- New test: no enemy stays at 1 HP longer than 1 second in any land.
+- Soak-tested 25 seconds of fused, normal and Celebration Garden fighting with no errors.
+
 ## 25 Dec 2026 (rainbow Fivefold Judgement, faster freeze deaths, tap to close final-blow card)
 - Fivefold Judgement button: rainbow and glowing when ready, grey only while it recharges.
 - Fivefold Judgement looks like Omni Slash: thick rainbow lightning and a spinning rainbow ring around Kiro.
