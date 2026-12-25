@@ -1,5 +1,12 @@
 # Changelog
 
+## 25 Dec 2026 (softer lightning, boss stagger, soul sounds and names)
+- All lightning and attack lines (zaps from every hero, skill and soul) are drawn as smooth curves instead of sharp zigzags, and are a little see-through so the fight shows through them.
+- Messiah Soul lightning is softer; the Void soul's darkness spirals now curl smoothly and taper to thin tips. Fivefold Judgement's field and map lines are softer too.
+- Bosses stagger (shake and squash) with a "STAGGER!" word on every map-wide hit of Fivefold Judgement.
+- Each Messiah Soul has its own sound when it appears, and its name ("Soul of Anger") rises above it.
+- Bug fix: Fivefold Judgement's announcement called a helper that does not exist in this part of the game, which threw an error each time it was cast. It is now safe.
+
 ## 25 Dec 2026 (each Messiah Soul has its own lightning)
 - Each Messiah Soul now has its own lightning colour and shape, with a dark outline so it stands out on bright ground: Joy, a gold sun of spikes; Happiness, white spirals; Sorrow, blue-grey bolts pouring down like rain; Anger, thick red forks that branch; Void, black tendrils dragging inward around a black core rimmed in violet.
 - A scorched, cracked mark burns on the ground under every soul; the link between 5 souls is a darker violet so it no longer drowns the souls.
