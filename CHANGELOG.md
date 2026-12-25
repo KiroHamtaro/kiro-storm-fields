@@ -1,5 +1,11 @@
 # Changelog
 
+## v58-qa10 (2026-12-26)
+- Seven Sins: rotates through the 7 sins every 5 s (Wrath x2 damage, Greed pulls chests, Gluttony heals, Pride stuns, Envy splashes, Sloth slows, Lust pulls), Sin Mark bursts at 7 stacks, Hammer Quake after each spin, and each kill grows the hammer 7.5% and speeds it 5% for 5 s (up to x3 size, x2 speed).
+- Abyssal Tempest: Collapse for 50x at the end, grows 5% per kill up to x2, Twin Tempest with Party on, 24 fireballs every 1.5 s leaving dark fire.
+- Holy Waves: rising tide (1x, 2x, 3x, 5x, last wave twice as wide), Rebirth mark phoenixes, crossing light pillar.
+- Gates of Hell: 10x comet impact, Hell's hunger (+0.5 s lava per kill, up to 8 s), gate eruptions every 2 s, burning chains on bosses (+50% damage taken).
+
 ## v58-qa9 (2026-12-26)
 - Infinite-health bosses (Celebration Garden) now get the gold ring, so Legion Blows work there.
 - Holy Waves: when the last wave ends, the phoenixes dive into enemies.

@@ -4867,15 +4867,15 @@ function updUlts(dt){
   if(roarM){roarM.t-=dt;if(roarM.t<=0){const hw=VW/2/cam.s,hh=VH/2/cam.s;for(const e of enemies){if(!e.dead&&Math.abs(e.x-cam.x)<hw+er(e)&&Math.abs(e.y-cam.y)<hh+er(e))damage(e,a2d()*2,D)}burst(roarM.x,roarM.y,'#ff6a3a',60);rings.push({x:roarM.x,y:roarM.y,r:0,R:hw*1.4,t:.7,T:.7,c:'255,120,40'});flash=.6;shake=22;roarM=null;startLava()}}
   for(const z of blasts)z.t-=dt;blasts=blasts.filter(z=>z.t>0);
   for(const z of ezones){z.t-=dt;for(const pt of z.pts){pt.k-=dt;if(pt.k<=0&&z.t>0){pt.k=1.2;solBlast(pt.x,pt.y,z.base,true)}}}ezones=ezones.filter(z=>z.t>0);
-  if(waveQ){waveQ.t-=dt;if(waveQ.t<=0&&waveQ.n>0){waveQ.n--;waveQ.t=3.3;waves.push({x:0,d:1,hit:new Set()},{x:WORLD,d:-1,hit:new Set()})}if(waveQ.n<=0&&waveQ.t<=0)waveQ=null}
-  for(const w of waves){w.x+=w.d*WORLD/5.5*dt;const hw=2.25*CM();if(!w.hk&&Math.abs(P.x-w.x)<hw+P.r&&P.hp>0){w.hk=true;healP(.22);hots.push(10);rings.push({x:P.x,y:P.y,r:0,R:90,t:.5,T:.5,c:'255,245,190'});texts.push({x:P.x,y:P.y-P.r-20,v:'HOLY +22%',t:.9,c:'#fff3a0'})}for(const e of enemies){if(e.dead||w.hit.has(e.id))continue;if(Math.abs(e.x-w.x)<hw+er(e)){w.hit.add(e.id);damage(e,a2d()*10,O);addDot(e,a2d()*.8,O,20,.5)}}}waves=waves.filter(w=>w.x>=-200&&w.x<=WORLD+200);
+  if(waveQ){waveQ.t-=dt;if(waveQ.t<=0&&waveQ.n>0){waveQ.n--;waveQ.t=3.3;{const mul=[5,3,2,1][waveQ.n]||1,wide=waveQ.n===0?2:1;waves.push({x:0,d:1,hit:new Set(),mul,wide},{x:WORLD,d:-1,hit:new Set(),mul,wide})}}if(waveQ.n<=0&&waveQ.t<=0)waveQ=null}
+  for(const w of waves){w.x+=w.d*WORLD/5.5*dt;const hw=2.25*CM()*(w.wide||1);if(!w.hk&&Math.abs(P.x-w.x)<hw+P.r&&P.hp>0){w.hk=true;healP(.22);hots.push(10);rings.push({x:P.x,y:P.y,r:0,R:90,t:.5,T:.5,c:'255,245,190'});texts.push({x:P.x,y:P.y-P.r-20,v:'HOLY +22%',t:.9,c:'#fff3a0'})}for(const e of enemies){if(e.dead||w.hit.has(e.id))continue;if(Math.abs(e.x-w.x)<hw+er(e)){w.hit.add(e.id);e.hwN=(e.hwN||0)+1;damage(e,a2d()*10*(w.mul||1),O);addDot(e,a2d()*.8*(e.hwN>=2?3:1),O,20,.5)}}}waves=waves.filter(w=>w.x>=-200&&w.x<=WORLD+200);
   if(sin){const z=sin,R=90;z.t-=dt;z.sCd-=dt;z.pCd-=dt;z.aura-=dt;
     if(z.mode==='walk'){const q=quads(z.x,z.y,600),all=q.every(v=>v>0),mx=Math.max(...q);
       if(all&&z.pCd<=0){z.mode='stomp';z.mt=1;z.pCd=4;const sr=6*CM();for(const e of enemies){if(e.dead)continue;if(d2(e,z)<(sr+er(e))**2){sinHit(e,a2d()*6,G);e.frz=Math.max(e.frz||0,1)}}rings.push({x:z.x,y:z.y+40,r:0,R:sr,t:.6,T:.6,c:'190,90,255'});rings.push({x:z.x,y:z.y+40,r:0,R:sr*.7,t:.45,T:.45,c:'255,60,60'});shake=16}
       else if(mx>3&&z.sCd<=0&&azmNear()){z.mode='spin';z.mt=2.5;z.sCd=3;z.dir=q.indexOf(mx);z.tick=0}
-      else{let t=null,bd=Infinity;for(const e of enemies){if(e.dead)continue;const d=d2(e,z);if(d<bd){bd=d;t=e}}const far=d2(z,P)>900*900,tx=far||!t?P.x:t.x,ty=far||!t?P.y-60:t.y,dx=tx-z.x,dy=ty-z.y,d=Math.hypot(dx,dy)||1;if(d>R*.8){z.x+=dx/d*SPEED*1.1*dt;z.y+=dy/d*SPEED*1.1*dt;z.face=dx<0?-1:1}
+      else{let t=null,bd=Infinity;for(const e of enemies){if(e.dead)continue;const d=d2(e,z);if(d<bd){bd=d;t=e}}const far=d2(z,P)>900*900,tx=far||!t?P.x:t.x,ty=far||!t?P.y-60:t.y,dx=tx-z.x,dy=ty-z.y,d=Math.hypot(dx,dy)||1;if(d>R*.8){z.x+=dx/d*SPEED*1.1*(z.hs||1)*dt;z.y+=dy/d*SPEED*1.1*(z.hs||1)*dt;z.face=dx<0?-1:1}
         if(z.aura<=0){z.aura=.5;const ar=R+.5*CM();for(const e of enemies){if(!e.dead&&d2(e,z)<(ar+er(e))**2)sinHit(e,a2d(),G,true)}}}}
-    else if(z.mode==='spin'){z.mt-=dt;z.tick-=dt;const dv=[[1,0],[-1,0],[0,1],[0,-1]][z.dir];z.x+=dv[0]*SPEED*1.68*dt;z.y+=dv[1]*SPEED*1.68*dt;if(z.tick<=0){z.tick=.5;const sr=(R+1.6*CM())*1.2;for(const e of enemies){if(!e.dead&&d2(e,z)<(sr+er(e))**2)sinHit(e,a2d()*6,G)}}if(z.mt<=0)z.mode='walk'}
+    else if(z.mode==='spin'){z.mt-=dt;z.tick-=dt;const dv=[[1,0],[-1,0],[0,1],[0,-1]][z.dir];z.x+=dv[0]*SPEED*1.68*(z.hs||1)*dt;z.y+=dv[1]*SPEED*1.68*(z.hs||1)*dt;if(z.tick<=0){z.tick=.5;const sr=(R+1.6*CM())*1.2*(z.hk||1);for(const e of enemies){if(!e.dead&&d2(e,z)<(sr+er(e))**2)sinHit(e,a2d()*6,G)}}if(z.mt<=0)z.mode='walk'}
     else{z.mt-=dt;if(z.mt<=0){if(z.mode==='stomp'){z.mode='spin';z.mt=2.5;z.sCd=3;z.dir=quads(z.x,z.y,600).indexOf(Math.max(...quads(z.x,z.y,600)));z.tick=0}else z.mode='walk'}}
     z.x=clamp(z.x,60,WORLD-60);z.y=clamp(z.y,60,WORLD-60);
     if(z.jmp>0){z.jmp-=dt;if(z.jmp<=0){const sd=a2d()*6*1.5,lr=90+3*CM();for(const e of enemies){if(!e.dead&&d2(e,z)<(lr+er(e))**2)sinHit(e,sd,G)}rings.push({x:z.x,y:z.y+40,r:0,R:lr,t:.5,T:.5,c:'255,60,90'});shake=Math.max(shake,14);for(let i=0;i<3;i++)gwaves.push({x:z.x,y:z.y+40,d:i*.5,t:1,k:0})}}
@@ -7948,7 +7948,7 @@ function ceTemTick(dt){CE.tcd=Math.max(0,CE.tcd-dt);if(fusedSolo()||kFinalOn()||
   // Explicit 5N final coefficient: do not apply the general 50% active-skill boost again.
   w.tk-=dt;while(w.tk<=1e-9){w.tk+=.75;for(const e of enemies){if(!e.dead&&!(e.hd1>0)&&d2(e,w)<(w.R+er(e))**2)ceDmg(()=>teamHit(e,pDmg()*5,P))}}
   // dark fireballs in every direction
-  w.fk-=dt;if(w.fk<=0){w.fk=2;const n=16,o=Math.random()*TAU;for(let i=0;i<n;i++){const a=o+i*TAU/n;CE.dfb.push({x:w.x,y:w.y-60,vx:Math.cos(a)*520,vy:Math.sin(a)*520*.75,life:2.6,hit:new Set(),tr:[]})}shake=Math.max(shake,5)}}
+  w.fk-=dt;if(w.fk<=0){w.fk=1.5;const n=24,o=Math.random()*TAU;for(let i=0;i<n;i++){const a=o+i*TAU/n;CE.dfb.push({x:w.x,y:w.y-60,vx:Math.cos(a)*520,vy:Math.sin(a)*520*.75,life:2.6,hit:new Set(),tr:[]})}shake=Math.max(shake,5)}}
 {const _u=update;update=function(dt){_u(dt);try{if(state==='play'&&!dlg)ceTemTick(dt)}catch(e){console.error(e)}}}
 {const _ui=uiEmberUlt;uiEmberUlt=function(){const r=_ui.apply(this,arguments);try{const b=document.getElementById('uE');if(b&&!b.hidden&&emberCrowned()){const cd=CE.tcd,out=!!CE.tem||cd>0;let txt,html;if(!out){txt='Abyssal\nTempest';html=null}else{const i=(EMB.rot||0)%3,rc=EMU.cd[i];txt=EMU.names[i]+'|'+Math.ceil(rc)+'|'+Math.ceil(cd);html='<span class="nxm">'+EMU.names[i]+'</span><b class="nxc">'+Math.ceil(cd)+'s</b><i class="nxl">Tempest</i>'}if(b.dataset.t!==txt){b.dataset.t=txt;const s=document.getElementById('uEt');if(html){s.style.whiteSpace='normal';s.innerHTML=html}else{s.style.whiteSpace='pre-line';s.textContent=txt}}b.classList.toggle('cool',cd>0);b.style.setProperty('--p',cd>0?Math.round(cd/(45*cdM()*(infOn()?.5:1))*100):0)}}catch(e){}return r}}
 function drawTempest(){const w=CE.tem;if(!w&&!CE.dfb.length)return;ctx.save();ctx.setTransform(DPR*cam.s,0,0,DPR*cam.s,DPR*(VW/2-cam.x*cam.s),DPR*(VH/2-cam.y*cam.s));const t=time;
@@ -9173,7 +9173,7 @@ var navFrameOk=false,navErr='';
   if(!navFrameOk&&state==='play'&&!dlg){try{const ot=objTarget();if(ot){ctx.save();ctx.setTransform(DPR,0,0,DPR,0,0);ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';ctx.filter='none';ctx.shadowBlur=0;try{drawNavHud(ot)}finally{ctx.restore()}}}catch(e){navErr=String(e).slice(0,120)}}
   if(ex)throw ex}}
 /* BUILD_TAG_V1: the pause menu shows which build is running, so an old cached copy is easy to spot */
-var KIRO_BUILD='v58-qa9';
+var KIRO_BUILD='v58-qa10';
 {const _pzB=pause;pause=function(){const r=_pzB.apply(this,arguments);try{let t=document.getElementById('buildTag');const ov=document.getElementById('pauseOv');if(ov&&!t){t=document.createElement('p');t.id='buildTag';t.style.cssText='margin:6px 0 0;font-size:11px;opacity:.55;text-align:center';const ms=document.getElementById('msRow');(ms&&ms.parentNode===ov.firstElementChild?ms:null);(ms?ms.after(t):ov.appendChild(t))}if(t)t.textContent='Build '+KIRO_BUILD+(navErr?' · arrow note: '+navErr:'')}catch(e){}return r}}
 
 /* NAV_CLEAR_V1: a target only counts as "on screen" when no button or card covers it */
@@ -9866,7 +9866,7 @@ function drawUltFx(){if(state!=='play'&&state!=='over')return;const z=cam.s;ctx.
     for(let k=0;k<(fxLow?5:9);k++){const a=time*6+k*TAU/9,rr=R*(1.5+.3*Math.sin(time*9+k));ctx.globalAlpha=.85;ulFlame(x+Math.cos(a)*rr,y+Math.sin(a)*rr*.8,R*.32,.9,'rgba(255,150,40,.8)','rgba(255,40,0,0)')}}
   /* Seven Sins flame spits and spinning hammer */
   ctx.globalCompositeOperation='source-over';for(const f of ulFl){const [x,y]=scr(f.x,f.y),a=f.t/f.T;ctx.globalAlpha=a*.9;ulFlame(x,y,f.s*z*(1.6-a*.4),.95,'rgba(255,110,30,.85)','rgba(150,20,200,0)')}
-  if(typeof sin!=='undefined'&&sin&&sin.mode==='spin'){const [x,y]=scr(sin.x,sin.y-50);ulHammer(x,y,140*z,time*14,.9)}
+  if(typeof sin!=='undefined'&&sin&&sin.mode==='spin'){const [x,y]=scr(sin.x,sin.y-50);ulHammer(x,y,140*z*(sin.hk||1),time*14*(sin.hs||1),.9)}
   /* Holy Waves: phoenix legion with rainbow rays */
   ctx.globalCompositeOperation='source-over';if(typeof waves!=='undefined'&&waves.length){const n=fxLow?3:6;for(const w of waves){const [wx]=scr(w.x,cam.y);if(wx<-200||wx>VW+200)continue;for(let k=0;k<n;k++){const y=VH*(.1+.8*k/(n-1))+Math.sin(time*3+k)*20;ulPhoenix(wx-w.d*(30+(k%2)*40),y,34*Math.max(.7,z),w.d,k*1.3,.9)}}
     if(O&&O.on){const [ox,oy]=scr(O.x,O.y),L=Math.hypot(VW,VH),cols=['#ff315b','#ff9d32','#fff05b','#4dff95','#43c9ff','#a66bff','#ff4edb'];for(let k=0;k<(fxLow?7:14);k++){const a=time*.6+k*TAU/14;ctx.globalAlpha=.16;ctx.fillStyle=cols[k%7];ctx.beginPath();ctx.moveTo(ox,oy);ctx.lineTo(ox+Math.cos(a-.05)*L,oy+Math.sin(a-.05)*L);ctx.lineTo(ox+Math.cos(a+.05)*L,oy+Math.sin(a+.05)*L);ctx.fill()}}}
@@ -9905,6 +9905,64 @@ function drawLegionFx(){ctx.save();ctx.setTransform(DPR,0,0,DPR,0,0);const z=cam
   for(const b of[O,G,D]){if(!b||!(b.poseT>0))continue;const [x,y]=scr(b.x,b.y),a=Math.min(1,b.poseT/.3);ctx.globalAlpha=a*.5;ctx.globalCompositeOperation='lighter';const g=ctx.createLinearGradient(x,y-160,x,y+20);g.addColorStop(0,'rgba(255,240,180,0)');g.addColorStop(1,'rgba(255,240,180,.9)');ctx.fillStyle=g;ctx.fillRect(x-28,y-160,56,180);ctx.globalCompositeOperation='source-over'}
   ctx.globalAlpha=1;ctx.restore()}
 {const _drL2=draw;draw=function(){const r=_drL2.apply(this,arguments);try{if(state==='play'||state==='over')drawLegionFx()}catch(e){}return r}}
+
+/* ULT_POWER_V1: stronger Seven Sins, Abyssal Tempest, Holy Waves and Gates of Hell */
+const SIN_FX=['Wrath','Greed','Gluttony','Pride','Envy','Sloth','Lust'];
+var hwPillars=[],gtErupt=[],tmPatch=[],tmPatchK=0;
+function sinBuff(z){const now=time;z.stk=(z.stk||[]).filter(t=>now-t<5);const n=z.stk.length;z.hk=Math.min(3,1+.075*n);z.hs=Math.min(2,1+.05*n)}
+{const _sh=sinHit;sinHit=function(e,amt,src,quiet){const z=sin,alive=e&&!e.dead;let a=amt;try{if(z&&z.six===0)a*=2}catch(x){}
+  const r=_sh.call(this,e,a,src,quiet);try{if(z&&alive){if(e.dead||e.hp<=0){z.stk=z.stk||[];z.stk.push(time);sinBuff(z)}
+    else{e.smk=(e.smk||0)+1;if(e.smk>=7){e.smk=0;const R=2.5*CM();for(const o of enemies){if(!o.dead&&d2(o,e)<(R+er(o))**2)damage(o,a2d()*20,G,true)}rings.push({x:e.x,y:e.y,r:0,R:R,t:.45,T:.45,c:'200,60,255'});burst(e.x,e.y,'#c040ff',30);texts.push({x:e.x,y:e.y-er(e)-16,v:'SIN MARK',t:.7,c:'#e0a0ff'})}
+      if(z.six===3)e.frz=Math.max(e.frz||0,.3);if(z.six===4){let best=null,bd=1e18;for(const o of enemies){if(o===e||o.dead)continue;const d=d2(o,e);if(d<bd){bd=d;best=o}}if(best)damage(best,a*.3,G,true)}}}}catch(x){}return r}}
+function tmTwinPos(w){return{x:2*P.x-w.x,y:2*P.y-w.y}}
+{const _ceT=ceTemTick;ceTemTick=function(dt){const w=CE.tem,pre=w?{t:w.t,tk:w.tk}:null;const nearBefore=w?enemies.filter(e=>!e.dead&&d2(e,w)<w.pull*w.pull):[];const r=_ceT.apply(this,arguments);try{
+  if(w){if(w.R0==null){w.R0=w.R;w.pull0=w.pull;w.grow=1}
+    const kills=(w.inside||[]).filter(e=>e.dead||e.hp<=0).length;w.inside=enemies.filter(e=>!e.dead&&e.hp>0&&d2(e,w)<w.pull*w.pull);if(kills){w.grow=Math.min(2,w.grow*Math.pow(1.05,kills))}w.R=w.R0*w.grow;w.pull=w.pull0*w.grow;
+    if(CE.tem===w&&w.tk>pre.tk&&w.grow>1.001){for(const e of enemies){if(!e.dead&&!(e.hd1>0)&&d2(e,w)<(w.R+er(e))**2)ceDmg(()=>teamHit(e,pDmg()*5*(w.grow-1),P))}}
+    if(!CE.tem&&pre&&pre.t<=dt*1.5+.02){const pr=w.pull;for(const e of enemies){if(!e.dead&&d2(e,w)<(pr+er(e))**2)ceDmg(()=>teamHit(e,pDmg()*50,P))}rings.push({x:w.x,y:w.y,r:pr,R:0,t:.5,T:.5,c:'150,60,255'});burst(w.x,w.y,'#a040ff',80);flash=Math.max(flash,.5);shake=Math.max(shake,18);toast('Abyssal Collapse!','#c9a0ff');window.__tmCol=(window.__tmCol||0)+1}
+    /* twin tempest */
+    if(CE.tem&&typeof partyModeOn==='function'&&partyModeOn()&&emberCrowned()){const T=tmTwinPos(CE.tem);CE.tem2={...CE.tem,x:T.x,y:T.y};const w2=CE.tem2;
+      for(const e of enemies){if(e.dead||e.hd1>0)continue;const ex=w2.x-e.x,ey=w2.y-e.y,dd=Math.hypot(ex,ey)||1;if(dd<w2.pull&&dd>w2.R*.4){const sp=(e.boss?90:260)*(1-dd/w2.pull)*dt;e.x+=ex/dd*sp;e.y+=ey/dd*sp}}
+      if(w.tk>pre.tk){for(const e of enemies){if(!e.dead&&!(e.hd1>0)&&d2(e,w2)<(w2.R+er(e))**2)ceDmg(()=>teamHit(e,pDmg()*5*w.grow,P))}}}else CE.tem2=null}else CE.tem2=null
+  /* dark fire patches */
+  tmPatchK-=dt;if(tmPatchK<=0){tmPatchK=.3;for(const f of CE.dfb)if(tmPatch.length<70)tmPatch.push({x:f.x,y:f.y,t:2,k:0})}
+  for(const p of tmPatch){p.t-=dt;p.k-=dt;if(p.k<=0){p.k=.5;for(const e of enemies){if(!e.dead&&!(e.hd1>0)&&d2(e,p)<(30+er(e))**2)ceDmg(()=>teamHit(e,emDmg(1),P))}}}tmPatch=tmPatch.filter(p=>p.t>0)}catch(x){}return r}}
+var ulP2={sinMode:null,roar:null,wPairs:new Map(),lavaOn:false};
+{const _upP2=update;update=function(dt){const lavaBefore=lava,inLava=lava?enemies.filter(e=>!e.dead&&d2(e,lava)<lava.r*lava.r).length:0;const deadBefore=lava?new Set(enemies.filter(e=>e.dead)):null;const roarB=roarM?{x:roarM.x,y:roarM.y}:null;
+  const r=_upP2.apply(this,arguments);try{
+  /* Seven Sins: rotating sins, hammer quake, kill buff */
+  if(sin){const z=sin;sinBuff(z);z.sixT=(z.sixT||0)-dt;if(z.six==null||z.sixT<=0){z.six=z.six==null?0:(z.six+1)%7;z.sixT=5;texts.push({x:z.x,y:z.y-150,v:SIN_FX[z.six]+'!',t:1.2,c:sinMasks[z.six][1]})}
+    if(z.six===1)for(const c of chests){const dx=P.x-c.x,dy=P.y-c.y,d=Math.hypot(dx,dy)||1;if(d<12*CM()){c.x+=dx/d*Math.min(d,400*dt);c.y+=dy/d*Math.min(d,400*dt)}}
+    if(z.six===2&&typeof teamHeal==='function')teamHeal(.02*dt);
+    if(z.six===5)for(const e of enemies)if(!e.dead&&d2(e,z)<(8*CM())**2)e.slow=Math.max(e.slow||0,.5);
+    if(z.six===6)for(const e of enemies){if(e.dead||e.boss)continue;const dx=z.x-e.x,dy=z.y-e.y,d=Math.hypot(dx,dy)||1;if(d<8*CM()&&d>60){e.x+=dx/d*160*dt;e.y+=dy/d*160*dt}}
+    if(ulP2.sinMode==='spin'&&z.mode!=='spin'){const hw=VW/2/cam.s,hh=VH/2/cam.s;for(const e of enemies){if(!e.dead&&Math.abs(e.x-cam.x)<hw+er(e)&&Math.abs(e.y-cam.y)<hh+er(e))sinHit(e,a2d()*8*(z.hk||1),G,true)}rings.push({x:z.x,y:z.y+40,r:0,R:hw*1.5,t:.7,T:.7,c:'255,90,60'});rings.push({x:z.x,y:z.y+40,r:0,R:hw,t:.5,T:.5,c:'200,80,255'});shake=Math.max(shake,22);flash=Math.max(flash,.3);texts.push({x:z.x,y:z.y-120,v:'HAMMER QUAKE',t:1,c:'#ff9a5a'})}
+    ulP2.sinMode=z.mode}else ulP2.sinMode=null;
+  /* Gates of Hell: comet impact, hunger, eruptions, chains */
+  if(roarB&&!roarM){const R=6*CM();for(const e of enemies){if(!e.dead&&d2(e,roarB)<(R+er(e))**2)damage(e,a2d()*10,D)}rings.push({x:roarB.x,y:roarB.y,r:0,R,t:.6,T:.6,c:'255,200,80'})}
+  if(lava){if(lava.bank==null){lava.bank=0;lava.ext=0}
+    if(deadBefore){const died=enemies.filter(e=>e.dead&&!deadBefore.has(e)&&d2(e,lava)<lava.r*lava.r).length;if(died&&lava.ext<8){const add=Math.min(8-lava.ext,died*.5);lava.ext+=add;lava.bank+=add}}
+    if(lava.t<1&&lava.bank>0){const use=Math.min(lava.bank,1-lava.t);lava.t+=use;lava.bank-=use}
+    for(const g of gates){g.ek=(g.ek==null?2:g.ek)-dt;if(g.ek<=0){g.ek=2;const gr=3*CM();for(const e of enemies){if(!e.dead&&!(e.hd1>0)&&d2(e,g)<(gr+er(e))**2)damage(e,a2d()*6,D,true)}gtErupt.push({x:g.x,y:g.y,t:.6,T:.6});shake=Math.max(shake,6)}}
+    for(const e of enemies){if(e.dead||!e.boss||e.boss==='father'||e.boss==='shadow')continue;if(d2(e,lava)<lava.r*lava.r){if(!(e.chainT>0)){e.chX=e.x;e.chY=e.y}e.chainT=.3;e.x=e.chX;e.y=e.chY}}}
+  for(const e of enemies)if(e.chainT>0)e.chainT-=dt;
+  /* Holy Waves crossing flash */
+  for(let i=0;i+1<waves.length;i++){const a=waves[i],b=waves[i+1];if(a.d===1&&b.d===-1&&!a.crossed&&a.x>=b.x){a.crossed=b.crossed=true;const mx=(a.x+b.x)/2,R=2.5*CM();for(const e of enemies){if(!e.dead&&Math.abs(e.x-mx)<R+er(e))damage(e,a2d()*10*(a.mul||1),O)}hwPillars.push({x:mx,t:.6,T:.6});flash=Math.max(flash,.35);shake=Math.max(shake,12)}}
+  for(const p of hwPillars)p.t-=dt;hwPillars=hwPillars.filter(p=>p.t>0);for(const p of gtErupt)p.t-=dt;gtErupt=gtErupt.filter(p=>p.t>0)}catch(x){}return r}}
+{const _dmCh=damage;damage=function(e,amt,src,quiet){if(e&&e.chainT>0&&amt>0)amt*=1.5;
+  const marked=e&&!e.dead&&(e.hwN||0)>=2;const r=_dmCh.call(this,e,amt,src,quiet);
+  try{if(marked&&(e.dead||e.hp<=0)&&!e.hwPh){e.hwPh=true;let best=null,bd=1e18;for(const o of enemies){if(o.dead||o===e)continue;const d=d2(o,e);if(d<bd){bd=d;best=o}}if(best&&typeof phDive!=='undefined'&&phDive.length<24)phDive.push({e:best,x:e.x,y:e.y,t:0,T:.45})}}catch(x){}return r}}
+function drawUltPower(){ctx.save();ctx.setTransform(DPR,0,0,DPR,0,0);const z=cam.s;
+  if(sin){const [x,y]=scr(sin.x,sin.y-170);const nm=SIN_FX[sin.six||0],c=sinMasks[sin.six||0][1];ctx.font='800 13px Fredoka,sans-serif';ctx.textAlign='center';ctx.lineWidth=3;ctx.strokeStyle='rgba(0,0,0,.7)';ctx.strokeText(nm+((sin.stk&&sin.stk.length)?'  ×'+sin.hk.toFixed(2):''),x,y);ctx.fillStyle=c;ctx.fillText(nm+((sin.stk&&sin.stk.length)?'  ×'+sin.hk.toFixed(2):''),x,y)}
+  ctx.globalCompositeOperation='lighter';
+  for(const p of hwPillars){const [x]=scr(p.x,cam.y),a=p.t/p.T,w=(60+120*(1-a))*Math.max(.6,z);const g=ctx.createLinearGradient(x-w,0,x+w,0);g.addColorStop(0,'rgba(255,240,180,0)');g.addColorStop(.5,'rgba(255,255,230,'+(.8*a)+')');g.addColorStop(1,'rgba(255,240,180,0)');ctx.fillStyle=g;ctx.fillRect(x-w,0,w*2,VH)}
+  for(const p of gtErupt){const [x,y]=scr(p.x,p.y),a=p.t/p.T,h=(220+200*(1-a))*Math.max(.6,z),w=40*Math.max(.6,z);const g=ctx.createLinearGradient(0,y-h,0,y);g.addColorStop(0,'rgba(255,80,20,0)');g.addColorStop(.6,'rgba(255,120,30,'+(.7*a)+')');g.addColorStop(1,'rgba(255,230,120,'+a+')');ctx.fillStyle=g;ctx.beginPath();ctx.moveTo(x-w,y);ctx.quadraticCurveTo(x-w*.4,y-h*.5,x,y-h);ctx.quadraticCurveTo(x+w*.4,y-h*.5,x+w,y);ctx.fill()}
+  for(const p of tmPatch){const [x,y]=scr(p.x,p.y),a=Math.min(1,p.t/.6);ctx.globalAlpha=a*.55;const g=ctx.createRadialGradient(x,y,0,x,y,30*z+8);g.addColorStop(0,'rgba(190,90,255,.9)');g.addColorStop(1,'rgba(40,0,80,0)');ctx.fillStyle=g;ctx.beginPath();ctx.ellipse(x,y,30*z+8,(30*z+8)*.55,0,0,TAU);ctx.fill()}
+  ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';
+  for(const e of enemies){if(!(e.chainT>0)||e.dead)continue;const [x,y]=scr(e.x,e.y),R=Math.min(80,er(e)*z)*1.4;ctx.strokeStyle='rgba(255,120,40,.85)';ctx.lineWidth=3;ctx.setLineDash([6,4]);for(let k=0;k<4;k++){const a=Math.PI/4+k*Math.PI/2;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+Math.cos(a)*R*1.6,y+Math.sin(a)*R)}ctx.stroke();ctx.setLineDash([])}
+  ctx.restore();
+  if(CE.tem2){const a=CE.tem,b=CE.dfb;CE.tem=CE.tem2;CE.dfb=[];try{drawTempest()}catch(e){}CE.tem=a;CE.dfb=b}}
+{const _drP2=draw;draw=function(){const r=_drP2.apply(this,arguments);try{if(state==='play'||state==='over')drawUltPower()}catch(e){}return r}}
 }
 </script>
 </body>
