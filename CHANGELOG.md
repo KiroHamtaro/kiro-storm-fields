@@ -1,5 +1,15 @@
 # Changelog
 
+## 25 Dec 2026 (status marks, soak test, Heaven's Gate speed-up, final-blow card 4 s)
+- Bleed rings (dark red, Seven Sins bleed) and weakened rings (green) join the burn rings.
+- Bosses show a "Frozen 4.4s" ice bar under their big health bar.
+- A small ice-crack sound and sparkle when a frozen enemy thaws.
+- Sealed enemies show "SEALED 1.4s" under them.
+- New setting: Status rings and timers on enemies, Show or Hide.
+- New test: 60 game seconds of heavy fighting in every land (enemy waves, a boss, burns, freezes, seals, Fusion All, Dark Thunder and Fivefold Judgement), failing on any error or a very slow frame.
+- Speed-up: Heaven's Gate (and other lands where the guide spirit floats beside Kiro) drew the guide through a canvas colour filter every frame, which made frames up to 7x slower in long fights. The guide now glows without the filter, and the hero-glow filters are skipped on Low graphics. The heavy soak in Heaven's Gate went from about 60 s to 13 s of drawing time.
+- The final-blow card now closes after 4 seconds, and once you tap it, it stays closed (no more lines appear in it).
+
 ## 25 Dec 2026 (burn rings, Omni Slash seal, thaw bars, card swipe, judgement slow motion)
 - Every burning enemy shows a flickering flame ring in its burn's colour: holy burn gold, dragon fire orange, Seven Sins fire red, shadow burns violet, Fivefold Judgement's burn pink and gold. Rings are capped in size and softer on bosses.
 - Omni Slash now seals and freezes every enemy it hits for 2 seconds.

@@ -802,6 +802,18 @@ hollowTick(.016);if(F.hw.st!=='trial'||F.hw.tr!==1)return false;
 dlg=null;dlgQ=[];state='play';F.hw.st='done';F.n2={st:'shards',b:7};n2Tick(.016);
 return F.n2.st==='crown'&&!!dlg;
 """,
+    "Soak: 60 game seconds of heavy fighting in every land": """
+const bad=[],slow=[];window.__soak=[];hurtP=function(){};
+for(const k of Object.keys(LANDS)){try{setupLand(k);state='play';dlg=trans=null;P.k=Math.max(P.k||0,500);
+  const t0=performance.now();let worst=0;
+  for(let i=0;i<240;i++){if(i%40===0){for(let j=0;j<8;j++)spawnAt(P.x+rnd(-500,500),P.y+rnd(-600,600),'imp',P.k);if(i===0)try{spawnBoss('angel',P.x+250,P.y-150).t0=time-5}catch(e){}}
+    if(i%60===0){for(const e of enemies.slice(0,8))if(!e.dead){try{holyBurn(e,5)}catch(x){}e.frz=Math.max(e.frz||0,1);try{sealE(e,1)}catch(x){}}}
+    if(i===80)fused=true,dclouds=[0,1,2,3,4].map(n=>({x:P.x+n*40,y:P.y-90,k:2,th:8,ph:n,idx:n}));if(i===84)try{darkCloudP()}catch(x){}if(i===180){fused=false;dclouds=[]}
+    dlg=null;if(typeof dlgQ!=='undefined')dlgQ.length=0;trans=null;state='play';const a=performance.now();update(.25);if(i%8===0)draw();worst=Math.max(worst,performance.now()-a)}
+  const ms=(performance.now()-t0)/240;window.__soak.push([k,+ms.toFixed(2),+worst.toFixed(1),enemies.length]);if(ms>120)slow.push(k+' '+ms.toFixed(1)+'ms/frame')}catch(err){bad.push(k+':'+String(err).slice(0,100))}}
+fused=false;dclouds=[];JF=null;console.log('SOAK '+JSON.stringify(window.__soak));
+return bad.length||slow.length?bad.concat(slow):true;
+""",
     "No enemy stays at 1 HP longer than 1 second in any land": """
 const bad=[];
 for(const k of Object.keys(LANDS)){try{setupLand(k);state='play';dlg=trans=null;fused=false;enemies=enemies.filter(e=>e.boss);
