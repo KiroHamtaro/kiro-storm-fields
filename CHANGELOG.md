@@ -1,5 +1,9 @@
 # Changelog
 
+## v58-qa5 (2026-12-26)
+- Final-blow card now really closes after 4 s or on tap (CSS was overriding hidden); smaller, see-through, bottom-left.
+- Enemy pictures reused (faster), small TAP ring in crowd mode, Nyxara poison spreads on death, Performance mode setting.
+
 ## 25 Dec 2026 (crowd mode, frame-rate counter, boss status chips, Nyxara's poison)
 - Each land is drawn once in the background as it loads, so its art is ready before you can move.
 - Crowd mode: with more than 10 bosses alive, particles are cut to 40%, lightning glow is turned off, enemy glow filters are skipped and status rings are hidden, so huge boss rushes stay smoother.
