@@ -1,5 +1,12 @@
 # Changelog
 
+## 25 Dec 2026 (each Messiah Soul has its own lightning)
+- Each Messiah Soul now has its own lightning colour and shape, with a dark outline so it stands out on bright ground: Joy, a gold sun of spikes; Happiness, white spirals; Sorrow, blue-grey bolts pouring down like rain; Anger, thick red forks that branch; Void, black tendrils dragging inward around a black core rimmed in violet.
+- A scorched, cracked mark burns on the ground under every soul; the link between 5 souls is a darker violet so it no longer drowns the souls.
+- Fivefold Judgement now has a deep thunder sound, Kiro's line "Kyu!!! (Five hearts, one storm. JUDGEMENT!)" and a reply from a hero.
+- The Thunder button shows "Messiah Soul 3/5" while the souls gather.
+- How to play and the Atlas (Fusion All skills card) now explain Fusion All, every soul, both thunders and Fivefold Judgement.
+
 ## 25 Dec 2026 (Messiah Souls: stronger look, team-wide support, Fivefold Judgement)
 - Messiah Souls look far stronger: a pulsing violet aura, a turning rune ring, lightning arcs around each soul and strikes into the ground; with 5 souls, a crackling star links them.
 - The souls' heals and cooldown cuts now reach the whole team (Kiro, every hero and Nyxara), not only Kiro. The Soul of Happiness heals the team 12% and cuts cooldowns 10%; Light Thunder gives the team 10% regen per second for 10 seconds and cuts cooldowns 8%. Cooldown cuts come straight off the timers, so they stack beyond the 95% cooldown cap.
