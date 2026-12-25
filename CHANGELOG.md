@@ -1,5 +1,11 @@
 # Changelog
 
+## 25 Dec 2026 (Messiah Souls: stronger look, team-wide support, Fivefold Judgement)
+- Messiah Souls look far stronger: a pulsing violet aura, a turning rune ring, lightning arcs around each soul and strikes into the ground; with 5 souls, a crackling star links them.
+- The souls' heals and cooldown cuts now reach the whole team (Kiro, every hero and Nyxara), not only Kiro. The Soul of Happiness heals the team 12% and cuts cooldowns 10%; Light Thunder gives the team 10% regen per second for 10 seconds and cuts cooldowns 8%. Cooldown cuts come straight off the timers, so they stack beyond the 95% cooldown cap.
+- Dark Thunder now freezes enemies for 5 seconds (was 10). Enemies it kills stand as ice statues for 0.5 seconds, then shatter. Its blast is bigger: shockwave rings and lightning from the soul.
+- New skill, Fivefold Judgement: with 5 souls out, the Thunder button becomes Fivefold Judgement (10-second cooldown, glows when ready). An electric field surrounds Kiro for 3 seconds (10 cm, 12x damage every 0.5 s), then floods the whole map for 2 seconds (24x damage every 0.5 s).
+
 ## 25 Dec 2026 (Nyxara and Nimbus final-blow lines, golden blow, stuck enemies fixed)
 - Nyxara and Elder Nimbus add a third line after the final blow on the 20 biggest story bosses (Hatchling Nyxara has her own cuter lines).
 - The final-blow lines now appear in one card with the boss's portrait, instead of separate messages.
