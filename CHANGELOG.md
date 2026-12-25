@@ -1,5 +1,12 @@
 # Changelog
 
+## 25 Dec 2026 (crowd mode, frame-rate counter, boss status chips, Nyxara's poison)
+- Each land is drawn once in the background as it loads, so its art is ready before you can move.
+- Crowd mode: with more than 10 bosses alive, particles are cut to 40%, lightning glow is turned off, enemy glow filters are skipped and status rings are hidden, so huge boss rushes stay smoother.
+- New setting: Frame-rate counter (shows fps in the bottom-left, with "crowd mode" while it is on).
+- Bosses no longer get a big ring around their body; their status shows as small chips under the boss health bar (Holy burn, Bleed, Poison, Weakened, Sealed 1.2s, Slowed, Stagger, TAP to finish!).
+- Nyxara's hits now poison enemies for 4 seconds (15% of the hit every 0.5 s), shown with a green ring; weakened enemies are now blue.
+
 ## 25 Dec 2026 (status marks, soak test, Heaven's Gate speed-up, final-blow card 4 s)
 - Bleed rings (dark red, Seven Sins bleed) and weakened rings (green) join the burn rings.
 - Bosses show a "Frozen 4.4s" ice bar under their big health bar.
