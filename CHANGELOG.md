@@ -1,5 +1,14 @@
 # Changelog
 
+## v58-qa11 (2026-12-26)
+- Ethereal Queen upgrade: casts two moves per attack, attacks faster, six galaxy orbs circle her and hit what they touch, and every 15 s she casts Creation's End: three seed-coloured spirals close in and hit everything on screen for 30x.
+- Fix: in crowded Trinity Summon fights the screen could turn white, because the canvas was left in additive mode from the frame before. Every frame now starts and ends with a clean canvas state.
+- Fix: screen flash colour can no longer turn into an invalid colour at tiny values.
+- Fix: Abyssal Tempest growth now counts kills correctly.
+- Fix: an enemy missing its chest list could stop the game; every enemy now always has one.
+- Fix: the golden blow's 10 s no-cooldown now starts straight away, even when it is the first golden blow of a session.
+- New tests: blend-mode leak, final-blow card hiding, Legion Blow.
+
 ## v58-qa10 (2026-12-26)
 - Seven Sins: rotates through the 7 sins every 5 s (Wrath x2 damage, Greed pulls chests, Gluttony heals, Pride stuns, Envy splashes, Sloth slows, Lust pulls), Sin Mark bursts at 7 stacks, Hammer Quake after each spin, and each kill grows the hammer 7.5% and speeds it 5% for 5 s (up to x3 size, x2 speed).
 - Abyssal Tempest: Collapse for 50x at the end, grows 5% per kill up to x2, Twin Tempest with Party on, 24 fireballs every 1.5 s leaving dark fire.

@@ -814,6 +814,16 @@ for(const k of Object.keys(LANDS)){try{setupLand(k);state='play';dlg=trans=null;
 fused=false;dclouds=[];JF=null;console.log('SOAK '+JSON.stringify(window.__soak));
 return bad.length||slow.length?bad.concat(slow):true;
 """,
+    "A leaked blend mode never washes the next frame white": """
+state='play';dlg=trans=null;ctx.globalCompositeOperation='lighter';ctx.globalAlpha=.3;draw();
+return ctx.globalCompositeOperation==='source-over'&&ctx.globalAlpha===1?true:['mode '+ctx.globalCompositeOperation+' alpha '+ctx.globalAlpha];
+""",
+    "Final-blow card hides after 4 seconds and Legion Blow finishes every ringed boss": """
+const out=[];state='play';dlg=trans=null;fbSupUntil=0;fbCard(Object.keys(BOSS)[0],[['Kiro','Kyu! (test)','#7cf']],false);const c=document.getElementById('fbCard');if(getComputedStyle(c).display==='none')out.push('card did not show');c.hidden=true;if(getComputedStyle(c).display!=='none')out.push('hidden card still shows');c.hidden=false;fbCardHide();if(getComputedStyle(c).display!=='none')out.push('tap-hide failed');
+enemies=enemies.filter(e=>!e.boss);const ids=Object.keys(BOSS).slice(0,5);for(const id of ids){try{const b=spawnBoss(id,P.x+rnd(-200,200),P.y-150);if(b){b.hp=b.max=1e6;b.t0=time-5}}catch(e){}}
+const bs=enemies.filter(e=>e.boss&&!e.dead);for(const b of bs)damage(b,b.max*2,P);const L=fbReadyList();if(L.length>3){fbFinish(L[0]);for(let i=0;i<3;i++){dlg=null;state='play';update(.016)}const left=L.filter(b=>!b.dead&&b.hp>0).length;if(left)out.push(left+' ringed bosses left after Legion Blow');if(!(goldCdT>0))out.push('no golden no-cooldown')}else out.push('only '+L.length+' ringed');
+goldCdT=0;return out.length?out:true;
+""",
     "No enemy stays at 1 HP longer than 1 second in any land": """
 const bad=[];
 for(const k of Object.keys(LANDS)){try{setupLand(k);state='play';dlg=trans=null;fused=false;enemies=enemies.filter(e=>e.boss);

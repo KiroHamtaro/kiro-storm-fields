@@ -4771,7 +4771,7 @@ function draw0(){
   weather();
   const ot=objTarget();if(ot&&state==='play'&&!dlg){drawNavHud(ot)}
   if(title&&title.t>0){const a=clamp(Math.min(title.t,3.4-title.t)*1.5,0,1);ctx.globalAlpha=a;ctx.font='700 38px Fredoka,sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle='rgba(0,0,0,.5)';ctx.fillText(title.n,VW/2+2,VH*.36+2);ctx.fillStyle='#fff';ctx.fillText(title.n,VW/2,VH*.36);ctx.globalAlpha=1}
-  if(flash>0){ctx.fillStyle=`rgba(255,250,200,${state==='play'?Math.min(.32,flash*(fxLow?.3:.68)):Math.min(.85,flash*(fxLow?.35:1.2))})`;ctx.fillRect(0,0,VW,VH)}
+  if(flash>.002){ctx.fillStyle=`rgba(255,250,200,${(state==='play'?Math.min(.32,flash*(fxLow?.3:.68)):Math.min(.85,flash*(fxLow?.35:1.2))).toFixed(3)})`;ctx.fillRect(0,0,VW,VH)}
   const hf=P.hp/pMax();if(hf<.35&&state==='play'){const g=ctx.createRadialGradient(VW/2,VH/2,Math.min(VW,VH)*.3,VW/2,VH/2,Math.max(VW,VH)*.7);g.addColorStop(0,'rgba(255,0,0,0)');g.addColorStop(1,`rgba(255,0,0,${(.35-hf)*1.2*(.7+.3*Math.sin(time*6))})`);ctx.fillStyle=g;ctx.fillRect(0,0,VW,VH)}
   if(trans){const a=trans.t<.6?trans.t/.6:1-(trans.t-.6)/.6;ctx.fillStyle=`rgba(0,0,0,${clamp(a,0,1)})`;ctx.fillRect(0,0,VW,VH)}
 }
@@ -9173,7 +9173,7 @@ var navFrameOk=false,navErr='';
   if(!navFrameOk&&state==='play'&&!dlg){try{const ot=objTarget();if(ot){ctx.save();ctx.setTransform(DPR,0,0,DPR,0,0);ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';ctx.filter='none';ctx.shadowBlur=0;try{drawNavHud(ot)}finally{ctx.restore()}}}catch(e){navErr=String(e).slice(0,120)}}
   if(ex)throw ex}}
 /* BUILD_TAG_V1: the pause menu shows which build is running, so an old cached copy is easy to spot */
-var KIRO_BUILD='v58-qa10';
+var KIRO_BUILD='v58-qa11';
 {const _pzB=pause;pause=function(){const r=_pzB.apply(this,arguments);try{let t=document.getElementById('buildTag');const ov=document.getElementById('pauseOv');if(ov&&!t){t=document.createElement('p');t.id='buildTag';t.style.cssText='margin:6px 0 0;font-size:11px;opacity:.55;text-align:center';const ms=document.getElementById('msRow');(ms&&ms.parentNode===ov.firstElementChild?ms:null);(ms?ms.after(t):ov.appendChild(t))}if(t)t.textContent='Build '+KIRO_BUILD+(navErr?' · arrow note: '+navErr:'')}catch(e){}return r}}
 
 /* NAV_CLEAR_V1: a target only counts as "on screen" when no button or card covers it */
@@ -9544,7 +9544,7 @@ function fbCard(id,beats,golden){let c=document.getElementById('fbCard');if(!c){
 var fbLastGolden=false;
 fbSpeak=function(b){const id=b&&b.boss,golden=fbLastGolden;fbLastGolden=false;const beats=fbBeats(id,golden);try{fbCard(id,beats,golden)}catch(e){for(const x of beats)toast(x[0]+': '+x[1],x[2])}};
 {const _ffG=fbFinish;fbFinish=function(b){const willGold=(typeof fbForceGold!=='undefined'&&fbForceGold)||Math.random()<.05;if(willGold)fbLastGolden=true;const ok=_ffG.apply(this,arguments);if(!ok){fbLastGolden=false;return ok}
-  if(willGold){try{P.k=(P.k||0)+100;for(const h of[O,G,D])if(h&&h.on)h.k=(h.k||0)+100;if(F&&F.egg)F.ek=(F.ek||0)+100;F.fbGold=(F.fbGold||0)+1;
+  if(willGold){try{P.k=(P.k||0)+100;for(const h of[O,G,D])if(h&&h.on)h.k=(h.k||0)+100;if(F&&F.egg)F.ek=(F.ek||0)+100;F.fbGold=(F.fbGold||0)+1;try{goldStart()}catch(_g){}
     burst(b.x,b.y,'#ffe066',60);burst(P.x,P.y,'#ffe066',30);toast('GOLDEN BLOW! +100 kills for the whole party','#ffe066');if(typeof save==='function')save()}catch(e){}}return ok}}
 /* last-sliver sound */
 function fbSting(){try{if(!AC||!sfxOut||!sfxOn||AC.state!=='running')return;const t=AC.currentTime+.02;[[392,0],[523.25,.09],[783.99,.18],[1046.5,.3]].forEach(([f,d])=>{tone(f,t+d,.42,'triangle',.06,.004,sfxOut);tone(f*1.5,t+d,.3,'sine',.02,.004,sfxOut)})}catch(e){}}
@@ -9831,7 +9831,7 @@ function drawRainbowExtra(){ctx.save();ctx.setTransform(DPR,0,0,DPR,0,0);ctx.glo
 {const _drR2=draw;draw=function(){const r=_drR2.apply(this,arguments);try{if(state==='play'||state==='over')drawRainbowExtra()}catch(e){}return r}}
 
 /* GOLD_MASS_V1: with more than 3 golden rings, one tap finishes them all as golden blows; golden blow = no cooldowns for 10 s */
-var fbForceGold=false,fbMassBusy=false,goldCdT=0,goldGoldSeen=null;
+var fbForceGold=false,fbMassBusy=false,goldCdT=0,goldGoldSeen=null;function goldStart(){if(!(goldCdT>0))toast('Golden blow: no cooldowns for 10 seconds!','#ffe066');goldCdT=10;goldGoldSeen=(F&&F.fbGold)||0}
 {const _ffM=fbFinish;fbFinish=function(b){if(fbMassBusy)return _ffM.apply(this,arguments);let list=[];try{list=fbReadyList().filter(x=>x&&!x.dead)}catch(e){}
   if(list.length>3&&list.includes(b)){fbMassBusy=true;let any=false;try{for(const x of list){fbForceGold=true;try{if(_ffM.call(this,x))any=true}finally{fbForceGold=false}}
     toast('LEGION BLOW! '+list.length+' bosses fall at once','#ffe066')}finally{fbMassBusy=false}return any}
@@ -9963,6 +9963,31 @@ function drawUltPower(){ctx.save();ctx.setTransform(DPR,0,0,DPR,0,0);const z=cam
   ctx.restore();
   if(CE.tem2){const a=CE.tem,b=CE.dfb;CE.tem=CE.tem2;CE.dfb=[];try{drawTempest()}catch(e){}CE.tem=a;CE.dfb=b}}
 {const _drP2=draw;draw=function(){const r=_drP2.apply(this,arguments);try{if(state==='play'||state==='over')drawUltPower()}catch(e){}return r}}
+
+/* QUEEN_ULT_V1: Ethereal Queen upgrade: double cast, Creation's End every 15 s, orbiting galaxy orbs */
+var qOrbK=0,qCE=null;
+{const _uTB=updTB;updTB=function(dt){const T=TB,before=T?T.c:0;const r=_uTB.apply(this,arguments);try{if(!T||TB!==T)return r;
+  if(before<=0&&T.c>0&&!T._dbl){T._dbl=true;const cc=T.c;T.c=0;try{_uTB.call(this,0)}finally{T._dbl=false}T.c=cc*.72}
+  if(allyAtk&&parT<=0&&state==='play'){T.ceT=(T.ceT==null?6:T.ceT)-dt;if(T.ceT<=0&&visible().length){T.ceT=15;qCE={x:T.x,y:T.y,t:1.4,T:1.4,hit:false};toast("Ethereal Queen: Creation's End!",'#fff6c8')}
+    qOrbK-=dt;if(qOrbK<=0){qOrbK=.5;const R=2.2*CM();for(let k=0;k<6;k++){const a=time*2+k*TAU/6,ox=T.x+Math.cos(a)*R,oy=T.y-40+Math.sin(a)*R*.6;for(const e of enemies){if(!e.dead&&d2(e,{x:ox,y:oy})<(28+er(e))**2)damage(e,a2d(),G,true)}}}}}catch(x){}return r}}
+{const _upQ=update;update=function(dt){const r=_upQ.apply(this,arguments);try{if(qCE){qCE.t-=dt;if(!qCE.hit&&qCE.t<=.5){qCE.hit=true;const hw=VW/2/cam.s,hh=VH/2/cam.s;for(const e of enemies){if(!e.dead&&Math.abs(e.x-cam.x)<hw+er(e)&&Math.abs(e.y-cam.y)<hh+er(e))damage(e,a2d()*30,O)}flash=Math.max(flash,.45);shake=Math.max(shake,20);burst(qCE.x,qCE.y,'#fff6c8',80)}if(qCE.t<=0||!tmu)qCE=null}}catch(x){}return r}}
+function drawQueenFx(){if(!tmu||!TB)return;ctx.save();ctx.setTransform(DPR,0,0,DPR,0,0);ctx.globalCompositeOperation='lighter';const z=cam.s,R=2.2*CM()*z,[qx,qy]=scr(TB.x,TB.y-40);
+  for(let k=0;k<6;k++){const a=time*2+k*TAU/6,x=qx+Math.cos(a)*R,y=qy+Math.sin(a)*R*.6;ulFlame(x,y,16*Math.max(.7,z),.9,k%2?'rgba(170,110,255,.8)':'rgba(255,230,150,.8)','rgba(60,20,120,0)')}
+  if(qCE){const u=1-qCE.t/qCE.T,[cx,cy]=scr(qCE.x,qCE.y-40),D=Math.hypot(VW,VH);const cols=['255,211,107','155,92,255','255,122,42'];
+    for(let c=0;c<3;c++){ctx.strokeStyle='rgba('+cols[c]+','+(.7*(1-u*.5))+')';ctx.lineWidth=10;ctx.beginPath();for(let s=0;s<=60;s++){const q=s/60,rr=D*(1-u)*(1-q*.85),an=c*TAU/3+q*6+u*8;ctx.lineTo(cx+Math.cos(an)*rr,cy+Math.sin(an)*rr*.7)}ctx.stroke()}
+    if(qCE.hit){ctx.globalAlpha=Math.max(0,qCE.t/.5)*.18;ctx.fillStyle='#fffbe6';ctx.fillRect(0,0,VW,VH)}}
+  ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';ctx.restore()}
+{const _drQ=draw;draw=function(){const r=_drQ.apply(this,arguments);try{if(state==='play'||state==='over')drawQueenFx()}catch(e){}return r}}
+
+/* CTX_RESET_V1: every frame starts and ends with a clean canvas state, so one effect can never wash the whole screen white */
+function ctxClean(){try{ctx.globalCompositeOperation='source-over';ctx.globalAlpha=1;ctx.shadowBlur=0;ctx.setLineDash&&ctx.setLineDash([]);if('filter' in ctx)ctx.filter='none'}catch(e){}}
+{const _drCX=draw;draw=function(){ctxClean();try{return _drCX.apply(this,arguments)}finally{ctxClean()}}}
+
+
+/* ENEMY_SAFE_V1: every enemy always has its chest list, so one odd enemy can never stop the game */
+function enemySafe(){try{for(const e of enemies)if(e&&!Array.isArray(e.ch))e.ch=[]}catch(x){}}
+{const _upES=update;update=function(dt){enemySafe();return _upES.apply(this,arguments)}}
+{const _drES=draw;draw=function(){enemySafe();return _drES.apply(this,arguments)}}
 }
 </script>
 </body>
