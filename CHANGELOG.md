@@ -1,5 +1,12 @@
 # Changelog
 
+## v58-qa8 (2026-12-26)
+- Party on + Fusion All: Aurelith, Vaelzareth, Dravoryn and Nyxara now fight alongside fused Kiro.
+- More than 3 golden rings: tapping any one finishes all of them as golden blows (Legion Blow).
+- Golden blow: no cooldowns on any skill for 10 s, with an on-screen timer.
+- Gates of Hell: flaming comet with circling flames. Seven Sins: flame spits and a spinning flaming hammer. Holy Waves: a legion of fire phoenixes with rainbow rays from Aurelith.
+- Fix: one broken lightning bolt can no longer blank a whole frame.
+
 ## v58-qa7 (2026-12-26)
 - Fivefold Judgement map phase opens with a screen shake and white flash, and leaves rainbow scorch marks that fade over 2 s; old vertical white zaps removed.
 - Omni Slash: 5th strike splits into twice as many lines, crackle sound on every strike, enemies flash the colour of the line that hit them.
