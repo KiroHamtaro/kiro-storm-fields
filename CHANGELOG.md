@@ -1,5 +1,13 @@
 # Changelog
 
+## 25 Dec 2026 (line strength, softer ultimates, low effects, stagger interrupts, soul dots)
+- New setting: Attack line strength (Soft, Normal, Bold) for every lightning and attack line.
+- Hero ultimates are softer at the edges too: Gates of Hell's shockwaves, Anger slashes, holy beams and every ring.
+- Graphics set to Low (or Auto on a slow phone) now also lightens the Messiah Souls: one bolt per soul, no scorch marks and no five-soul star.
+- Stagger now also cancels the boss's current attack warning and delays its next skill a little.
+- Five coloured dots on the Thunder button show how many souls are out (gold, white, blue-grey, red, violet).
+- New test: Fivefold Judgement is cast in every land and must finish.
+- Bug fixes found by the new test: Fivefold Judgement could stay switched on after its 5 seconds if the last moment fell between two hits, and it froze for good when a story dialogue opened during it.
 ## 25 Dec 2026 (QA: lighter Messiah effects in low effects mode)
 - Messiah Soul glows and Fivefold Judgement effects drop their soft glow in low effects mode (Auto on a slow phone, or Low), like the rest of the game's effects. Full effects look the same.
 

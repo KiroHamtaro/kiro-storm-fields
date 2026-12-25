@@ -802,6 +802,17 @@ hollowTick(.016);if(F.hw.st!=='trial'||F.hw.tr!==1)return false;
 dlg=null;dlgQ=[];state='play';F.hw.st='done';F.n2={st:'shards',b:7};n2Tick(.016);
 return F.n2.st==='crown'&&!!dlg;
 """,
+    "Fivefold Judgement works in every land": """
+const bad=[];const lands=Object.keys(LANDS);
+for(const k of lands){try{setupLand(k);state='play';dlg=trans=null;fused=true;dclouds=[];JF=null;JFcd=0;
+  for(let i=0;i<5;i++)dclouds.push({x:P.x+i*40,y:P.y-90,k:9,th:9,ph:i,idx:i});
+  enemies=enemies.filter(e=>!e.boss);for(let i=0;i<3;i++)spawnAt(P.x+80+i*30,P.y,'imp',1);
+  darkCloudP();if(!JF){bad.push(k+':no cast');continue}
+  for(let i=0;i<40&&JF;i++){dlg=null;if(typeof dlgQ!=='undefined')dlgQ.length=0;trans=null;state='play';update(.15);draw()}
+  if(JF)bad.push(k+':stuck '+JF.t.toFixed(2))}catch(e){bad.push(k+':'+String(e).slice(0,80))}}
+fused=false;dclouds=[];JF=null;
+return bad.length?bad:true;
+""",
     "Celebration Garden enemies still fall at infinite stats": """
 ng=1;P.k=Infinity;Object.assign(F,{egg:true,emberAdult:true,nimbus:true,god:true,hw:{st:'done'},n2:{st:'done'},n3:{st:'done'},a4Go:1,n4:{a:11,st:'party',k:0,i:7}});
 setupLand('balloonroom');state='play';dlg=trans=null;enemies=[];
