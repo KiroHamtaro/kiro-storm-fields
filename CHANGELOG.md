@@ -1,5 +1,13 @@
 # Changelog
 
+## 25 Dec 2026 (rainbow Fivefold Judgement, faster freeze deaths, tap to close final-blow card)
+- Fivefold Judgement button: rainbow and glowing when ready, grey only while it recharges.
+- Fivefold Judgement looks like Omni Slash: thick rainbow lightning and a spinning rainbow ring around Kiro.
+- Every enemy it hits is sealed and frozen for 2 seconds, moves at half speed for 3 seconds, and burns for 5x damage every second for 3 seconds. Enemies it kills simply fall.
+- Freeze holds: no enemy is held at 1 HP by a freeze for more than 1 second (Gates of Hell's doom hold was 2 s, the Seven Sins hold was 2.5 s), and any hit during the hold finishes it. Dark Thunder's kills fall at once.
+- The final-blow card closes after 5 seconds, or straight away when you tap it.
+- Merged the automatic QA's glow tweak for low effects into this build.
+
 ## 25 Dec 2026 (line strength, softer ultimates, low effects, stagger interrupts, soul dots)
 - New setting: Attack line strength (Soft, Normal, Bold) for every lightning and attack line.
 - Hero ultimates are softer at the edges too: Gates of Hell's shockwaves, Anger slashes, holy beams and every ring.
