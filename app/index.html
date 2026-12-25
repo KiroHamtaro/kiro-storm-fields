@@ -8339,7 +8339,7 @@ function drawCelestial(){if(state!=='play'&&state!=='pause')return;ctx.save();ct
  else if(f.k==='planet'||f.k==='galaxy'){const y=f.k==='planet'?-R*(1-Math.min(1,u*2.6))*4:Math.sin(u*TAU)*R*.3-R*.4;ctx.translate(0,y);celestialOrb(R*(.73+.2*Math.sin(u*Math.PI)),f.k==='planet',time*.6);ctx.save();ctx.rotate(-.3);celestialCircle(0,0,R*1.15,'#c5a4ff');ctx.restore();if(f.k==='planet'&&u>.35)celestialCircle(0,R*.6,R*(u+.3),'#e8a6ff')}
  else if(f.k==='eclipse'){let rr=R*(.12+.30*Math.sin(u*Math.PI));ctx.save();ctx.scale(1,.65);const g=ctx.createRadialGradient(0,0,rr*.25,0,0,rr*2.4);g.addColorStop(0,'#020005');g.addColorStop(.35,'#0b031b');g.addColorStop(.48,'#a878ff');g.addColorStop(.62,'rgba(111,58,210,.45)');g.addColorStop(1,'rgba(0,0,0,0)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(0,0,rr*2.4,0,TAU);ctx.fill();for(let j=0;j<8;j++){ctx.rotate(TAU/8);ctx.strokeStyle=j%2?'#d5baff':'#7542c9';ctx.lineWidth=3;ctx.beginPath();for(let k=0;k<22;k++){const q=k/21,r=rr*(.35+q*1.8),an=q*2.3+time*1.8;ctx.lineTo(Math.cos(an)*r,Math.sin(an)*r)}ctx.stroke()}ctx.restore()}
  ctx.restore()}
- for(const b of KRB.bolts){if(b.end==null)continue;const u=b.t/b.T,fade=Math.min(1,(1-u)*3),y0=cam.y-VH/cam.s*.65,y1=cam.y+VH/cam.s*.65,span=Math.abs(b.end-b.x),step=Math.max(28,(VW/cam.s)/(fxLow?11:20)),viewL=cam.x-VW/cam.s*.62,viewR=cam.x+VW/cam.s*.62;
+ for(const b of KRB.bolts){if(b.end==null||window.OMNI_V2)continue;const u=b.t/b.T,fade=Math.min(1,(1-u)*3),y0=cam.y-VH/cam.s*.65,y1=cam.y+VH/cam.s*.65,span=Math.abs(b.end-b.x),step=Math.max(28,(VW/cam.s)/(fxLow?11:20)),viewL=cam.x-VW/cam.s*.62,viewR=cam.x+VW/cam.s*.62;
   const minD=Math.max(b.visualStart||0,b.face>0?viewL-b.x:b.x-viewR),maxD=Math.min(span,b.face>0?viewR-b.x:b.x-viewL);if(maxD<minD)continue;
   ctx.save();ctx.globalCompositeOperation='lighter';const palette=['#ff5d87','#ffad45','#e2ff79','#70f6ff','#c5a1ff'];
   for(let j=Math.ceil(minD/step);j<=Math.floor(maxD/step);j++){const d=j*step,x=b.x+b.face*d,trail=Math.max(.25,1-(span-d)/(VW/cam.s*.9)),alpha=fade*(.42+.58*trail)*.50;ctx.globalAlpha=alpha;
@@ -9175,7 +9175,7 @@ var navFrameOk=false,navErr='';
   if(!navFrameOk&&state==='play'&&!dlg){try{const ot=objTarget();if(ot){ctx.save();ctx.setTransform(DPR,0,0,DPR,0,0);ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';ctx.filter='none';ctx.shadowBlur=0;try{drawNavHud(ot)}finally{ctx.restore()}}}catch(e){navErr=String(e).slice(0,120)}}
   if(ex)throw ex}}
 /* BUILD_TAG_V1: the pause menu shows which build is running, so an old cached copy is easy to spot */
-var KIRO_BUILD='v58-qa5';
+var KIRO_BUILD='v58-qa6';
 {const _pzB=pause;pause=function(){const r=_pzB.apply(this,arguments);try{let t=document.getElementById('buildTag');const ov=document.getElementById('pauseOv');if(ov&&!t){t=document.createElement('p');t.id='buildTag';t.style.cssText='margin:6px 0 0;font-size:11px;opacity:.55;text-align:center';const ms=document.getElementById('msRow');(ms&&ms.parentNode===ov.firstElementChild?ms:null);(ms?ms.after(t):ov.appendChild(t))}if(t)t.textContent='Build '+KIRO_BUILD+(navErr?' · arrow note: '+navErr:'')}catch(e){}return r}}
 
 /* NAV_CLEAR_V1: a target only counts as "on screen" when no button or card covers it */
@@ -9602,8 +9602,8 @@ function drawMessiahFx(){if(state!=='play'&&state!=='over')return;const cm=CM()*
   if(!msLow()&&S.filter(c=>!c.party).length>=5){const pts=S.filter(c=>!c.party).slice(0,5).map(c=>scr(c.x,c.y));ctx.strokeStyle='rgba(150,60,230,.5)';ctx.shadowColor='#5a1aa8';ctx.shadowBlur=fxLow?0:8;ctx.lineWidth=1.6;for(let k=0;k<5;k++){const a=pts[k],b=pts[(k+2)%5];jag(a[0],a[1],b[0],b[1],8,7)}ctx.shadowBlur=0}
   if(JF){const [kx,ky]=scr(P.x,P.y),R=10*cm,big=JF.t>=3,p=.5+.5*Math.sin(time*18);
     if(!big){const g=ctx.createRadialGradient(kx,ky,R*.1,kx,ky,R);g.addColorStop(0,'rgba(255,255,255,.3)');g.addColorStop(.5,'rgba(170,110,255,.24)');g.addColorStop(1,'rgba(90,30,200,.05)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(kx,ky,R,0,TAU);ctx.fill();
-      ctx.strokeStyle=ctx.createConicGradient?(()=>{const g=ctx.createConicGradient(time*3,kx,ky);['#ff315b','#ff9d32','#fff05b','#4dff95','#43c9ff','#a66bff','#ff4edb','#ff315b'].forEach((c,i)=>g.addColorStop(i/7,c));return g})():'rgba(231,200,255,.7)';ctx.shadowColor='#fff2a8';ctx.shadowBlur=fxLow?0:14;ctx.lineWidth=5+3*p;ctx.beginPath();ctx.arc(kx,ky,R,0,TAU);ctx.stroke();ctx.lineWidth=1.6;ctx.strokeStyle='rgba(231,200,255,.55)';for(let k=0;k<10;k++){const a=rnd(0,TAU),r1=rnd(.1,.5)*R;jag(kx+Math.cos(a)*r1,ky+Math.sin(a)*r1,kx+Math.cos(a)*R,ky+Math.sin(a)*R,5,10)}}
-    else{ctx.fillStyle=`rgba(120,60,230,${.16+.12*p})`;ctx.fillRect(0,0,VW,VH);ctx.strokeStyle='rgba(243,230,255,.5)';ctx.shadowColor='#b06bff';ctx.shadowBlur=fxLow?0:10;ctx.lineWidth=1.8;for(let k=0;k<5;k++){const x=rnd(0,VW);jag(x,0,x+rnd(-60,60),VH,10,22)}}
+      ctx.strokeStyle=ctx.createConicGradient?(()=>{const g=ctx.createConicGradient(time*3,kx,ky);['#ff315b','#ff9d32','#fff05b','#4dff95','#43c9ff','#a66bff','#ff4edb','#ff315b'].forEach((c,i)=>g.addColorStop(i/7,c));return g})():'rgba(231,200,255,.7)';ctx.shadowColor='#fff2a8';ctx.shadowBlur=fxLow?0:14;ctx.lineWidth=5+3*p;ctx.beginPath();ctx.arc(kx,ky,R,0,TAU);ctx.stroke();ctx.lineWidth=1.6;ctx.strokeStyle='rgba(231,200,255,.55)';for(let k=0;k<0;k++){const a=rnd(0,TAU),r1=rnd(.1,.5)*R;jag(kx+Math.cos(a)*r1,ky+Math.sin(a)*r1,kx+Math.cos(a)*R,ky+Math.sin(a)*R,5,10)}}
+    else{ctx.fillStyle=`rgba(120,60,230,${.07+.05*p})`;ctx.fillRect(0,0,VW,VH)}
     ctx.shadowBlur=0}
   ctx.globalCompositeOperation='source-over';
   for(const s of iceStat){const [x,y]=scr(s.x,s.y),R=Math.max(14,s.r*cam.s*1.25),a=Math.min(1,s.t/s.T+.3);ctx.globalAlpha=a;ctx.fillStyle='rgba(190,232,255,.7)';ctx.strokeStyle='#ffffff';ctx.lineWidth=2;ctx.beginPath();for(let k=0;k<6;k++){const an=k*TAU/6+.3,rr=R*(k%2?.85:1.1);ctx[k?'lineTo':'moveTo'](x+Math.cos(an)*rr,y+Math.sin(an)*rr)}ctx.closePath();ctx.fill();ctx.stroke()}
@@ -9774,6 +9774,38 @@ function perfSync(){const on=typeof UX!=='undefined'&&UX.perf==='on';if(perfAppl
 function fbCardHide(){const c=document.getElementById('fbCard');if(!c)return;c.hidden=true;c.style.display='none';c.dataset.gone=c.dataset.id||'x';clearTimeout(c._h);try{cancelAnimationFrame(fbCardRAF)}catch(e){}}
 {const _fbc=fbCard;fbCard=function(){const r=_fbc.apply(this,arguments);try{const c=document.getElementById('fbCard');if(c){c.style.display='';c._shown=Date.now();if(!c._fix){c._fix=1;const h=ev=>{ev.stopPropagation();ev.preventDefault&&ev.preventDefault();fbCardHide()};c.addEventListener('pointerdown',h,true);c.addEventListener('touchstart',h,{capture:true,passive:false});c.addEventListener('click',h,true)}}}catch(e){}return r}}
 setInterval(()=>{try{const c=document.getElementById('fbCard');if(c&&!c.hidden&&c._shown&&Date.now()-c._shown>4000)fbCardHide()}catch(e){}},250);
+
+/* RAINBOW_BOLTS_V1: realistic rainbow lightning for Fivefold Judgement and Omni Slash */
+window.OMNI_V2=true;
+const RB_COL=['#ff315b','#ff9d32','#fff05b','#4dff95','#43c9ff','#a66bff','#ff4edb'];
+function rbRand(seed){let s=(seed*9301+49297)%233280;return()=>{s=(s*9301+49297)%233280;return s/233280}}
+function rbPts(x1,y1,x2,y2,seed,rough){const R=rbRand(seed|0),L=Math.hypot(x2-x1,y2-y1)||1,nx=-(y2-y1)/L,ny=(x2-x1)/L;let pts=[[x1,y1],[x2,y2]],amp=L*rough;
+  for(let lv=0;lv<5;lv++){const np=[pts[0]];for(let i=1;i<pts.length;i++){const a=pts[i-1],b=pts[i],o=(R()-.5)*amp;np.push([(a[0]+b[0])/2+nx*o,(a[1]+b[1])/2+ny*o],b)}pts=np;amp*=.52}return pts}
+function rbStroke(pts,w,col,alpha){ctx.globalAlpha=alpha*.32;ctx.strokeStyle=col;ctx.lineWidth=w;ctx.lineCap=ctx.lineJoin='round';ctx.beginPath();pts.forEach((q,i)=>i?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1]));ctx.stroke();
+  ctx.globalAlpha=alpha*.55;ctx.lineWidth=w*.45;ctx.stroke();ctx.globalAlpha=alpha*.8;ctx.strokeStyle='#fffdf6';ctx.lineWidth=Math.max(1.2,w*.14);ctx.stroke()}
+function rbBolt(x1,y1,x2,y2,w,col,alpha,seed,forks){const pts=rbPts(x1,y1,x2,y2,seed,.09);rbStroke(pts,w,col,alpha);
+  const R=rbRand(seed+77);for(let f=0;f<(fxLow?1:forks);f++){const k=4+Math.floor(R()*(pts.length-8)),q=pts[k],L=Math.hypot(x2-x1,y2-y1)*(.12+R()*.18),a=Math.atan2(y2-y1,x2-x1)+(R()<.5?-1:1)*(.35+R()*.5);
+    rbStroke(rbPts(q[0],q[1],q[0]+Math.cos(a)*L,q[1]+Math.sin(a)*L,seed+f*13,.12),w*.45,col,alpha*.8)}}
+function drawRainbowBolts(){if(state!=='play'&&state!=='over')return;const flick=Math.floor(time*14);ctx.save();ctx.setTransform(DPR,0,0,DPR,0,0);ctx.globalCompositeOperation='lighter';ctx.shadowBlur=0;
+  /* Fivefold Judgement, map phase: thick rainbow bolts radiating diagonally from Kiro */
+  if(typeof JF!=='undefined'&&JF&&JF.t>=3){const [kx,ky]=scr(P.x,P.y),D=Math.hypot(VW,VH),n=fxLow?8:12,w=fxLow?14:22;
+    for(let k=0;k<n;k++){const base=Math.PI/4+Math.floor(k/ (n/4))*Math.PI/2,a=base+((k%(n/4))-(n/8-.5))*.22+Math.sin(time*2+k)*.04;
+      rbBolt(kx,ky,kx+Math.cos(a)*D,ky+Math.sin(a)*D,w,RB_COL[k%7],.42,flick*31+k*7,3)}
+    const g=ctx.createRadialGradient(kx,ky,0,kx,ky,60*cam.s);g.addColorStop(0,'rgba(255,255,255,.35)');g.addColorStop(1,'rgba(255,255,255,0)');ctx.globalAlpha=1;ctx.fillStyle=g;ctx.beginPath();ctx.arc(kx,ky,60*cam.s,0,TAU);ctx.fill()}
+  /* Fivefold Judgement, field phase: crackling arcs inside the 10 cm field */
+  else if(typeof JF!=='undefined'&&JF){const [kx,ky]=scr(P.x,P.y),R=10*CM()*cam.s;for(let k=0;k<(fxLow?4:7);k++){const r1=rbRand(flick*5+k),a=r1()*TAU,a2=a+(r1()-.5)*1.4;
+    rbBolt(kx+Math.cos(a)*R*.12,ky+Math.sin(a)*R*.12,kx+Math.cos(a2)*R,ky+Math.sin(a2)*R,6,RB_COL[k%7],.5,flick*11+k,1)}}
+  /* Omni Slash: a horizontal beam from the sword tip that splits into diagonals across the map in front */
+  if(typeof KRB!=='undefined')for(const b of KRB.bolts){if(b.end==null)continue;const u=b.t/b.T,fade=Math.min(1,(1-u)*3);
+    const tipW=b.x+b.face*(b.visualStart||P.r*2.8),[tx,ty]=scr(tipW,b.y-(P.r||20)*.3),[ex]=scr(b.end,b.y),reach=Math.abs(ex-tx);if(reach<4)continue;
+    const split=Math.min(reach*.5,70),sx=tx+b.face*split,col=RB_COL[(b.i*2)%7],w=b.i===4?16:11;
+    rbBolt(tx,ty,sx,ty,w,col,.55*fade,flick*3+b.i,1);
+    const nb=fxLow?3:5;for(let k=0;k<nb;k++){const spread=(k/(nb-1)-.5)*2.1+(b.i-2)*.07,a=b.face>0?spread:Math.PI-spread,L=Math.min(reach-split,Math.hypot(VW,VH))/Math.max(.35,Math.cos(spread));
+      const ux=sx+Math.cos(a)*L,uy=ty+Math.sin(a)*L,cl=1;
+      rbBolt(sx,ty,sx+(ux-sx)*Math.max(.05,cl),ty+(uy-ty)*Math.max(.05,cl),w*.8,RB_COL[(b.i*2+k+1)%7],.45*fade,flick*17+b.i*5+k,2)}
+    ctx.globalAlpha=.7*fade;const g=ctx.createRadialGradient(tx,ty,0,tx,ty,26);g.addColorStop(0,'#fff');g.addColorStop(1,'rgba(255,255,255,0)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(tx,ty,26,0,TAU);ctx.fill()}
+  ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';ctx.restore()}
+{const _drRB=draw;draw=function(){const r=_drRB.apply(this,arguments);try{if((typeof JF!=='undefined'&&JF)||(typeof KRB!=='undefined'&&KRB.bolts.length))drawRainbowBolts()}catch(e){}return r}}
 }
 </script>
 <script>

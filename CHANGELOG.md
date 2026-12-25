@@ -1,5 +1,9 @@
 # Changelog
 
+## v58-qa6 (2026-12-26)
+- Fivefold Judgement: realistic rainbow lightning, field crackles, map phase now thick see-through bolts radiating diagonally from Kiro.
+- Omni Slash: a horizontal beam from Ultimate Kiro's sword tip that splits into rainbow diagonals across the map in front.
+
 ## v58-qa5 (2026-12-26)
 - Final-blow card now really closes after 4 s or on tap (CSS was overriding hidden); smaller, see-through, bottom-left.
 - Enemy pictures reused (faster), small TAP ring in crowd mode, Nyxara poison spreads on death, Performance mode setting.
