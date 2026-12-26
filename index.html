@@ -932,7 +932,7 @@ function updTB(dt){const T=TB;if(!T)return;if(!(O.on&&G.on&&D.on)){endTmu();retu
     }
   }
   if(allyAtk&&parT<=0)heraldAtk(T,dt);
-  if(!allyAtk||parT>0)return;T.c-=dt;if(T.c>0)return;const v=visible();if(!v.length){T.c=.5;return}T.c=3.5*cdM();const dm=a2d(),k=pick(['rain','hand','doom','eclipse','galaxy']);
+  if(!allyAtk||parT>0)return;T.c-=dt;if(T.c>0)return;const v=visible();if(!v.length){T.c=.5;return}T.c=3.5*cdM();const dm=qDm(),k=pick(['rain','hand','doom','eclipse','galaxy']);
   if(k==='rain'){for(const t of v.sort(()=>Math.random()-.5).slice(0,8)){queenFx('holy',t.x,t.y,65);damage(t,dm*3,G)}toast('Ethereal Queen: Rain of Creation!','#fff6c8')}
   else if(k==='hand'){const c=crowdT(400,false)||pick(v);for(const e of enemies){if(e.dead||d2(e,c)>(170+er(e))**2)continue;damage(e,dm*5,O)}queenFx('palm',c.x,c.y,170);toast('Ethereal Queen: Hand of Creation!','#fff6c8')}
   else if(k==='doom'){for(const t of v.sort(()=>Math.random()-.5).slice(0,6)){queenFx('planet',t.x,t.y,120);for(const e of enemies){if(e.dead||d2(e,t)>(120+er(e))**2)continue;damage(e,dm*4,D)}}shake=Math.max(shake,8);toast('Ethereal Queen: Doomsday!','#d48bff')}
@@ -3900,11 +3900,11 @@ function heraldAtkCore(T,dt){const cm=CM(),M=1.5;T.ha=Math.max(0,(T.ha||0)-dt);T
   if(T.songT<=0&&((T.stance==='bow'||T.stance==='chain')||P.hp<pMax()*.7)){T.songT=6;T.sing=2;songH={t:6,tk:0};cdCut(.1);if(P.tcd>0)P.tcd=Math.max(0,P.tcd-.8);const n=ri(6,8);for(let i=0;i<n;i++)hnotes.push({a:i/n*TAU,r:rnd(1,2),t:2,T:2,g:'♪♫♬♩'[ri(0,3)],h:ri(0,359),w:rnd(1,1.7),hz:1});htoast('hsong','The Herald sings! Kiro heals and every cooldown shortens by 10%.','#fff6c8')}
   const s=T.hs;
   if(s){s.t+=dt;
-    if(s.k==='bash'){const u=Math.min(1,s.t/s.T),e2=1-(1-u)*(1-u);T.x=s.x0+(s.x1-s.x0)*e2;T.y=s.y0+(s.y1-s.y0)*e2;const R=1.5*cm;for(const e of enemies){if(e.dead||s.hit.has(e.id))continue;if(d2(e,T)<(R+er(e))**2){s.hit.add(e.id);teamHit(e,a2d()*10*M,D);e.bwT=5;if(e.boss!=='father'&&e.boss!=='shadow'){const dx=e.x-T.x,dy=e.y-T.y,d=Math.hypot(dx,dy)||1;e.x+=dx/d*.5*cm;e.y+=dy/d*.5*cm}burst(e.x,e.y,'#ffb070',10)}}if(u>=1){T.hs=null;T.hcd=.35}}
-    else if(s.k==='slam'){const J=.35;if(s.t<J){const u=s.t/J;T.x=s.x0+(s.cx-s.x0)*u;T.y=s.y0+(s.cy-s.y0)*u;T.hz=Math.sin(u*Math.PI)*80}else{T.hz=0;if(s.ph===0){s.ph=1;T.x=s.cx;T.y=s.cy;shake=Math.max(shake,16);hwaves.push({x:T.x,y:T.y,r:0,R:5*cm,t:.8,T:.8,hit:new Set(),dm:a2d()*4*M,trinity:true});burst(T.x,T.y,'#ff6a3a',40)}
-      const sl=(n,at)=>{if(s.ph===n&&s.t>=at){s.ph=n+1;const an=T.face>0?0:Math.PI;hslash.push({x:T.x,y:T.y-30,a:an,v:3000,life:3,len:4*110,w:cm,hit:new Set(),dm:a2d()*4*M,trinity:true,cv:n%2?1:-1})}};sl(1,J+.18);sl(2,J+.5);sl(3,J+.82);if(s.t>=J+1){T.hs=null;T.hcd=.35}}}
+    if(s.k==='bash'){const u=Math.min(1,s.t/s.T),e2=1-(1-u)*(1-u);T.x=s.x0+(s.x1-s.x0)*e2;T.y=s.y0+(s.y1-s.y0)*e2;const R=1.5*cm;for(const e of enemies){if(e.dead||s.hit.has(e.id))continue;if(d2(e,T)<(R+er(e))**2){s.hit.add(e.id);teamHit(e,qDm()*10*M,D);e.bwT=5;if(e.boss!=='father'&&e.boss!=='shadow'){const dx=e.x-T.x,dy=e.y-T.y,d=Math.hypot(dx,dy)||1;e.x+=dx/d*.5*cm;e.y+=dy/d*.5*cm}burst(e.x,e.y,'#ffb070',10)}}if(u>=1){T.hs=null;T.hcd=.35}}
+    else if(s.k==='slam'){const J=.35;if(s.t<J){const u=s.t/J;T.x=s.x0+(s.cx-s.x0)*u;T.y=s.y0+(s.cy-s.y0)*u;T.hz=Math.sin(u*Math.PI)*80}else{T.hz=0;if(s.ph===0){s.ph=1;T.x=s.cx;T.y=s.cy;shake=Math.max(shake,16);hwaves.push({x:T.x,y:T.y,r:0,R:5*cm,t:.8,T:.8,hit:new Set(),dm:qDm()*4*M,trinity:true});burst(T.x,T.y,'#ff6a3a',40)}
+      const sl=(n,at)=>{if(s.ph===n&&s.t>=at){s.ph=n+1;const an=T.face>0?0:Math.PI;hslash.push({x:T.x,y:T.y-30,a:an,v:3000,life:3,len:4*110,w:cm,hit:new Set(),dm:qDm()*4*M,trinity:true,cv:n%2?1:-1})}};sl(1,J+.18);sl(2,J+.5);sl(3,J+.82);if(s.t>=J+1){T.hs=null;T.hcd=.35}}}
     else if(s.k==='cast'){if(s.t>=1.2){heroM=M;castSpell(s.sp);heroM=1;T.hs=null;T.hcd=.35}}
-    else if(s.k==='scy'){T.x=P.x+s.ox;T.y=P.y+s.oy;while(s.n<6&&s.t>=s.n*.15){const R=3.6*cm;for(const e of enemies){if(!e.dead&&d2(e,T)<(R+er(e))**2)teamHit(e,a2d()*2*M,G)}hscy.push({x:T.x,y:T.y,R,t:.3,T:.3,a0:s.n*1.3,dir:s.n%2?-1:1});s.n++}if(s.t>=.95){T.hs=null;T.hcd=.35}}
+    else if(s.k==='scy'){T.x=P.x+s.ox;T.y=P.y+s.oy;while(s.n<6&&s.t>=s.n*.15){const R=3.6*cm;for(const e of enemies){if(!e.dead&&d2(e,T)<(R+er(e))**2)teamHit(e,qDm()*2*M,G)}hscy.push({x:T.x,y:T.y,R,t:.3,T:.3,a0:s.n*1.3,dir:s.n%2?-1:1});s.n++}if(s.t>=.95){T.hs=null;T.hcd=.35}}
     return}
   if(T.hcd>0)return;const st=T.stance||'chain';
   if(st==='book'){let n=0;for(const e of enemies)if(!e.dead&&d2(e,P)<(2*cm+er(e))**2)n++;if(n>6){const a=rnd(0,TAU);T.hs={k:'scy',t:0,n:0,ox:Math.cos(a)*.3*cm,oy:Math.sin(a)*.3*cm};return}T.hs={k:'cast',t:0,sp:ri(0,2)};return}
@@ -9172,7 +9172,7 @@ var navFrameOk=false,navErr='';
   if(!navFrameOk&&state==='play'&&!dlg){try{const ot=objTarget();if(ot){ctx.save();ctx.setTransform(DPR,0,0,DPR,0,0);ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';ctx.filter='none';ctx.shadowBlur=0;try{drawNavHud(ot)}finally{ctx.restore()}}}catch(e){navErr=String(e).slice(0,120)}}
   if(ex)throw ex}}
 /* BUILD_TAG_V1: the pause menu shows which build is running, so an old cached copy is easy to spot */
-var KIRO_BUILD='v58-qa23';
+var KIRO_BUILD='v58-qa24';
 {const _pzB=pause;pause=function(){const r=_pzB.apply(this,arguments);try{let t=document.getElementById('buildTag');const ov=document.getElementById('pauseOv');if(ov&&!t){t=document.createElement('p');t.id='buildTag';t.style.cssText='margin:6px 0 0;font-size:11px;opacity:.55;text-align:center';const ms=document.getElementById('msRow');(ms&&ms.parentNode===ov.firstElementChild?ms:null);(ms?ms.after(t):ov.appendChild(t))}if(t)t.textContent='Build '+KIRO_BUILD+(navErr?' · arrow note: '+navErr:'')}catch(e){}return r}}
 
 /* NAV_CLEAR_V1: a target only counts as "on screen" when no button or card covers it */
@@ -9963,7 +9963,7 @@ var qOrbK=0,qCE=null;
   if(before<=0&&T.c>0&&!T._dbl){T._dbl=true;const cc=T.c;T.c=0;try{_uTB.call(this,0)}finally{T._dbl=false}T.c=cc*.72}
   if(allyAtk&&parT<=0&&state==='play'){T.ceT=(T.ceT==null?6:T.ceT)-dt;if(T.ceT<=0&&visible().length){T.ceT=15;qCE={x:T.x,y:T.y,t:1.4,T:1.4,hit:false};toast("Ethereal Queen: Creation's End!",'#fff6c8')}
     qOrbTick(T,dt);}}catch(x){}return r}}
-{const _upQ=update;update=function(dt){const r=_upQ.apply(this,arguments);try{if(qCE){qCE.t-=dt;if(!qCE.hit&&qCE.t<=.5){qCE.hit=true;const hw=VW/2/cam.s,hh=VH/2/cam.s;for(const e of enemies){if(!e.dead&&Math.abs(e.x-cam.x)<hw+er(e)&&Math.abs(e.y-cam.y)<hh+er(e))damage(e,a2d()*30,O)}flash=Math.max(flash,.45);shake=Math.max(shake,20);burst(qCE.x,qCE.y,'#fff6c8',80)}if(qCE.t<=0||!tmu)qCE=null}}catch(x){}return r}}
+{const _upQ=update;update=function(dt){const r=_upQ.apply(this,arguments);try{if(qCE){qCE.t-=dt;if(!qCE.hit&&qCE.t<=.5){qCE.hit=true;const hw=VW/2/cam.s,hh=VH/2/cam.s;for(const e of enemies){if(!e.dead&&Math.abs(e.x-cam.x)<hw+er(e)&&Math.abs(e.y-cam.y)<hh+er(e))damage(e,qDm()*30,O)}flash=Math.max(flash,.45);shake=Math.max(shake,20);burst(qCE.x,qCE.y,'#fff6c8',80)}if(qCE.t<=0||!tmu)qCE=null}}catch(x){}return r}}
 function drawQueenFx(){if(!tmu||!TB)return;ctx.save();ctx.setTransform(DPR,0,0,DPR,0,0);ctx.globalCompositeOperation='lighter';const z=cam.s,R=2.2*CM()*z,[qx,qy]=scr(TB.x,TB.y-40);
   qOrbDraw(qx,qy,z);
   if(qCE){const u=1-qCE.t/qCE.T,[cx,cy]=scr(qCE.x,qCE.y-40),D=Math.hypot(VW,VH);const cols=['255,211,107','155,92,255','255,122,42'];
@@ -9992,16 +9992,17 @@ function hwBless(k,b){try{if(k==='P'){healP(.05)}else if(k==='E'){if(typeof EMH!
 
 /* QUEEN_ULT_V2: Creation's End banner and +50% party damage, growing galaxy orbs with a golden full-map burst, gold heal rings, Atlas ultimates page */
 var QO={s:1,ph:'idle',t:0,ang:0,grow:0,pend:0,hit:null},qBuffT=0;
+/* QUEEN_POWER_V1: the Ethereal Queen hits with the three heroes' combined power */function qDm(){let h=0;try{const t=tmu;tmu=false;try{h=a2d()}finally{tmu=t}}catch(e){}const n=[O,G,D].filter(b=>b&&b.on).length||3;return Math.max(a2d(),h*n)}
 function qOrbPos(T,k){const R=2.2*CM();let d=R;if(QO.ph==='out'){const u=Math.min(1,QO.t/2);d=R+(qMapR()-R)*u}else if(QO.ph==='back'){const u=Math.min(1,QO.t/1);d=qMapR()+(R-qMapR())*u}
   const a=QO.ang+k*TAU/6;return{x:T.x+Math.cos(a)*d,y:T.y-40+Math.sin(a)*d*.6,d}}
 function qMapR(){return Math.max(WORLD*.75,3000)}
 function qOrbTick(T,dt){qOrbKills();QO.grow-=dt;const spd=QO.ph==='spin'?7:2;QO.ang+=dt*spd;
   if(QO.ph==='idle'&&QO.pend>0&&QO.grow<=0){QO.pend--;QO.s=Math.min(10,QO.s*1.5);QO.grow=1;burst(T.x,T.y-40,'#ffe9a0',10);if(QO.s>=10){QO.s=10;QO.ph='spin';QO.t=0;toast('Galaxy orbs at full size!','#ffe9a0')}}
   if(QO.ph==='spin'){QO.t+=dt;if(QO.t>=5){QO.ph='out';QO.t=0;QO.hit=new Set();shake=Math.max(shake,14)}}
-  else if(QO.ph==='out'){QO.t+=dt;const R=2.2*CM(),rr=R+(qMapR()-R)*Math.min(1,QO.t/2);for(const e of enemies){if(e.dead||QO.hit.has(e.id))continue;if(Math.hypot(e.x-T.x,e.y-T.y)<rr+er(e)){QO.hit.add(e.id);damage(e,a2d()*75,G,true)}}
+  else if(QO.ph==='out'){QO.t+=dt;const R=2.2*CM(),rr=R+(qMapR()-R)*Math.min(1,QO.t/2);for(const e of enemies){if(e.dead||QO.hit.has(e.id))continue;if(Math.hypot(e.x-T.x,e.y-T.y)<rr+er(e)){QO.hit.add(e.id);damage(e,qDm()*75,G,true)}}
     if(QO.t>=2){QO.ph='back';QO.t=0;QO.s=1;QO.hit=new Set()}}
-  else if(QO.ph==='back'){QO.t+=dt;const r0=28;for(let k=0;k<6;k++){const p=qOrbPos(T,k);for(const e of enemies){if(e.dead||QO.hit.has(e.id+'_'+k))continue;if(d2(e,p)<(r0*3+er(e))**2){QO.hit.add(e.id+'_'+k);damage(e,a2d()*75,G,true)}}}if(QO.t>=1){QO.ph='idle';QO.t=0;QO.hit=null}}
-  qOrbK-=dt;if(qOrbK<=0&&(QO.ph==='idle'||QO.ph==='spin')){qOrbK=.5;const rr=28*QO.s;for(let k=0;k<6;k++){const p=qOrbPos(T,k);for(const e of enemies){if(e.dead)continue;if(d2(e,p)<(rr+er(e))**2){e.qOrbT=time;damage(e,a2d(),G,true)}}}}}
+  else if(QO.ph==='back'){QO.t+=dt;const r0=28;for(let k=0;k<6;k++){const p=qOrbPos(T,k);for(const e of enemies){if(e.dead||QO.hit.has(e.id+'_'+k))continue;if(d2(e,p)<(r0*3+er(e))**2){QO.hit.add(e.id+'_'+k);damage(e,qDm()*75,G,true)}}}if(QO.t>=1){QO.ph='idle';QO.t=0;QO.hit=null}}
+  qOrbK-=dt;if(qOrbK<=0&&(QO.ph==='idle'||QO.ph==='spin')){qOrbK=.5;const rr=28*QO.s;for(let k=0;k<6;k++){const p=qOrbPos(T,k);for(const e of enemies){if(e.dead)continue;if(d2(e,p)<(rr+er(e))**2){e.qOrbT=time;damage(e,qDm(),G,true)}}}}}
 function qOrbKills(){if(QO.ph!=='idle'||!TB)return;const rr=28*QO.s,P6=[0,1,2,3,4,5].map(k=>qOrbPos(TB,k));for(const e of enemies){if(e.qOrbC||!(e.dead||e.hp<=0))continue;if((e.qOrbT!=null&&time-e.qOrbT<.6)||P6.some(p=>d2(e,p)<(rr+er(e))**2)){e.qOrbC=1;QO.pend=Math.min(QO.pend+1,6)}}}
 function qOrbDraw(qx,qy,z){const gold=QO.ph==='out'||QO.ph==='back';for(let k=0;k<6;k++){const p=qOrbPos(TB,k),[x,y]=scr(p.x,p.y);const s=gold&&QO.ph==='out'?10:QO.s,r=16*Math.max(.7,z)*s;
   const fa=1/Math.sqrt(Math.max(1,s));if(gold){ctx.globalAlpha=.35*fa+.1;ulFlame(x,y,r*1.6,.5,'rgba(255,200,70,.6)','rgba(255,170,30,0)');ctx.globalAlpha=.55*fa+.25;ulFlame(x,y,r,.6,'rgba(255,215,90,.85)','rgba(200,130,20,0)');ctx.globalAlpha=1}

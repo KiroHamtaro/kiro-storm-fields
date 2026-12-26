@@ -1,5 +1,8 @@
 # Changelog
 
+## v58-qa24 (2026-12-27)
+- Ethereal Queen: all her moves (Rain, Hand, Doomsday, Eclipse, Galaxy and her Herald attacks), Creation's End and her galaxy orbs now hit with the three heroes' combined power instead of one ally's. In a 30 s test her damage rose about 6x and her share of the party's damage from about 6% to about 26%.
+
 ## v58-qa23 (2026-12-27)
 - Omni Slash: the lightning fans out wide across the map from the sword tip on the very first frame, and its damage sweeps out faster. After the 5th strike, 1.5 s of frenzy: rainbow lightning shocks up and down across the map in front of Kiro (hits every 0.25 s with a short freeze).
 - Seven Sins Harassment: each head leaves a short trail in its colour, chimes when it sets an enemy alight, and at the end the seven heads fly back and form a crown above the giant.
