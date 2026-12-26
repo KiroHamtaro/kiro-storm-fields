@@ -1,5 +1,9 @@
 # Changelog
 
+## v58-qa26 (2026-12-27)
+- Seed Spirits: the three dragons circle the Ethereal Queen when they arrive and before they leave; each dragon roars in its own pitch when it breathes; a three-colour cooldown dial floats above the Queen; sealed enemies show red chains.
+- More enemies: with all three heroes in the party and 1,000,000+ kills, the enemy limit rises up to 2.6x (1.8x on Low graphics). It only rises while frames stay smooth and drops back as soon as the game slows.
+
 ## v58-qa25 (2026-12-27)
 - Ethereal Queen, new skill Seed Spirits (every 30 s, lasts 15 s): three see-through Chinese dragon spirits (purple, red, gold) with small hands holding glowing orbs and glowing eyes wind around the map. They deal 6x on touch and breathe for 10x. Purple breath burns (2x a second for 5 s). Red breath seals (2.5x a second for 3 s, 20% less defence, no skills, no movement). Gold breath saps (3x a second for 5 s, heals the whole party, and each kill cuts every cooldown by 2 s). They drift slowly with no enemies, move normally towards enemies, and rush to crowds of more than 4 within 2 cm.
 - Trinity passive, Trinity Resonance: every hit from the Ethereal Queen echoes to the 3 nearest enemies for 50%.
