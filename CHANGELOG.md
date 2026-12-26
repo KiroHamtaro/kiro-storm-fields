@@ -1,5 +1,9 @@
 # Changelog
 
+## v58-qa15 (2026-12-26)
+- A small purple eye floats above every enemy fleeing from Vaelzareth's all-knowing eye (it blinks now and then).
+- Bug sweep: every land in both games with every ultimate and mode, no errors.
+
 ## v58-qa14 (2026-12-26)
 - Cloud Aura (Aurelith) and Dragon King Reigns (Dravoryn) now unlock at True Fruited, with a message when they do.
 - Vaelzareth's all-knowing eye (True Fruited): his attacks never miss, his orbs follow their target and switch to the nearest enemy if it dies, and every enemy he hits flees from him at half speed for 3 s.

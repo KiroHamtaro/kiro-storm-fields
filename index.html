@@ -9173,7 +9173,7 @@ var navFrameOk=false,navErr='';
   if(!navFrameOk&&state==='play'&&!dlg){try{const ot=objTarget();if(ot){ctx.save();ctx.setTransform(DPR,0,0,DPR,0,0);ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';ctx.filter='none';ctx.shadowBlur=0;try{drawNavHud(ot)}finally{ctx.restore()}}}catch(e){navErr=String(e).slice(0,120)}}
   if(ex)throw ex}}
 /* BUILD_TAG_V1: the pause menu shows which build is running, so an old cached copy is easy to spot */
-var KIRO_BUILD='v58-qa14';
+var KIRO_BUILD='v58-qa15';
 {const _pzB=pause;pause=function(){const r=_pzB.apply(this,arguments);try{let t=document.getElementById('buildTag');const ov=document.getElementById('pauseOv');if(ov&&!t){t=document.createElement('p');t.id='buildTag';t.style.cssText='margin:6px 0 0;font-size:11px;opacity:.55;text-align:center';const ms=document.getElementById('msRow');(ms&&ms.parentNode===ov.firstElementChild?ms:null);(ms?ms.after(t):ov.appendChild(t))}if(t)t.textContent='Build '+KIRO_BUILD+(navErr?' · arrow note: '+navErr:'')}catch(e){}return r}}
 
 /* NAV_CLEAR_V1: a target only counts as "on screen" when no button or card covers it */
@@ -10035,6 +10035,16 @@ function atlasUlts(){const ov=document.getElementById('atlasOv');if(!ov||!F)retu
 {const _dmTF=damage;damage=function(e,amt,src,quiet){const r=_dmTF.apply(this,arguments);try{if(src===G&&F&&F.tfG&&e&&!e.dead&&e.boss!=='father'&&e.boss!=='shadow'){e.fleeT=3}}catch(x){}return r}}
 {const _upTF=update;update=function(dt){const pre=new Map();try{for(const e of enemies)if(e.fleeT>0&&!e.dead)pre.set(e,[e.x,e.y])}catch(x){}const r=_upTF.apply(this,arguments);try{
   for(const [e,[x0,y0]] of pre){if(e.dead)continue;e.fleeT-=dt;const m=Math.hypot(e.x-x0,e.y-y0);const dx=e.x-G.x,dy=e.y-G.y,d=Math.hypot(dx,dy)||1;const v=Math.max(m,(e.boss?60:120)*dt)*.5;e.x=clamp(x0+dx/d*v,40,WORLD-40);e.y=clamp(y0+dy/d*v,40,WORLD-40);e.face=dx<0?-1:1}}catch(x){}return r}}
+
+/* EYE_ICON_V1: a small eye floats above every enemy fleeing from Vaelzareth */
+function drawFleeEyes(){ctx.save();ctx.setTransform(DPR,0,0,DPR,0,0);const z=Math.max(.7,Math.min(1.2,cam.s));
+  for(const e of enemies){if(e.dead||!(e.fleeT>0))continue;const [x,y0]=scr(e.x,e.y);const y=y0-Math.min(90,er(e)*cam.s)-14*z;if(x<-20||y<-20||x>VW+20||y>VH+20)continue;
+    const a=Math.min(1,e.fleeT/.4),w=9*z,h=5*z,bl=Math.abs(Math.sin(time*3+e.id))>.97?.15:1;ctx.globalAlpha=a;
+    ctx.fillStyle='rgba(20,0,30,.65)';ctx.beginPath();ctx.ellipse(x,y,w+2.5,h+2.5,0,0,TAU);ctx.fill();
+    ctx.fillStyle='#f4e8ff';ctx.beginPath();ctx.ellipse(x,y,w,h*bl,0,0,TAU);ctx.fill();
+    ctx.fillStyle='#c040ff';ctx.beginPath();ctx.arc(x,y,h*.9*bl,0,TAU);ctx.fill();ctx.fillStyle='#14001f';ctx.beginPath();ctx.ellipse(x,y,h*.28,h*.8*bl,0,0,TAU);ctx.fill()}
+  ctx.globalAlpha=1;ctx.restore()}
+{const _drEY=draw;draw=function(){const r=_drEY.apply(this,arguments);try{if(state==='play'||state==='over')drawFleeEyes()}catch(e){}return r}}
 }
 </script>
 </body>
