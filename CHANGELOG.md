@@ -1,5 +1,11 @@
 # Changelog
 
+## v58-qa23 (2026-12-27)
+- Omni Slash: the lightning fans out wide across the map from the sword tip on the very first frame, and its damage sweeps out faster. After the 5th strike, 1.5 s of frenzy: rainbow lightning shocks up and down across the map in front of Kiro (hits every 0.25 s with a short freeze).
+- Seven Sins Harassment: each head leaves a short trail in its colour, chimes when it sets an enemy alight, and at the end the seven heads fly back and form a crown above the giant.
+- Golden no-cooldown: the gold sweep flashes when a skill is cast.
+- Mirage Trio babies pop into little clouds when they leave.
+
 ## v58-qa21 (2026-12-26)
 - Phantoms flicker and leave a short coloured afterimage as they move, and stay tinted on every graphics setting.
 - Elder Nimbus's Mirage Trio babies (Kiro and Nyxara) get a soft dashed cloud outline.
