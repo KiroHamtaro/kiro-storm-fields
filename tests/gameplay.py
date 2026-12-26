@@ -322,7 +322,7 @@ for(const id of ['K','F','E','O','G','D']){
   }
 }
 ccOpen=false;count=0;drawHero();
-return count===1&&kfNoHeroes()&&!visualKFormOverride;
+return count===1&&!kfNoHeroes()&&!visualKFormOverride;
 """,
     "Ultimate buttons fit": r"""
 hideAll();EMBS.kFinal=true;kfMode='on';kfTick(.016);
@@ -374,7 +374,7 @@ drawShowcase();
 if(seen.join()!=='kiroF,emberC')throw Error('missing final forms');
 enemies=[];spawnEnemy(true);
 emberTick(.016);
-if(EMB)throw Error('Nyxara should not appear during Ultimate Kiro');
+if(!EMB)throw Error('Nyxara should stay beside Ultimate Kiro');
 for(const dir of [-1,1])for(let i=0;i<8;i++){
  time+=.13;P.face=dir;P.mv=1;KF.atk=.35-i*.025;draw();
 }
@@ -957,10 +957,10 @@ ng=1;land='balloonroom';F.n4={st:'party',done:false};F.partyOn=false;titles.comp
 if(!partyModeOn())return false;F.n4.done=true;if(partyModeOn())return false;
 F.partyOn=true;return partyModeOn()
 """
-cases['Nyxara effects stop during Ultimate and cooldown continues'] = """
+cases['Nyxara stays active during Ultimate and cooldown continues'] = """
 F.egg=F.emberAdult=F.emberCrown=true;EMB={x:P.x,y:P.y};EMT.hf=38;EMT.c5=58;
-EMBS.kFinal=true;kfMode='on';CE.tem={t:20};CE.tcd=40;ceTemTick(1);emCrownTick(1);
-return !CE.tem&&CE.tcd===39&&EMT.hf===0&&EMT.c5===57
+EMBS.kFinal=true;kfMode='on';CE.tcd=40;ceTemTick(1);emCrownTick(1);
+return kFinalOn()&&emberOn()&&CE.tcd===39&&EMT.hf>0&&EMT.c5===57
 """
 cases['Mastery phase thresholds and unique telegraphs'] = """
 enemies=[];tele=[];const patterns={};

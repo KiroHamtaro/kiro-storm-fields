@@ -1,5 +1,14 @@
 # Changelog
 
+## v58-qa27 (2026-12-27)
+- Forms button now holds only Ultimate Kiro, Trinity Summon and Fusion All. Ultimate Kiro (Heart of the Balance) moved there from the pause settings; picking one form ends the others.
+- During Ultimate Kiro, Aurelith, Vaelzareth, Dravoryn and Nyxara stay and fight; only Kiro transforms (story scenes still send them away).
+- Cloud Nine is always its own button, outside Forms. Riding it sends the heroes away; dismounting brings them back (this used to be the other way round).
+- Pause screen tidied into Party, Power and Sound. Display, graphics, performance and "count first journey's kills" settings are now on the main-menu Settings only.
+- Gold ring: a ringed boss is dizzy and frozen for 10 s (stars and timer above it). If nobody taps it, it regains 10% health and fights again. With more than 3 rings, one tap fells every boss on the map.
+- Seed Spirits: much wider, longer fire breath that sways left and right like real fire; fiercer heads (horns, brows, glaring eyes, fanged open jaws, whiskers, mane), clawed hands and spiked flame tails.
+- Holy Waves: phoenixes redrawn as fenghuang with flapping feather wings, crest plumes and long eye-spot tails. Their colours and light now flow through the rainbow. Each one leaves 2 cm flames for 1.5 s that burn and damage enemies.
+
 ## v58-qa26 (2026-12-27)
 - Seed Spirits: the three dragons circle the Ethereal Queen when they arrive and before they leave; each dragon roars in its own pitch when it breathes; a three-colour cooldown dial floats above the Queen; sealed enemies show red chains.
 - More enemies: with all three heroes in the party and 1,000,000+ kills, the enemy limit rises up to 2.6x (1.8x on Low graphics). It only rises while frames stay smooth and drops back as soon as the game slows.
