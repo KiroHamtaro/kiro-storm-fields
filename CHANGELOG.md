@@ -1,5 +1,12 @@
 # Changelog
 
+## v58-qa19 (2026-12-26)
+- Phantom copies: Crowned Nyxara's Eclipse Waltz copies are see-through glowing purple, Vaelzareth's Teleport Demise and Shadow Cloak doubles see-through glowing red (the Shadow Cloak double is now actually drawn), and Ultimate Kiro's Fivefold Dawn copies see-through glowing blue.
+- Seven Sins is drawn on top of everything while it is out.
+- Gates of Hell skull rocks burst into embers and skull halves when they land; the map fire fades sooner on Low graphics.
+- Holy Waves: the golden and front phoenix lines swap places every 10 s, and every phoenix radiates slowly turning rainbow rays.
+- No-cooldown time now keeps every skill at a 0.5 s minimum, so nothing can recast every frame.
+
 ## v58-qa18 (2026-12-26)
 - Gates of Hell: the falling shadow shows where the comet will land, with a rumble and whoosh as it falls and a boom on impact. The comet now has an evil skull rock inside its fire. On impact it spits skull fire rocks for 2.5 s within 7 cm (4x where each lands), and from the first rock the whole map burns (no more crack lines).
 - Holy Waves: a second, golden line of flaming phoenixes flies behind and between the first, so the line fills the screen; both lines deal damage. A phoenix cry plays as each wave starts, and the rainbow trails leave falling sparkles.
