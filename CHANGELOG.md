@@ -1,5 +1,16 @@
 # Changelog
 
+## v58-qa28 (2026-12-27)
+- Fusion All is much stronger:
+  - Fivefold Body (passive): all stats x4.
+  - Heaven's Static (passive): every 12 s, a 3 s storm covers the map. It deals 25x a second, cuts enemy defence by 25% and paralyses enemies for 3 s.
+  - Main attack reaches the whole map and hits twice as many enemies.
+  - Messiah Souls hit 10x harder.
+  - Fivefold Judgement's field takes 50% of each enemy's maximum health twice a second, and its release deals 100x.
+  - Omnipresence: every jump leaves an 8 cm Gravity Well for 2 s. It deals 15x a second, slows enemies by 75% and heals Fusion All by 5% of the damage it deals.
+  - New manual skill, Scales of Fate (button above the Messiah Soul button, 15 s cooldown): for 5 s, every enemy on the map is judged every 2.5 s, including new arrivals. Each judgement is 1 in 3 death, 1 in 3 left at 1 HP, 1 in 3 left at half health, ignoring buffs.
+- Nyxara now fights beside Fusion All. In Ultimate Kiro she steps aside again, but her passives still apply.
+
 ## v58-qa27 (2026-12-27)
 - Forms button now holds only Ultimate Kiro, Trinity Summon and Fusion All. Ultimate Kiro (Heart of the Balance) moved there from the pause settings; picking one form ends the others.
 - During Ultimate Kiro, Aurelith, Vaelzareth, Dravoryn and Nyxara stay and fight; only Kiro transforms (story scenes still send them away).
