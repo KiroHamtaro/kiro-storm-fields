@@ -1817,7 +1817,7 @@ function walkTo(b,x,y,dt,ease){
 }
 function leashLim(b,dt){
   b.lmT=(b.lmT||0)-dt;
-  if(b.lmT<=0){b.lmT=rnd(2.5,4.5);b.lim=Math.random()<.9?3:6}
+  if(b.lmT<=0){b.lmT=rnd(2.5,4.5);b.lim=Math.random()<.9?2:3.5}
   const cm=CM(),wide=b===EMB?emberCrowned():b!==TB&&b.hf>0;
   if(gathT>0)return [(wide?2.5:1)*cm,3*cm];
   const far=roamMode()?40:b.lim||3;
@@ -6125,7 +6125,7 @@ function emberTick(dt){if(!emberOn()){EMB=null;emberFB=[];return}
  const face=P.face||1;let tx=P.x-52*face,ty=P.y-60+(F.emberRide&&cloudNine?-8:0),fol=6;
  if(!EMB||!Number.isFinite(EMB.x+EMB.y))EMB={x:tx,y:ty,cd:1,face:1,puff:0};
  const cm=CM(),adult=F.emberAdult,crown=adult&&emberCrowned();
- carryAtEdge(EMB,(gathT>0?2.5:!adult?1.5:roamMode()?(crown?60:40):crown?13.5:9)*cm);
+ const free=crown&&roamMode()&&!(gathT>0);if(!free)carryAtEdge(EMB,(gathT>0?2.5:!adult?1.5:roamMode()?(crown?60:40):crown?5.5:4.5)*cm);
  if(!adult&&tmu&&TB&&!(gathT>0)){
    const aim=partyBoss()||TB,sign=aim===TB?-1:1;
    const d=Math.sqrt(d2(P,aim))||1,r=Math.hypot(tx-P.x,ty-P.y);
@@ -6133,15 +6133,15 @@ function emberTick(dt){if(!emberOn()){EMB=null;emberFB=[];return}
  }
  if(gathT>0&&adult){tx=P.x-2.5*cm;ty=P.y-.5*cm}
  else if(adult&&state==='play'){
-   const [mn,far]=leashLim(EMB,dt),mx=Math.max(far,(crown?13.5:9)*cm);
-   const split=tmu&&TB,boss=split&&partyBoss();
+   const [mn,far]=leashLim(EMB,dt),mx=free?1e9:Math.max(far,(roamMode()?(crown?13.5:9):(crown?5.5:4.5))*cm);
+   const split=!free&&tmu&&TB,boss=(split||free)&&partyBoss();
    const ax=split?TB.x-P.x:0,ay=split?TB.y-P.y:0,len=Math.hypot(ax,ay);
    const ux=len>1?ax/len:1,uy=len>1?ay/len:0;
    let target=boss,bd=Infinity;
    if(!boss)for(const e of enemies){
      if(e.dead||e.hd1>0||d2(e,P)>mx*mx)continue;
      if(split&&(e.x-P.x)*ux+(e.y-P.y)*uy>=0)continue;
-     const d=d2(e,split?EMB:P);if(d<bd){bd=d;target=e}
+     if(free&&d2(e,EMB)>1400*1400)continue;const d=d2(e,(split||free)?EMB:P);if(d<bd){bd=d;target=e}
    }
    if(target){
      const side=(boss||EMB.x<target.x)?-1:1;
@@ -9175,7 +9175,7 @@ var navFrameOk=false,navErr='';
   if(!navFrameOk&&state==='play'&&!dlg){try{const ot=objTarget();if(ot){ctx.save();ctx.setTransform(DPR,0,0,DPR,0,0);ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';ctx.filter='none';ctx.shadowBlur=0;try{drawNavHud(ot)}finally{ctx.restore()}}}catch(e){navErr=String(e).slice(0,120)}}
   if(ex)throw ex}}
 /* BUILD_TAG_V1: the pause menu shows which build is running, so an old cached copy is easy to spot */
-var KIRO_BUILD='v58-qa28';
+var KIRO_BUILD='v58-qa29';
 {const _pzB=pause;pause=function(){const r=_pzB.apply(this,arguments);try{let t=document.getElementById('buildTag');const ov=document.getElementById('pauseOv');if(ov&&!t){t=document.createElement('p');t.id='buildTag';t.style.cssText='margin:6px 0 0;font-size:11px;opacity:.55;text-align:center';const ms=document.getElementById('msRow');(ms&&ms.parentNode===ov.firstElementChild?ms:null);(ms?ms.after(t):ov.appendChild(t))}if(t)t.textContent='Build '+KIRO_BUILD+(navErr?' · arrow note: '+navErr:'')}catch(e){}return r}}
 
 /* NAV_CLEAR_V1: a target only counts as "on screen" when no button or card covers it */
@@ -10419,6 +10419,36 @@ function drawFusionGod(){if(state!=='play'&&state!=='over')return;ctx.save();ctx
   for(const f of fateFx){f.t-=1/60;const [x,y]=scr(f.x,f.y),a=Math.max(0,f.t/.6);ctx.globalAlpha=a;ulFlame(x,y-30,40*(1.4-a),.9,f.c==='DEATH'?'rgba(255,60,110,.8)':f.c==='HALF'?'rgba(150,210,255,.8)':'rgba(255,220,90,.8)','rgba(0,0,0,0)')}fateFx=fateFx.filter(f=>f.t>0);
   ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';ctx.restore()}
 {const _drFG=draw;draw=function(){const r=_drFG.apply(this,arguments);try{drawFusionGod()}catch(e){}return r}}
+
+/* ROAM_GW_V1: a clearer Gravity Well; Fusion All on the Atlas help page */
+function drawGWBig(){if(!GW.length||(state!=='play'&&state!=='over'))return;ctx.save();ctx.setTransform(DPR,0,0,DPR,0,0);
+  for(const w of GW){const [x,y]=scr(w.x,w.y),R=8*CM()*cam.s,a=Math.min(1,w.t/.3);
+    ctx.globalCompositeOperation='source-over';ctx.globalAlpha=.42*a;{const g=ctx.createRadialGradient(x,y,0,x,y,R);g.addColorStop(0,'rgba(10,0,25,.95)');g.addColorStop(.55,'rgba(40,10,90,.6)');g.addColorStop(1,'rgba(60,30,140,0)');ctx.fillStyle=g}ctx.beginPath();ctx.ellipse(x,y,R,R*.55,0,0,TAU);ctx.fill();
+    ctx.globalCompositeOperation='lighter';
+    for(let arm=0;arm<4;arm++){ctx.globalAlpha=.75*a;ctx.strokeStyle=arm%2?'#b49cff':'#7fe0ff';ctx.lineWidth=3.5;ctx.beginPath();for(let i=0;i<=26;i++){const u=i/26,ang=-time*4+arm*TAU/4+u*4.2,rr=R*(1-u)*.98;i?ctx.lineTo(x+Math.cos(ang)*rr,y+Math.sin(ang)*rr*.55):ctx.moveTo(x+Math.cos(ang)*rr,y+Math.sin(ang)*rr*.55)}ctx.stroke()}
+    if(!fxLow)for(let i=0;i<18;i++){const u=((time*.8+i/18)%1),ang=i*2.4-time*3+u*3,rr=R*(1-u);ctx.globalAlpha=a*(.3+.7*u);ctx.fillStyle='#e4d8ff';ctx.beginPath();ctx.arc(x+Math.cos(ang)*rr,y+Math.sin(ang)*rr*.55,1.5+2.5*u,0,TAU);ctx.fill()}
+    ctx.globalAlpha=.9*a;ctx.strokeStyle='#d8ccff';ctx.lineWidth=2.5;ctx.setLineDash([10,8]);ctx.lineDashOffset=time*40;ctx.beginPath();ctx.ellipse(x,y,R,R*.55,0,0,TAU);ctx.stroke();ctx.setLineDash([]);
+    ctx.globalAlpha=a;ulFlame(x,y,R*.16*(1+.15*Math.sin(time*12)),.9,'rgba(160,120,255,.85)','rgba(40,0,90,0)');
+    ctx.font='700 12px Fredoka,sans-serif';ctx.textAlign='center';ctx.fillStyle='#e4d8ff';ctx.globalCompositeOperation='source-over';ctx.globalAlpha=.85*a;ctx.fillText('GRAVITY WELL '+Math.max(0,w.t).toFixed(1)+'s',x,y-R*.55-8)}
+  ctx.globalCompositeOperation='source-over';
+  for(const e of enemies){if(e.dead||!(e.gwT>time))continue;const [x,y]=scr(e.x,e.y),r=er(e)*cam.s;ctx.globalAlpha=.8;ctx.strokeStyle='#b49cff';ctx.lineWidth=2;for(let k=0;k<3;k++){const yy=y-r-18-k*7+((time*30)%7);ctx.beginPath();ctx.moveTo(x-7,yy-4);ctx.lineTo(x,yy+2);ctx.lineTo(x+7,yy-4);ctx.stroke()}}
+  ctx.globalAlpha=1;ctx.restore()}
+{const _drGW=draw;draw=function(){const r=_drGW.apply(this,arguments);try{drawGWBig()}catch(e){}return r}}
+{const _auF=atlasUlts;atlasUlts=function(){const r=_auF.apply(this,arguments);try{const d=document.getElementById('atlasUlt');if(d&&!d.querySelector('.fzHelp')){const rows=[
+  ['Fivefold Body (passive)','All of Fusion All\'s stats are multiplied by 4.'],
+  ["Heaven's Static (passive, every 12 s)",'Electricity covers the whole map for 3 s: 25x damage each second, enemy defence -25%, and every enemy is paralysed for 3 s.'],
+  ['Zap','Strikes anywhere on the map and hits twice as many enemies.'],
+  ['Messiah Souls (Thunder)','Up to 5 souls, each hitting 10x harder than before. With 5 souls out, Thunder becomes Fivefold Judgement.'],
+  ['Fivefold Judgement (10 s)','An electric field around Kiro takes 50% of each enemy\'s maximum health twice a second for 3 s, then the release floods the whole map for 100x.'],
+  ['Omnipresence (5 jumps / 8 s)','Each jump leaves an 8 cm Gravity Well for 2 s: 15x a second, enemies slowed 75%, and Fusion All heals 5% of the damage it deals.'],
+  ['Scales of Fate (manual, 15 s)','For 5 s, every enemy on the map is judged every 2.5 s, including new arrivals: 1 in 3 dies, 1 in 3 is left at 1 HP, 1 in 3 is left at half health. Ignores buffs.'],
+  ['Nyxara','Fights beside Fusion All. As Crowned Nyxara she roams the map freely and comes back when you tap Gather.']];
+  const x=document.createElement('details');x.className='fzHelp';x.innerHTML='<summary><b>Fusion All</b></summary>'+rows.map(q=>`<p><span>${q[0]}</span> ${q[1]}</p>`).join('');d.appendChild(x)}}catch(e){}return r}}
+
+/* CLOSE_PARTY_V1: outside Trinity, Fusion All and Ultimate Kiro (and unless released), the three heroes keep within about 4 cm of Kiro */
+{const _upCP=update;update=function(dt){const r=_upCP.apply(this,arguments);try{if(state==='play'&&P&&!tmu&&!fused&&!kFinalOn()&&!(relT>0)&&!(gathT>0)&&!dlg&&!trans){const R=4*CM();
+  for(const b of[O,G,D]){if(!b||!b.on||(b.tr&&b.tr.t>0)||(b===G&&G.td)||(b===O&&O.form)||b.reviveT>0)continue;const dx=b.x-P.x,dy=b.y-P.y,d=Math.hypot(dx,dy);const lim=R*(b.hf>0?1.4:1);
+    if(d>lim){const pull=Math.max(buddyStep(b,dt)*1.5,(d-lim)*Math.min(1,dt*3));const nd=Math.max(lim,d-pull);b.x=P.x+dx/d*nd;b.y=P.y+dy/d*nd}}}}catch(x){}return r}}
 }
 </script>
 <script>

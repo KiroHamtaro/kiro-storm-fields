@@ -1,5 +1,11 @@
 # Changelog
 
+## v58-qa29 (2026-12-27)
+- Gravity Well is easier to see: a dark vortex with spinning arms, inward-falling sparks, a dashed edge, a timer label, and chevrons over enemies caught in it.
+- Atlas help page gains a Fusion All section that lists every Fusion All skill and passive.
+- Crowned Nyxara roams the map freely (like the Ethereal Queen) during Trinity, Fusion All and Release, and comes back when you tap Gather.
+- Outside Trinity, Fusion All and Ultimate Kiro (and unless released), the three heroes stay within about 4 cm of Kiro, and Nyxara within about 4.5 cm (5.5 cm when Crowned). Their attack dashes can still reach further for a moment.
+
 ## v58-qa28 (2026-12-27)
 - Fusion All is much stronger:
   - Fivefold Body (passive): all stats x4.
