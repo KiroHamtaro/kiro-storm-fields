@@ -1,5 +1,11 @@
 # Changelog
 
+## v58-qa21 (2026-12-26)
+- Phantoms flicker and leave a short coloured afterimage as they move, and stay tinted on every graphics setting.
+- Elder Nimbus's Mirage Trio babies (Kiro and Nyxara) get a soft dashed cloud outline.
+- No-cooldown time: a gold sweep spins round every skill button, once per 0.5 s minimum.
+- Seven Sins Harassment: the seven sins are now just their glowing heads, each with a big glow in its own colour; they pick different targets and spread away from each other.
+
 ## v58-qa19 (2026-12-26)
 - Phantom copies: Crowned Nyxara's Eclipse Waltz copies are see-through glowing purple, Vaelzareth's Teleport Demise and Shadow Cloak doubles see-through glowing red (the Shadow Cloak double is now actually drawn), and Ultimate Kiro's Fivefold Dawn copies see-through glowing blue.
 - Seven Sins is drawn on top of everything while it is out.
