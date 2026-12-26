@@ -1,5 +1,10 @@
 # Changelog
 
+## v58-qa16 (2026-12-26)
+- Fix: Seven Sins and Gates of Hell could vanish. When cooldowns were zeroed (golden blow no-cooldown, heavy cooldown cuts) the ultimate restarted every frame, so Seven Sins stayed faded out and the Gates of Hell comet never landed. A running ultimate can no longer restart, and Party mode no longer replaces one.
+- Gates of Hell: the comet is engulfed in fire, and its impact cracks the ground into a spreading fire that crosses the map.
+- Holy Waves: much bigger fire phoenixes trailing rainbow light; the phoenixes deal damage (6x and burn) as well as the light.
+
 ## v58-qa15 (2026-12-26)
 - A small purple eye floats above every enemy fleeing from Vaelzareth's all-knowing eye (it blinks now and then).
 - Bug sweep: every land in both games with every ultimate and mode, no errors.

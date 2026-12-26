@@ -9173,7 +9173,7 @@ var navFrameOk=false,navErr='';
   if(!navFrameOk&&state==='play'&&!dlg){try{const ot=objTarget();if(ot){ctx.save();ctx.setTransform(DPR,0,0,DPR,0,0);ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';ctx.filter='none';ctx.shadowBlur=0;try{drawNavHud(ot)}finally{ctx.restore()}}}catch(e){navErr=String(e).slice(0,120)}}
   if(ex)throw ex}}
 /* BUILD_TAG_V1: the pause menu shows which build is running, so an old cached copy is easy to spot */
-var KIRO_BUILD='v58-qa15';
+var KIRO_BUILD='v58-qa16';
 {const _pzB=pause;pause=function(){const r=_pzB.apply(this,arguments);try{let t=document.getElementById('buildTag');const ov=document.getElementById('pauseOv');if(ov&&!t){t=document.createElement('p');t.id='buildTag';t.style.cssText='margin:6px 0 0;font-size:11px;opacity:.55;text-align:center';const ms=document.getElementById('msRow');(ms&&ms.parentNode===ov.firstElementChild?ms:null);(ms?ms.after(t):ov.appendChild(t))}if(t)t.textContent='Build '+KIRO_BUILD+(navErr?' · arrow note: '+navErr:'')}catch(e){}return r}}
 
 /* NAV_CLEAR_V1: a target only counts as "on screen" when no button or card covers it */
@@ -9861,14 +9861,12 @@ function ulHammer(x,y,R,ang,al){ctx.save();ctx.translate(x,y);ctx.rotate(ang);ct
 function drawUltFx(){if(state!=='play'&&state!=='over')return;const z=cam.s;ctx.save();ctx.setTransform(DPR,0,0,DPR,0,0);ctx.globalCompositeOperation='lighter';
   /* Gates of Hell comet */
   if(typeof roarM!=='undefined'&&roarM){const p=Math.max(0,Math.min(1,1-roarM.t/(roarM.T+.5||2.5))),[tx,ty]=scr(roarM.x,roarM.y),sx=tx+VW*.7,sy=ty-VH*.9,x=sx+(tx-sx)*p,y=sy+(ty-sy)*p,R=(26+30*p)*Math.max(.6,z);
-    for(let k=0;k<(fxLow?6:14);k++){const q=k/14;ctx.globalAlpha=(1-q)*.6;ulFlame(x+(sx-tx)*q*.25,y+(sy-ty)*q*.25,R*(1.2-q*.7),.8,'rgba(255,120,30,.7)','rgba(200,20,0,0)')}
-    ctx.globalAlpha=1;ulFlame(x,y,R*1.3,1,'rgba(255,200,80,.9)','rgba(255,60,0,0)');
-    for(let k=0;k<(fxLow?5:9);k++){const a=time*6+k*TAU/9,rr=R*(1.5+.3*Math.sin(time*9+k));ctx.globalAlpha=.85;ulFlame(x+Math.cos(a)*rr,y+Math.sin(a)*rr*.8,R*.32,.9,'rgba(255,150,40,.8)','rgba(255,40,0,0)')}}
+    drawCometFire(x,y,R*1.5,sx,sy,tx,ty)}
   /* Seven Sins flame spits and spinning hammer */
   ctx.globalCompositeOperation='source-over';for(const f of ulFl){const [x,y]=scr(f.x,f.y),a=f.t/f.T;ctx.globalAlpha=a*.9;ulFlame(x,y,f.s*z*(1.6-a*.4),.95,'rgba(255,110,30,.85)','rgba(150,20,200,0)')}
   if(typeof sin!=='undefined'&&sin&&sin.mode==='spin'){const [x,y]=scr(sin.x,sin.y-50);ulHammer(x,y,140*z*(sin.hk||1),time*14*(sin.hs||1),.9)}
   /* Holy Waves: phoenix legion with rainbow rays */
-  ctx.globalCompositeOperation='source-over';if(typeof waves!=='undefined'&&waves.length){const n=fxLow?3:6;for(const w of waves){const [wx]=scr(w.x,cam.y);if(wx<-200||wx>VW+200)continue;for(let k=0;k<n;k++){const y=VH*(.1+.8*k/(n-1))+Math.sin(time*3+k)*20;ulPhoenix(wx-w.d*(30+(k%2)*40),y,34*Math.max(.7,z),w.d,k*1.3,.9)}}
+  ctx.globalCompositeOperation='source-over';if(typeof waves!=='undefined'&&waves.length){const n=fxLow?3:6;for(const w of waves){const [wx]=scr(w.x,cam.y);if(wx<-200||wx>VW+200)continue;for(let k=0;k<n;k++){const y=VH*(.1+.8*k/(n-1))+Math.sin(time*3+k)*20,px=wx-w.d*(30+(k%2)*40),ps=80*Math.max(.7,z);rbTrail(px-w.d*ps*.6,y,w.d,VW*.6,ps*.85,.62);ulPhoenix(px,y,ps,w.d,k*1.3,.95)}}
     if(O&&O.on){const [ox,oy]=scr(O.x,O.y),L=Math.hypot(VW,VH),cols=['#ff315b','#ff9d32','#fff05b','#4dff95','#43c9ff','#a66bff','#ff4edb'];for(let k=0;k<(fxLow?7:14);k++){const a=time*.6+k*TAU/14;ctx.globalAlpha=.16;ctx.fillStyle=cols[k%7];ctx.beginPath();ctx.moveTo(ox,oy);ctx.lineTo(ox+Math.cos(a-.05)*L,oy+Math.sin(a-.05)*L);ctx.lineTo(ox+Math.cos(a+.05)*L,oy+Math.sin(a+.05)*L);ctx.fill()}}}
   ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';ctx.restore()}
 {const _drUF=draw;draw=function(){const r=_drUF.apply(this,arguments);try{drawUltFx()}catch(e){}return r}}
@@ -9896,11 +9894,7 @@ function heroPose(){const L=[[O,'Aurelith','#ffd36b'],[G,'Vaelzareth','#c98bff']
   for(const c of ulCrack)c.t-=dt;ulCrack=ulCrack.filter(c=>c.t>0);
   document.body.classList.toggle('goldCdOn',typeof goldCdT!=='undefined'&&goldCdT>0)}catch(x){}return r}}
 function drawLegionFx(){ctx.save();ctx.setTransform(DPR,0,0,DPR,0,0);const z=cam.s;
-  for(const c of ulCrack){const [x,y]=scr(c.x,c.y),a=Math.min(1,c.t/1.5,(c.T-c.t)/.3),R=Math.min(VW,VH)*.75;ctx.globalAlpha=a*.85;ctx.lineCap='round';
-    for(let k=0;k<14;k++){const R0=rbRand(c.seed*100+k);let an=k*TAU/14+R0()*.3,px=x,py=y,len=R*(.5+R0()*.5);ctx.beginPath();ctx.moveTo(px,py);for(let s=0;s<7;s++){an+=(R0()-.5)*.6;px+=Math.cos(an)*len/7;py+=Math.sin(an)*len/7*.6;ctx.lineTo(px,py)}
-      ctx.strokeStyle='rgba(30,5,0,.8)';ctx.lineWidth=7;ctx.stroke();ctx.globalCompositeOperation='lighter';ctx.strokeStyle='rgba(255,'+(90+Math.floor(60*Math.sin(time*6+k)))+',20,.9)';ctx.lineWidth=2.5;ctx.stroke();ctx.globalCompositeOperation='source-over'}
-    const g=ctx.createRadialGradient(x,y,0,x,y,90*z+30);g.addColorStop(0,'rgba(255,200,80,.6)');g.addColorStop(1,'rgba(120,10,0,0)');ctx.globalCompositeOperation='lighter';ctx.fillStyle=g;ctx.beginPath();ctx.ellipse(x,y,90*z+30,(90*z+30)*.6,0,0,TAU);ctx.fill();ctx.globalCompositeOperation='source-over'}
-  for(const p of phDive){if(!p.e)continue;const u=Math.min(1,p.t/p.T),[sx,sy]=scr(p.x,p.y),[ex,ey]=scr(p.e.x,p.e.y),k=u*u,x=sx+(ex-sx)*k,y=sy+(ey-sy)*k-Math.sin(u*Math.PI)*60;
+  drawFireCracks();for(const p of phDive){if(!p.e)continue;const u=Math.min(1,p.t/p.T),[sx,sy]=scr(p.x,p.y),[ex,ey]=scr(p.e.x,p.e.y),k=u*u,x=sx+(ex-sx)*k,y=sy+(ey-sy)*k-Math.sin(u*Math.PI)*60;
     ctx.save();ctx.translate(x,y);ctx.rotate(Math.atan2(ey-sy,ex-sx)*(ex>=sx?1:1)-(ex>=sx?0:Math.PI));ctx.translate(-x,-y);ulPhoenix(x,y,38*Math.max(.7,z),ex>=sx?1:-1,p.T*7,p.hit?Math.max(0,1-(p.t-p.T)/.15):1);ctx.restore()}
   for(const b of[O,G,D]){if(!b||!(b.poseT>0))continue;const [x,y]=scr(b.x,b.y),a=Math.min(1,b.poseT/.3);ctx.globalAlpha=a*.5;ctx.globalCompositeOperation='lighter';const g=ctx.createLinearGradient(x,y-160,x,y+20);g.addColorStop(0,'rgba(255,240,180,0)');g.addColorStop(1,'rgba(255,240,180,.9)');ctx.fillStyle=g;ctx.fillRect(x-28,y-160,56,180);ctx.globalCompositeOperation='source-over'}
   ctx.globalAlpha=1;ctx.restore()}
@@ -10045,6 +10039,26 @@ function drawFleeEyes(){ctx.save();ctx.setTransform(DPR,0,0,DPR,0,0);const z=Mat
     ctx.fillStyle='#c040ff';ctx.beginPath();ctx.arc(x,y,h*.9*bl,0,TAU);ctx.fill();ctx.fillStyle='#14001f';ctx.beginPath();ctx.ellipse(x,y,h*.28,h*.8*bl,0,0,TAU);ctx.fill()}
   ctx.globalAlpha=1;ctx.restore()}
 {const _drEY=draw;draw=function(){const r=_drEY.apply(this,arguments);try{if(state==='play'||state==='over')drawFleeEyes()}catch(e){}return r}}
+
+/* ULT_FX_V2: an ultimate never restarts while it is still running; Gates of Hell's comet is engulfed in fire and its impact spreads a real fire across the map; Holy Waves phoenixes are big, trail rainbow light and deal damage */
+{const _u4G=ult4;ult4=function(k){try{if(k==='G'&&sin&&sin.t>1)return;if(k==='D'&&(roarM||(lava&&lava.t>1)))return;if(k==='O'&&(waveQ||waves.length))return}catch(e){}return _u4G.apply(this,arguments)}}
+{const _puG=puCast;puCast=function(k){try{if(k==='G'&&sin&&sin.t>1)return false;if(k==='D'&&(roarM||(lava&&lava.t>1)))return false;if(k==='O'&&(waveQ||waves.length))return false}catch(e){}return _puG.apply(this,arguments)}}
+function hwPhoenixWorld(w,k,n){const off=(30+(k%2)*40)/cam.s,sy=VH*(.1+.8*k/(n-1))+Math.sin(time*3+k)*20;return{x:w.x-w.d*off,y:cam.y+(sy-VH/2)/cam.s}}
+{const _upPH=update;update=function(dt){const r=_upPH.apply(this,arguments);try{if(state==='play'&&waves.length){const n=fxLow?3:6;for(const w of waves){w.phHit=w.phHit||new Set();for(let k=0;k<n;k++){const p=hwPhoenixWorld(w,k,n),R=70/Math.max(.5,cam.s);
+  for(const e of enemies){if(e.dead||w.phHit.has(e.id+'_'+k))continue;if(d2(e,p)<(R+er(e))**2){w.phHit.add(e.id+'_'+k);damage(e,a2d()*6*(w.mul||1),O,true);holyBurn(e,a2d()*.6);if(parts.length<350)burst(e.x,e.y,'#ffb032',8)}}}}}}catch(x){}return r}}
+function rbTrail(x,y,dir,len,w,al){const cols=['#ff315b','#ff9d32','#fff05b','#4dff95','#43c9ff','#a66bff'];const sw=w/cols.length;for(let i=0;i<cols.length;i++){const yy=y-w/2+sw*i+sw/2;const g=ctx.createLinearGradient(x,0,x-dir*len,0);g.addColorStop(0,cols[i]);g.addColorStop(1,'rgba(0,0,0,0)');ctx.globalAlpha=al;ctx.fillStyle=g;ctx.fillRect(dir>0?x-len:x,yy-sw/2,len,sw+.5)}ctx.globalAlpha=1}
+function drawCometFire(x,y,R,sx,sy,tx,ty){const dx=sx-tx,dy=sy-ty,L=Math.hypot(dx,dy)||1,ux=dx/L,uy=dy/L;
+  for(let k=0;k<(fxLow?10:24);k++){const q=k/24,j=Math.sin(time*17+k*2.3)*R*.35;ctx.globalAlpha=(1-q)*.75;ulFlame(x+ux*R*q*7+(-uy)*j,y+uy*R*q*7+ux*j,R*(1.5-q*1.1),.85,'rgba(255,140,30,.8)','rgba(180,20,0,0)')}
+  for(let k=0;k<(fxLow?6:12);k++){const a=time*7+k*TAU/12,rr=R*(1.1+.35*Math.sin(time*11+k));ctx.globalAlpha=.9;ulFlame(x+Math.cos(a)*rr,y+Math.sin(a)*rr,R*.55,.9,'rgba(255,170,40,.85)','rgba(255,40,0,0)')}
+  ctx.globalAlpha=1;ulFlame(x,y,R*1.25,1,'rgba(255,220,120,.95)','rgba(255,80,0,0)');ctx.globalAlpha=.9;const g=ctx.createRadialGradient(x,y,0,x,y,R*.7);g.addColorStop(0,'#4a1a08');g.addColorStop(1,'rgba(90,30,10,0)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,R*.6,0,TAU);ctx.fill();ctx.globalAlpha=1}
+function drawFireCracks(){const D=Math.hypot(VW,VH);for(const c of ulCrack){const [x,y]=scr(c.x,c.y),age=c.T-c.t,grow=Math.min(1,age/2.2),fade=Math.min(1,c.t/1.2);if(fade<=0)continue;
+  ctx.globalCompositeOperation='source-over';ctx.globalAlpha=.35*fade;const sc=ctx.createRadialGradient(x,y,0,x,y,D*.6*grow+40);sc.addColorStop(0,'rgba(40,8,0,.9)');sc.addColorStop(1,'rgba(40,8,0,0)');ctx.fillStyle=sc;ctx.fillRect(0,0,VW,VH);
+  for(let k=0;k<(fxLow?10:18);k++){const R0=rbRand(c.seed*100+k);let an=k*TAU/18+R0()*.3,px=x,py=y;const len=D*(.55+R0()*.5)*grow,seg=12,pts=[[px,py]];for(let s=0;s<seg;s++){an+=(R0()-.5)*.55;px+=Math.cos(an)*len/seg;py+=Math.sin(an)*len/seg*.62;pts.push([px,py])}
+    ctx.globalCompositeOperation='source-over';ctx.globalAlpha=.8*fade;ctx.strokeStyle='rgba(25,4,0,.9)';ctx.lineWidth=9;ctx.lineCap='round';ctx.beginPath();pts.forEach((q,i)=>i?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1]));ctx.stroke();
+    ctx.globalCompositeOperation='lighter';ctx.strokeStyle='rgba(255,'+(110+Math.floor(70*Math.sin(time*7+k)))+',20,.95)';ctx.lineWidth=3;ctx.stroke();
+    for(let s=1;s<pts.length;s+=fxLow?3:2){const q=pts[s],fl=.6+.4*Math.sin(time*9+s*1.7+k);ctx.globalAlpha=fade*.85;ulFlame(q[0],q[1]-10*fl,(14+10*fl)*(1+s/seg*.6),.8,'rgba(255,150,30,.8)','rgba(200,30,0,0)')}}
+  ctx.globalAlpha=fade;ulFlame(x,y-20,90*Math.max(.7,cam.s)*(.9+.1*Math.sin(time*8)),.9,'rgba(255,190,70,.9)','rgba(220,40,0,0)')}
+  ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over'}
 }
 </script>
 </body>
