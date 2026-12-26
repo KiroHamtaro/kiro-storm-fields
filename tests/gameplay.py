@@ -551,8 +551,9 @@ return party.every(b=>nearEq(b.cd,1.925)&&nearEq(b.hcd,1.925)&&
     "damage ownership": """
 const hit=src=>{const hp=e.hp;damage(e,100,src,true);return hp-e.hp};
 const base=party.map(hit);quickTmu();
-return base.every((v,i)=>v>0&&nearEq(hit(party[i]),v*.75)&&
- nearEq(partyEffectHit({trinity:true},()=>hit(party[i])),v))
+// Throne of Creation: the party deals +30% while the Ethereal Queen is summoned
+return base.every((v,i)=>v>0&&nearEq(hit(party[i]),v*.75*1.3)&&
+ nearEq(partyEffectHit({trinity:true},()=>hit(party[i])),v*1.3))
 """,
     "Judgment cannot hit after fusion": """
 quickTmu(); if(!activateTrinityJudgment(TB))return false;

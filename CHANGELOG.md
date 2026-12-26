@@ -1,5 +1,11 @@
 # Changelog
 
+## v58-qa25 (2026-12-27)
+- Ethereal Queen, new skill Seed Spirits (every 30 s, lasts 15 s): three see-through Chinese dragon spirits (purple, red, gold) with small hands holding glowing orbs and glowing eyes wind around the map. They deal 6x on touch and breathe for 10x. Purple breath burns (2x a second for 5 s). Red breath seals (2.5x a second for 3 s, 20% less defence, no skills, no movement). Gold breath saps (3x a second for 5 s, heals the whole party, and each kill cuts every cooldown by 2 s). They drift slowly with no enemies, move normally towards enemies, and rush to crowds of more than 4 within 2 cm.
+- Trinity passive, Trinity Resonance: every hit from the Ethereal Queen echoes to the 3 nearest enemies for 50%.
+- Trinity passive, Throne of Creation: a golden 5 cm aura around the Queen deals 2x every 0.5 s and halves enemy defence, and the party deals +30% damage while she is summoned.
+- The damage ownership test now expects the +30% Throne bonus.
+
 ## v58-qa24 (2026-12-27)
 - Ethereal Queen: all her moves (Rain, Hand, Doomsday, Eclipse, Galaxy and her Herald attacks), Creation's End and her galaxy orbs now hit with the three heroes' combined power instead of one ally's. In a 30 s test her damage rose about 6x and her share of the party's damage from about 6% to about 26%.
 
