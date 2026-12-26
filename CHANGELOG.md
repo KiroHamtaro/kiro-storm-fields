@@ -1,5 +1,11 @@
 # Changelog
 
+## v58-qa13 (2026-12-26)
+- Ethereal Queen: big "Creation's End" banner; afterwards the party deals +50% damage for 5 s.
+- Galaxy orbs grow 50% for each enemy that dies at them (at least 1 s per size), up to 10x; then they spin fast for 5 s, burst out as golden balls for 75x across the whole map in 2 s, and fly back small and golden in 1 s for another 75x.
+- Holy Waves heals show a short gold ring on each hero.
+- Atlas: new Ultimates page listing what every ultimate does.
+
 ## v58-qa12 (2026-12-26)
 - Holy Waves party blessing: each wave that passes Kiro, Aurelith, Vaelzareth, Dravoryn or Nyxara heals them 5% and cuts their cooldowns by 2 s, with a small '+5% · -2s' tag.
 
