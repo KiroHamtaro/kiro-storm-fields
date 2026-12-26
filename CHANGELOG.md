@@ -1,5 +1,10 @@
 # Changelog
 
+## v58-qa18 (2026-12-26)
+- Gates of Hell: the falling shadow shows where the comet will land, with a rumble and whoosh as it falls and a boom on impact. The comet now has an evil skull rock inside its fire. On impact it spits skull fire rocks for 2.5 s within 7 cm (4x where each lands), and from the first rock the whole map burns (no more crack lines).
+- Holy Waves: a second, golden line of flaming phoenixes flies behind and between the first, so the line fills the screen; both lines deal damage. A phoenix cry plays as each wave starts, and the rainbow trails leave falling sparkles.
+- Fix: during no-cooldown time Crowned Nyxara recast Eclipse Waltz every frame and multiplied into dozens of copies. She now has at most 4 copies and one set of whirlwinds at a time.
+
 ## v58-qa16 (2026-12-26)
 - Fix: Seven Sins and Gates of Hell could vanish. When cooldowns were zeroed (golden blow no-cooldown, heavy cooldown cuts) the ultimate restarted every frame, so Seven Sins stayed faded out and the Gates of Hell comet never landed. A running ultimate can no longer restart, and Party mode no longer replaces one.
 - Gates of Hell: the comet is engulfed in fire, and its impact cracks the ground into a spreading fire that crosses the map.
