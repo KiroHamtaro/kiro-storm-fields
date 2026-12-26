@@ -9176,7 +9176,7 @@ var navFrameOk=false,navErr='';
   if(!navFrameOk&&state==='play'&&!dlg){try{const ot=objTarget();if(ot){ctx.save();ctx.setTransform(DPR,0,0,DPR,0,0);ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';ctx.filter='none';ctx.shadowBlur=0;try{drawNavHud(ot)}finally{ctx.restore()}}}catch(e){navErr=String(e).slice(0,120)}}
   if(ex)throw ex}}
 /* BUILD_TAG_V1: the pause menu shows which build is running, so an old cached copy is easy to spot */
-var KIRO_BUILD='v58-qa11';
+var KIRO_BUILD='v58-qa12';
 {const _pzB=pause;pause=function(){const r=_pzB.apply(this,arguments);try{let t=document.getElementById('buildTag');const ov=document.getElementById('pauseOv');if(ov&&!t){t=document.createElement('p');t.id='buildTag';t.style.cssText='margin:6px 0 0;font-size:11px;opacity:.55;text-align:center';const ms=document.getElementById('msRow');(ms&&ms.parentNode===ov.firstElementChild?ms:null);(ms?ms.after(t):ov.appendChild(t))}if(t)t.textContent='Build '+KIRO_BUILD+(navErr?' · arrow note: '+navErr:'')}catch(e){}return r}}
 
 /* NAV_CLEAR_V1: a target only counts as "on screen" when no button or card covers it */
@@ -9991,6 +9991,14 @@ function ctxClean(){try{ctx.globalCompositeOperation='source-over';ctx.globalAlp
 function enemySafe(){try{for(const e of enemies)if(e&&!Array.isArray(e.ch))e.ch=[]}catch(x){}}
 {const _upES=update;update=function(dt){enemySafe();return _upES.apply(this,arguments)}}
 {const _drES=draw;draw=function(){enemySafe();return _drES.apply(this,arguments)}}
+
+/* HOLY_BLESS_V1: each Holy Wave that passes a hero heals them 5% and cuts their cooldowns by 2 s */
+function hwBless(k,b){try{if(k==='P'){healP(.05)}else if(k==='E'){if(typeof EMH!=='undefined'&&EMH&&EMH.hp!=null&&!(EMH.rev>0))EMH.hp=Math.min(emberMax(),EMH.hp+emberMax()*.05);if(typeof EMU!=='undefined'&&EMU.cd)EMU.cd=EMU.cd.map(v=>Math.max(0,v-2));if(typeof CE!=='undefined')for(const c of['tcd','wcd','ecd'])CE[c]=Math.max(0,(CE[c]||0)-2)}
+  else{partyInit(k);if(!(b.reviveT>0)){const mx=partyMax(k);b.hp=Math.min(mx,b.hp+mx*.05)}for(const c of['c2','c3','c4','c5'])if(b[c]>0)b[c]=Math.max(0,b[c]-2)}}catch(e){}
+  try{burst(b.x,b.y,'#ffe9a0',14);texts.push({x:b.x,y:b.y-60,v:'+5% · -2s',t:.9,c:'#ffe9a0'})}catch(e){}}
+{const _upHB=update;update=function(dt){const r=_upHB.apply(this,arguments);try{if(typeof waves!=='undefined'&&waves.length&&state==='play'){const hw=2.25*CM();
+  const L=[['P',P],['O',O],['G',G],['D',D]];if(typeof EMB!=='undefined'&&EMB&&typeof emberOn==='function'&&emberOn())L.push(['E',EMB]);
+  for(const w of waves){w.bl=w.bl||new Set();for(const [k,b] of L){if(!b||w.bl.has(k)||(k!=='P'&&k!=='E'&&!b.on))continue;if(Math.abs(b.x-w.x)<hw*(w.wide||1)+30){w.bl.add(k);hwBless(k,b)}}}}}catch(x){}return r}}
 }
 </script>
 <script>

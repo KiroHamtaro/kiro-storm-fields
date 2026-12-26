@@ -1,5 +1,8 @@
 # Changelog
 
+## v58-qa12 (2026-12-26)
+- Holy Waves party blessing: each wave that passes Kiro, Aurelith, Vaelzareth, Dravoryn or Nyxara heals them 5% and cuts their cooldowns by 2 s, with a small '+5% · -2s' tag.
+
 ## v58-qa11 (2026-12-26)
 - Ethereal Queen upgrade: casts two moves per attack, attacks faster, six galaxy orbs circle her and hit what they touch, and every 15 s she casts Creation's End: three seed-coloured spirals close in and hit everything on screen for 30x.
 - Fix: in crowded Trinity Summon fights the screen could turn white, because the canvas was left in additive mode from the frame before. Every frame now starts and ends with a clean canvas state.
