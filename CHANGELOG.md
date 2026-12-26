@@ -1,5 +1,10 @@
 # Changelog
 
+## v58-qa14 (2026-12-26)
+- Cloud Aura (Aurelith) and Dragon King Reigns (Dravoryn) now unlock at True Fruited, with a message when they do.
+- Vaelzareth's all-knowing eye (True Fruited): his attacks never miss, his orbs follow their target and switch to the nearest enemy if it dies, and every enemy he hits flees from him at half speed for 3 s.
+- Chains of Heaven: 15x damage (was 10x) and bound enemies have 25% less defence for 6 s.
+
 ## v58-qa13 (2026-12-26)
 - Ethereal Queen: big "Creation's End" banner; afterwards the party deals +50% damage for 5 s.
 - Galaxy orbs grow 50% for each enemy that dies at them (at least 1 s per size), up to 10x; then they spin fast for 5 s, burst out as golden balls for 75x across the whole map in 2 s, and fly back small and golden in 1 s for another 75x.

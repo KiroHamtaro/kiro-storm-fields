@@ -454,7 +454,7 @@ const bfOn=k=>P&&P.bf&&P.bf[k]>0,cdrF=()=>1-((P&&P.bf&&P.bf.cdr>0)?P.bf.cdrV:0);
 const kSpd=()=>{const raw=SPEED*1.25*wkM()*(1+ef('mvB')+tmpB('mv')),walk=raw;return walk*(cloudNine?1.5:1)*(infOn()?1.2:1)},spdFull=()=>rawB('spdB')>=capOf('spdB')-1e-9;
 const pMax=()=>(120+8*P.k+gs().h)*(1+ef('hpB'))*AM()*rMh()*FM()*SM()*HM()*(tmu?1.05:1)*(ohT>0?1.5:1),pBlk=()=>Math.min(.999,lvBon()*HM()),ePen=()=>Math.min(.6,.2*ng),pRed=pe=>{const d=dbM()*gs().d*(1+ef('defB'))*(bfOn('def')?1+(1-bIgnV):1)*AM()*rM()*FM()*SM()*HM();return Math.min(.999,1-(1-d/(d+60))*(1-pBlk()*(1-(pe||0))))},pAtk=()=>(1+Math.min(capOf('spdB'),ef('spdB')+gs().s)+tmpB('spd'))*dbM()*HM()*(tmu?1.05:1),tmpB=k=>P&&P.bf&&P.bf[k]>0?(P.bf[k+'V']!=null?P.bf[k+'V']:.5)*(1-bIgnV):0;
 const dbM=()=>P&&P.dbT>0?1-(P.dbK!=null?P.dbK:.1):1,pDmg=()=>dbM()*dmgOf(P.k)*(1+ef('atkB')+tmpB('atk'))*1*AM()*rM()*FM()*SM()*HM()*(tmu?1.05:1),a1dmg=()=>tmu&&!fused?pDmg():(relT>0?pDmg()*1.25:dbM()*dmgOf(P.k)*.8*(1+((F.pO||F.pG||F.pD)?ef('atkB')*.5:0))*bM()*SM()*HM());
-function eDef(e){if(F.pO&&O.on&&e.k*2<=P.k)return 0;if(e.dB==null)e.dB=Math.min(.6,.2*ng);let d=Math.min(.6,e.dB+.05*(e.ch?e.ch.length:0));if(e.wk>0)d*=.5;if(e.lbT>0)d*=.5;if(F.pG&&G.on&&e.k>2*Math.max(1,P.k))d*=.8;return d}
+function eDef(e){if(F.tfO&&O.on&&e.k*2<=P.k)return 0;if(e.dB==null)e.dB=Math.min(.6,.2*ng);let d=Math.min(.6,e.dB+.05*(e.ch?e.ch.length:0));if(e.wk>0)d*=.5;if(e.lbT>0)d*=.5;if(F.pG&&G.on&&e.k>2*Math.max(1,P.k))d*=.8;return d}
 const eAtkM=e=>F.pG&&G.on&&e.k>2*Math.max(1,P.k)?.8:1;
 let aspd=1;try{aspd=+localStorage.getItem('sparkitAspd')||1}catch(e){}
 const nbF=()=>P?Math.min(1,P.k/300):1,shockCd=()=>clamp((1+2*nbF())/pAtk()/aspd/AM()/rM()*cdrF(),.05,10);
@@ -1235,11 +1235,11 @@ const L={
  aerixFr:[['','Eight archangels have fallen. The Seed of Discernment, already in bloom, swells and ripens into a fruit of pure prism light.','#ffd36b'],
   ['Aurelith','Kiro... I can see colours I never knew existed. Every one of my feathers has become a prism. The truth bends through me like sunlight through rain.',COL.O],
   ['Aurelith','And the seed no longer hides behind my eyes. It shines in my chest for all to see. Let every lie in heaven try to stand in this light.',COL.O],
-  ['','Aurelith reached Awakening IV: Fruited! Rainbow holy rings, prism wings, and the Seed of Discernment shining in her chest. New power, Cloud Aura: foes that strike you move and attack at half speed, the weak stand defenseless, and when more than three crowd you, half of all attacks miss.','#ffd36b']],
+  ['','Aurelith reached Awakening IV: Fruited! Rainbow holy rings, prism wings, and the Seed of Discernment shining in her chest. At True Fruited she gains Cloud Aura: foes that strike you move and attack at half speed, the weak stand defenseless, and when more than three crowd you, half of all attacks miss.','#ffd36b']],
  ignisFr:[['','Eight lords of hell lie broken. The Seed of the Eternal Heart beats once, twice... and ripens into a burning fruit.','#ff5ac8'],
   ['Dravoryn','BA-DUM! BA-DUM! Do you FEEL that, little spark?! My heart is beating right out of my CHEST! You can SEE it! It is GLOWING!',COL.D],
   ['Dravoryn','And my jewel... it OPENED! It is an EYE! My old eyes are dim, but I can feel what it sees: every egg in every nest of hell, waiting to hatch!',COL.D],
-  ['','Dravoryn reached Awakening IV: Fruited! A burning heart beats in his chest and a third eye opens on his brow. New power, Dragon King Reigns: every 4 seconds his brood multiplies, black dragons and purple princes, up to eight, hunting across the whole land.','#ff5ac8']],
+  ['','Dravoryn reached Awakening IV: Fruited! A burning heart beats in his chest and a third eye opens on his brow. At True Fruited he gains Dragon King Reigns: every 4 seconds his brood multiplies, black dragons and purple princes, up to eight, hunting across the whole land.','#ff5ac8']],
  s2O:[['','The Seed of Discernment cracks open. A shoot of green-gold light bursts out through Aurelith\'s feathers.','#ffd36b'],
   ['Aurelith','I see... more. The path of the wind before it blows. The heartbeat of every foe on this field. Even my feathers are turning white as the first morning.',COL.O],
   ['','Aurelith reached Awakening II: Sprouted! Her feathers turn white and her wings grow wider. New skill, Holy Fire Bird: Aurelith becomes a blazing white bird for 3 seconds, rushes through enemies at five times her speed, and leaves them burning.','#ffd36b']],
@@ -1590,7 +1590,7 @@ function damage(e,amt,src,quiet){
 }
 function hurtP(amt,e){
   if(state!=='play'||e?.runGeneration!==undefined&&e.runGeneration!==runGeneration||e?.worldGeneration!==undefined&&e.worldGeneration!==worldGeneration)return;if(P.sgInv>0)return;P.lhT=time;if(ECH.L&&e&&!e.boss&&e.k<P.k*.5)return;const raw0=amt;let dbf=1;if(e&&e.wk>0)dbf*=.5;if(e&&e.bwT>0)dbf*=.5;if(e&&e.hdT>0)dbf*=.8;amt*=dbf;amt*=.45+.55*nbF();if(e&&e.buffT>0)amt*=1.1;if(bfOn('inv')&&Math.random()>=bIgnV){if(Math.random()<.2)texts.push({x:P.x,y:P.y-P.r-12,v:'INVINCIBLE',t:.5,c:'#fff3a0'});return}
-  if(F.pO&&O.on){if(e&&e.id&&!e.dead)e.cloudDb=true;if(cloudCrowd>3&&Math.random()<.5){texts.push({x:P.x,y:P.y-P.r-12,v:'MISS',t:.6,c:'#ffe9a0'});return}}
+  if(F.tfO&&O.on){if(e&&e.id&&!e.dead)e.cloudDb=true;if(cloudCrowd>3&&Math.random()<.5){texts.push({x:P.x,y:P.y-P.r-12,v:'MISS',t:.6,c:'#ffe9a0'});return}}
   {const pr=pRed(ePen()*kfWeakRatio(e)*(e&&e.bwT>0?.5:1)*(e&&e.ngU>time?.8:1));amt*=1-pr;
   if(e&&e.boss&&e.boss!=='father'&&e.boss!=='shadow'){const base=eDmg(e.k)*(e.dm||1),r=clamp(raw0/Math.max(1,base),.3,4),pct=r<=1.2?.05*r:.06+(r-1.2)*.13,floor=pMax()*pct*dbf*(e.buffT>0?1.1:1)*(1-pr*.5);if(floor>amt)amt=floor}}
   if(F.pG&&G.on&&e&&e.id&&!e.dead&&amt>pMax()*.3){e.azSlow=true;texts.push({x:e.x,y:e.y-er(e)-14,v:'DARK REVENGE',t:1,c:'#c08bff'});ripple(e.x,e.y,er(e)+20);damage(e,e.max*.3,G)}if(hadesOn()){amt*=.5;hhT=3}amt*=kfWeakRatio(e);P.hp-=amt;P.hit=.15;shake=Math.min(9,shake+2.5);
@@ -2299,7 +2299,7 @@ function update(dt){
     else{p.x+=(D.x-p.x)*Math.min(1,dt*3);p.y+=(D.y-p.y)*Math.min(1,dt*3)}}
   pets=pets.filter(p=>p.t>0);
   if(relT>0)relT-=dt;P.c3-=dt;if(trialCD>0)trialCD-=dt;
-  if(F.pD&&D.on&&allyAtk&&!fusedSolo()){dragT-=dt*(tmu?.8:1);if(dragT<=0){dragT=4;const nAdd=Math.max(1,Math.min(drags.length,8-drags.length)),DA=heroAnchor(D);for(let q=0;q<nAdd;q++){const k=Math.random()<.5?1:0;if(drags.length<8)drags.push({x:DA.x+rnd(-20,20),y:DA.y+rnd(-20,20),kind:k,hp:2,tg:null,cl:false,hitT:0,ph:rnd(0,TAU),ox:rnd(-.6,.6),oy:rnd(-.6,.6),face:1})}}}
+  if(F.tfD&&D.on&&allyAtk&&!fusedSolo()){dragT-=dt*(tmu?.8:1);if(dragT<=0){dragT=4;const nAdd=Math.max(1,Math.min(drags.length,8-drags.length)),DA=heroAnchor(D);for(let q=0;q<nAdd;q++){const k=Math.random()<.5?1:0;if(drags.length<8)drags.push({x:DA.x+rnd(-20,20),y:DA.y+rnd(-20,20),kind:k,hp:2,tg:null,cl:false,hitT:0,ph:rnd(0,TAU),ox:rnd(-.6,.6),oy:rnd(-.6,.6),face:1})}}}
   for(const d of drags){if(!d.tg||d.tg.dead){d.cl=false;let b=null,bd=Infinity;for(const e of enemies){if(e.dead)continue;const n=drags.filter(x=>x.tg===e).length,dd=d2(e,d)*(1+n*2);if(dd<bd){bd=dd;b=e}}d.tg=b}
     if(d.tg){const e=d.tg,tx=e.x+d.ox*er(e),ty=e.y+d.oy*er(e),dx=tx-d.x,dy=ty-d.y,dd=Math.hypot(dx,dy)||1;d.face=dx<0?-1:1;
       if(dd<8){d.cl=true;d.x=tx;d.y=ty;d.hitT-=dt*(tmu?.75:1);if(d.hitT<=0&&!fusedSolo()&&!kfNoHeroes()){d.hitT=.5;damage(e,e.max*(e.boss?.005:.025),D,true)}}else{const v=Math.min(kSpd()*1.5*dt,dd);d.x+=dx/dd*v;d.y+=dy/dd*v}}}
@@ -2319,7 +2319,7 @@ function update(dt){
     if(e.sinHoldT>0){e.sinHoldT-=dt;e.sinPanicT=Math.max(0,(e.sinPanicT||0)-dt);e.slow=Math.max(e.slow||0,.2);e.x+=Math.cos(time*9+e.id)*SPEED*.38*dt;e.y+=Math.sin(time*8+e.id)*SPEED*.38*dt;if(e.sinHoldT<=0){e.sinHoldT=0;damage(e,e.hp+1,G,true)}continue}
     if(e.conf>0){e.conf-=dt;e.x+=Math.cos(time*4+e.id)*SPEED*.5*dt;e.y+=Math.sin(time*3+e.id)*SPEED*.5*dt;if(e.cd<=0){e.cd=1.2;e.lg=.14;damage(e,Math.max(eDmg(e.k)*e.dm,e.max*.06),D,true);texts.push({x:e.x,y:e.y-er(e)-8,v:'?!',t:.6,c:'#ff9be6'})}continue}
     if(e.azSlow)e.cd+=dt*.5;if(e.burnT>0)e.burnT-=dt;
-    if(F.pO||F.pG||F.pD){if(F.pO&&O.on&&e.cloudDb){e.slow=Math.max(e.slow,.15);e.cd+=dt*.5}
+    if(F.pO||F.pG||F.pD){if(F.tfO&&O.on&&e.cloudDb){e.slow=Math.max(e.slow,.15);e.cd+=dt*.5}
       if(G.on&&e.ch.length){e.hp-=e.max*.05*dt;if(e.hp<=0){e.hp=1e-6;damage(e,1,P,true);continue}}}
     const aiDt=dt*kfWeakRatio(e);
     if(e.cup&&cupidAI(e,aiDt))continue;
@@ -2351,7 +2351,7 @@ function update(dt){
       if(dd<rr*rr&&dd>0){const d=Math.sqrt(dd),p=(rr-d)/d;if(a.boss){b.x+=dx*p;b.y+=dy*p}else if(b.boss){a.x-=dx*p;a.y-=dy*p}else{a.x-=dx*p/2;a.y-=dy*p/2;b.x+=dx*p/2;b.y+=dy*p/2}}}
     const rr=ra+P.r,dx=a.x-P.x,dy=a.y-P.y,dd=dx*dx+dy*dy;if(dd<rr*rr&&dd>0){const d=Math.sqrt(dd),p=(rr-d)/d;if(a.boss){P.x-=dx*p;P.y-=dy*p}else{a.x+=dx*p;a.y+=dy*p}}}
 
-  for(const s2 of shots){s2.life-=dt;if(s2.t.dead){s2.life=0;continue}
+  for(const s2 of shots){const eye=s2.own===G&&F&&F.tfG;s2.age=(s2.age||0)+dt;if(eye&&s2.age<6)s2.life=Math.max(s2.life,.3);s2.life-=dt;if(s2.t.dead){const n2=eye?nearest(s2,900):null;if(n2)s2.t=n2;else{s2.life=0;continue}}
     const dx=s2.t.x-s2.x,dy=s2.t.y-s2.y,d=Math.hypot(dx,dy)||1,v=744*dt;
     if(d<er(s2.t)+v+28){teamHit(s2.t,s2.dmg,s2.own);burst(s2.x,s2.y,s2.sh?'#ff2a2a':'#b26bff',5);s2.life=0;if(s2.big)orbSplit(s2.t,s2.dmg,s2.sh);if(gspir.length<24)gspir.push({x:s2.t.x,y:s2.t.y,t:1,k:.5,dmg:s2.dmg*.5,sh:s2.sh,a0:rnd(0,TAU)})}else{s2.x+=dx/d*v;s2.y+=dy/d*v}}
   shots=shots.filter(s2=>s2.life>0);
@@ -2390,7 +2390,7 @@ function update(dt){
   cam.s+=(tScale()-cam.s)*Math.min(1,dt*2);cam.x+=(P.x-cam.x)*Math.min(1,dt*6);cam.y+=(P.y-cam.y)*Math.min(1,dt*6);
   dayT+=dt;{const n=nightAmt()>.5;if(n!==wasNight){wasNight=n;toast(n?'Night falls. Stay close to your allies.':'The sun rises. A new day begins.',n?'#8fa8ff':'#ffd36b')}}
   saveT-=dt;if(saveT<=0){saveT=6;save()}
-  for(const [k2,b2,nm2,c2] of[['O',O,'Aurelith',COL.O],['G',G,'Vaelzareth',COL.G],['D',D,'Dravoryn',COL.D]]){if(b2.on&&!F['tf'+k2]&&fullDone(b2)){F['tf'+k2]=true;pwUp(b2,'TRUE FRUITED!');toast(k2==='G'?'Vaelzareth has reached the True Fruited form! An all-knowing eye opens on his stomach. It sees everything he cannot.':`${nm2} has reached the True Fruited form!`,c2)}}
+  for(const [k2,b2,nm2,c2] of[['O',O,'Aurelith',COL.O],['G',G,'Vaelzareth',COL.G],['D',D,'Dravoryn',COL.D]]){if(b2.on&&!F['tf'+k2]&&fullDone(b2)){F['tf'+k2]=true;pwUp(b2,'TRUE FRUITED!');if(k2==='O')toast('New power, Cloud Aura: foes that strike Kiro move and attack at half speed, the weak stand defenceless, and when more than 3 crowd him, half their attacks miss.','#ffd36b');if(k2==='D')toast('New power, Dragon King Reigns: every 4 s his brood multiplies, up to 8 black dragons and purple princes hunting across the land.','#ff8a4a');toast(k2==='G'?'Vaelzareth has reached the True Fruited form! An all-knowing eye opens on his stomach. It sees everything he cannot: his attacks never miss, his orbs follow their targets, and every enemy he hits flees at half speed.':`${nm2} has reached the True Fruited form!`,c2)}}
   {const B=F.tb||{};for(const [key,bf,fr,nm,col,msg] of PSV){const b=bf();if((F['p'+key]&&F['q'+key])||!fr())continue;if(runLv(b.k,B[key==='K'?'P':key])>=1000){const had=F['p'+key];F['p'+key]=true;F['q'+key]=true;F.p666=true;save();pwUp(b,had?'4TH SKILL!':'FRUITED!');toast(had?`${nm} gained 1,000 levels this run and unlocked their 4th skill!`:`${nm} gained 1,000 levels this run and unlocked ${msg}!`,col)}}}
   if(slot==='P'&&F.father&&!F.ngU&&(F.fk||0)>=ngNeed(ng)&&!dlg&&!trans&&!bigFight()){F.ngU=true;F.ngT=true;save();toast(land==='unified'?'New Game+ unlocked! It is also at the top of the main menu.':'New Game+ unlocked! Its doorway opens in the Unified World.','#ffc23d');if(land==='unified')showNgp()}
   {const sm=SM();if(P.smT==null)P.smT=sm;if(sm>P.smT){const f=P.hp/(pMax()/sm*P.smT);P.smT=sm;P.hp=Math.min(pMax(),pMax()*Math.min(1,f));pwUp(P,'STAR POWER!');flash=.5;shake=10;burst(P.x,P.y,sm===3.3?'#ffffff':sm===6.6?'#ff3030':'#2a002a',60);toast(sm===3.3?'White Star! Kiro reached 1 million kills. All his stats x3.3.':sm===6.6?'Red Star! Kiro reached 6 million kills (6 white stars). All his stats x6.6.':'Black Star! Kiro reached 36 million kills (6 red stars). All his stats x9.9.',sm===6.6?'#ff3030':'#ffffff')}else P.smT=sm}
@@ -9024,8 +9024,8 @@ function puCast(k){const b=puPos(k);if(!b)return false;const cm=CM(),dm=pDmg(),c
   else if(k==='D'){for(const e of puNear(b.x,b.y,3.5*cm))e.frz=Math.max(e.frz||0,1.5);rings.push({x:b.x,y:b.y,r:0,R:3.5*cm,t:.6,T:.6,c:'255,120,60'});shake=Math.max(shake,8);PU.fx.push({k:'lava',x:b.x,y:b.y,t:7.5,T:7.5,d:1.5,tk:0,R:3*cm,dm:dm*3})}
   else if(k==='E')PU.fx.push({k:'tempest',x:b.x,y:b.y,t:10,T:10,tk:0,R:4*cm,dm:dm*3});
   else if(k==='Q'){const hw=VW/(2*cam.s),hh=VH/(2*cam.s);for(const e of enemies){if(e.dead||Math.abs(e.x-cam.x)>hw+80||Math.abs(e.y-cam.y)>hh+80)continue;
-      e.frz=Math.max(e.frz||0,e.boss?4:6);teamHit(e,dm*10,P);if(zaps.length<160)zap(b.x,b.y-30,e.x,e.y,'#ffe680',3)}
-    flash=Math.max(flash,.35);toast('Trinity: Chains of Heaven! Every enemy on screen is bound.','#ffe680')}
+      e.frz=Math.max(e.frz||0,e.boss?4:6);e.chD=time+6;teamHit(e,dm*15,P);if(zaps.length<160)zap(b.x,b.y-30,e.x,e.y,'#ffe680',3)}
+    flash=Math.max(flash,.35);toast('Trinity: Chains of Heaven! Every enemy on screen is bound, with 25% less defence for 6 s.','#ffe680')}
   else if(k==='C'){PU.fx.push({k:'rain',t:8,T:8,tk:0});puCleanse();try{cdCut(.1)}catch(e){}toast('Elder Nimbus: Healing Rain! The party heals for 8 seconds, and every cooldown drops 10%.','#bdeaff')}
   return true}
 function puTick(dt){const cm=CM();
@@ -9173,7 +9173,7 @@ var navFrameOk=false,navErr='';
   if(!navFrameOk&&state==='play'&&!dlg){try{const ot=objTarget();if(ot){ctx.save();ctx.setTransform(DPR,0,0,DPR,0,0);ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';ctx.filter='none';ctx.shadowBlur=0;try{drawNavHud(ot)}finally{ctx.restore()}}}catch(e){navErr=String(e).slice(0,120)}}
   if(ex)throw ex}}
 /* BUILD_TAG_V1: the pause menu shows which build is running, so an old cached copy is easy to spot */
-var KIRO_BUILD='v58-qa13';
+var KIRO_BUILD='v58-qa14';
 {const _pzB=pause;pause=function(){const r=_pzB.apply(this,arguments);try{let t=document.getElementById('buildTag');const ov=document.getElementById('pauseOv');if(ov&&!t){t=document.createElement('p');t.id='buildTag';t.style.cssText='margin:6px 0 0;font-size:11px;opacity:.55;text-align:center';const ms=document.getElementById('msRow');(ms&&ms.parentNode===ov.firstElementChild?ms:null);(ms?ms.after(t):ov.appendChild(t))}if(t)t.textContent='Build '+KIRO_BUILD+(navErr?' · arrow note: '+navErr:'')}catch(e){}return r}}
 
 /* NAV_CLEAR_V1: a target only counts as "on screen" when no button or card covers it */
@@ -10025,10 +10025,16 @@ function atlasUlts(){const ov=document.getElementById('atlasOv');if(!ov||!F)retu
    ['Messiah Soul and Fivefold Judgement (Fusion All)','Souls split every 8 s, up to 5. With 5 souls: a 10 cm field at 12x for 3 s, then rainbow bolts across the map at 24x for 2 s. 10 s cooldown.'],
    ['Omni Slash (Ultimate Kiro, 6 s)','Five strikes from the sword tip that split into rainbow diagonals across the map. Seals and freezes for 2 s.'],
    ["Creation's End (Ethereal Queen, 15 s)","Spirals close in, then 30x to everything on screen, and the party deals +50% damage for 5 s. Her orbs grow 50% per kill (at least 1 s each) up to 10x, spin fast for 5 s, burst out as golden balls for 75x across the whole map, then return in 1 s for another 75x."],
-   ['Chains of Heaven (Trinity, Party on, 20 s)','10x damage and binds enemies 6 s (bosses 4 s).'],
+   ['Chains of Heaven (Trinity, Party on, 20 s)','15x damage, binds enemies 6 s (bosses 4 s) and lowers their defence 25% for 6 s.'],
    ['Healing Rain (Elder Nimbus, Party on, 20 s)','8 s of rain healing 12.5% a second and removing harmful effects.']];
   d.innerHTML='<details><summary><b>Ultimates</b></summary>'+rows.map(r=>`<p><span>${r[0]}</span> ${r[1]}</p>`).join('')+'</details>'}
 {const _oaU=openAtlas;openAtlas=function(){const r=_oaU.apply(this,arguments);try{atlasUlts()}catch(e){}return r}}
+
+/* TRUE_FRUIT_V1: Vaelzareth's all-knowing eye (True Fruited): his attacks never miss, his orbs follow their targets, and enemies he hits flee at half speed. Chains of Heaven lowers defence 25% for 6 s. */
+{const _edCH=eDef;eDef=function(e){const d=_edCH(e);return e&&e.chD>time?d*.75:d}}
+{const _dmTF=damage;damage=function(e,amt,src,quiet){const r=_dmTF.apply(this,arguments);try{if(src===G&&F&&F.tfG&&e&&!e.dead&&e.boss!=='father'&&e.boss!=='shadow'){e.fleeT=3}}catch(x){}return r}}
+{const _upTF=update;update=function(dt){const pre=new Map();try{for(const e of enemies)if(e.fleeT>0&&!e.dead)pre.set(e,[e.x,e.y])}catch(x){}const r=_upTF.apply(this,arguments);try{
+  for(const [e,[x0,y0]] of pre){if(e.dead)continue;e.fleeT-=dt;const m=Math.hypot(e.x-x0,e.y-y0);const dx=e.x-G.x,dy=e.y-G.y,d=Math.hypot(dx,dy)||1;const v=Math.max(m,(e.boss?60:120)*dt)*.5;e.x=clamp(x0+dx/d*v,40,WORLD-40);e.y=clamp(y0+dy/d*v,40,WORLD-40);e.face=dx<0?-1:1}}catch(x){}return r}}
 }
 </script>
 </body>
