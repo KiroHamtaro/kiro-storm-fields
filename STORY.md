@@ -79,3 +79,6 @@ A wrong name in The Last Room plays a 13-second "recording accidentally captured
 - Final blow: no boss falls on its own. At its last sliver it waits for Kiro's own strike (the player's tap). Kiro answers each boss with a Kyu line, and a hero replies.
 
 - Fivefold Judgement (Fusion All, 5 Messiah Souls): Kiro shouts "Kyu!!! (Five hearts, one storm. JUDGEMENT!)" and one hero answers: Aurelith "Every soul answers you, little one!", Vaelzareth "Even the void is afraid of this.", or Dravoryn "HAHA! Burn the whole map, Kiro!"
+
+- Crowned Nyxara elevates the heroes (one-time scene, once she is Crowned and past the first star, with all three heroes on the field): Nyxara "The crown is not only mine. Can you feel it? It burns in all of you now." Aurelith, Vaelzareth and Dravoryn each feel their new strength, Kiro's tail fluffs up with pride, and Nyxara ends: "Do not thank me. Simply keep up."
+- Forms and who is on the field: Trinity Summon (the Ethereal Queen, Nyxara, the Storm Cloud); Fusion All (Kiro, Nyxara, the Storm Cloud; never the three heroes); Ultimate Kiro (Kiro alone with the Storm Cloud; Nyxara's passives still apply).

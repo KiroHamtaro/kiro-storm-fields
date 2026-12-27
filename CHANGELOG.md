@@ -1,5 +1,8 @@
 # Changelog
 
+## QA (2026-12-27)
+- Story notes: STORY.md now records the Crowned Nyxara elevation scene and who is on the field in each form. No game changes.
+
 ## v58-qa33 (2026-12-27)
 - Crowned Nyxara elevates the heroes. Once she is Crowned and the party is past the first star, a short scene plays (once) and the three heroes grow stronger:
   - Aurelith: main arrow 8x (was 5x) and pierces 3 enemies; every song also looses a ring of 6 feather arrows at 3x.
