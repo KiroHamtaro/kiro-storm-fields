@@ -3915,7 +3915,7 @@ function heraldAtkCore(T,dt){const cm=CM(),M=1.5;T.ha=Math.max(0,(T.ha||0)-dt);T
   if(st==='sword'){if(T.hcc<=0){T.hcc=.25;const c=clusterPt(T);if(c){T.hs={k:'slam',t:0,x0:T.x,y0:T.y,cx:c.x,cy:c.y,ph:0};T.face=c.x<T.x?-1:1;return}}const t=strongT(T,11*cm);if(t){const an=Math.atan2(t.y-T.y,t.x-T.x);T.face=Math.cos(an)<0?-1:1;T.hs={k:'bash',t:0,T:.26,x0:T.x,y0:T.y,x1:clamp(T.x+Math.cos(an)*7*cm,60,WORLD-60),y1:clamp(T.y+Math.sin(an)*7*cm,60,WORLD-60),an,hit:new Set()};T.hcd=1}return}
   queenChains(T);T.hcd=.8}
 var trinityOwnHit=false;
-function partyEffectHit(effect,fn){if(fused&&(effect.nyxara||effect.trinity))return;const old=trinityOwnHit;trinityOwnHit=old||!!effect.trinity;try{return fn()}finally{trinityOwnHit=old}}
+/* NYX_FUSED_BURN_V1: Nyxara fights beside Fusion All, so her burns keep ticking while fused */function partyEffectHit(effect,fn){if(fused&&effect.trinity)return;const old=trinityOwnHit;trinityOwnHit=old||!!effect.trinity;try{return fn()}finally{trinityOwnHit=old}}
 function heraldAtk(T,dt){const old=trinityOwnHit;trinityOwnHit=true;try{return heraldAtkCore(T,dt)}finally{trinityOwnHit=old}}
 // Halo of Three Dawns. The orbit paths intersect at the crown and pulse
 // together for the opening beat of Judgment, including during Gather.
@@ -9175,7 +9175,7 @@ var navFrameOk=false,navErr='';
   if(!navFrameOk&&state==='play'&&!dlg){try{const ot=objTarget();if(ot){ctx.save();ctx.setTransform(DPR,0,0,DPR,0,0);ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';ctx.filter='none';ctx.shadowBlur=0;try{drawNavHud(ot)}finally{ctx.restore()}}}catch(e){navErr=String(e).slice(0,120)}}
   if(ex)throw ex}}
 /* BUILD_TAG_V1: the pause menu shows which build is running, so an old cached copy is easy to spot */
-var KIRO_BUILD='v58-qa30';
+var KIRO_BUILD='v58-qa31';
 {const _pzB=pause;pause=function(){const r=_pzB.apply(this,arguments);try{let t=document.getElementById('buildTag');const ov=document.getElementById('pauseOv');if(ov&&!t){t=document.createElement('p');t.id='buildTag';t.style.cssText='margin:6px 0 0;font-size:11px;opacity:.55;text-align:center';const ms=document.getElementById('msRow');(ms&&ms.parentNode===ov.firstElementChild?ms:null);(ms?ms.after(t):ov.appendChild(t))}if(t)t.textContent='Build '+KIRO_BUILD+(navErr?' · arrow note: '+navErr:'')}catch(e){}return r}}
 
 /* NAV_CLEAR_V1: a target only counts as "on screen" when no button or card covers it */

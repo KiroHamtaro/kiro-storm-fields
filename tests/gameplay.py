@@ -1370,6 +1370,11 @@ ng=2;delete F.n4;save();return ngOK(loadSave('P'))
 """
 
 
+cases['Nyxara burns keep ticking during Fusion All'] = """
+toggleFuse();emDmgCtx=true;addDot(e,100,P,3,1);emDmgCtx=false;const d=e.dots[e.dots.length-1],hp=e.hp;
+partyEffectHit(d,()=>damage(e,d.a,d.src,true));return fused&&d.nyxara&&e.hp<hp
+"""
+
 cases['Failed autosave retains old progress and warns once until storage recovers'] = """
 P.k=15;if(!save())return false;const owner=Object.hasOwn(localStorage,'setItem')?localStorage:Object.getPrototypeOf(localStorage),old=owner.setItem,show=toast;
 let warnings=0;toast=m=>{if(/could not be saved/i.test(m))warnings++};
