@@ -9172,7 +9172,7 @@ var navFrameOk=false,navErr='';
   if(!navFrameOk&&state==='play'&&!dlg){try{const ot=objTarget();if(ot){ctx.save();ctx.setTransform(DPR,0,0,DPR,0,0);ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';ctx.filter='none';ctx.shadowBlur=0;try{drawNavHud(ot)}finally{ctx.restore()}}}catch(e){navErr=String(e).slice(0,120)}}
   if(ex)throw ex}}
 /* BUILD_TAG_V1: the pause menu shows which build is running, so an old cached copy is easy to spot */
-var KIRO_BUILD='v58-qa34';
+var KIRO_BUILD='v58-qa35';
 {const _pzB=pause;pause=function(){const r=_pzB.apply(this,arguments);try{let t=document.getElementById('buildTag');const ov=document.getElementById('pauseOv');if(ov&&!t){t=document.createElement('p');t.id='buildTag';t.style.cssText='margin:6px 0 0;font-size:11px;opacity:.55;text-align:center';const ms=document.getElementById('msRow');(ms&&ms.parentNode===ov.firstElementChild?ms:null);(ms?ms.after(t):ov.appendChild(t))}if(t)t.textContent='Build '+KIRO_BUILD+(navErr?' · arrow note: '+navErr:'')}catch(e){}return r}}
 
 /* NAV_CLEAR_V1: a target only counts as "on screen" when no button or card covers it */
@@ -10488,6 +10488,30 @@ function drawHBG(){if(!HBG.length||(state!=='play'&&state!=='over'))return;ctx.s
 /* NYX_PARTY_80_V1: in the normal party (not Trinity or Fusion All) Nyxara's hits and burns are 20% lower, so the three heroes carry more */
 {const _dmN8=damage;damage=function(e,amt,src,q){if(!fused&&!tmu&&typeof emDmgCtx!=='undefined'&&emDmgCtx&&amt>0)amt*=.8;return _dmN8.call(this,e,amt,src,q)}}
 {const _adN8=addDot;addDot=function(e,a,src,n,iv){if(!fused&&!tmu&&typeof emDmgCtx!=='undefined'&&emDmgCtx&&a>0)a*=.8;return _adN8.call(this,e,a,src,n,iv)}}
+
+/* RANK_FIX_V1: Queen's hits splash; heroes' ultimates are blocked in Ultimate Kiro; Dravoryn hits harder; Aurelith's and Dravoryn's ordinary hits reach more enemies */
+{const _u4K=ult4;ult4=function(k){try{if(kFinalOn()&&!tmu&&(k==='O'||k==='G'||k==='D'))return}catch(x){}return _u4K.apply(this,arguments)}}
+{const _puK=puCast;puCast=function(k){try{if(kFinalOn()&&!tmu&&(k==='O'||k==='G'||k==='D'))return false}catch(x){}return _puK.apply(this,arguments)}}
+var rkSpl=0;
+{const _dmRK=damage;damage=function(e,amt,src,q){
+  if(src===D&&amt>0&&!tmu&&!fused)amt*=2.5;
+  if(fused&&src===P&&amt>0&&!(typeof emDmgCtx!=='undefined'&&emDmgCtx))amt*=6;
+  const r=_dmRK.call(this,e,amt,src,q);
+  try{if(rkSpl||dotHit||!(amt>0)||!e||state!=='play')return r;
+    const nyx=typeof emDmgCtx!=='undefined'&&emDmgCtx;
+    let R=0,n=0,f=0;
+    if(tmu&&(qCtx>0||trinityOwnHit)&&!nyx){R=2.5*CM()+(e.boss?er(e):0);n=4;f=.4}
+    else if(!tmu&&!fused&&!nyx&&hbUlt<=0&&src===O){R=2.5*CM();n=2;f=.6}
+    else if(!tmu&&!fused&&!nyx&&hbUlt<=0&&src===D){R=2.2*CM();n=8;f=.7}
+    if(n){rkSpl++;try{const L=[];for(const o of enemies){if(o===e||o.dead)continue;const d=d2(o,e);if(d<(R+er(o))**2)L.push([d,o])}L.sort((a,b)=>a[0]-b[0]);for(let i=0;i<Math.min(n,L.length);i++)_dmRK.call(this,L[i][1],amt*f,src,true);if(L.length&&rings.length<120)rings.push({x:e.x,y:e.y,r:0,R:R,t:.25,T:.25,c:src===D?'255,138,58':src===O?'255,224,138':'231,200,255'})}finally{rkSpl--}}
+  }catch(x){}return r}}
+
+/* QUEEN_RAD_V1: Queen's Radiance, twice a second the Ethereal Queen strikes 4 small enemies around her for half their health, finishing the weakest first, so she clears crowds as well as bosses */
+var qRadT=0,qRadFx=[];
+{const _upQR=update;update=function(dt){const r=_upQR.apply(this,arguments);try{if(state==='play'&&tmu&&TB&&!dlg){qRadT-=dt;if(qRadT<=0){qRadT=.5;const R=8*CM(),L=[];for(const e of enemies){if(e.dead||e.boss)continue;const d=d2(e,TB);if(d<R*R)L.push([(isFinite(e.max)&&e.max>0?e.hp/e.max:1)+d/(R*R)*.01,e])}L.sort((a,b)=>a[0]-b[0]);const dm=qDm()*6;
+    for(let i=0;i<Math.min(4,L.length);i++){const e=L[i][1];qCtx++;try{damage(e,Math.max(dm,(isFinite(e.max)?(e.hp<=e.max*.5?e.hp*2:e.max*.5):0)/Math.max(.1,1-eDef(e))),O,true)}finally{qCtx--}if(qRadFx.length<24)qRadFx.push({x0:TB.x,y0:TB.y-60,x:e.x,y:e.y,t:.25})}}}else if(!tmu)qRadFx.length=0}catch(x){}return r}}
+function drawQRad(){if(!qRadFx.length)return;ctx.save();ctx.setTransform(DPR,0,0,DPR,0,0);ctx.globalCompositeOperation='lighter';for(const f of qRadFx){f.t-=1/60;const [a,b]=scr(f.x0,f.y0),[c,d]=scr(f.x,f.y),al=Math.max(0,f.t/.25);ctx.globalAlpha=al;const g=ctx.createLinearGradient(a,b,c,d);g.addColorStop(0,'rgba(255,240,200,.9)');g.addColorStop(1,'rgba(200,160,255,.9)');ctx.strokeStyle=g;ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(a,b);ctx.lineTo(c,d);ctx.stroke();ulFlame(c,d,14,.9,'rgba(255,230,160,.8)','rgba(160,120,255,0)')}qRadFx=qRadFx.filter(f=>f.t>0);ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';ctx.restore()}
+{const _drQR=draw;draw=function(){const r=_drQR.apply(this,arguments);try{drawQRad()}catch(e){}return r}}
 }
 </script>
 </body>

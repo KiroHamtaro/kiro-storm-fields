@@ -1,5 +1,13 @@
 # Changelog
 
+## v58-qa35 (2026-12-27)
+- Power ranking now runs Ultimate Kiro > Fusion All > Ethereal Queen > Nyxara > the three heroes > pet cloud, in both damage and kills:
+  - Ethereal Queen: her hits splash 40% to up to 4 nearby enemies. New Queen's Radiance: twice a second she strikes 4 small enemies around her for half their health, finishing the weakest first.
+  - Fusion All: Kiro's own damage x6 while fused (Nyxara unchanged).
+  - Dravoryn: all his damage x2.5 in the normal party. His ordinary hits cleave up to 8 enemies nearby (70%).
+  - Aurelith: her ordinary hits also strike 2 more enemies nearby (60%).
+- Fix: the heroes' ultimates can no longer be cast while Kiro is in Ultimate Kiro (their buttons were hidden, but other triggers could still cast them).
+
 ## v58-qa34 (2026-12-27)
 - Balance: in the normal party (not Trinity or Fusion All), Nyxara's hits and burns are 20% lower so the three heroes carry more. The heroes' share of party damage rises from about 22% to 34-39%, and Nyxara's falls from about 66-69% to 51-56%.
 - Bug sweep: every land checked in both games with all forms and skills running; no errors, blank screens, broken numbers or stuck enemies found.
