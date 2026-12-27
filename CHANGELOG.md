@@ -1,5 +1,8 @@
 # Changelog
 
+## QA (2026-12-28)
+- Checked v58-qa34 (Nyxara 20% lower in the normal party) and v58-qa35 (Power ranking) in all copies: every test tier passes in both games. No game changes.
+
 ## v58-qa35 (2026-12-27)
 - Power ranking now runs Ultimate Kiro > Fusion All > Ethereal Queen > Nyxara > the three heroes > pet cloud, in both damage and kills:
   - Ethereal Queen: her hits splash 40% to up to 4 nearby enemies. New Queen's Radiance: twice a second she strikes 4 small enemies around her for half their health, finishing the weakest first.
