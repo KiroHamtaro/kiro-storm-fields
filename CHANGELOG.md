@@ -1,5 +1,8 @@
 # Changelog
 
+## v58-qa30 (2026-12-27)
+- Fivefold Body (x4 stats) now applies to Fusion All alone. Nyxara's hits and burns stay at her normal strength while Kiro is fused.
+
 ## v58-qa29 (2026-12-27)
 - Gravity Well is easier to see: a dark vortex with spinning arms, inward-falling sparks, a dashed edge, a timer label, and chevrons over enemies caught in it.
 - Atlas help page gains a Fusion All section that lists every Fusion All skill and passive.
