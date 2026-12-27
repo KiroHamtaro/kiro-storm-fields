@@ -10252,7 +10252,7 @@ function kfSet(v){kfMode=v;try{localStorage.setItem('kiroKF',kfMode)}catch(e){}t
 {const _qtU=quickTmu;quickTmu=function(){try{if(kfMode==='on'&&!kfHideStory()&&!tmu)kfSet('off')}catch(e){}return _qtU.apply(this,arguments)}}
 (function(){const spc=document.querySelector('.spc');if(!spc)return;const b=document.createElement('button');b.id='kfB';b.type='button';b.className='btn';b.hidden=true;b.innerHTML='<span style="white-space:pre-line">Ultimate\nKiro</span>';spc.insertBefore(b,spc.querySelector('#fuse')||spc.firstChild);
   b.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();if(state!=='play')return;const on=kfMode!=='on';kfSet(on?'on':'off');if(on){try{if(tmu)endTmu(true);if(fused)unfuse(true)}catch(x){}try{burst(P.x,P.y,'#ffe08a',40);shake=Math.max(shake,6)}catch(x){}}
-    toast(on?'Kiro becomes the Heart of the Balance! His friends fight on beside him.':'Kiro returns to his usual form.','#ffe08a')});
+    toast(on?'Kiro becomes the Heart of the Balance! He fights alone; his friends\' blessings stay with him.':'Kiro returns to his usual form, and his friends rejoin him.','#ffe08a')});
   const _h=hud;hud=function(dt){const r=_h.apply(this,arguments);try{const show=!!(F&&slot==='P'&&kfUnlocked()&&!kfHideStory()&&!(typeof soloL==='function'&&soloL())&&state!=='start');if(b.hidden===show)b.hidden=!show;
     const t=kfMode==='on'?'End\nUltimate':'Ultimate\nKiro';const sp=b.firstChild;if(sp&&sp.textContent!==t)sp.textContent=t;b.classList.toggle('on',kfMode==='on')}catch(e){}return r}})();
 function pauseTidy(){const ov=document.getElementById('pauseOv');if(!ov)return;const box=ov.querySelector('.box')||ov;
@@ -10453,6 +10453,18 @@ function drawGWBig(){if(!GW.length||(state!=='play'&&state!=='over'))return;ctx.
 /* NYX_NO_X4_V1: Fivefold Body (x4) belongs to Fusion All alone; Nyxara's hits and burns stay at her normal strength */
 {const _dmNX=damage;damage=function(e,amt,src,q){if(fused&&typeof emDmgCtx!=='undefined'&&emDmgCtx&&amt>0)amt/=4;return _dmNX.call(this,e,amt,src,q)}}
 {const _adNX=addDot;addDot=function(e,a,src,n,iv){if(fused&&typeof emDmgCtx!=='undefined'&&emDmgCtx&&a>0)a/=4;return _adNX.call(this,e,a,src,n,iv)}}
+
+/* FORM_CAST_V1: who is on the field in each form.
+   Trinity: the Ethereal Queen (the three heroes merge into her), Nyxara and the Storm Cloud.
+   Ultimate Kiro: Kiro alone with the Storm Cloud (Nyxara's passives still apply).
+   Fusion All: Kiro, Nyxara and the Storm Cloud; never the three heroes, even with Party On. */
+fusedSolo=function(){return !!fused};
+kfNoHeroes=function(){try{return kfHideStory()||kFinalOn()||(!!cloudNine&&!tmu&&!fused&&state!=='start')}catch(e){return false}};
+{const _uFC=update;update=function(dt){const r=_uFC.apply(this,arguments);try{document.body.classList.toggle('kfhide',kFinalOn())}catch(e){}return r}}
+
+/* UK_SOLO_V1: in Ultimate Kiro the three heroes and Nyxara step aside (her passives still apply); the pet cloud stays */
+kfNoHeroes=function(){try{return kfHideStory()||kFinalOn()||(!!cloudNine&&!tmu&&!fused&&state!=='start')}catch(e){return false}};
+{const _uKS=update;update=function(dt){const r=_uKS.apply(this,arguments);try{document.body.classList.toggle('kfhide',kfHideStory()||kFinalOn())}catch(e){}return r}}
 }
 </script>
 <script>

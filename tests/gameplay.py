@@ -322,7 +322,7 @@ for(const id of ['K','F','E','O','G','D']){
   }
 }
 ccOpen=false;count=0;drawHero();
-return count===1&&!kfNoHeroes()&&!visualKFormOverride;
+return count===1&&kfNoHeroes()&&!visualKFormOverride;
 """,
     "Ultimate buttons fit": r"""
 hideAll();EMBS.kFinal=true;kfMode='on';kfTick(.016);

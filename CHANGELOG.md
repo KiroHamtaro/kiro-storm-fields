@@ -1,6 +1,12 @@
 # Changelog
 
 ## v58-qa31 (2026-12-27)
+- Who is around in each form:
+  - Trinity Summon: Nyxara and the pet cloud stay, and the 3 heroes join the Ethereal Queen.
+  - Fusion All: Nyxara and the pet cloud stay; the 3 heroes are fused into Kiro.
+  - Ultimate Kiro: the 3 heroes and Nyxara step aside, and her passives still apply. The pet cloud stays.
+
+## v58-qa31 (2026-12-27)
 - Fix: Nyxara's burns now keep ticking while Kiro is in Fusion All. Before, they were applied but never did damage during the fusion.
 
 ## v58-qa30 (2026-12-27)
