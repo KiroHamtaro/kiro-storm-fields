@@ -1,6 +1,6 @@
 # Changelog
 
-## v58-qa31 (2026-12-27)
+## v58-qa32 (2026-12-27)
 - Who is around in each form:
   - Trinity Summon: Nyxara and the pet cloud stay, and the 3 heroes join the Ethereal Queen.
   - Fusion All: Nyxara and the pet cloud stay; the 3 heroes are fused into Kiro.
