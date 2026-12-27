@@ -1,5 +1,8 @@
 # Changelog
 
+## v58-qa38 (2026-12-28)
+- Fix: the hidden voice's "No. Not like that... Ultimate. Every time." line kept popping up after every boss that fell outside Ultimate Kiro (and again for each boss in mass kills). It now appears at most once every 10 minutes and never stacks on another dialogue. Bosses still count towards the secret as before.
+
 ## v58-qa37 (2026-12-28)
 - Scales of Fate sound, dread and holy, louder than other skills:
   - Sky darkening: a low cathedral-organ drone and a slow wordless choir swell under the whole 5 s, with a deep boom at the start.
