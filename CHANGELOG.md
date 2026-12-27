@@ -1,5 +1,15 @@
 # Changelog
 
+## v58-qa36 (2026-12-28)
+- Fusion All: Kiro's own damage while fused raised from x6 to x7, so Fusion All leads the Ethereal Queen by about 35-40% in damage and comfortably in kills.
+- Scales of Fate redrawn:
+  - The sky darkens and a rune circle turns around Kiro.
+  - A colossal balance with an unblinking eye looms over the map, crimson DEATH pan and pale LIFE pan, jolting at every judgement.
+  - Golden chains drop onto every enemy and shackle it in place; enemies cannot move or attack while the scales are out.
+  - Each verdict is branded above the enemy (skull, cracked heart or half moon), and condemned souls are dragged up into the crimson pan.
+- Atlas help page: new Ethereal Queen and Heroes (Elevated by the Crown) sections; Fusion All section updated.
+- First time Queen's Radiance fires, the Ethereal Queen and Kiro share a short line.
+
 ## QA (2026-12-28)
 - Checked v58-qa34 (Nyxara 20% lower in the normal party) and v58-qa35 (Power ranking) in all copies: every test tier passes in both games. No game changes.
 

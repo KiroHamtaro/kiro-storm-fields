@@ -9175,7 +9175,7 @@ var navFrameOk=false,navErr='';
   if(!navFrameOk&&state==='play'&&!dlg){try{const ot=objTarget();if(ot){ctx.save();ctx.setTransform(DPR,0,0,DPR,0,0);ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';ctx.filter='none';ctx.shadowBlur=0;try{drawNavHud(ot)}finally{ctx.restore()}}}catch(e){navErr=String(e).slice(0,120)}}
   if(ex)throw ex}}
 /* BUILD_TAG_V1: the pause menu shows which build is running, so an old cached copy is easy to spot */
-var KIRO_BUILD='v58-qa35';
+var KIRO_BUILD='v58-qa36';
 {const _pzB=pause;pause=function(){const r=_pzB.apply(this,arguments);try{let t=document.getElementById('buildTag');const ov=document.getElementById('pauseOv');if(ov&&!t){t=document.createElement('p');t.id='buildTag';t.style.cssText='margin:6px 0 0;font-size:11px;opacity:.55;text-align:center';const ms=document.getElementById('msRow');(ms&&ms.parentNode===ov.firstElementChild?ms:null);(ms?ms.after(t):ov.appendChild(t))}if(t)t.textContent='Build '+KIRO_BUILD+(navErr?' · arrow note: '+navErr:'')}catch(e){}return r}}
 
 /* NAV_CLEAR_V1: a target only counts as "on screen" when no button or card covers it */
@@ -10414,8 +10414,6 @@ function drawFusionGod(){if(state!=='play'&&state!=='over')return;ctx.save();ctx
   if(FZ.on>0){ctx.globalAlpha=.12+.08*Math.sin(time*40);ctx.fillStyle='#bfe8ff';ctx.fillRect(0,0,VW,VH);ctx.globalAlpha=.6;ctx.strokeStyle='#e4faff';ctx.lineWidth=2;for(let i=0;i<(fxLow?4:10);i++){let x=Math.random()*VW,y=0;ctx.beginPath();ctx.moveTo(x,y);while(y<VH){x+=rnd(-40,40);y+=rnd(30,70);ctx.lineTo(x,y)}ctx.stroke()}}
   for(const w of GW){const [x,y]=scr(w.x,w.y),R=8*CM()*cam.s,a=Math.min(1,w.t);for(let k=0;k<4;k++){const rr=R*((time*.9+k/4)%1);ctx.globalAlpha=a*.35*(rr/R);ctx.strokeStyle='#8a6bff';ctx.lineWidth=3;ctx.beginPath();ctx.ellipse(x,y,R-rr,(R-rr)*.55,0,0,TAU);ctx.stroke()}
     const g=ctx.createRadialGradient(x,y,0,x,y,R);g.addColorStop(0,'rgba(20,0,40,.0)');g.addColorStop(.6,'rgba(110,80,255,.12)');g.addColorStop(1,'rgba(110,80,255,0)');ctx.globalAlpha=a;ctx.fillStyle=g;ctx.beginPath();ctx.ellipse(x,y,R,R*.55,0,0,TAU);ctx.fill()}
-  if(FATE.t>0){const [px,py]=scr(P.x,P.y-140);ctx.globalAlpha=.85;ctx.strokeStyle='#ffe7a8';ctx.lineWidth=3;const tl=Math.sin(time*3)*.25;ctx.beginPath();ctx.moveTo(px,py-30);ctx.lineTo(px,py+20);ctx.moveTo(px-40*Math.cos(tl),py-20-40*Math.sin(tl));ctx.lineTo(px+40*Math.cos(tl),py-20+40*Math.sin(tl));ctx.stroke();
-    for(const sd of[-1,1]){const ex=px+sd*40*Math.cos(tl),ey=py-20+sd*40*Math.sin(tl);ctx.beginPath();ctx.moveTo(ex,ey);ctx.lineTo(ex-14,ey+22);ctx.lineTo(ex+14,ey+22);ctx.closePath();ctx.stroke();ulFlame(ex,ey+22,14,.8,sd<0?'rgba(255,90,130,.7)':'rgba(190,230,255,.7)','rgba(0,0,0,0)')}}
   for(const f of fateFx){f.t-=1/60;const [x,y]=scr(f.x,f.y),a=Math.max(0,f.t/.6);ctx.globalAlpha=a;ulFlame(x,y-30,40*(1.4-a),.9,f.c==='DEATH'?'rgba(255,60,110,.8)':f.c==='HALF'?'rgba(150,210,255,.8)':'rgba(255,220,90,.8)','rgba(0,0,0,0)')}fateFx=fateFx.filter(f=>f.t>0);
   ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';ctx.restore()}
 {const _drFG=draw;draw=function(){const r=_drFG.apply(this,arguments);try{drawFusionGod()}catch(e){}return r}}
@@ -10498,7 +10496,7 @@ function drawHBG(){if(!HBG.length||(state!=='play'&&state!=='over'))return;ctx.s
 var rkSpl=0;
 {const _dmRK=damage;damage=function(e,amt,src,q){
   if(src===D&&amt>0&&!tmu&&!fused)amt*=2.5;
-  if(fused&&src===P&&amt>0&&!(typeof emDmgCtx!=='undefined'&&emDmgCtx))amt*=6;
+  if(fused&&src===P&&amt>0&&!(typeof emDmgCtx!=='undefined'&&emDmgCtx))amt*=7;
   const r=_dmRK.call(this,e,amt,src,q);
   try{if(rkSpl||dotHit||!(amt>0)||!e||state!=='play')return r;
     const nyx=typeof emDmgCtx!=='undefined'&&emDmgCtx;
@@ -10512,9 +10510,58 @@ var rkSpl=0;
 /* QUEEN_RAD_V1: Queen's Radiance, twice a second the Ethereal Queen strikes 4 small enemies around her for half their health, finishing the weakest first, so she clears crowds as well as bosses */
 var qRadT=0,qRadFx=[];
 {const _upQR=update;update=function(dt){const r=_upQR.apply(this,arguments);try{if(state==='play'&&tmu&&TB&&!dlg){qRadT-=dt;if(qRadT<=0){qRadT=.5;const R=8*CM(),L=[];for(const e of enemies){if(e.dead||e.boss)continue;const d=d2(e,TB);if(d<R*R)L.push([(isFinite(e.max)&&e.max>0?e.hp/e.max:1)+d/(R*R)*.01,e])}L.sort((a,b)=>a[0]-b[0]);const dm=qDm()*6;
-    for(let i=0;i<Math.min(4,L.length);i++){const e=L[i][1];qCtx++;try{damage(e,Math.max(dm,(isFinite(e.max)?(e.hp<=e.max*.5?e.hp*2:e.max*.5):0)/Math.max(.1,1-eDef(e))),O,true)}finally{qCtx--}if(qRadFx.length<24)qRadFx.push({x0:TB.x,y0:TB.y-60,x:e.x,y:e.y,t:.25})}}}else if(!tmu)qRadFx.length=0}catch(x){}return r}}
+    for(let i=0;i<Math.min(4,L.length);i++){const e=L[i][1];qCtx++;try{damage(e,Math.max(dm,(isFinite(e.max)?(e.hp<=e.max*.5?e.hp*2:e.max*.5):0)/Math.max(.1,1-eDef(e))),O,true)}finally{qCtx--}if(qRadFx.length<24)qRadFx.push({x0:TB.x,y0:TB.y-60,x:e.x,y:e.y,t:.25})}if(L.length&&F&&!F.qRadSeen&&!dlg){F.qRadSeen=1;try{save()}catch(x){}/* QRAD_LINE_V1 */dialog([['The Ethereal Queen','Small ones, too, are seen by the light. None are beneath my notice.','#f3e6ff'],['Kiro','Kyu! (Kiro\'s eyes go wide as four threads of starlight leap from the Queen at once.)',SP]])}}}else if(!tmu)qRadFx.length=0}catch(x){}return r}}
 function drawQRad(){if(!qRadFx.length)return;ctx.save();ctx.setTransform(DPR,0,0,DPR,0,0);ctx.globalCompositeOperation='lighter';for(const f of qRadFx){f.t-=1/60;const [a,b]=scr(f.x0,f.y0),[c,d]=scr(f.x,f.y),al=Math.max(0,f.t/.25);ctx.globalAlpha=al;const g=ctx.createLinearGradient(a,b,c,d);g.addColorStop(0,'rgba(255,240,200,.9)');g.addColorStop(1,'rgba(200,160,255,.9)');ctx.strokeStyle=g;ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(a,b);ctx.lineTo(c,d);ctx.stroke();ulFlame(c,d,14,.9,'rgba(255,230,160,.8)','rgba(160,120,255,0)')}qRadFx=qRadFx.filter(f=>f.t>0);ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';ctx.restore()}
 {const _drQR=draw;draw=function(){const r=_drQR.apply(this,arguments);try{drawQRad()}catch(e){}return r}}
+
+/* FATE_ART_V1: Scales of Fate redrawn: the sky darkens, a colossal balance looms over the map, golden chains pin every enemy in place, each verdict is branded above its head and condemned souls are dragged up into the crimson pan */
+var fateSouls=[],fateTick=0;
+{const _upFA=update;update=function(dt){const r=_upFA.apply(this,arguments);try{if(FATE.t>0&&state==='play'){for(const e of enemies){if(e.dead)continue;e.frz=Math.max(e.frz||0,.25);e.ab=Math.max(e.ab||0,.25);e.fateHold=time+.3}
+    const k=Math.floor((5-FATE.t)/2.5);if(k!==fateTick){fateTick=k;shake=Math.max(shake,9);flash=Math.max(flash,.25)}}else fateTick=-1;
+    for(const s of fateSouls){s.t-=dt}fateSouls=fateSouls.filter(s=>s.t>0)}catch(x){}return r}}
+{const _fjA=fateJudge;fateJudge=function(e){const x=e.x,y=e.y,r=_fjA.apply(this,arguments);try{e.fateV=texts.length?texts[texts.length-1].v:'';e.fateVT=time;if(e.dead||/DEATH/.test(e.fateV||''))if(fateSouls.length<40)fateSouls.push({x,y,t:1.4,T:1.4,ph:Math.random()*9})}catch(x){}return r}}
+function fateSigil(x,y,kind,a,s){ctx.save();ctx.translate(x,y);ctx.scale(s,s);ctx.globalAlpha=a;ctx.lineWidth=2.4;ctx.lineCap='round';
+  if(kind==='DEATH'){ctx.fillStyle='rgba(30,0,10,.85)';ctx.strokeStyle='#ff4d6d';ctx.beginPath();ctx.arc(0,-2,9,Math.PI*.9,Math.PI*2.1);ctx.lineTo(6,9);ctx.lineTo(-6,9);ctx.closePath();ctx.fill();ctx.stroke();ctx.fillStyle='#ff4d6d';ctx.beginPath();ctx.arc(-3.5,-2,2.4,0,TAU);ctx.arc(3.5,-2,2.4,0,TAU);ctx.fill();ctx.beginPath();ctx.moveTo(-3,9);ctx.lineTo(-3,5);ctx.moveTo(0,9);ctx.lineTo(0,5);ctx.moveTo(3,9);ctx.lineTo(3,5);ctx.stroke()}
+  else if(kind==='1 HP'){ctx.strokeStyle='#ffd34d';ctx.fillStyle='rgba(60,30,0,.8)';ctx.beginPath();ctx.moveTo(0,9);ctx.bezierCurveTo(-14,-1,-7,-12,0,-5);ctx.bezierCurveTo(7,-12,14,-1,0,9);ctx.fill();ctx.stroke();ctx.beginPath();ctx.moveTo(1,-5);ctx.lineTo(-2,0);ctx.lineTo(2,2);ctx.lineTo(-1,7);ctx.stroke()}
+  else{ctx.fillStyle='rgba(170,215,255,.95)';ctx.strokeStyle='#d8ecff';ctx.beginPath();ctx.arc(0,0,9,Math.PI/2,Math.PI*1.5);ctx.closePath();ctx.fill();ctx.beginPath();ctx.arc(0,0,9,0,TAU);ctx.stroke()}
+  ctx.restore()}
+function drawFateBig(){if(!(FATE.t>0)||(state!=='play'&&state!=='over'))return;const T=FATE.t,a=Math.min(1,(5-T)/.4,T/.4);ctx.save();ctx.setTransform(DPR,0,0,DPR,0,0);
+  /* the sky closes in */
+  {const g=ctx.createRadialGradient(VW/2,VH*.55,Math.min(VW,VH)*.2,VW/2,VH*.55,Math.max(VW,VH)*.75);g.addColorStop(0,'rgba(20,0,30,0)');g.addColorStop(1,'rgba(12,0,22,.78)');ctx.globalAlpha=a;ctx.fillStyle=g;ctx.fillRect(0,0,VW,VH);ctx.fillStyle='rgba(30,0,40,.34)';ctx.fillRect(0,0,VW,VH)}
+  /* rotating rune circle around Kiro */
+  {const [px,py]=scr(P.x,P.y),R=Math.min(VW,VH)*.36;ctx.globalCompositeOperation='lighter';ctx.globalAlpha=a*.55;ctx.strokeStyle='#e8c66a';ctx.lineWidth=1.6;ctx.beginPath();ctx.ellipse(px,py,R,R*.5,0,0,TAU);ctx.stroke();ctx.beginPath();ctx.ellipse(px,py,R*.86,R*.43,0,0,TAU);ctx.stroke();
+    ctx.font='700 13px serif';ctx.fillStyle='#ffe7a8';ctx.textAlign='center';const G='ᚠᚢᚦᚨᚱᚲᚷᚹᚺᚾᛁᛃ';for(let i=0;i<24;i++){const an=time*.5+i*TAU/24;ctx.fillText(G[i%G.length],px+Math.cos(an)*R*.93,py+Math.sin(an)*R*.465+4)}ctx.globalCompositeOperation='source-over'}
+  /* chains pin every enemy */
+  const top=-10;let nC=0;
+  for(const e of enemies){if(e.dead||nC>(fxLow?18:40))continue;const [x,y]=scr(e.x,e.y);if(x<-40||x>VW+40||y<-40||y>VH+60)continue;nC++;const r=er(e)*cam.s,sway=Math.sin(time*2+e.x)*6;
+    ctx.globalAlpha=a*.85;ctx.strokeStyle='rgba(232,198,106,.9)';ctx.lineWidth=2;for(let yy=top;yy<y-r;yy+=11){const t=(yy-top)/(y-r-top),xx=x+sway*(1-t);ctx.beginPath();ctx.ellipse(xx,yy+5,3,5.5,(Math.floor(yy/11)%2)*Math.PI/2,0,TAU);ctx.stroke()}
+    ctx.strokeStyle='#ffe7a8';ctx.lineWidth=3;ctx.beginPath();ctx.ellipse(x,y+r*.15,r*1.05,r*.38,0,0,TAU);ctx.stroke();ctx.lineWidth=1.5;ctx.beginPath();ctx.ellipse(x,y+r*.15,r*1.2,r*.45,0,0,TAU);ctx.stroke();
+    ctx.globalAlpha=a*.35;ctx.fillStyle='#000';ctx.beginPath();ctx.ellipse(x,y+r*.6,r*.9,r*.25,0,0,TAU);ctx.fill();
+    if(e.fateV&&time-e.fateVT<2.6){const kind=/DEATH/.test(e.fateV)?'DEATH':/1 HP/.test(e.fateV)?'1 HP':'HALF',p=Math.min(1,(time-e.fateVT)/.25);fateSigil(x,y-r-26,kind,a*(1-Math.max(0,(time-e.fateVT-2)/.6)),.8+.6*(1-p)+.08*Math.sin(time*9))}}
+  /* the colossal balance */
+  {const cx=VW/2,cy=Math.min(150,VH*.2),S=Math.min(VW,VH)/520,ph=((5-T)%2.5)/2.5,tilt=Math.sin(time*2.2)*.12*(1-ph)+(ph<.12?Math.sin(ph/.12*Math.PI)*.35:0);
+    ctx.save();ctx.translate(cx,cy);ctx.scale(S,S);ctx.globalAlpha=a;
+    ctx.globalCompositeOperation='lighter';{const g=ctx.createRadialGradient(0,-20,10,0,-20,260);g.addColorStop(0,'rgba(255,230,160,.35)');g.addColorStop(1,'rgba(255,200,120,0)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(0,-20,260,0,TAU);ctx.fill()}ctx.globalCompositeOperation='source-over';
+    ctx.fillStyle='#2a1838';ctx.strokeStyle='#e8c66a';ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(-10,-70);ctx.lineTo(10,-70);ctx.lineTo(16,120);ctx.lineTo(-16,120);ctx.closePath();ctx.fill();ctx.stroke();
+    ctx.beginPath();ctx.ellipse(0,126,60,14,0,0,TAU);ctx.fill();ctx.stroke();
+    /* the unblinking eye atop the pillar */
+    ctx.fillStyle='#120818';ctx.beginPath();ctx.moveTo(-34,-92);ctx.quadraticCurveTo(0,-126,34,-92);ctx.quadraticCurveTo(0,-58,-34,-92);ctx.fill();ctx.stroke();const look=Math.sin(time*1.3)*8;ctx.fillStyle='#ffe7a8';ctx.beginPath();ctx.arc(look,-92,10,0,TAU);ctx.fill();ctx.fillStyle='#ff3355';ctx.beginPath();ctx.ellipse(look,-92,3,8,0,0,TAU);ctx.fill();
+    ctx.save();ctx.translate(0,-62);ctx.rotate(tilt);ctx.strokeStyle='#e8c66a';ctx.lineWidth=8;ctx.beginPath();ctx.moveTo(-190,0);ctx.lineTo(190,0);ctx.stroke();ctx.fillStyle='#e8c66a';for(const sd of[-1,1]){ctx.beginPath();ctx.moveTo(sd*190,-10);ctx.lineTo(sd*206,0);ctx.lineTo(sd*190,10);ctx.fill()}
+    for(const sd of[-1,1]){const hx=sd*178;ctx.save();ctx.translate(hx,0);ctx.rotate(-tilt);ctx.strokeStyle='rgba(232,198,106,.9)';ctx.lineWidth=2;for(const ox of[-46,0,46]){ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(ox,110);ctx.stroke()}
+      const col=sd<0?['rgba(255,40,80,','#ff4d6d']:['rgba(150,210,255,','#bfe8ff'];ctx.globalCompositeOperation='lighter';ctx.fillStyle=col[0]+(.45+.25*Math.sin(time*5+sd))+')';ctx.beginPath();ctx.ellipse(0,112,70,18,0,0,TAU);ctx.fill();ulFlame(0,96,34+6*Math.sin(time*7+sd),.8,col[0]+'.8)',col[0]+'0)');ctx.globalCompositeOperation='source-over';
+      ctx.strokeStyle=col[1];ctx.lineWidth=4;ctx.beginPath();ctx.ellipse(0,112,70,18,0,0,Math.PI);ctx.stroke();
+      ctx.font='700 22px Fredoka,sans-serif';ctx.textAlign='center';ctx.fillStyle=col[1];ctx.fillText(sd<0?'DEATH':'LIFE',0,160);ctx.restore()}
+    ctx.restore();
+    ctx.font='700 30px Fredoka,sans-serif';ctx.textAlign='center';ctx.lineWidth=6;ctx.strokeStyle='rgba(20,0,30,.9)';const tt='SCALES OF FATE  '+Math.ceil(T)+'s';ctx.strokeText(tt,0,210);ctx.fillStyle='#ffe7a8';ctx.fillText(tt,0,210);
+    ctx.restore()}
+  /* condemned souls are dragged up into the crimson pan */
+  {const S=Math.min(VW,VH)/520,tx=VW/2-178*S,ty=Math.min(150,VH*.2)+(-62+112)*S;ctx.globalCompositeOperation='lighter';for(const s of fateSouls){const [x0,y0]=scr(s.x,s.y),u=1-s.t/s.T,e2=u*u,x=x0+(tx-x0)*e2+Math.sin(time*9+s.ph)*14*(1-u),y=y0+(ty-y0)*e2-Math.sin(u*Math.PI)*60;ctx.globalAlpha=a*(1-u*.6);ulFlame(x,y,16*(1-u*.5),.9,'rgba(255,90,130,.85)','rgba(120,0,40,0)');ctx.fillStyle='rgba(255,220,230,.9)';ctx.beginPath();ctx.arc(x-3,y-2,1.6,0,TAU);ctx.arc(x+3,y-2,1.6,0,TAU);ctx.fill()}ctx.globalCompositeOperation='source-over'}
+  ctx.globalAlpha=1;ctx.restore()}
+{const _drFA=draw;draw=function(){const r=_drFA.apply(this,arguments);try{drawFateBig()}catch(e){}return r}}
+/* Atlas help: Queen's Radiance and the heroes' new reach */
+{const _auQ=atlasUlts;atlasUlts=function(){const r=_auQ.apply(this,arguments);try{const d=document.getElementById('atlasUlt');if(d){const fz=d.querySelector('.fzHelp');if(fz&&!fz.dataset.v2){fz.dataset.v2=1;fz.insertAdjacentHTML('beforeend','<p><span>Fusion All\'s own damage</span> Kiro hits 7x harder while fused (Nyxara is unchanged).</p><p><span>Scales of Fate hold</span> While the scales are out, every enemy is chained in place and cannot move or attack.</p>')}
+  if(!d.querySelector('.qHelp')){const x=document.createElement('details');x.className='qHelp';x.innerHTML='<summary><b>Ethereal Queen</b></summary><p><span>Splash</span> Her hits splash 40% to up to 4 enemies nearby.</p><p><span>Queen\'s Radiance</span> Twice a second she strikes 4 small enemies around her for half their health, finishing the weakest first.</p>';d.appendChild(x)}
+  if(!d.querySelector('.hHelp')){const x=document.createElement('details');x.className='hHelp';x.innerHTML='<summary><b>Heroes, Elevated by the Crown</b></summary><p><span>When</span> After Nyxara is Crowned and the party is past the first star.</p><p><span>Aurelith</span> Ordinary hits also strike 2 more enemies nearby (60%). Ascended: 8x piercing arrow, and every song looses 6 feather arrows.</p><p><span>Vaelzareth</span> Ascended: spells cast in 1 s; Death Scythe triggers sooner and hits 4x.</p><p><span>Dravoryn</span> All his damage x2.5 in the normal party; ordinary hits cleave up to 8 enemies (70%). Ascended: bash every 1 s at 20x, and slams leave burning ground.</p><p><span>All three</span> +50% on every attack except ultimates.</p>';d.appendChild(x)}}}catch(e){}return r}}
 }
 </script>
 <script>
