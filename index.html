@@ -9172,7 +9172,7 @@ var navFrameOk=false,navErr='';
   if(!navFrameOk&&state==='play'&&!dlg){try{const ot=objTarget();if(ot){ctx.save();ctx.setTransform(DPR,0,0,DPR,0,0);ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';ctx.filter='none';ctx.shadowBlur=0;try{drawNavHud(ot)}finally{ctx.restore()}}}catch(e){navErr=String(e).slice(0,120)}}
   if(ex)throw ex}}
 /* BUILD_TAG_V1: the pause menu shows which build is running, so an old cached copy is easy to spot */
-var KIRO_BUILD='v58-qa36';
+var KIRO_BUILD='v58-qa37';
 {const _pzB=pause;pause=function(){const r=_pzB.apply(this,arguments);try{let t=document.getElementById('buildTag');const ov=document.getElementById('pauseOv');if(ov&&!t){t=document.createElement('p');t.id='buildTag';t.style.cssText='margin:6px 0 0;font-size:11px;opacity:.55;text-align:center';const ms=document.getElementById('msRow');(ms&&ms.parentNode===ov.firstElementChild?ms:null);(ms?ms.after(t):ov.appendChild(t))}if(t)t.textContent='Build '+KIRO_BUILD+(navErr?' · arrow note: '+navErr:'')}catch(e){}return r}}
 
 /* NAV_CLEAR_V1: a target only counts as "on screen" when no button or card covers it */
@@ -10559,6 +10559,32 @@ function drawFateBig(){if(!(FATE.t>0)||(state!=='play'&&state!=='over'))return;c
 {const _auQ=atlasUlts;atlasUlts=function(){const r=_auQ.apply(this,arguments);try{const d=document.getElementById('atlasUlt');if(d){const fz=d.querySelector('.fzHelp');if(fz&&!fz.dataset.v2){fz.dataset.v2=1;fz.insertAdjacentHTML('beforeend','<p><span>Fusion All\'s own damage</span> Kiro hits 7x harder while fused (Nyxara is unchanged).</p><p><span>Scales of Fate hold</span> While the scales are out, every enemy is chained in place and cannot move or attack.</p>')}
   if(!d.querySelector('.qHelp')){const x=document.createElement('details');x.className='qHelp';x.innerHTML='<summary><b>Ethereal Queen</b></summary><p><span>Splash</span> Her hits splash 40% to up to 4 enemies nearby.</p><p><span>Queen\'s Radiance</span> Twice a second she strikes 4 small enemies around her for half their health, finishing the weakest first.</p>';d.appendChild(x)}
   if(!d.querySelector('.hHelp')){const x=document.createElement('details');x.className='hHelp';x.innerHTML='<summary><b>Heroes, Elevated by the Crown</b></summary><p><span>When</span> After Nyxara is Crowned and the party is past the first star.</p><p><span>Aurelith</span> Ordinary hits also strike 2 more enemies nearby (60%). Ascended: 8x piercing arrow, and every song looses 6 feather arrows.</p><p><span>Vaelzareth</span> Ascended: spells cast in 1 s; Death Scythe triggers sooner and hits 4x.</p><p><span>Dravoryn</span> All his damage x2.5 in the normal party; ordinary hits cleave up to 8 enemies (70%). Ascended: bash every 1 s at 20x, and slams leave burning ground.</p><p><span>All three</span> +50% on every attack except ultimates.</p>';d.appendChild(x)}}}catch(e){}return r}}
+
+/* FATE_SND_V1: Scales of Fate sound, dread and holy. A cathedral drone and wordless choir as the sky darkens, a rain of iron chain links ending in a shackle clamp, a great bell toll at every judgement with small verdict stings, and the music hushed for the 5 seconds */
+function fateSndOK(){try{return !!(AC&&sfxOut&&sfxOn&&AC.state==='running')}catch(e){return false}}
+function fateBell(t,f0,v){for(const [r,d,a] of [[.5,3.2,.9],[1,2.8,1],[1.19,2.2,.55],[1.5,2,.45],[2,1.6,.4],[2.74,1.1,.28],[3.76,.8,.18],[5.4,.5,.1]])tone(f0*r,t,d,'sine',v*a,.004,sfxOut,(Math.random()-.5)*6);noise(t,.09,v*.6,1800,sfxOut);tone(f0*.25,t,1.4,'sine',v*.8,.01,sfxOut)}
+function fateCastSnd(){if(!fateSndOK())return;const t=AC.currentTime+.02,V=1.35;
+  /* the sky darkens: low organ drone and a slow choir swell held under the whole 5 s */
+  for(const [f,ty,v] of [[55,'sawtooth',.035],[82.4,'triangle',.05],[110,'triangle',.05],[164.8,'triangle',.03],[41.2,'sine',.08]])tone(f,t,5.4,ty,v*V,.7,sfxOut,(Math.random()-.5)*8);
+  for(const [f,dl] of [[220,.3],[261.6,.5],[329.6,.7],[392,.9],[523.3,1.2]]){tone(f,t+dl,4.2,'triangle',.018*V,.9,sfxOut,-7);tone(f,t+dl,4.2,'triangle',.018*V,.9,sfxOut,7)}
+  tone(36,t,1.6,'sine',.16*V,.02,sfxOut);noise(t,1.4,.05*V,120,sfxOut);
+  /* chains drop: a rain of iron links, then the shackle clamp */
+  for(let i=0;i<16;i++){const d=.25+i*.042+Math.random()*.03,f=1700+Math.random()*1700;tone(f,t+d,.07,'square',.012*V,.002,sfxOut);tone(f*1.47,t+d,.05,'triangle',.01*V,.002,sfxOut);if(i%3===0)noise(t+d,.05,.03*V,3200,sfxOut)}
+  const c=t+1.0;tone(92,c,.35,'sine',.14*V,.004,sfxOut);noise(c,.14,.09*V,700,sfxOut);tone(620,c,.32,'square',.02*V,.002,sfxOut);tone(931,c,.26,'square',.016*V,.002,sfxOut);tone(1240,c+.02,.4,'sine',.02*V,.002,sfxOut);
+  /* hush the music for the judgement */
+  try{if(mOut&&musVol>0){const g=mOut.gain,n=AC.currentTime;g.cancelScheduledValues(n);g.setTargetAtTime(musVol*.48*.22,n,.15);g.setTargetAtTime(musVol*.48,n+5.1,.45)}}catch(e){}}
+function fateTollSnd(first){if(!fateSndOK())return;const t=AC.currentTime+.01;fateBell(t,first?98:87.3,.11*1.35);
+  /* the beam groans as it jolts */
+  tone(66,t+.02,.5,'sawtooth',.03,.05,sfxOut);tone(62,t+.12,.45,'sawtooth',.025,.05,sfxOut)}
+var fateStingN=0,fateStingT=0;
+function fateStingSnd(kind){if(!fateSndOK())return;if(time-fateStingT>.2){fateStingT=time;fateStingN=0}if(++fateStingN>6)return;const t=AC.currentTime+.06+fateStingN*.035,V=1.35;
+  if(kind==='DEATH'){tone(196,t,.3,'sine',.05*V,.005,sfxOut);tone(146.8,t+.08,.35,'sine',.05*V,.005,sfxOut);tone(98,t+.16,.5,'triangle',.05*V,.005,sfxOut);noise(t+.16,.35,.025*V,500,sfxOut)}
+  else if(kind==='1 HP'){tone(880,t,.08,'triangle',.035*V,.002,sfxOut);tone(659.3,t+.06,.14,'triangle',.03*V,.002,sfxOut);noise(t+.05,.06,.04*V,2400,sfxOut)}
+  else{tone(1318.5,t,.45,'sine',.028*V,.004,sfxOut);tone(1760,t+.05,.35,'sine',.02*V,.004,sfxOut)}}
+function fateSoulSnd(){if(!fateSndOK())return;const t=AC.currentTime+.02;noise(t,.6,.02,900,sfxOut);tone(440,t,.6,'sine',.012,.15,sfxOut,30);tone(659.3,t+.1,.5,'sine',.01,.15,sfxOut,-30)}
+{const _fcS=fateCast;fateCast=function(){const was=FATE.t>0||FATE.cd>0;const r=_fcS.apply(this,arguments);try{if(!was&&FATE.t>0){fateCastSnd();fateTollSnd(true);window.__fateK=0}}catch(e){}return r}}
+{const _fjS=fateJudge;fateJudge=function(e){const r=_fjS.apply(this,arguments);try{const v=e.fateV||(texts.length?texts[texts.length-1].v:'');const kind=/DEATH/.test(v)?'DEATH':/1 HP/.test(v)?'1 HP':'HALF';fateStingSnd(kind);if(kind==='DEATH'&&Math.random()<.35)fateSoulSnd()}catch(x){}return r}}
+{const _upFS=update;update=function(dt){const r=_upFS.apply(this,arguments);try{if(FATE.t>0){const k=Math.floor((5-FATE.t)/2.5);if(window.__fateK==null)window.__fateK=k;if(k>window.__fateK){window.__fateK=k;fateTollSnd(false)}}else if(window.__fateK!=null){window.__fateK=null;if(fateSndOK()){const t=AC.currentTime+.02;tone(1046.5,t,.9,'sine',.02,.3,sfxOut);tone(1568,t+.12,.8,'sine',.015,.3,sfxOut)}}}catch(x){}return r}}
 }
 </script>
 </body>

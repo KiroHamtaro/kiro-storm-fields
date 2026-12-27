@@ -1,5 +1,13 @@
 # Changelog
 
+## v58-qa37 (2026-12-28)
+- Scales of Fate sound, dread and holy, louder than other skills:
+  - Sky darkening: a low cathedral-organ drone and a slow wordless choir swell under the whole 5 s, with a deep boom at the start.
+  - Chains dropping: a rain of 16 iron chain links, ending in a heavy shackle clamp.
+  - Each judgement: a great bell toll as the beam jolts (with a groan), then small verdict stings: a falling knell for death, a cracking note for 1 HP, a soft chime for half health. Condemned souls rise with a ghostly whisper.
+  - End: a gentle high chime as the scales fade.
+  - The music dips while the scales are out, then returns.
+
 ## v58-qa36 (2026-12-28)
 - Fusion All: Kiro's own damage while fused raised from x6 to x7, so Fusion All leads the Ethereal Queen by about 35-40% in damage and comfortably in kills.
 - Scales of Fate redrawn:
