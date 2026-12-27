@@ -3366,32 +3366,32 @@ function updHeroes(dt){
   heroFx(dt)}
 /* ---- Songstress ---- */
 function heroO(dt){const b=O;b.ha=Math.max(0,(b.ha||0)-dt);b.hcd-=dt;b.hsT-=dt;if(b.sing>0)b.sing-=dt;
-  if(b.hcd<=0){const t=focusT(b,760);if(t){const H=hH('O',b);b.face=t.x<b.x?-1:1;const sx=b.x+b.face*H*.39,sy=b.y-H*.38,an=Math.atan2(t.y-sy,t.x-sx);harrows.push({x:sx,y:sy,vx:Math.cos(an)*2300,vy:Math.sin(an)*2300,life:.9,main:1,len:H*.9,hit:new Set(),dm:a2d()*5});b.ha=.35;b.hcd=.5}else b.hcd=.15}
-  if(b.hsT<=0){b.hsT=9;b.sing=3;songH={t:6,tk:0};cdCut(.2);P.sgInv=Math.max(P.sgInv||0,1.5);window.__songInv=time+1.5;const n=ri(5,8);for(let i=0;i<n;i++)hnotes.push({a:i/n*TAU+rnd(-.3,.3),r:rnd(1,2),t:2,T:2,g:'♪♫♬♩'[ri(0,3)],h:ri(0,359),w:rnd(.8,1.6)});rings.push({x:P.x,y:P.y,r:0,R:150,t:.6,T:.6,c:'255,230,150'});htoast('song','Aurelith sings! The whole party is healed and shielded for 1.5 s, and everyone\'s cooldowns drop by 20%.',COL.O)}}
+  if(b.hcd<=0){const t=focusT(b,760);if(t){const H=hH('O',b);b.face=t.x<b.x?-1:1;const sx=b.x+b.face*H*.39,sy=b.y-H*.38,an=Math.atan2(t.y-sy,t.x-sx);harrows.push({x:sx,y:sy,vx:Math.cos(an)*2300,vy:Math.sin(an)*2300,life:.9,main:1,len:H*.9,hit:new Set(),dm:a2d()*(hbOn()?8:5),pierce:hbOn()?3:0});b.ha=.35;b.hcd=.5}else b.hcd=.15}
+  if(b.hsT<=0){b.hsT=9;b.sing=3;songH={t:6,tk:0};cdCut(.2);P.sgInv=Math.max(P.sgInv||0,1.5);window.__songInv=time+1.5;const n=ri(5,8);for(let i=0;i<n;i++)hnotes.push({a:i/n*TAU+rnd(-.3,.3),r:rnd(1,2),t:2,T:2,g:'♪♫♬♩'[ri(0,3)],h:ri(0,359),w:rnd(.8,1.6)});rings.push({x:P.x,y:P.y,r:0,R:150,t:.6,T:.6,c:'255,230,150'});if(hbOn()){const H=hH('O',b);for(let i=0;i<6;i++){const an=i/6*TAU;harrows.push({x:b.x,y:b.y-H*.4,vx:Math.cos(an)*1800,vy:Math.sin(an)*1800,life:.75,main:0,len:H*.55,hit:new Set(),dm:a2d()*3})}}htoast('song','Aurelith sings! The whole party is healed and shielded for 1.5 s, and everyone\'s cooldowns drop by 20%.',COL.O)}}
 /* ---- Warrior King ---- */
 function strongT(b,r){let best=null,bs=-1;for(const e of enemies){if(e.dead||d2(e,b)>(r+er(e))**2)continue;const sc=(e.boss?1e30:0)+e.max;if(sc>bs){bs=sc;best=e}}return best}
 function clusterPt(b){const c1=CM(),lim=(9*CM())**2;let best=null,bn=5;const v=enemies.filter(e=>!e.dead&&d2(e,b)<lim).slice(0,90);for(const e of v){let n=0,sx=0,sy=0;for(const o of v){if(d2(o,e)<(c1+er(o)*.6)**2){n++;sx+=o.x;sy+=o.y}}if(n>bn){bn=n;best={x:sx/n,y:sy/n}}}return best}
 function heroD(dt){const b=D,cm=CM();b.hcd-=dt;b.hbT=(b.hbT||0)-dt;b.hcc=(b.hcc||0)-dt;const H=hH('D',b)*1.1;
   if(!b.hs&&b.hcd<=0){if(b.hcc<=0){b.hcc=.25;const c=clusterPt(b);if(c){b.hs={k:'slam',t:0,x0:b.x,y0:b.y,cx:c.x,cy:c.y,ph:0};b.face=c.x<b.x?-1:1;b.hdir=Math.atan2(c.y-b.y,c.x-b.x)}}
-    if(!b.hs&&b.hbT<=0){const t=strongT(b,10*cm);if(t){const an=Math.atan2(t.y-b.y,t.x-b.x),L7=7*cm;b.face=Math.cos(an)<0?-1:1;b.hs={k:'bash',t:0,T:.32,x0:b.x,y0:b.y,x1:clamp(b.x+Math.cos(an)*L7,60,WORLD-60),y1:clamp(b.y+Math.sin(an)*L7,60,WORLD-60),an,hit:new Set()};b.hbT=1.5}}}
+    if(!b.hs&&b.hbT<=0){const t=strongT(b,10*cm);if(t){const an=Math.atan2(t.y-b.y,t.x-b.x),L7=7*cm;b.face=Math.cos(an)<0?-1:1;b.hs={k:'bash',t:0,T:.32,x0:b.x,y0:b.y,x1:clamp(b.x+Math.cos(an)*L7,60,WORLD-60),y1:clamp(b.y+Math.sin(an)*L7,60,WORLD-60),an,hit:new Set()};b.hbT=hbOn()?1:1.5}}}
   const s=b.hs;if(!s)return;s.t+=dt;
   if(s.k==='bash'){const u=Math.min(1,s.t/s.T),e2=1-(1-u)*(1-u);b.x=s.x0+(s.x1-s.x0)*e2;b.y=s.y0+(s.y1-s.y0)*e2;if(parts.length<350)parts.push({x:b.x+rnd(-10,10),y:b.y+rnd(0,20),vx:-Math.cos(s.an)*80,vy:-Math.sin(s.an)*80,t:.35,c:'#ff8a4a',r:rnd(3,6)});
-    const R=1.5*cm;for(const e of enemies){if(e.dead||s.hit.has(e.id))continue;if(d2(e,b)<(R+er(e))**2){s.hit.add(e.id);teamHit(e,a2d()*10,D);e.bwT=5;if(!e.boss||(e.boss!=='father'&&e.boss!=='shadow')){const dx=e.x-b.x,dy=e.y-b.y,d=Math.hypot(dx,dy)||1;e.x=clamp(e.x+dx/d*.5*cm,40,WORLD-40);e.y=clamp(e.y+dy/d*.5*cm,40,WORLD-40)}burst(e.x,e.y,'#ffb070',10);texts.push({x:e.x,y:e.y-er(e)-12,v:'BASH',t:.5,c:'#ffb070'});shake=Math.max(shake,4)}}
+    const R=1.5*cm;for(const e of enemies){if(e.dead||s.hit.has(e.id))continue;if(d2(e,b)<(R+er(e))**2){s.hit.add(e.id);teamHit(e,a2d()*(hbOn()?20:10),D);e.bwT=5;if(!e.boss||(e.boss!=='father'&&e.boss!=='shadow')){const dx=e.x-b.x,dy=e.y-b.y,d=Math.hypot(dx,dy)||1;e.x=clamp(e.x+dx/d*.5*cm,40,WORLD-40);e.y=clamp(e.y+dy/d*.5*cm,40,WORLD-40)}burst(e.x,e.y,'#ffb070',10);texts.push({x:e.x,y:e.y-er(e)-12,v:'BASH',t:.5,c:'#ffb070'});shake=Math.max(shake,4)}}
     if(u>=1){b.hs=null;b.hcd=.5}return}
   if(s.k==='slam'){const J=.45;
     if(s.t<J){const u=s.t/J;b.x=s.x0+(s.cx-s.x0)*u;b.y=s.y0+(s.cy-s.y0)*u;b.hz=Math.sin(u*Math.PI)*70}
-    else{b.hz=0;if(s.ph===0){s.ph=1;b.x=s.cx;b.y=s.cy;shake=Math.max(shake,16);flash=Math.max(flash,.25);hwaves.push({x:b.x,y:b.y,r:0,R:4*cm,t:1,T:1,hit:new Set(),dm:a2d()*4});burst(b.x,b.y,'#ff6a3a',40);for(let i=0;i<10;i++)parts.push({x:b.x,y:b.y,vx:rnd(-260,260),vy:rnd(-260,60),t:.6,c:'#c8b8a0',r:rnd(4,8)})}
+    else{b.hz=0;if(s.ph===0){s.ph=1;b.x=s.cx;b.y=s.cy;shake=Math.max(shake,16);flash=Math.max(flash,.25);hwaves.push({x:b.x,y:b.y,r:0,R:4*cm,t:1,T:1,hit:new Set(),dm:a2d()*4});if(hbOn())hbGround(b.x,b.y);burst(b.x,b.y,'#ff6a3a',40);for(let i=0;i<10;i++)parts.push({x:b.x,y:b.y,vx:rnd(-260,260),vy:rnd(-260,60),t:.6,c:'#c8b8a0',r:rnd(4,8)})}
       const sl=(n,at)=>{if(s.ph===n&&s.t>=at){s.ph=n+1;const an=b.face>0?0:Math.PI;hslash.push({x:b.x+Math.cos(an)*30,y:b.y-H*.25,a:an,v:2600,life:3.2,len:4*H,w:cm,hit:new Set(),dm:a2d()*4,cv:n===1?1:-1});shake=Math.max(shake,6)}};
       sl(1,J+.25);sl(2,J+.75);if(s.t>=J+1.05){b.hs=null;b.hcd=.5}}}}
 /* ---- Archmage ---- */
 const EL3=[['Demon Fires','#ff4a2a'],['Ice Lances','#8fe8ff'],['Lightning Spiral','#ffe95c']];
 function heroG(dt){const b=G,cm=CM();b.hcd-=dt;b.hcc=(b.hcc||0)-dt;
   if(b.hcc<=0&&(!b.hs||b.hs.k==='cast')&&b.hcd<=0){b.hcc=.2;let n=0;const R2=(2*cm)**2;for(const e of enemies)if(!e.dead&&d2(e,P)<R2+er(e)*er(e)*2)n++;
-    if(n>6){const a=rnd(0,TAU);burst(b.x,b.y,'#c08bff',14);b.x=P.x+Math.cos(a)*.3*cm;b.y=P.y+Math.sin(a)*.3*cm;burst(b.x,b.y,'#c08bff',20);b.hs={k:'scy',t:0,n:0,ox:b.x-P.x,oy:b.y-P.y};htoast('scy','Vaelzareth: Death Scythe!',COL.G)}}
+    if(n>(hbOn()?4:6)){const a=rnd(0,TAU);burst(b.x,b.y,'#c08bff',14);b.x=P.x+Math.cos(a)*.3*cm;b.y=P.y+Math.sin(a)*.3*cm;burst(b.x,b.y,'#c08bff',20);b.hs={k:'scy',t:0,n:0,ox:b.x-P.x,oy:b.y-P.y};htoast('scy','Vaelzareth: Death Scythe!',COL.G)}}
   if(!b.hs&&b.hcd<=0&&visible().length){b.hs={k:'cast',t:0,sp:ri(0,2)}}
   const s=b.hs;if(!s)return;s.t+=dt;
-  if(s.k==='cast'){if(s.t>=2){castSpell(s.sp);b.hs=null;b.hcd=.5}return}
-  if(s.k==='scy'){b.x=P.x+s.ox;b.y=P.y+s.oy;while(s.n<5&&s.t>=s.n*.2){const R=3.2*cm;for(const e of enemies){if(!e.dead&&d2(e,b)<(R+er(e))**2)teamHit(e,a2d()*2,G)}hscy.push({x:b.x,y:b.y,R,t:.3,T:.3,a0:s.n*1.3+rnd(0,.5),dir:s.n%2?-1:1});shake=Math.max(shake,3);s.n++}
+  if(s.k==='cast'){if(s.t>=(hbOn()?1:2)){castSpell(s.sp);b.hs=null;b.hcd=.5}return}
+  if(s.k==='scy'){b.x=P.x+s.ox;b.y=P.y+s.oy;while(s.n<5&&s.t>=s.n*.2){const R=3.2*cm;for(const e of enemies){if(!e.dead&&d2(e,b)<(R+er(e))**2)teamHit(e,a2d()*(hbOn()?4:2),G)}hscy.push({x:b.x,y:b.y,R,t:.3,T:.3,a0:s.n*1.3+rnd(0,.5),dir:s.n%2?-1:1});shake=Math.max(shake,3);s.n++}
     if(s.t>=1.05){b.hs=null;b.hcd=.5}}}
 function spellCenter(){const t=crowdT(8*CM(),false)||nearest(G,900)||nearest(P,1100);return t?{x:t.x,y:t.y}:null}
 function castSpell(sp){const cm=CM(),c=spellCenter();htoast('sp'+sp,`Vaelzareth casts ${EL3[sp][0]}!`,EL3[sp][1]);
@@ -3402,7 +3402,7 @@ function iceStrike(e,m){if(e.dead||e.hd1>0)return;teamHit(e,a2d()*6*(m||1),G);if
 /* ---- shared fx update ---- */
 function heroFx(dt){const cm=CM();
   const nfw=[];for(const a of harrows){if(a.fade>0){a.fade-=dt;continue}a.life-=dt;if(a.life<=0)continue;const ox=a.x,oy=a.y;a.x+=a.vx*dt;a.y+=a.vy*dt;
-    for(const e of enemies){if(e.dead||a.hit.has(e.id))continue;if(segD(e.x,e.y,ox,oy,a.x,a.y)<er(e)+(a.main?10:6)){a.hit.add(e.id);partyEffectHit(a,()=>teamHit(e,a.dm,O));hslow(e);
+    for(const e of enemies){if(e.dead||a.hit.has(e.id))continue;if(segD(e.x,e.y,ox,oy,a.x,a.y)<er(e)+(a.main?10:6)){a.hit.add(e.id);partyEffectHit(a,()=>teamHit(e,a.dm,O));hslow(e);if(a.pierce>0){a.pierce--;burst(e.x,e.y,'#fff6c8',8);continue}
       a.fade=a.main?.18:.14;a.life=0;if(a.main){burst(e.x,e.y,'#ffffff',16);for(let i=0;i<15;i++){const an=i/15*TAU;nfw.push({x:e.x+Math.cos(an)*er(e)*.6,y:e.y+Math.sin(an)*er(e)*.6,vx:Math.cos(an)*1100,vy:Math.sin(an)*1100,life:.34,main:0,len:22,hue:i*24,hit:new Set([e.id]),dm:a2d(),trinity:a.trinity})}rings.push({x:e.x,y:e.y,r:0,R:90,t:.4,T:.4,c:'255,255,255'})}break}}}
   harrows=harrows.filter(a=>a.life>0||a.fade>0).concat(nfw);
   for(const a of queenArrows){a.life-=dt;const ox=a.x,oy=a.y;a.x+=a.vx*dt;a.y+=a.vy*dt;for(const e of enemies){if(e.dead||a.hit.has(e.id))continue;if(segD(e.x,e.y,ox,oy,a.x,a.y)<er(e)+10){a.hit.add(e.id);queenArrowSource=true;damage(e,a.dm,O);queenArrowSource=false;burst(e.x,e.y,'#fff6d0',8)}}if(a.x<-100||a.y<-100||a.x>WORLD+100||a.y>WORLD+100)a.life=0}queenArrows=queenArrows.filter(a=>a.life>0);
@@ -4023,7 +4023,7 @@ function soulPow(c,dt){const cm=CM(),i=c.idx||0,live=enemies.filter(e=>!e.dead&&
   else if(i===1){c.pt=10;songH={t:6,tk:0};cdCut(.07);if(P.tcd>0)P.tcd=Math.max(0,P.tcd-.56);c.sing=2;htoast('fsong','The Soul of Happiness sings! Kiro heals and cooldowns shorten.','#ffffff')}
   else if(i===2){c.pt=2.5;const pool=live.slice();for(let k=pool.length-1;k>0;k--){const j=ri(0,k);[pool[k],pool[j]]=[pool[j],pool[k]]}for(const e of pool.slice(0,20))for(let h=0;h<3;h++)hlances.push({e,d:h/3+rnd(0,.05),t:.25,x:e.x,y:e.y,m:1})}
   else if(i===3){c.pt=2;const an=near.x<c.x?Math.PI:0;for(let k=0;k<2;k++)worldLater(()=>{if(state==='play')hslash.push({x:c.x,y:c.y,a:an,v:2600,life:3,len:320,w:cm,hit:new Set(),dm:a2d()*4,cv:k?-1:1})},k*300);c.sl=(c.sl||0)+1;if(c.sl%3===0){hwaves.push({x:c.x,y:c.y,r:0,R:4*cm,t:1,T:1,hit:new Set(),dm:a2d()*4});shake=Math.max(shake,6)}}
-  else{c.pt=3;let n=0;for(const e of live)if(d2(e,c)<(3*cm)**2)n++;if(n>6){for(let k=0;k<5;k++){const R=3.2*cm;for(const e of enemies){if(!e.dead&&d2(e,c)<(R+er(e))**2)teamHit(e,a2d()*2,G)}hscy.push({x:c.x,y:c.y,R,t:.3,T:.3,a0:k*1.3,dir:k%2?-1:1})}}else{const R=5*cm;hspir.push({x:near.x,y:near.y,R,t:3,T:3,tk:.5,a:0,m:1});for(const e of enemies){if(e.dead||d2(e,near)>(R+er(e))**2)continue;teamHit(e,a2d()*6,G);e.lbT=5;if(e.boss){tele=tele.filter(q=>q.src!==e);e.judg=null;e.ab=Math.max(e.ab||0,3)}}}}}
+  else{c.pt=3;let n=0;for(const e of live)if(d2(e,c)<(3*cm)**2)n++;if(n>6){for(let k=0;k<5;k++){const R=3.2*cm;for(const e of enemies){if(!e.dead&&d2(e,c)<(R+er(e))**2)teamHit(e,a2d()*(hbOn()?4:2),G)}hscy.push({x:c.x,y:c.y,R,t:.3,T:.3,a0:k*1.3,dir:k%2?-1:1})}}else{const R=5*cm;hspir.push({x:near.x,y:near.y,R,t:3,T:3,tk:.5,a:0,m:1});for(const e of enemies){if(e.dead||d2(e,near)>(R+er(e))**2)continue;teamHit(e,a2d()*6,G);e.lbT=5;if(e.boss){tele=tele.filter(q=>q.src!==e);e.judg=null;e.ab=Math.max(e.ab||0,3)}}}}}
 function heroClr(){hfxL=[];soulD=[];sflames=[];vcurses=[];tthq=[];harrows=[];queenArrows=[];songH=null;hwaves=[];hslash=[];hfires=[];hlances=[];icyD=[];hspir=[];hscy=[];htr=[];hnotes=[];for(const b of[O,G,D])if(b)b.hs=null}
 function haze(x,y,rw){
   const [sx,sy]=scr(x,y),R=rw*cam.s+19;if(sx<-R||sy<-R||sx>VW+R||sy>VH+R)return;
@@ -9175,7 +9175,7 @@ var navFrameOk=false,navErr='';
   if(!navFrameOk&&state==='play'&&!dlg){try{const ot=objTarget();if(ot){ctx.save();ctx.setTransform(DPR,0,0,DPR,0,0);ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';ctx.filter='none';ctx.shadowBlur=0;try{drawNavHud(ot)}finally{ctx.restore()}}}catch(e){navErr=String(e).slice(0,120)}}
   if(ex)throw ex}}
 /* BUILD_TAG_V1: the pause menu shows which build is running, so an old cached copy is easy to spot */
-var KIRO_BUILD='v58-qa32';
+var KIRO_BUILD='v58-qa33';
 {const _pzB=pause;pause=function(){const r=_pzB.apply(this,arguments);try{let t=document.getElementById('buildTag');const ov=document.getElementById('pauseOv');if(ov&&!t){t=document.createElement('p');t.id='buildTag';t.style.cssText='margin:6px 0 0;font-size:11px;opacity:.55;text-align:center';const ms=document.getElementById('msRow');(ms&&ms.parentNode===ov.firstElementChild?ms:null);(ms?ms.after(t):ov.appendChild(t))}if(t)t.textContent='Build '+KIRO_BUILD+(navErr?' · arrow note: '+navErr:'')}catch(e){}return r}}
 
 /* NAV_CLEAR_V1: a target only counts as "on screen" when no button or card covers it */
@@ -10465,6 +10465,28 @@ kfNoHeroes=function(){try{return kfHideStory()||kFinalOn()||(!!cloudNine&&!tmu&&
 /* UK_SOLO_V1: in Ultimate Kiro the three heroes and Nyxara step aside (her passives still apply); the pet cloud stays */
 kfNoHeroes=function(){try{return kfHideStory()||kFinalOn()||(!!cloudNine&&!tmu&&!fused&&state!=='start')}catch(e){return false}};
 {const _uKS=update;update=function(dt){const r=_uKS.apply(this,arguments);try{document.body.classList.toggle('kfhide',kfHideStory()||kFinalOn())}catch(e){}return r}}
+
+/* HERO_ELEV_V1: once Nyxara is Crowned (and past the first star) her crown elevates the three heroes: stronger basic skills and +50% on their ordinary attacks */
+function hbOn(){try{return !!(F&&F.emberCrown&&P&&P.k>=1e6&&!tmu&&!fused)}catch(e){return false}}
+var HBG=[],hbUlt=0;
+function hbGround(x,y){if(HBG.length>=12)HBG.shift();HBG.push({x,y,r:2.2*CM(),t:2,k:0,ph:Math.random()*9})}
+for(const nm of['updUlts','sinHit','updSoltherion','updAzmodrath','updVymorgath']){try{const f=eval(nm);eval(nm+'=function(){hbUlt++;try{return f.apply(this,arguments)}finally{hbUlt--}}')}catch(e){}}
+{const _dmHB=damage;damage=function(e,amt,src,q){if(hbUlt<=0&&(src===O||src===G||src===D)&&amt>0&&!(typeof trinityOwnHit!=='undefined'&&trinityOwnHit)&&hbOn())amt*=1.5;return _dmHB.call(this,e,amt,src,q)}}
+{const _upHB=update;update=function(dt){const r=_upHB.apply(this,arguments);try{
+  if(HBG.length){for(const g of HBG){g.t-=dt;g.k-=dt;if(g.k<=0){g.k=.5;for(const e of enemies.slice()){if(!e.dead&&d2(e,g)<(g.r+er(e))**2)teamHit(e,a2d()*2,D)}}}HBG=HBG.filter(g=>g.t>0)}
+  if(state==='play'&&!dlg&&F&&!F.heroElev&&hbOn()&&O.on&&G.on&&D.on){F.heroElev=1;try{save()}catch(x){}
+    dialog([['Nyxara','The crown is not only mine. Can you feel it? It burns in all of you now.','#c77dff'],
+      ['Aurelith','My arrows... they sing straight through three hearts at once.',COL.O],
+      ['Vaelzareth','The words come at half the breath. And my scythe is hungrier.',COL.G],
+      ['Dravoryn','HA! My shoulder feels like a mountain! Who wants to be bashed first?',COL.D],
+      ['Kiro','Kyu! (Kiro\'s tail fluffs up with pride as the crown\'s light settles on his friends.)',SP],
+      ['Nyxara','Do not thank me. Simply keep up.','#c77dff']],()=>{try{toast('Crowned Nyxara elevates the heroes: stronger arrows, spells, scythe and bash, and +50% on their ordinary attacks.','#ffd34d')}catch(x){}})}
+  }catch(x){}return r}}
+function drawHBG(){if(!HBG.length||(state!=='play'&&state!=='over'))return;ctx.save();ctx.setTransform(DPR,0,0,DPR,0,0);ctx.globalCompositeOperation='lighter';
+  for(const g of HBG){const [x,y]=scr(g.x,g.y),R=g.r*cam.s,a=Math.min(1,g.t/.4);for(let i=0;i<(fxLow?4:9);i++){const an=i*2.4+g.ph,rr=R*((i*.37)%1),fx=x+Math.cos(an)*rr,fy=y+Math.sin(an)*rr*.5;ctx.globalAlpha=a*.7;ulFlame(fx,fy-6,R*.22*(.8+.3*Math.sin(time*14+i)),.85,'rgba(255,120,40,.85)','rgba(255,40,0,0)')}
+    ctx.globalAlpha=a*.35;ctx.fillStyle='rgba(255,90,30,1)';ctx.beginPath();ctx.ellipse(x,y,R,R*.5,0,0,TAU);ctx.fill()}
+  ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';ctx.restore()}
+{const _drHB=draw;draw=function(){const r=_drHB.apply(this,arguments);try{drawHBG()}catch(e){}return r}}
 }
 </script>
 <script>

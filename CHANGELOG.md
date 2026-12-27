@@ -1,5 +1,12 @@
 # Changelog
 
+## v58-qa33 (2026-12-27)
+- Crowned Nyxara elevates the heroes. Once she is Crowned and the party is past the first star, a short scene plays (once) and the three heroes grow stronger:
+  - Aurelith: main arrow 8x (was 5x) and pierces 3 enemies; every song also looses a ring of 6 feather arrows at 3x.
+  - Vaelzareth: spells cast in 1 s (was 2 s); Death Scythe triggers with more than 4 enemies nearby (was 6) and hits 4x per sweep (was 2x).
+  - Dravoryn: shoulder bash every 1 s (was 1.5 s) at 20x (was 10x); each slam leaves burning ground for 2 s.
+  - All three: +50% on every attack except their ultimates.
+
 ## v58-qa32 (2026-12-27)
 - Who is around in each form:
   - Trinity Summon: Nyxara and the pet cloud stay, and the 3 heroes join the Ethereal Queen.
