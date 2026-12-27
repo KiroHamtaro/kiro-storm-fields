@@ -1,5 +1,9 @@
 # Changelog
 
+## v58-qa34 (2026-12-27)
+- Balance: in the normal party (not Trinity or Fusion All), Nyxara's hits and burns are 20% lower so the three heroes carry more. The heroes' share of party damage rises from about 22% to 34-39%, and Nyxara's falls from about 66-69% to 51-56%.
+- Bug sweep: every land checked in both games with all forms and skills running; no errors, blank screens, broken numbers or stuck enemies found.
+
 ## QA (2026-12-27)
 - Story notes: STORY.md now records the Crowned Nyxara elevation scene and who is on the field in each form. No game changes.
 

@@ -9175,7 +9175,7 @@ var navFrameOk=false,navErr='';
   if(!navFrameOk&&state==='play'&&!dlg){try{const ot=objTarget();if(ot){ctx.save();ctx.setTransform(DPR,0,0,DPR,0,0);ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';ctx.filter='none';ctx.shadowBlur=0;try{drawNavHud(ot)}finally{ctx.restore()}}}catch(e){navErr=String(e).slice(0,120)}}
   if(ex)throw ex}}
 /* BUILD_TAG_V1: the pause menu shows which build is running, so an old cached copy is easy to spot */
-var KIRO_BUILD='v58-qa33';
+var KIRO_BUILD='v58-qa34';
 {const _pzB=pause;pause=function(){const r=_pzB.apply(this,arguments);try{let t=document.getElementById('buildTag');const ov=document.getElementById('pauseOv');if(ov&&!t){t=document.createElement('p');t.id='buildTag';t.style.cssText='margin:6px 0 0;font-size:11px;opacity:.55;text-align:center';const ms=document.getElementById('msRow');(ms&&ms.parentNode===ov.firstElementChild?ms:null);(ms?ms.after(t):ov.appendChild(t))}if(t)t.textContent='Build '+KIRO_BUILD+(navErr?' · arrow note: '+navErr:'')}catch(e){}return r}}
 
 /* NAV_CLEAR_V1: a target only counts as "on screen" when no button or card covers it */
@@ -10487,6 +10487,10 @@ function drawHBG(){if(!HBG.length||(state!=='play'&&state!=='over'))return;ctx.s
     ctx.globalAlpha=a*.35;ctx.fillStyle='rgba(255,90,30,1)';ctx.beginPath();ctx.ellipse(x,y,R,R*.5,0,0,TAU);ctx.fill()}
   ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';ctx.restore()}
 {const _drHB=draw;draw=function(){const r=_drHB.apply(this,arguments);try{drawHBG()}catch(e){}return r}}
+
+/* NYX_PARTY_80_V1: in the normal party (not Trinity or Fusion All) Nyxara's hits and burns are 20% lower, so the three heroes carry more */
+{const _dmN8=damage;damage=function(e,amt,src,q){if(!fused&&!tmu&&typeof emDmgCtx!=='undefined'&&emDmgCtx&&amt>0)amt*=.8;return _dmN8.call(this,e,amt,src,q)}}
+{const _adN8=addDot;addDot=function(e,a,src,n,iv){if(!fused&&!tmu&&typeof emDmgCtx!=='undefined'&&emDmgCtx&&a>0)a*=.8;return _adN8.call(this,e,a,src,n,iv)}}
 }
 </script>
 <script>
