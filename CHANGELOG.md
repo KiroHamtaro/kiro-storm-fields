@@ -1,5 +1,14 @@
 # Changelog
 
+## v59-qa1 (2026-12-29) — one story
+- **The first run is now one long journey.** After the Father, the Shadow and Nyxara's egg, the story goes straight on into Act II (Nyxara's Act, the Purge, the Hollow Crown, Acts 3 to 8, Acts IX to XI, the Celebration Garden). There is no rebirth in between and nothing is replayed. The Storm Cloud joins when Nyxara hatches. New Game+ unlocks at the Celebration Garden.
+- **New Game+ 1 is the narrator's run.** Kiro is reborn and finds his friends again in their lands. Ascended Forms can be switched on from the pause menu. The whole Kagami Ren story (the hints, the nine letters, the reveal and The Last Room) now happens in this one run, and Unbound Storm unlocks at its end.
+- **New Game+ 2 and later:** Aurelith, Vaelzareth, Dravoryn and Nyxara are all there from the first step.
+- Saves that were on New Game+ 1 or later keep their levels, gear and unlocks, but their story starts again in the meadow.
+- How to Play, the main menu, the New Game+ screens, the customisation locks and STORY.md describe the new order.
+- Fivefold Dawn's copies are now easy to see (almost solid, with a golden glow); in Unbound Storm they are black silhouettes with his red rim.
+- Tests updated for the new run order, plus two new ones: the first run turns into Act II after the egg, and NG+1 tells the narrator's story and unlocks Unbound Storm.
+
 ## v58-qa47 (2026-12-28)
 - The Ultimate Kiro button now sits below Fusion All.
 - Omnipresence's Gravity Well: softer, less opaque lines, with rainbow lights travelling around its edge.

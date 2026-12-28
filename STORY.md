@@ -16,7 +16,7 @@ Kiro is the smallest squirrel. He feels that his size is tied to the height of t
 10. **Act 8 epilogue.** "A squirrel who never grows any taller... but at last, truly, grows up."
 
 
-## Trinity, the Undivided Heart (New Game+)
+## Trinity, the Undivided Heart (first run, Act II)
 
 - **First summoning:** time stops; the three seeds leave the heroes ("See what is true." / "Understand it." / "And love it ANYWAY!") and fold into one white seed. Trinity steps out: gold and black wings, a split halo, and a voice Kiro somehow knows ("You still sleep with your tail over your nose, little spark.").
 - **Backstory:** in the first days the Father made one heart to keep the infant world company. It saw, understood and loved everything, and was too strong. On the Father's orders the Seneschal cut it into sight (Aurelith's Seed of Discernment), understanding (Vaelzareth's Boundless Knowledge) and love (Dravoryn's seed).
@@ -34,14 +34,14 @@ The narrator (previously named Aevyron in code) is shown only as **? ? ?** in bo
 - **NG+2:** admits it is talking to the player ("you"), mentions the time of day where the player is.
 - **NG+3 and later:** borderline creepy fourth-wall lines: wonders if the player is really there, counts how many times it has told the story, asks who is watching the player.
 
-### The hidden illustrator (NG+5 and later)
+### The hidden illustrator (NG+1)
 ? ? ?'s real name is **Kagami Ren** (鏡 蓮, "mirror lotus"), the overworked illustrator who drew the game. His boss would not let him quit and hid him away to keep drawing it; he hid himself inside the story as the narrator.
-- NG+5 intro asks the player to keep Kiro in **Ultimate Kiro** form for every boss.
+- NG+1 (after three bosses) asks the player to keep Kiro in **Ultimate Kiro** form for every boss.
 - Each distinct boss beaten as Ultimate Kiro gives one red whisper and one letter: K A G A M I R E N. Beating a boss any other way earns a warning and no letter.
 - After the 9th letter he reveals his name in 6 lines and opens "The Last Room": the player types KAGAMI REN (or REN KAGAMI).
 - Ambiguous ending: an empty pencil-drawn room, a warm lamp, a last sketch of Kiro, a faint "...thank you...", "Or perhaps it was only the wind." Solved state is remembered on the device.
 
-### Hints before NG+5
+### Hints earlier in NG+1 (see Run structure)
 - NG+1: once per run, after the first boss falls, ? ? ? slips in red: "—sorry. Wrong page. Forget that."
 - NG+2: during "I'm talking to you", the name box flickers to 鏡 (kagami) for a quarter second.
 - NG+3 and NG+4: bosses beaten as Ultimate Kiro show red text "...not yet... not yet...". The NG+4 intro adds: "Next time, keep him whole. Ultimate. Every time. I'll be ready."
@@ -85,3 +85,18 @@ A wrong name in The Last Room plays a 13-second "recording accidentally captured
 - Unbound Storm (Ultimate Kiro's possessed form, toast: "The hair band snaps. Something else looks out through Kiro's eyes."): something else takes Kiro's place. It looks like a black monster wearing Ultimate Kiro's shape: a body of living shadow with a red rim, black smoke rising off it, slouched forward low like a beast about to crawl, long arms with red claws, burning red eyes and a jagged grin. When it ends, Kiro blinks and says "Kyu? (Where... am I?)".
   - First transformation only (both games): ? ? ? (Kagami Ren) watches: "Wait. I didn't draw this." / "That band... I drew it so tight. So he would never come undone." / Kiro: "Kyu... (The voice that answers is not quite Kiro's.)" / "Sixty seconds. Then give him back to me. Please."
   - First time it ends only: Kiro: "Kyu...? (Kiro stares at his trembling paws as the last black smoke curls away.)"
+
+## Run structure (Dec 2026 story pass)
+
+The story is no longer split across odd and even New Game+ runs.
+
+- **First run: one long journey, no rebirth in between.** The original adventure (Sky Land to the Father and the Shadow), then the Unified World and Nyxara's egg. The moment she hatches, a small grey Storm Cloud settles on Kiro's head and Vaelzareth hears a far-off waltz: Act II begins straight away (Nyxara's first morning and cloak, Nyxara's Act in Ashgrim's Hollow, the Purge and the Hollow Crown, Acts 3 to 8 with Kiro becoming the Heart of the Balance, Acts IX to XI and the Celebration Garden). The grey porcelain shards are found during Act II. The first run is complete at the Celebration Garden.
+- **NG+1: the narrator's run.** Kiro is reborn and finds his friends again in their lands; they return in the forms they earned. Ascended Forms can be switched on from the pause menu. The whole Kagami Ren story happens in this one run:
+  1. The opening narration greets the player, admits it is talking to "you", and the name box flickers to 鏡.
+  2. After the first boss: "—sorry. Wrong page. Forget that."
+  3. Bosses beaten as Ultimate Kiro whisper "...not yet... not yet...".
+  4. After three different bosses, the narrator asks if the player is really there, then: "This time, keep him whole. Ultimate. Every time. I'll be ready." and "Can you hear me? Properly, this time?"
+  5. Nine different bosses beaten as Ultimate Kiro give the letters K A G A M I R E N; the reveal and The Last Room follow.
+  6. After The Last Room, the page turns by itself. The samurai band Ren drew so tight around Kiro's hair has cracked: whoever held the pencil has let go, and nothing holds Kiro together any more except Kiro. Something in the dark between the pages wears his shape. **Unbound Storm unlocks**, and the next New Game+ is ready.
+- **NG+2 and later:** Aurelith, Vaelzareth, Dravoryn and Nyxara are with Kiro from the first step, with every form they have earned. If Ren's story is solved, the narrator only says the room is still empty and asks who is talking now.
+- Saves from before this change that were on NG+1 or later keep their levels, gear and unlocks, but their story starts again in the meadow.

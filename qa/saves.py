@@ -39,17 +39,22 @@ with sync_playwright() as p:
         pg.goto('file://' + tp); pg.evaluate("(d)=>{localStorage.clear();for(const k in d)localStorage.setItem(k,d[k])}", data)
         pg.reload(); pg.wait_for_timeout(1500)
         try:
-            before = E(pg, "(()=>{const s=loadSave('P');return s?{ng:s.ng||0}:null})()")
+            before = E(pg, "(()=>{const s=loadSave('P');return s?{ng:s.ng||0,k:s.k||0,sv2:!!(s.F&&s.F.sv2)}:null})()")
             if not before: fails.append(f'{name}: save not found by the game'); raise RuntimeError('no save')
             E(pg, "startCont('P',loadSave('P'));1"); pg.wait_for_timeout(600)
             E(pg, "for(let k=0;k<30&&dlg;k++)nextDlg();cine=null;state='play';1"); pg.wait_for_timeout(3000)
-            st = E(pg, "JSON.stringify({state,ng,lv:P&&P.lv,hp:P&&P.hp,angel:!!(F&&F.angel),egg:!!(F&&F.egg)})")
+            st = E(pg, "JSON.stringify({state,ng,k:P&&P.k,lv:P&&P.lv,hp:P&&P.hp,angel:!!(F&&F.angel),egg:!!(F&&F.egg)})")
             s = json.loads(st)
             if s['state'] not in ('play', 'dlg', 'cine', 'pause'): fails.append(f'{name}: stuck in state {s["state"]}')
             if not s['hp'] or s['hp'] <= 0: fails.append(f'{name}: Kiro has no health after loading')
             want_ng = before.get('ng', 0) if isinstance(before, dict) else 0
-            if want_ng and s['ng'] != want_ng: fails.append(f'{name}: New Game+ level changed {want_ng} -> {s["ng"]}')
-            if name != 'fresh' and not s['angel']: fails.append(f'{name}: story progress lost')
+            restart = bool(want_ng) and not before.get('sv2')  # saved before the one-story pass: the story restarts, levels stay
+            if restart:
+                if s['ng'] != 0: fails.append(f'{name}: old NG+ save should restart its story at NG+0, got {s["ng"]}')
+                if (s['k'] or 0) < (before.get('k') or 0): fails.append(f'{name}: kills lost when the story restarted')
+            else:
+                if want_ng and s['ng'] != want_ng: fails.append(f'{name}: New Game+ level changed {want_ng} -> {s["ng"]}')
+                if name != 'fresh' and not s['angel']: fails.append(f'{name}: story progress lost')
         except Exception as e:
             if str(e)!='no save': fails.append(f'{name}: {str(e)[:140]}')
         fails += [f'{name}: page error {e}' for e in errs]

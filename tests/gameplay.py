@@ -192,7 +192,7 @@ ctx=prior;
 return normal!==lit&&normal===after;
 """,
     "mobile Act 5 five hunts and 5000 combat defeats": """
-ng=1;Object.assign(F,{n2:{st:'done'},n3:{a:5,st:'site',i:0},hw:{st:'done'},ngOrbs:3,ngHello:1});
+ng=0;F.p2=1;F.mem={cradle:5,kings:5,abyss:5,hearth:5};Object.assign(F,{n2:{st:'done'},n3:{a:5,st:'site',i:0},hw:{st:'done'},ngOrbs:3,ngHello:1});
 const s=F.n3,A=A3[5];
 if(new Set(A.sites).size!==5)throw Error('duplicate land');
 for(const [i,l] of A.sites.entries()){
@@ -218,7 +218,7 @@ for(const [i,l] of A.sites.entries()){
 return s.st==='go'&&A.boss==='pride';
 """,
     "Act 5 legacy marker, wrong land and resumed hunt": """
-ng=1;setupLand('mortal',true,false);
+ng=0;F.p2=1;F.mem={cradle:5,kings:5,abyss:5,hearth:5};setupLand('mortal',true,false);
 Object.assign(F,{n2:{st:'done'},n3:{a:5,st:'site',i:3,sp:{l:'mortal',x:P.x,y:P.y}},ngOrbs:3,ngHello:1});
 const s=F.n3;
 if(visibleSite(s,A3[5])||objTarget()?.[0]===s.sp)return false;
@@ -266,7 +266,7 @@ for(const m of mirage.l)mirageSprite(m.kind);
 return mirage.l.map(m=>m.kind).join()==='kiro,cloud,ember'&&form==='sprout'&&!count&&kFinalOn();
 """,
     "NG+ pending Purge cannot interrupt Seneschal": """
-ng=1;setupLand('void');enemies=[];dlg=null;
+ng=0;F.p2=1;F.mem={cradle:5,kings:5,abyss:5,hearth:5};setupLand('void');enemies=[];dlg=null;
 Object.assign(F,{vb:VBN,hb:VBN,pO:true,pG:true,pD:true,emberAdult:true,nimbus:true,
  n2:{st:'void'},seneschalReached:true});
 for(let i=0;i<4;i++){n2Tick(.1);progress()}
@@ -456,7 +456,7 @@ progress();time+=3.1;progress();
 return bossList().length===1&&onScreen(b)&&b.hp===hp
 """,
     "NG+ mobile Seneschal fight through victory": """
-ng=1;setupLand('void');hideAll();enemies=[];
+ng=0;F.p2=1;F.mem={cradle:5,kings:5,abyss:5,hearth:5};setupLand('void');hideAll();enemies=[];
 Object.assign(F,{vb:8,hb:8,pO:true,pG:true,pD:true,ngOrbs:3,ngHello:1,seneschalReached:true});
 F.n2={st:'done'};F.n3={a:5,st:'site',i:1};P.k=2000;save();
 startCont('P',loadSave('P'));allyAtk=false;
@@ -477,7 +477,7 @@ if(!gate&&!trans)throw Error('no victory exit: '+state+' queued '+dlgQ.length);
 return ['origin','cradle'].includes((gate||trans).to)&&!bossList().some(q=>q.boss==='god')
 """,
     "NG+ Void reload during lost spirits": """
-ng=1;setupLand('void');
+ng=0;F.p2=1;F.mem={cradle:5,kings:5,abyss:5,hearth:5};setupLand('void');
 Object.assign(F,{vb:8,hb:8,pO:true,pG:true,pD:true,ngOrbs:3,ngHello:1,
  n2:{st:'done'},n3:{a:5,st:'site',i:1},seneschalReached:true});
 save();startCont('P',loadSave('P'));
@@ -486,7 +486,7 @@ for(let i=0;i<3;i++)update(1/60);
 return bossList().filter(q=>q.boss==='god').length===1&&!trans&&F.n3.i===1
 """,
     "NG+ Seneschal guide and stranded boss": """
-ng=1;setupLand('void');enemies=[];
+ng=0;F.p2=1;F.mem={cradle:5,kings:5,abyss:5,hearth:5};setupLand('void');enemies=[];
 Object.assign(F,{vb:8,hb:8,pO:true,pG:true,pD:true,seneschalReached:true,
  ngE:{void:{x:P.x+150,y:P.y,got:0}}});
 const boss=spawnBoss('god',P.x+1500,P.y);boss.hp*=.6;
@@ -495,7 +495,7 @@ return objTarget()[0]===boss&&d2(boss,P)<320**2&&mzFree(boss.x,boss.y)&&
  boss.hp===hp&&bossList().length===1
 """,
     "NG+ Void threshold and dialogue": """
-ng=1;setupLand('void');enemies=[];
+ng=0;F.p2=1;F.mem={cradle:5,kings:5,abyss:5,hearth:5};setupLand('void');enemies=[];
 Object.assign(F,{vb:8,hb:7,pO:true,pG:true,pD:true,ngOrbs:3,ngHello:1});
 const lord=spawnBoss(VBD[0],P.x+200,P.y);lord.dead=true;bossDown(lord);
 update(1/60);if(!dlg)throw Error('missing introduction');
@@ -504,7 +504,7 @@ const bosses=bossList().filter(q=>q.boss==='god');
 return bosses.length===1&&F.seneschalReached&&d2(P,bosses[0])<320**2
 """,
     "NG+ Purge stays separate from Seneschal": """
-ng=1;setupLand('void');enemies=[];
+ng=0;F.p2=1;F.mem={cradle:5,kings:5,abyss:5,hearth:5};setupLand('void');enemies=[];
 Object.assign(F,{vb:8,hb:8,pO:true,pG:true,pD:true,emberAdult:true,nimbus:true,
  n2:{st:'purge'},seneschalReached:true});
 progress();if(dlg||bossList().length||objective().includes('Seneschal'))return false;
@@ -788,7 +788,7 @@ trialCD=0;progress();drain();if(!enemies.some(e=>e.boss==='father'))throw Error(
 return F.tri===6&&F.mem.hearth===5&&seedDone();
 """,
     "NG+ Hollow trials and Ashgrim phase recovery": """
-ng=1;F.god=true;F.egg=true;F.hw={st:'trial',b:31,tr:1};setupLand('hollow',true,false);state='play';dlg=trans=null;enemies=[];
+ng=0;F.p2=1;F.mem={cradle:5,kings:5,abyss:5,hearth:5};F.god=true;F.egg=true;F.hw={st:'trial',b:31,tr:1};setupLand('hollow',true,false);state='play';dlg=trans=null;enemies=[];
 const drain=()=>{for(let i=0;i<30&&dlg;i++){skipDlg();advDlg()}};
 hollowTick(.016);drain();if(HW.tr?.k!=='flower')return false;
 HW.tr.t=.001;hollowTick(.016);if(F.hw.tr!==2)return false;
@@ -800,7 +800,7 @@ hollowTick(.016);b=enemies.find(e=>e.boss==='ashecho');if(!b)return false;b.hp=b
 b.dead=true;bossDown(b);hollowTick(.016);drain();return F.hw.st==='grow'&&F.hw.endSeen===1;
 """,
     "NG+ last flame and final mask shard survive reload": """
-ng=1;F.egg=F.emberAdult=F.nimbus=true;F.god=true;F.hw={b:31,st:'flames'};setupLand('hollow');dlg=trans=null;state='play';
+ng=0;F.p2=1;F.mem={cradle:5,kings:5,abyss:5,hearth:5};F.egg=F.emberAdult=F.nimbus=true;F.god=true;F.hw={b:31,st:'flames'};setupLand('hollow');dlg=trans=null;state='play';
 hollowTick(.016);if(F.hw.st!=='trial'||F.hw.tr!==1)return false;
 dlg=null;dlgQ=[];state='play';F.hw.st='done';F.n2={st:'shards',b:7};n2Tick(.016);
 return F.n2.st==='crown'&&!!dlg;
@@ -861,7 +861,7 @@ for(const e of list){for(let j=0;j<3&&!e.dead;j++){damage(e,Infinity,P);update(.
 const bad=list.filter(e=>!e.dead);return bad.length===0&&F.n4.k>=4?true:['alive',bad.length,String(bad[0]&&bad[0].hp),F.n4.k];
 """,
     "NG+ boss respawn and saved victory through Hollow Crown": """
-ng=1;Object.assign(F,{egg:true,emberAdult:true,nimbus:true,god:true,hw:{st:'done'},n2:{st:'crown',b:7}});
+ng=0;F.p2=1;F.mem={cradle:5,kings:5,abyss:5,hearth:5};Object.assign(F,{egg:true,emberAdult:true,nimbus:true,god:true,hw:{st:'done'},n2:{st:'crown',b:7}});
 setupLand('hollow');state='play';dlg=trans=null;enemies=[];n2Tick(.016);
 const a=enemies.find(b=>b.boss==='hcrown');if(!a)return false;
 enemies=[];n2Tick(.016);const b=enemies.find(q=>q.boss==='hcrown');if(!b||a===b)return false;
@@ -871,7 +871,7 @@ const saved=loadSave('P');startCont('P',saved);dlg=trans=null;dlgQ=[];state='pla
 return F.n2.st==='taken'&&!enemies.some(q=>q.boss==='hcrown'&&!q.dead);
 """,
     "NG+ Purge introduction transformation half-health and victory recovery": """
-ng=1;Object.assign(F,{egg:true,emberAdult:true,nimbus:true,emberCrown:true,god:true,hw:{st:'done'},n2:{st:'void'},ngOrbs:3,ngHello:1});
+ng=0;F.p2=1;F.mem={cradle:5,kings:5,abyss:5,hearth:5};Object.assign(F,{egg:true,emberAdult:true,nimbus:true,emberCrown:true,god:true,hw:{st:'done'},n2:{st:'void'},ngOrbs:3,ngHello:1});
 setupLand('void',true,false);state='play';dlg=trans=null;enemies=[];time=30;
 const drain=()=>{for(let i=0;i<30&&dlg;i++){skipDlg();advDlg()}};
 n2Act3(.016);drain();if(F.n2.st!=='purge')return ['intro',F.n2.st];
@@ -882,7 +882,7 @@ enemies=[];n2Act3(.016);b=enemies.find(e=>e.boss==='purged');if(!b||b.hp!==b.max
 b.dead=true;bossDown(b);n2Act3(.016);if(F.n2.st!=='end')return false;time+=7;n2Act3(.016);drain();return F.n2.st==='done'&&titles.unmasked===1;
 """,
     "NG+ late acts 4 to 8 checkpoint journey and final choice recovery": """
-ng=1;Object.assign(F,{egg:true,emberAdult:true,nimbus:true,god:true,hw:{st:'done'},n2:{st:'done'},n3:{a:4,st:'intro'},ngOrbs:3,ngHello:1});
+ng=0;F.p2=1;F.mem={cradle:5,kings:5,abyss:5,hearth:5};Object.assign(F,{egg:true,emberAdult:true,nimbus:true,god:true,hw:{st:'done'},n2:{st:'done'},n3:{a:4,st:'intro'},ngOrbs:3,ngHello:1});
 const drain=()=>{for(let i=0;i<30&&dlg;i++){skipDlg();advDlg()}};
 const s=F.n3;
 for(let act=4;act<=7;act++){
@@ -929,7 +929,7 @@ cases['NG+ mobile Seneschal victory with queued dialogue'] = cases[
     'NG+ mobile Seneschal fight through victory'
 ].replace('damage(boss,boss.max*4,P);', "dialog([['Kiro','Kyu!',SP]]);damage(boss,boss.max*4,P);")
 
-cases['NG+ rebirth and reload'] = "P.k=1234;F.ngU=true;save();const id=F.lineage;startNGP();if(ng!==1||F.ngOrbs!==3||P.k!==1234||F.lineage!==id)return false;startCont('P',loadSave('P'));return O.on&&G.on&&D.on;"
+cases['NG+ rebirth and reload'] = "P.k=1234;F.ngU=true;F.n4={done:true};save();const id=F.lineage;startNGP();if(ng!==1||P.k!==1234||F.lineage!==id||O.on||G.on||D.on)return false;startCont('P',loadSave('P'));return ng===1&&!O.on&&!G.on&&!D.on;"
 
 cases['attack and skill rates'] = "\nquickTmu();\nfor(const b of party) Object.assign(b,{cd:2,c2:2,c3:2,c4:2,c5:2,hcd:2});\n[updSoltherion,updAzmodrath,updVymorgath].forEach((fn,i)=>partyRateTick(party[i],fn,.1));\nupdHeroes(.1); updUlts(.1);\nreturn party.every(b=>nearEq(b.cd,1.925)&&nearEq(b.hcd,1.925)&&\n ['c2','c3','c4'].every(k=>nearEq(b[k],1.92))&&nearEq(b.c5,1.9))\n"
 
@@ -941,13 +941,13 @@ cases['clean new saves without previous unlocks'] = "HERO={O:1};EMBS={egg:1,kFin
 
 cases['new game retains titles but resets forms'] = "HERO={O:1};EMBS={egg:1,kFinal:1};titles={master:1};F.shadow=true;save();startNew('P');emberSync();return !F.egg&&!O.on&&!heroU('O')&&!kfUnlocked()&&!!titles.master&&P.k===0&&!infU"
 
-cases['NG+2 starts without the three heroes (Nyxara stays if unlocked) and preserves progression'] = 'ng=1;F.shadow=F.father=true;P.k=1234;save();startNGP();dlg=null;keepNGPartyPresent();emberSync();return ng===2&&P.k===1234&&!O.on&&!G.on&&!D.on&&(!!F.egg===!!EMBS.egg)&&!F.key'
+cases['NG+2 starts with the whole party (Nyxara too if unlocked) and preserves progression'] = 'ng=1;F.kgDone=1;F.shadow=F.father=true;P.k=1234;save();startNGP();dlg=null;keepNGPartyPresent();emberSync();return ng===2&&P.k===1234&&O.on&&G.on&&D.on&&(!!F.egg===!!EMBS.egg)'
 
 cases['transformation Off never auto activates'] = "ascMode='off';ascSet=false;allyAtk=true;O.hf=0;O.c5=0;updHeroes(.1);return O.hf===0"
 
 cases['manual Nyxara transformation exact durations'] = "F.emberAdult=F.emberCrown=F.egg=true;EMB={x:P.x,y:P.y};ascMode='off';ascSet=false;emCrownStart();emCrownTick(1);return EMT.hf===39&&EMT.c5===heroCdT()-1"
 
-cases['final 3 acts persist and finish'] = "ng=1;F.n3={st:'done'};F.n2={st:'done'};a4Tick();trans=null;dlg=null;state='play';if(F.n4)return false;F.a4Go=1;a4Tick();dlg=null;state='play';F.n4.k=100;a4Tick();dlg=null;state='play';F.n4.k=250;a4Tick();dlg=null;state='play';for(let i=0;i<7;i++){a4Tick();const b=enemies.find(e=>e.boss===A4_TRIALS[i]&&!e.dead);if(!b)return false;b.dead=true;bossDown(b);save();startCont('P',loadSave('P'));state='play';dlg=null;if(F.n4.i!==i+1)return false}a4Tick();dlg=null;state='play';if(land!=='balloonroom'||!partyModeOn())return false;F.n4.k=10000;a4Tick();return !!titles.complete&&F.n4.done"
+cases['final 3 acts persist and finish'] = "ng=0;F.p2=1;F.mem={cradle:5,kings:5,abyss:5,hearth:5};F.n3={st:'done'};F.n2={st:'done'};a4Tick();trans=null;dlg=null;state='play';if(F.n4)return false;F.a4Go=1;a4Tick();dlg=null;state='play';F.n4.k=100;a4Tick();dlg=null;state='play';F.n4.k=250;a4Tick();dlg=null;state='play';for(let i=0;i<7;i++){a4Tick();const b=enemies.find(e=>e.boss===A4_TRIALS[i]&&!e.dead);if(!b)return false;b.dead=true;bossDown(b);save();startCont('P',loadSave('P'));state='play';dlg=null;if(F.n4.i!==i+1)return false}a4Tick();dlg=null;state='play';if(land!=='balloonroom'||!partyModeOn())return false;F.n4.k=10000;a4Tick();return !!titles.complete&&F.n4.done"
 
 cases['mobile Crowned Tempest above Auto and Omni above Balance'] = "F.egg=F.emberAdult=true;emFormForce='crown';EMB={x:P.x,y:P.y,face:1,cd:99,puff:0};kfMode='off';hideAll();hud(.01);uiEmberUlt();const n=$('uE').getBoundingClientRect(),r=$('rel').getBoundingClientRect();return $('uErow').classList.contains('nyx-docked')&&!$('uE').hidden&&n.width>0&&(!r.width||Math.abs(n.top-r.top)<5)"
 
@@ -956,7 +956,7 @@ shAskS=true;HW.sent=true;N2.sent=4;N3.sent=7;KF.cd=5;KRB.count=3;partyTimer=3;
 fresh();return !shAskS&&!HW.sent&&!N2.sent&&!N3.sent&&!KF.cd&&!KRB.count&&!partyTimer&&!dlg&&!cine
 """
 cases['NG+ even replay restores full memory and original dialogue'] = """
-ng=2;localStorage.setItem('kiroSeed','1');HERO={O:true,G:true,D:true};memSeen={};
+ng=1;localStorage.setItem('kiroSeed','1');HERO={O:true,G:true,D:true};memSeen={};
 return !memSkip()&&LL('cA1')===L.cA1
 """
 cases['party toggle works after completion'] = """
@@ -1022,7 +1022,7 @@ $('masteryArchiveClose').onclick();if(!$('masteryArchive').hidden||callbacks!==1
 pause(false);F.father=F.shadow=true;save();startNGP();return ng===1&&F.storyArchive.some(a=>a.lines[0][1]===lines[0][1])&&callbacks===1
 """
 cases['Mastery festival actual 10000 combat kills, checkpoint reload and NG+2'] = """
-ng=1;F.n4={a:11,st:'party',k:0,i:7};F.n3={st:'done'};F.n2={st:'done'};F.partyOn=false;setupLand('balloonroom',true,false);state='play';dlg=null;
+ng=0;F.p2=1;F.mem={cradle:5,kings:5,abyss:5,hearth:5};F.n4={a:11,st:'party',k:0,i:7};F.n3={st:'done'};F.n2={st:'done'};F.partyOn=false;setupLand('balloonroom',true,false);state='play';dlg=null;
 const drain=()=>{while(dlg){skipDlg();nextDlg()}};
 for(let batch=1;batch<=100;batch++){
  masteryBatching=true;
@@ -1031,7 +1031,7 @@ for(let batch=1;batch<=100;batch++){
  if(F.n4.k!==batch*100)throw Error('count '+F.n4.k);
  if(batch%10===0&&batch<100){masteryFestivalTick();if(F.n4.festival!==batch/10||!dlg)throw Error('festival '+batch);drain();save();startCont('P',loadSave('P'));dlg=null;state='play';if(F.n4.k!==batch*100||F.n4.festival!==batch/10)throw Error('checkpoint');masteryFestivalTick();if(dlg)throw Error('duplicate milestone')}
 }
-a4Tick();if(!F.n4.done||!titles.complete||!ngOK(loadSave('P')))return false;drain();save();const k=P.k;startNGP();return ng===2&&P.k===k&&!O.on&&!G.on&&!D.on&&!F.partyOn&&!!titles.complete;
+a4Tick();if(!F.n4.done||!titles.complete||!ngOK(loadSave('P')))return false;drain();save();const k=P.k;startNGP();return ng===1&&P.k===k&&!O.on&&!G.on&&!D.on&&!F.partyOn&&!!titles.complete;
 """
 cases['Mastery particle pool and run transitions'] = """
 enemies=[];parts=[];particlePool.length=0;burst(P.x,P.y,'#fff',20);const p=parts[0];for(const q of parts)q.t=.001;update(.02);if(!particlePool.includes(p))return false;
@@ -1164,16 +1164,16 @@ cases['Legacy titles-only replay does not unlock forms in ordinary New Game'] = 
 const s=saveObj();s.k=0;s.F={rid:'old-replay',lineage:'old-replay',seen:{},keptForms:{K:5,O:5,E:3,F:2}};s.profile={...s.profile,HERO:{O:1},EMBS:{egg:1,kFinal:1},titles:{complete:1},seed:true,armorU:false,infU:false,petU:false};startCont('P',s);
 return P.k===0&&!infU&&!O.on&&!F.egg&&!heroU('O')&&!kfUnlocked()&&!seedU()&&!F.keptForms&&ccReach('K')===0&&ccLookForm('K')==='sprout'&&!!titles.complete
 """
-cases['NG+1 keeps earned forms levels gear titles and three companions'] = """
-P.k=2000;O.k=301;G.k=302;D.k=303;O.shiny=G.shiny=D.shiny=true;F.shadow=F.father=F.god=true;F.vb=F.hb=8;F.demon=true;F.pO=F.qO=F.pG=F.qG=F.pD=F.qD=true;HERO={O:1,G:1,D:1};EMBS={egg:1,emberAdult:1,nimbus:1,kFinal:1};titles={complete:1};localStorage.setItem('kiroSeed','1');save();
+cases['NG+1 keeps earned forms levels gear and titles; companions are found again'] = """
+P.k=2000;O.k=301;G.k=302;D.k=303;O.shiny=G.shiny=D.shiny=true;F.shadow=F.father=F.god=true;F.vb=F.hb=8;F.demon=true;F.pO=F.qO=F.pG=F.qG=F.pD=F.qD=true;F.n4={done:true};HERO={O:1,G:1,D:1};EMBS={egg:1,emberAdult:1,nimbus:1,kFinal:1};titles={complete:1};localStorage.setItem('kiroSeed','1');save();
 startNGP();dlg=null;keepNGPartyPresent();emberSync();
-if(ng!==1||P.k!==2000||O.k!==301||G.k!==302||D.k!==303||!O.on||!G.on||!D.on||!titles.complete||!heroU('O')||!seedU()||!kfUnlocked()||!F.keptForms||!O.shiny||!aLv3()||!dLv3()||!uL3()||!F.pO||!F.egg||!fusionReady())return false;
-startCont('P',loadSave('P'));return ng===1&&O.on&&G.on&&D.on&&heroU('O')&&seedU()&&kfUnlocked()&&F.pO&&fullDone(O)&&fullDone(G)&&fullDone(D)
+if(ng!==1||P.k!==2000||O.on||G.on||D.on||!titles.complete||!heroU('O')||!seedU()||!kfUnlocked()||!F.keptForms||!F.egg)return false;
+startCont('P',loadSave('P'));return ng===1&&!O.on&&heroU('O')&&seedU()&&kfUnlocked()&&!!F.keptForms
 """
-cases['NG+2 onward retains earned forms; Nyxara stays, the three heroes join later'] = """
+cases['NG+2 onward retains earned forms and starts with the whole party'] = """
 ng=1;P.k=2000;F.shadow=F.father=F.god=F.seneschalReached=true;F.vb=F.hb=8;F.demon=true;F.pO=F.qO=F.pG=F.qG=F.pD=F.qD=true;HERO={O:1,G:1,D:1};EMBS={egg:1,emberAdult:1,emberCrown:1,nimbus:1,kFinal:1};localStorage.setItem('kiroSeed','1');save();
-startNGP();dlg=null;emberSync();if(ng!==2||P.k!==2000||O.on||G.on||D.on||!F.egg||F.nimbus||!heroU('O')||!kfUnlocked()||ccReach('K')!==5||ccLock('E','crown')||!F.keptForms)return false;
-startCont('P',loadSave('P'));if(ng!==2||ccLookForm('K')!=='transformed'||O.on||!kfUnlocked())return false;
+F.kgDone=1;save();startNGP();dlg=null;emberSync();if(ng!==2||P.k!==2000||!O.on||!G.on||!D.on||!F.egg||!heroU('O')||!kfUnlocked()||ccReach('K')!==5||ccLock('E','crown')||!F.keptForms)return false;
+startCont('P',loadSave('P'));if(ng!==2||!O.on||!kfUnlocked())return false;
 F.shadow=F.father=true;save();startNGP();return ng===3&&O.on&&G.on&&D.on&&ccReach('K')===5&&kfUnlocked()
 """
 cases['Remembered Fusion and Trinity become usable on recruitment from NG+2'] = """
@@ -1217,8 +1217,8 @@ return true
 """
 cases['NG+1 preserves only earned partial hero forms across reload'] = """
 P.k=100;HERO={};EMBS={};infU=false;O.shiny=true;F.vb=2;F.demon=false;F.hb=0;F.pO=true;F.qO=false;F.pG=F.qG=F.pD=F.qD=false;
-save();startNGP();if(ng!==1||lvOf(O)!==4||lvOf(G)!==1||lvOf(D)!==1||heroU('O'))return false;
-startCont('P',loadSave('P'));return lvOf(O)===4&&lvOf(G)===1&&lvOf(D)===1&&!heroU('O')
+F.n4={done:true};save();startNGP();const join=()=>{O.on=G.on=D.on=true;restore(O,'O');restore(G,'G');restore(D,'D')};join();if(ng!==1||lvOf(O)!==4||lvOf(G)!==1||lvOf(D)!==1||heroU('O'))return false;
+startCont('P',loadSave('P'));join();return lvOf(O)===4&&lvOf(G)===1&&lvOf(D)===1&&!heroU('O')
 """
 
 
@@ -1369,10 +1369,11 @@ return true
 """
 
 
-cases['Odd NG+ cannot skip final trials and Celebration Garden in the menu'] = """
-ng=1;F.father=F.shadow=F.ngU=true;save();if(ngOK(loadSave('P'))||setNgpChoices(false))return false;
+cases['First run cannot skip to New Game+ before the Celebration Garden; NG+1 needs the narrator'] = """
+localStorage.removeItem('kiroKagami');ng=0;F.father=F.shadow=F.ngU=true;save();if(ngOK(loadSave('P'))||setNgpChoices(false))return false;
 F.n4={a:11,st:'party',done:true,k:10000};save();if(!ngOK(loadSave('P'))||!setNgpChoices(false))return false;
-ng=2;delete F.n4;save();return ngOK(loadSave('P'))
+ng=1;delete F.n4;save();if(ngOK(loadSave('P')))return false;F.kgDone=1;save();if(!ngOK(loadSave('P')))return false;
+ng=2;delete F.kgDone;save();return ngOK(loadSave('P'))
 """
 
 
@@ -1387,6 +1388,41 @@ let warnings=0;toast=m=>{if(/could not be saved/i.test(m))warnings++};
 owner.setItem=function(k,v){if(k===key('P'))throw Error('quota');return old.call(this,k,v)};
 try{P.k=31;if(save()!==false||save()!==false||warnings!==1||loadSave('P').k!==15)return false}finally{owner.setItem=old;toast=show}
 return save()===true&&loadSave('P').k===31&&saveErrorAt===0
+"""
+
+cases['First run goes straight on into Act II after the egg hatches'] = r"""
+const drain=()=>{for(let i=0;i<60&&dlg;i++){skipDlg();nextDlg()}};
+ng=0;Object.assign(F,{shadow:true,father:true,god:true,o:true,g:true,it:true,mem:{cradle:5,kings:5,abyss:5,hearth:5}});O.on=G.on=D.on=true;
+setupLand('unified',true,false);state='play';dlg=trans=null;enemies=[];
+F.egg=1;p2Begin();if(!F.p2||!dlg||!petHave()||!oddS())return ['bridge',F.p2,!!dlg,petHave()];drain();
+for(let i=0;i<20&&!F.emberCloak;i++){state='play';trans=null;update(.05);drain()}
+if(!F.emberCloak)return ['cloak'];
+for(let i=0;i<400&&land!=='hell';i++){if(!trans)state='play';update(.05);drain()}
+if(land!=='hell')return ['hell',land,F.p2HT,bigFight(),state,!!trans,typeof cine!=='undefined'&&!!cine,oddS(),F.emberAct];
+for(let i=0;i<40&&!F.emberAct;i++){state='play';trans=null;update(.05);drain()}
+const ok1=!!F.emberAct;
+const s=saveObj();const r1=runDoneS(0,s.F);
+return ok1&&land==='hell'&&!r1&&ng===0;
+
+"""
+cases['NG+1 tells the narrator story and unlocks Unbound Storm after The Last Room'] = r"""
+const drain=()=>{for(let i=0;i<60&&dlg;i++){skipDlg();nextDlg()}};
+localStorage.removeItem('kiroKagami');localStorage.removeItem('kiroUbU');ng=1;delete F.kgH1;delete F.kgL;delete F.kgIds;
+const out={};out.ub0=ubUnlocked();out.intro=narratorIntro(1).some(l=>/I'm talking to you/.test(l[1]));
+const ids=Object.keys(BOSS).filter(k=>!['host','father','shadow'].includes(k));let n=0;
+const kill=id=>{let b;try{b=spawnBoss(id,P.x+200,P.y)}catch(e){return false}if(!b)return false;b.dead=true;bossDown(b);enemies=enemies.filter(q=>q!==b);drain();return true};
+kfSet('off');
+let i=0;while(!F.kgL&&i<ids.length){kill(ids[i]);i++}
+out.h1=!!F.kgH1;out.kgL=!!F.kgL;out.at=i;out.kgOn=kgOn();
+EMBS.kFinal=1;kfSet('on');state='play';
+while(!F.kgDoor&&i<ids.length){kill(ids[i]);i++;const d=document.getElementById('kgDoor');if(d)d.remove();state='play';dlg=null}
+out.door=!!F.kgDoor;out.letters=Object.keys(F.kgIds||{}).length;
+const d=document.getElementById('kgDoor');if(d)d.remove();state='play';dlg=null;
+localStorage.setItem('kiroKagami','1');kgEnding();drain();
+for(let j=0;j<10;j++){state='play';update(.05);if(dlg){out.after=dlg.lines.some(l=>/Unbound Storm unlocked/.test(l[1]));drain()}}
+out.done=!!F.kgDone;out.ub1=ubUnlocked();out.ngok=ngOK(loadSave('P'));
+return !out.ub0&&out.intro&&out.h1&&out.kgL&&out.kgOn&&out.door&&out.letters===9&&out.after&&out.done&&out.ub1&&out.ngok;
+
 """
 
 failed = []
