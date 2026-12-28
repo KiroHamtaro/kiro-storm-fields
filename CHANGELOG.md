@@ -1,5 +1,8 @@
 # Changelog
 
+## v59-qa2 (2026-12-29)
+- Story read-through from Nyxara's egg to Ashgrim's Hollow. A season now passes after the hatching, so Nyxara can talk on her first morning. The Unified World's grey shard, usually the first one found now, no longer says Kiro already carries the others, and newborn Nyxara no longer talks as if she knows the Masked Host.
+
 ## v59-qa1 (2026-12-29) — one story
 - **The first run is now one long journey.** After the Father, the Shadow and Nyxara's egg, the story goes straight on into Act II (Nyxara's Act, the Purge, the Hollow Crown, Acts 3 to 8, Acts IX to XI, the Celebration Garden). There is no rebirth in between and nothing is replayed. The Storm Cloud joins when Nyxara hatches. New Game+ unlocks at the Celebration Garden.
 - **New Game+ 1 is the narrator's run.** Kiro is reborn and finds his friends again in their lands. Ascended Forms can be switched on from the pause menu. The whole Kagami Ren story (the hints, the nine letters, the reveal and The Last Room) now happens in this one run, and Unbound Storm unlocks at its end.
