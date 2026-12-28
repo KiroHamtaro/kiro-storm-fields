@@ -1,5 +1,15 @@
 # Changelog
 
+## v58-qa40 (2026-12-28)
+- Unbound Storm:
+  - First time only: a short scene where the narrator who drew Kiro watches him come undone.
+  - His long arms now swing as he walks.
+  - Space warps around each black hole: the ground around it bends and slowly twists (skipped in Low effects mode).
+  - Speed fix: the shadow look now works only on the small area around Kiro instead of the whole screen, so drawing him is about 8 times faster.
+  - Dark energy pours off him like black flame: tongues of black and deep violet fire with crimson edges and drifting embers, leaning with his slouch.
+  - The Unbound Storm button is now dark: black and deep crimson with a smouldering flame glow (it throbs crimson to violet while active) instead of rainbow.
+  - Unbound Storm's 120 s recharge now follows the usual cooldown rules: Infernal Armour halves it, and star power, rarity and the Shadow cut it. Hero buffs and passives that cut all cooldowns cut it too (Seed Spirits, cooldown-cutting kills), and Golden Blow holds it at 0.5 s.
+
 ## v58-qa39v / k2-v118v (2026-12-28)
 - Art: Unbound Storm now looks like a black monster wearing Ultimate Kiro's shape: living shadow with a red rim, black smoke rising off him, burning red eyes and a jagged grin. The rainbow lightning around him is gone. Low effects mode skips the red glow.
 - Art: in Unbound Storm he slouches forward low, like a beast about to crawl.
