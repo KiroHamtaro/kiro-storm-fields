@@ -1,5 +1,9 @@
 # Changelog
 
+## v58-qa46 (2026-12-28)
+- Ultimate Forms looks now show in battle. Heart of the Balance uses its own body colour, glow, palette and size. Unbound Storm's shadow body takes your body colour and its edge glow takes your glow colour (default stays black with a crimson edge).
+- The customisation preview of Unbound Storm now colours him the same way as in battle.
+
 ## v58-qa45 (2026-12-28)
 - Unbound Storm: eclipses and dead suns orbit Kiro, and huge ones drift slowly across the battlefield.
 - Unbound Storm's main attack is now called Balance Slash (Zap button and Atlas).
