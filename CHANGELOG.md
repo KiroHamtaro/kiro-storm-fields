@@ -1,5 +1,11 @@
 # Changelog
 
+## v58-qa47 (2026-12-28)
+- The Ultimate Kiro button now sits below Fusion All.
+- Omnipresence's Gravity Well: softer, less opaque lines, with rainbow lights travelling around its edge.
+- Unbound Storm runs on all fours, with his hands planted in front, and moves 20% faster than Ultimate Kiro.
+- Unbound Storm's eclipses and dead suns (around him and drifting across the field) now hit every enemy they touch for 100x every 0.1 s and pin it in place for 5 s (a dark red ring marks pinned enemies). Bosses take the damage but are not pinned.
+
 ## v58-qa46 (2026-12-28)
 - Ultimate Forms looks now show in battle. Heart of the Balance uses its own body colour, glow, palette and size. Unbound Storm's shadow body takes your body colour and its edge glow takes your glow colour (default stays black with a crimson edge).
 - The customisation preview of Unbound Storm now colours him the same way as in battle.
