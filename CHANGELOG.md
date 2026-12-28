@@ -1,5 +1,11 @@
 # Changelog
 
+## v58-qa43 (2026-12-28)
+- Omni Slash: every one of the 10 strikes now has its own electric crackle, and the 10th lands with a deep boom.
+- Unbound Storm: the screen edges darken briefly with each heartbeat; Kiro's scorched footprints now burn enemies that stand on them (5x a second).
+- The first time Unbound Storm ends, Kiro has a short moment: "Kyu...?" as the black smoke fades.
+- Bug sweep: all 23 lands checked with Unbound Storm and Thousand Cuts active; no errors, blank frames, NaN or freezes found.
+
 ## v58-qa42 (2026-12-28)
 - Fix: in Unbound Storm the Thunder button still said "Omni Slash". It now turns blood red and reads "Thousand Cuts" (with its countdown), pulses and shows "Silence" while the Cuts are running, then goes back to Omni Slash when the form ends.
 
