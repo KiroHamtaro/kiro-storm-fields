@@ -1,5 +1,8 @@
 # Changelog
 
+## v58-qa39s / k2-v118s (2026-12-28)
+- Speed: during play Seven Sins is drawn once per frame instead of twice (owner chose speed over the doubled glow). Its glow is softer; Seven Sins fights take about 14% less drawing time.
+
 ## v58-qa39 (2026-12-28)
 - New: Unbound Storm, Ultimate Kiro's possessed form. Tap the rainbow button above Thunder while in Ultimate Kiro.
   - Look: his samurai hair band snaps off and his hair burns straight up in rainbow flame; he hunches forward with long arms hanging to his knees and dark red talons; his eyes go white with red slits; rainbow lightning crackles around him.
