@@ -1,5 +1,8 @@
 # Changelog
 
+## v58-qa42 (2026-12-28)
+- Fix: in Unbound Storm the Thunder button still said "Omni Slash". It now turns blood red and reads "Thousand Cuts" (with its countdown), pulses and shows "Silence" while the Cuts are running, then goes back to Omni Slash when the form ends.
+
 ## v58-qa41 (2026-12-28)
 - Ultimate Kiro's Omni Slash now strikes 10 times in the same 2 seconds (was 5). Every strike throws twice as many lightning bolts (10 instead of 5; the final strike 20), and the frenzy at the end has twice the lightning too.
 - Unbound Storm:
