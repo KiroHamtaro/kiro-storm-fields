@@ -829,11 +829,16 @@ goldCdT=0;return out.length?out:true;
 """,
     "No enemy stays at 1 HP longer than 1 second in any land": """
 const bad=[];
+/* Story steps (for example the Origin's trial echoes) open a dialog on every update, which pauses the 1 HP timer; switch them off here. */
+/* Attacks off too, so the 1 HP rule itself must finish them, the same way every run. */
+const _pgT=progress,_aaT=allyAtk,_auT=auto;progress=()=>{};allyAtk=false;auto=false;
+try{
 for(const k of Object.keys(LANDS)){try{setupLand(k);state='play';dlg=trans=null;fused=false;enemies=enemies.filter(e=>e.boss);
   const made=[];for(let i=0;i<5;i++){spawnAt(P.x+300+i*40,P.y+200,'imp',1);made.push(enemies[enemies.length-1])}
   const [a,b,c,d,e]=made;a.hp=1;a.frz=5;b.hp=1;b.hd1=2;b.frz=3;gdoom.push(b);c.hp=1;c.hd1=1;c.frz=1.1;c.icy=1;icyD.push(c);d.hp=1;d.sinHoldT=1;d.frz=2;e.hp=1;e.frz=8;
   for(let i=0;i<30;i++){dlg=null;if(typeof dlgQ!=='undefined')dlgQ.length=0;trans=null;state='play';update(.05)}
   const alive=made.filter(x=>!x.dead);if(alive.length)bad.push(k+':'+alive.length+' still alive after 1.5 s')}catch(err){bad.push(k+':'+String(err).slice(0,80))}}
+}finally{progress=_pgT;allyAtk=_aaT;auto=_auT}
 return bad.length?bad:true;
 """,
     "Fivefold Judgement works in every land": """
