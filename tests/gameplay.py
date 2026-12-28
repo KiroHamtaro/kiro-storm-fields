@@ -317,7 +317,7 @@ for(const id of ['K','F','E','O','G','D']){
   ccId=id;
   for(const [form] of ccFormsFor(id)){
     ccForm=form;count=0;drawCC();
-    if(ccLookForm(id)!==form||count!==(id==='F'&&form==='heart'?1:0))
+    if(ccLookForm(id)!==form||count!==(id==='F'&&(form==='heart'||form==='unbound')?1:0))
       throw Error(id+' '+form+' ultimate draws '+count);
   }
 }

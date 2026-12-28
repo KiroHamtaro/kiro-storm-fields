@@ -668,7 +668,7 @@ const LKSP={K:[['ears','Ears',['Pointed','Round','Rabbit','Fox tuft']],['tail','
  C:[['temper','Temperament',['Auto','White','Gold','Red','Purple','Black','Rainbow']]],
  D:[['hfx','Hero hit effect',['Signature','Chaos Spiral','Skull Bite','Glow Sparkle','Feather Burst','Ice Shatter','Petal Swirl','Star Pop','Ink Splash','None']],['dhorn','Horns',['Auto','2','4','5']],['dhtype','Horn type',['Swept-back','Ram curl','Branching','Crown']],['dwings','Wings',['2']],['dwtype','Wing style',['Bat','Tattered']],['spikes','Spikes',['Ridge','None','Full']],['crown','Crown',['Auto','None','Hell crown']],['belly','Belly',['Scaled','Plain','Glowing cracks']]]};
 const LKDEF={size:2,plumes:2,rings:1,ghorn:1,dwings:0};
-const LKNAME={K:'Kiro',O:'Aurelith',G:'Vaelzareth',D:'Dravoryn',F:'Fusion All',C:'Storm Cloud',T:'Ethereal Queen',E:'Nyxara'},LKGLOW={K:'#7fe6ff',O:'#ffd34d',G:'#a855f7',D:'#ff7a1f',F:'#e8b84a',C:'#bfe8ff',T:'#c77dff',E:'#c77dff'};
+const LKNAME={K:'Kiro',O:'Aurelith',G:'Vaelzareth',D:'Dravoryn',F:'Ultimate Forms',C:'Storm Cloud',T:'Ethereal Queen',E:'Nyxara'},LKGLOW={K:'#7fe6ff',O:'#ffd34d',G:'#a855f7',D:'#ff7a1f',F:'#e8b84a',C:'#bfe8ff',T:'#c77dff',E:'#c77dff'};
 let LOOKS={};try{LOOKS=JSON.parse(localStorage.getItem('kiroLooks')||'{}')}catch(e){LOOKS={}}
 let lastKiroForm='';
 function ccLookForm(id){if(typeof ccOpen!=='undefined'&&ccOpen&&id===ccId)return ccForm||'sprout';if(id==='E')return typeof emberAdult==='function'&&emberAdult()?'adult':'baby';if(id==='C'&&typeof nimbusOn==='function'&&nimbusOn())return'elder';if(id==='F'||id==='C'||id==='T')return'summoned';if(id==='K'){const lv=Math.floor((P&&P.k||0)/10)+1,phoenix=!!(F&&F.o),allSaved=!!(F&&F.o&&F.g&&F.it),allHeroesFruited=!!(F&&F.pO&&F.pG&&F.pD),allHeroesTransformed=typeof heroU==='function'&&heroU('O')&&heroU('G')&&heroU('D'),canTrueFruit=lv>=200&&!!(F&&(F.seneschalReached||F.god));if(canTrueFruit&&seedOn()&&allHeroesTransformed)return'transformed';if(canTrueFruit)return'true-fruited';if(lv>=150&&allHeroesFruited)return'fruited';if(lv>=90&&allSaved)return'bloomed';if(lv>=45&&phoenix)return'sprouted';return'sprout'}const b={O,G,D}[id];if(!b||!b.on)return'sprout';if(b.hf>0)return'transformed';if(lvOf(b)>=5)return'true-fruited';if(lvOf(b)>=4)return'fruited';if(lvOf(b)>=3)return'bloomed';if(lvOf(b)>=2)return'sprouted';return'sprout'}
@@ -757,7 +757,7 @@ function kiroLookDraw(fn){const L=LK('K');if(L.bodyColor)tintPass(fn,lookTint('K
 function cloudLook(fn){const L=LK('C');if(L.bodyColor)tintPass(fn,lookTint('C'),lookGlow('C'));else fn()}
 function drawCC(){onCanvas($('ccPrev'),(w,h)=>{const g=ctx.createRadialGradient(w/2,h*.55,10,w/2,h*.55,h*.8);g.addColorStop(0,'#2a2a44');g.addColorStop(1,'#0c0c18');ctx.fillStyle=g;ctx.fillRect(0,0,w,h);const form=ccForm||'sprout',summon=['F','C','T'].includes(ccId),label=ccFormsFor(ccId).find(f=>f[0]===form)?.[1]||'Sprout';ell(w/2,h*.86,w*.18,h*.04,'rgba(0,0,0,.4)');drawAuraAt(ccId,w/2,h*.55,h*.28*lkSize(ccId));
   if(ccId==='E'||(ccId==='C'&&form==='elder')){ctx.save();ctx.filter=lookFilter(ccId)||'none';const sz=Math.min(lkSize(ccId),form==='crown'?1.03:1.15,w/h);if(ccId==='E'){if(form==='adult'||form==='crown'){ctx.translate(form==='crown'?w/2:w/2+h*.03,h*.86-(form==='crown'?h*.03:0));const zoom=h/(form==='crown'?256:275)*sz;ctx.scale(zoom,zoom);emFormForce=form;try{ccLookDraw(()=>drawEmberAdult({}))}finally{emFormForce=null}}else{ctx.translate(w/2,h*.8);ctx.scale(h/104*sz,h/104*sz);ccLookDraw(()=>drawEmber({}))}}else{ctx.translate(w/2,h*.6);ctx.scale(h/200*sz,h/200*sz);ccLookDraw(()=>drawNimbus({}))}ctx.restore();ctx.textAlign='center';{ctx.font='600 14px Fredoka,sans-serif';ctx.fillStyle=ccId==='E'?'#ffb47a':'#bfe8ff';ctx.fillText((LK(ccId).name||'').trim()||(ccId==='E'?'Nyxara':'Storm Cloud'),w/2,h*.07)}ctx.fillStyle='#fff';ctx.font='600 13px Fredoka,sans-serif';ctx.fillText(label+' · Look '+(((LOOKS[ccId]&&LOOKS[ccId].a)||0)+1),w/2,h*.96);return}
-  if(ccId==='F'&&form==='heart'){ctx.save();ctx.filter=lookFilter('F')||'none';const sz=Math.min(lkSize('F'),1,w/h*.92);ctx.translate(w/2,h*.86);ctx.scale(h/185*sz,h/185*sz);ccLookDraw(()=>drawKiroFinal({}));ctx.restore();ctx.textAlign='center';ctx.font='600 14px Fredoka,sans-serif';ctx.fillStyle='#ffe08a';ctx.fillText((LK('F').name||'').trim()||'Kiro',w/2,h*.07);ctx.fillStyle='#fff';ctx.font='600 13px Fredoka,sans-serif';ctx.fillText(label+' · Look '+(((LOOKS[ccId]&&LOOKS[ccId].a)||0)+1),w/2,h*.96);return}
+  if(ccId==='F'&&(form==='heart'||form==='unbound')){ctx.save();ctx.filter=lookFilter('F')||'none';const sz=Math.min(lkSize('F'),1,w/h*.92);ctx.translate(w/2,h*.86);ctx.scale(h/185*sz,h/185*sz);ccLookDraw(()=>ccUbForce(form==='unbound',()=>drawKiroFinal({})));ctx.restore();ctx.textAlign='center';ctx.font='600 14px Fredoka,sans-serif';ctx.fillStyle='#ffe08a';ctx.fillText((LK('F').name||'').trim()||'Kiro',w/2,h*.07);ctx.fillStyle='#fff';ctx.font='600 13px Fredoka,sans-serif';ctx.fillText(label+' · Look '+(((LOOKS[ccId]&&LOOKS[ccId].a)||0)+1),w/2,h*.96);return}
   if(summon){const x=w/2,y=h*.57,sc=h/240;ctx.save();ctx.filter=lookFilter(ccId)||'none';if(ccId==='F'){drawFusionCustomPreview(w,h,x,y)}else if(ccId==='C'){const pal=kclPal(KCL[0]);ccLookDraw(()=>{ctx.save();ctx.translate(x,y);drawStormBody(pal,1);ctx.restore();drawClouds([{x,y,ph:1,pal,paci:1,noBody:1}])})}else{const summonT={x,y:y+10,face:1,stance:'chain',hs:null,hz:0,stT:0,sing:0},ts=h*.3993/116*lkSize('O')*lkSize('T')*(1+.012*Math.sin(time*2.2));ctx.save();ctx.translate(x,y);ctx.scale(ts,ts);ctx.translate(-x,-y);ccLookDraw(()=>drawHerald(summonT));drawOrbs(summonT,66);ctx.restore()}ctx.restore();const L=LK(ccId),color=lkCol(L.glowColor||L.glow,LKGLOW[ccId]);ctx.font='700 13px Fredoka,sans-serif';ctx.textAlign='center';ctx.fillStyle=color;ctx.fillText(L.name||LKNAME[ccId],w/2,17);ctx.font='600 11px Fredoka,sans-serif';ctx.fillStyle='#e7dafa';ctx.fillText(`${label} · Look ${(LOOKS[ccId].a||0)+1}`,w/2,h-12);return}
   const fr={K:[.61,.95],O:[.51,1.32],G:[.61,1.15],D:[.7,.95]}[ccId],name=LKNAME[ccId],kind=CCK[ccId],rank={sprout:0,sprouted:1,bloomed:2,fruited:3,'true-fruited':4,transformed:5}[form]??0,x=w/2,y=h*fr[0],sc=fr[1]*h/240;ctx.save();ctx.filter=lookFilter(ccId)||'none';
   let weaponPreview='';
@@ -6624,7 +6624,7 @@ function drawEmberFx(){if(!emFx.length&&!mirage)return;ctx.save();ctx.setTransfo
 {const _upE3=update;update=function(dt){_upE3(dt);try{emberSync();emberStoryTick(dt);emberAdultTick(dt);mirageTick(dt)}catch(e){console.error(e)}};const _drE3=draw;draw=function(){_drE3();try{drawEmberFx()}catch(e){}}}
 
 /* Customisation for Nyxara and Elder Nimbus */
-const ccFormsFor=id=>id==='E'?[['baby','Baby'],['adult','Adult'],['crown','Crowned']]:id==='C'?[['summoned','Storm Cloud'],['elder','Elder Nimbus']]:id==='F'?[['summoned','Fused Kiro'],['heart','Heart of the Balance']]:id==='T'?CCSUMMON:CCFORMS;
+const ccFormsFor=id=>id==='E'?[['baby','Baby'],['adult','Adult'],['crown','Crowned']]:id==='C'?[['summoned','Storm Cloud'],['elder','Elder Nimbus']]:id==='F'?[['summoned','Fused Kiro'],['heart','Heart of the Balance'],['unbound','Unbound Storm']]:id==='T'?CCSUMMON:CCFORMS;
 const ccChars=()=>['K','O','G','D','T','F','C','E'];
 function lookDrawId(id,fn){const L=LK(id);const f0=ctx.filter;const lf=lookFilter(id);if(lf)ctx.filter=lf;if(L.bodyColor)tintPass(fn,lookTint(id),lookGlow(id));else fn();ctx.filter=f0}
 
@@ -7020,7 +7020,7 @@ function heroAnchor(b){return (fusedSolo()||(typeof heroesHidden==='function'&&h
 function ccLock(id,form){const egg=!!((F&&F.egg)||(typeof EMBS!=='undefined'&&EMBS.egg));
   if(id==='E'&&form==='baby'&&!egg)return'Locked: defeat the Shadow of the Father, then find the egg in the Unified World.';
   if(id==='E'&&form==='adult'&&!emberAdult())return egg?"Locked: in New Game+, complete Nyxara's Act in Ashgrim's Hollow (enter Hell to begin).":'Locked: hatch Nyxara first, then complete her Act in New Game+.';
-  if(id==='F'&&form==='heart'&&!(typeof EMBS!=='undefined'&&EMBS.kFinal))return"Locked: finish Act 3 of Nyxara's Act II (New Game+); Kiro becomes the Heart of the Balance in the final battle.";   if(id==='E'&&form==='crown'&&!(typeof EMBS!=='undefined'&&EMBS.emberCrown))return"Locked: in New Game+, finish Nyxara's Choice (Act 2 of Nyxara's Act II (New Game+)).";   if(id==='C'&&form==='elder'&&!nimbusOn())return"Locked: the Storm Cloud grows up at the end of Nyxara's Act in Ashgrim's Hollow (New Game+).";
+  if(id==='F'&&form==='unbound'&&!(F&&F.ubSeen))return"Locked: as Ultimate Kiro (Heart of the Balance), unleash Unbound Storm once.";   if(id==='F'&&form==='heart'&&!(typeof EMBS!=='undefined'&&EMBS.kFinal))return"Locked: finish Act 3 of Nyxara's Act II (New Game+); Kiro becomes the Heart of the Balance in the final battle.";   if(id==='E'&&form==='crown'&&!(typeof EMBS!=='undefined'&&EMBS.emberCrown))return"Locked: in New Game+, finish Nyxara's Choice (Act 2 of Nyxara's Act II (New Game+)).";   if(id==='C'&&form==='elder'&&!nimbusOn())return"Locked: the Storm Cloud grows up at the end of Nyxara's Act in Ashgrim's Hollow (New Game+).";
   return''}
 {const _bc=buildCC;buildCC=function(){_bc.apply(this,arguments);try{
   const fs=ccFormsFor(ccId);$('ccForms').querySelectorAll('button').forEach(b=>{const lk=ccLock(ccId,b.dataset.form);if(lk&&!b.textContent.startsWith('🔒'))b.textContent='🔒 '+b.textContent});
@@ -7611,11 +7611,11 @@ kfFrontHit=function(x,y,face,mul,src){return 0};
     kfBowTick(dt);
     // Balance Strike is an independent automatic normal attack; Omni Slash keeps its own fixed timer.
     if(want&&any&&KF.cd<=dt){const tg=kfNear(P);const an=tg?Math.atan2(tg.y-(P.y-20),tg.x-P.x):(P.face>0?0:Math.PI);
-      kfWave(P.x,P.y-20,an,true);kfMinis();KF.pul.push({t:0},{t:.5});KF.pul.sort((a,b)=>a.t-b.t);KF.cd=1+1e-6;
+      kfWave(P.x,P.y-20,an,true);KF.hs=1;kfMinis();KF.pul.push({t:0},{t:.5});KF.pul.sort((a,b)=>a.t-b.t);KF.cd=1+1e-6;
       // Never change Omni Slash's locked facing or interrupt its five attack poses.
       if(KRB.age>=2){KF.an=an;P.face=Math.cos(an)<0?-1:1;KF.atk=.35;KRB.strike=0;}
     }
-    for(const c of KF.clones){if(c.cd<=dt){c.i=c.i||0;const an=KF.an+(KF.clones.indexOf(c)+1)*TAU/5;c.face=Math.cos(an)<0?-1:1;kfWave(c.x,c.y-20,an,false);c.atk=.35;c.cd=1+1e-6}}}
+    /* FIVEFOLD_SYNC_V1: the copies strike only when Kiro strikes */for(const c of KF.clones){if(KF.hs){c.i=c.i||0;const an=KF.an+(KF.clones.indexOf(c)+1)*TAU/5;c.face=Math.cos(an)<0?-1:1;kfWave(c.x,c.y-20,an,false);c.atk=.35;c.cd=1+1e-6}}KF.hs=0;}
   // the original tick still runs cooldowns, Fivefold Dawn, healing and Unbroken (its own front hit is now empty)
   const r=_kt.apply(this,arguments);kfTick2(dt);return r}}
 // screen-wide pulses become full-map judgement
@@ -9172,7 +9172,7 @@ var navFrameOk=false,navErr='';
   if(!navFrameOk&&state==='play'&&!dlg){try{const ot=objTarget();if(ot){ctx.save();ctx.setTransform(DPR,0,0,DPR,0,0);ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';ctx.filter='none';ctx.shadowBlur=0;try{drawNavHud(ot)}finally{ctx.restore()}}}catch(e){navErr=String(e).slice(0,120)}}
   if(ex)throw ex}}
 /* BUILD_TAG_V1: the pause menu shows which build is running, so an old cached copy is easy to spot */
-var KIRO_BUILD='v58-qa44';
+var KIRO_BUILD='v58-qa45';
 {const _pzB=pause;pause=function(){const r=_pzB.apply(this,arguments);try{let t=document.getElementById('buildTag');const ov=document.getElementById('pauseOv');if(ov&&!t){t=document.createElement('p');t.id='buildTag';t.style.cssText='margin:6px 0 0;font-size:11px;opacity:.55;text-align:center';const ms=document.getElementById('msRow');(ms&&ms.parentNode===ov.firstElementChild?ms:null);(ms?ms.after(t):ov.appendChild(t))}if(t)t.textContent='Build '+KIRO_BUILD+(navErr?' · arrow note: '+navErr:'')}catch(e){}return r}}
 
 /* NAV_CLEAR_V1: a target only counts as "on screen" when no button or card covers it */
@@ -10666,7 +10666,7 @@ function drawUB(){if(state!=='play'&&state!=='over')return;const on=ubOn();if(!o
   b.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();if(UB.on)return;if(UB.cd>0){toast('Unbound Storm recharges: '+Math.ceil(UB.cd*ubCdK())+'s','#ffffff');return}ubStart()});
   const _h=hud;hud=function(dt){const r=_h.apply(this,arguments);try{const show=!!(kFinalOn()&&state==='play'&&!dlg);if(b.hidden===show)b.hidden=!show;if(show){const th=document.getElementById('thunder').getBoundingClientRect();b.style.left=Math.round(th.left+th.width/2-33)+'px';b.style.top=Math.round(th.top-74)+'px';
     b.classList.toggle('cool',!UB.on&&UB.cd>0);b.classList.toggle('live',UB.on);const m=Math.floor(UB.t/60),sx=String(Math.floor(UB.t%60)).padStart(2,'0');const tx=UB.on?(UB.tc.t>0?'Silence':(UB.tc.cd>0?'Cuts '+Math.ceil(UB.tc.cd)+'s':m+':'+sx))+'\n'+Math.min(99999,UB.k)+' kills':UB.cd>0?Math.ceil(UB.cd*ubCdK())+'s\n'+Math.min(9999,UB.ck||0)+'/9999':'Unbound\nStorm';if(b.textContent!==tx)b.textContent=tx}}catch(x){}return r}})();
-{const _auUB=atlasUlts;atlasUlts=function(){const r=_auUB.apply(this,arguments);try{const d=document.getElementById('atlasUlt');if(d&&!d.querySelector('.ubHelp')){const x=document.createElement('details');x.className='ubHelp';x.innerHTML='<summary><b>Unbound Storm (Ultimate Kiro)</b></summary><p><span>How</span> Tap the rainbow button above Thunder while in Ultimate Kiro. Lasts 60 seconds. Then it recharges for 120 s, or sooner if he defeats 9,999 enemies first. His passives still apply.</p><p><span>Black holes</span> Every 3 s black holes cover the map. Enemies within 3 cm are pulled in (bosses are not pulled) and take 10x a second; the core deals 100x every 0.25 s.</p><p><span>Claw waves</span> His main attack becomes dark red claw waves with double the hits and a longer wave.</p><p><span>Thousand Cuts of Silence</span> Replaces Omni Slash (Thunder). Everything stops for 3 s while every enemy on the map takes 333x every 0.1 s, cut 30 times. Cooldown 6 s.</p>';d.appendChild(x)}}catch(e){}return r}}
+{const _auUB=atlasUlts;atlasUlts=function(){const r=_auUB.apply(this,arguments);try{const d=document.getElementById('atlasUlt');if(d&&!d.querySelector('.ubHelp')){const x=document.createElement('details');x.className='ubHelp';x.innerHTML='<summary><b>Unbound Storm (Ultimate Kiro)</b></summary><p><span>How</span> Tap the rainbow button above Thunder while in Ultimate Kiro. Lasts 60 seconds. Then it recharges for 120 s, or sooner if he defeats 9,999 enemies first. His passives still apply.</p><p><span>Black holes</span> Every 3 s black holes cover the map. Enemies within 3 cm are pulled in (bosses are not pulled) and take 10x a second; the core deals 100x every 0.25 s.</p><p><span>Balance Slash</span> His main attack (Balance Strike) becomes Balance Slash: two dark red claw waves, one right behind the other and 25% wider, so every enemy is hit twice.</p><p><span>Thousand Cuts of Silence</span> Replaces Omni Slash (Thunder). Everything stops for 3 s while every enemy on the map takes 333x every 0.1 s, cut 30 times. Cooldown 6 s.</p>';d.appendChild(x)}}catch(e){}return r}}
 
 /* UNBOUND_ART_V2: possessed eyes inside the face, the ponytail gives way to the burning unbound hair, softer ethereal black holes, cleaner claw marks */
 {const _afUB=afFace;afFace=function(o){const r=_afUB.apply(this,arguments);try{const p=window.__ubFace||0;if(p>0&&o&&o.front&&!o.fem){ctx.save();
@@ -10749,6 +10749,40 @@ var ubBeatV=0;
   if(ubOn()&&state==='play'&&!dlg&&ubScorch.length){const dm=KD()*5;for(const s2 of ubScorch){s2.k=(s2.k||0)-dt;if(s2.k>0)continue;s2.k=.2;for(const e of enemies){if(e.dead)continue;const dx=e.x-s2.x,dy=(e.y-s2.y)/.55,rr=s2.r+er(e)*.6;if(dx*dx+dy*dy<rr*rr)damage(e,dm,P,true)}}}}catch(x){}return r}}
 {const _drB2=draw;draw=function(){const r=_drB2.apply(this,arguments);try{if(ubBeatV>0&&(state==='play'||state==='over')){ctx.save();ctx.setTransform(DPR,0,0,DPR,0,0);const a=ubBeatV*ubBeatV*.32;const g=ctx.createRadialGradient(VW/2,VH/2,Math.min(VW,VH)*.2,VW/2,VH/2,Math.max(VW,VH)*.75);g.addColorStop(0,`rgba(20,0,6,${a*.4})`);g.addColorStop(1,`rgba(40,0,10,${a})`);ctx.fillStyle=g;ctx.fillRect(0,0,VW,VH);ctx.restore()}}catch(e){}return r}}
 {const _ueK=ubEnd;ubEnd=function(){const r=_ueK.apply(this,arguments);try{if(F&&!F.ubBack&&typeof dialog==='function'){F.ubBack=1;try{save()}catch(x){}dialog([['Kiro','Kyu...? (Kiro stares at his trembling paws as the last black smoke curls away.)',SP]])}}catch(e){}return r}}
+
+/* UB_COSMOS_V1: eclipses and dead suns float around Unbound Storm; customisation preview of the form */
+function ccUbForce(on,fn){if(!on)return fn();const o1=ubOn,tr=UB.tr,out=UB.out;ubOn=()=>true;UB.tr=0;UB.out=0;try{return fn()}finally{ubOn=o1;UB.tr=tr;UB.out=out}}
+const ubSpr={};
+function ubSprite(kind){if(ubSpr[kind])return ubSpr[kind];const c=document.createElement('canvas'),S=128;c.width=c.height=S;const g=c.getContext('2d'),m=S/2;
+  if(kind==='ecl'){/* corona */let r=g.createRadialGradient(m,m,S*.2,m,m,S*.5);r.addColorStop(0,'rgba(255,245,230,.95)');r.addColorStop(.12,'rgba(255,200,160,.7)');r.addColorStop(.35,'rgba(200,20,50,.45)');r.addColorStop(.7,'rgba(90,0,60,.18)');r.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=r;g.fillRect(0,0,S,S);
+    g.strokeStyle='rgba(255,220,200,.35)';g.lineWidth=1.2;for(let k=0;k<16;k++){const a=k/16*Math.PI*2+(k%3)*.13,l=S*(.3+((k*37)%11)/45);g.beginPath();g.moveTo(m+Math.cos(a)*S*.22,m+Math.sin(a)*S*.22);g.lineTo(m+Math.cos(a)*l,m+Math.sin(a)*l);g.stroke()}
+    g.fillStyle='#000';g.beginPath();g.arc(m,m,S*.215,0,Math.PI*2);g.fill();g.strokeStyle='rgba(255,250,240,.9)';g.lineWidth=1.5;g.beginPath();g.arc(m,m,S*.218,0,Math.PI*2);g.stroke();
+    /* diamond-ring bead */const b=g.createRadialGradient(m+S*.15,m-S*.155,0,m+S*.15,m-S*.155,S*.09);b.addColorStop(0,'rgba(255,255,255,1)');b.addColorStop(.3,'rgba(255,230,210,.7)');b.addColorStop(1,'rgba(255,200,180,0)');g.fillStyle=b;g.fillRect(0,0,S,S)}
+  else{/* dead sun: cold ash sphere with dying embers in its cracks */let r=g.createRadialGradient(m,m,S*.25,m,m,S*.5);r.addColorStop(0,'rgba(120,20,10,.45)');r.addColorStop(.5,'rgba(60,5,10,.2)');r.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=r;g.fillRect(0,0,S,S);
+    r=g.createRadialGradient(m-S*.08,m-S*.09,S*.02,m,m,S*.27);r.addColorStop(0,'#5a4640');r.addColorStop(.45,'#2a1c1c');r.addColorStop(1,'#0a0406');g.fillStyle=r;g.beginPath();g.arc(m,m,S*.26,0,Math.PI*2);g.fill();
+    g.save();g.beginPath();g.arc(m,m,S*.26,0,Math.PI*2);g.clip();g.lineCap='round';let sd=7;const R=()=>(sd=(sd*9301+49297)%233280)/233280;
+    for(let k=0;k<7;k++){let x=m+(R()-.5)*S*.4,y=m+(R()-.5)*S*.4;g.beginPath();g.moveTo(x,y);for(let q=0;q<4;q++){x+=(R()-.5)*S*.16;y+=(R()-.5)*S*.16;g.lineTo(x,y)}g.strokeStyle='rgba(255,70,20,.55)';g.lineWidth=2.4;g.stroke();g.strokeStyle='rgba(255,170,90,.8)';g.lineWidth=.8;g.stroke()}
+    g.fillStyle='rgba(0,0,0,.45)';g.beginPath();g.arc(m+S*.1,m+S*.08,S*.24,0,Math.PI*2);g.fill();g.restore();
+    g.strokeStyle='rgba(150,40,30,.5)';g.lineWidth=1;g.beginPath();g.arc(m,m,S*.262,0,Math.PI*2);g.stroke()}
+  return ubSpr[kind]=c}
+/* orbiting bodies around Kiro (his own coordinates; centre of his chest) */
+const UB_ORB=[];for(let i=0;i<14;i++)UB_ORB.push({k:i%5===1||i%5===3?'dead':'ecl',rx:70+((i*29)%80),ry:.32+((i*13)%10)/40,sp:(.18+((i*7)%9)/30)*(i%2?1:-1),ph:i*2.39,sz:10+((i*17)%16),bob:i*1.3,cy:-80-((i*11)%40)});
+function ubOrbits(front,p){if(p<=0)return;const t=time,n=fxLow?7:UB_ORB.length;for(let i=0;i<n;i++){const b=UB_ORB[i],a=b.ph+t*b.sp,z=Math.sin(a);if(front!==(z>=0))continue;
+  const x=Math.cos(a)*b.rx,y=b.cy+z*b.rx*b.ry+Math.sin(t*1.1+b.bob)*5,sc=(.72+.28*(z+1)/2)*b.sz/32,sz=128*sc*.5;
+  ctx.save();ctx.globalAlpha=p*(front?.85:.7);ctx.translate(x,y);ctx.rotate(b.k==='dead'?t*.15*b.sp:0);ctx.drawImage(ubSprite(b.k),-sz/2,-sz/2,sz,sz);ctx.restore()}}
+{const _dkCO=drawKiroFinal;drawKiroFinal=function(o){o=o||{};let p=0;try{p=ubOn()?Math.min(1,1-UB.tr/1.6):(UB.out>0?UB.out/1.6:0)}catch(e){}if(o.ghost||p<=0)return _dkCO.apply(this,arguments);
+  try{ubOrbits(false,p)}catch(e){}const r=_dkCO.apply(this,arguments);try{ubOrbits(true,p)}catch(e){}return r}}
+/* far away in the sky: huge eclipses and dead suns drifting slowly across the battlefield */
+const UB_SKY=[];for(let i=0;i<9;i++)UB_SKY.push({k:i%3===1?'dead':'ecl',u:((i*0.37)%1),v:((i*0.61+.13)%1),sz:90+((i*53)%120),vx:(i%2?1:-1)*(4+i%4*2),vy:(i%3-1)*3,par:.12+((i*7)%5)/40});
+{const _dgCO=drawGround;drawGround=function(){const r=_dgCO.apply(this,arguments);try{if(!ubOn()||state==='cine')return r;const p=Math.min(1,1-UB.tr/1.6);if(p<=0)return r;
+  ctx.save();ctx.setTransform(DPR,0,0,DPR,0,0);const n=fxLow?4:UB_SKY.length,W=VW+400,H=VH+400;
+  for(let i=0;i<n;i++){const b=UB_SKY[i];let x=((b.u*W+time*b.vx-cam.x*b.par)%W+W)%W-200,y=((b.v*H+time*b.vy-cam.y*b.par)%H+H)%H-200;const sz=b.sz*(1+.04*Math.sin(time*.7+i));
+    ctx.globalAlpha=.55*p;ctx.save();ctx.translate(x,y);if(b.k==='dead')ctx.rotate(time*.03*(i%2?1:-1));ctx.drawImage(ubSprite(b.k),-sz/2,-sz/2,sz,sz);ctx.restore()}
+  ctx.restore()}catch(e){}return r}}
+
+/* UB_BSLASH_V1: Unbound Storm's main attack is called Balance Slash on the Zap button */
+{const _hBS=hud;hud=function(dt){const r=_hBS.apply(this,arguments);try{const tx=document.getElementById('shockTxt');if(!tx)return r;const on=ubOn();
+  if(on){if(tx.textContent!=='Balance\nSlash')tx.textContent='Balance\nSlash';try{last.shockTxt=null}catch(x){}}}catch(e){}return r}}
 }
 </script>
 </body>

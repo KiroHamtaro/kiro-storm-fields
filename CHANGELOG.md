@@ -1,5 +1,12 @@
 # Changelog
 
+## v58-qa45 (2026-12-28)
+- Unbound Storm: eclipses and dead suns orbit Kiro, and huge ones drift slowly across the battlefield.
+- Unbound Storm's main attack is now called Balance Slash (Zap button and Atlas).
+- Character customisation: the Fusion All tab is now "Ultimate Forms" and has a third form, Unbound Storm (unlocks after using Unbound Storm once).
+- Fivefold Dawn: the four copies now swing only when Kiro swings his main attack (Balance Strike / Balance Slash), all together, instead of on their own timer.
+- Test updated: the customisation check expects the new Unbound Storm form.
+
 ## v58-qa44 (2026-12-28)
 - Fix: with recharge cuts (Infernal Armour, star power, rarity), the Unbound Storm button and its "recharges" message showed the uncut time (for example 120 s when the real wait was 60 s). They now show the real wait, matching the World Atlas.
 
