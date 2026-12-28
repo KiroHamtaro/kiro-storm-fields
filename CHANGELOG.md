@@ -1,5 +1,8 @@
 # Changelog
 
+## v58-qa44 (2026-12-28)
+- Fix: with recharge cuts (Infernal Armour, star power, rarity), the Unbound Storm button and its "recharges" message showed the uncut time (for example 120 s when the real wait was 60 s). They now show the real wait, matching the World Atlas.
+
 ## v58-qa43 (2026-12-28)
 - Omni Slash: every one of the 10 strikes now has its own electric crackle, and the 10th lands with a deep boom.
 - Unbound Storm: the screen edges darken briefly with each heartbeat; Kiro's scorched footprints now burn enemies that stand on them (5x a second).
