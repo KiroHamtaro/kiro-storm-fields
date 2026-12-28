@@ -640,10 +640,10 @@ F.egg=false;updatePartyBars();return cards[3].style.display==='none'&&cards.slic
 const front={...e,id:124,x:P.x+60,y:P.y+20},far={...e,id:125,x:WORLD-10,y:WORLD-20},back={...e,id:126,x:P.x-120};
 enemies=[front,far,back];let hits=[];teamHit=(q,d)=>hits.push([q.id,d]);KRB.land=land;
 for(let i=0;i<200;i++){kfRainbowTick(.01,true,true);kfRainbowBolts(.01)}
-if(hits.filter(h=>h[0]===124).length!==5||hits.filter(h=>h[0]===125).length!==5||hits.some(h=>h[0]===126)||hits.some(h=>!nearEq(h[1],KD()*5)))return false;
+if(hits.filter(h=>h[0]===124).length!==10||hits.filter(h=>h[0]===125).length!==10||hits.some(h=>h[0]===126)||hits.some(h=>!nearEq(h[1],KD()*5)))return false;
 if(!nearEq(front.max,1e5)||!nearEq(far.max,1e5)||kfWeakRatio(back)!==1)return false;
 for(let i=0;i<95;i++){kfRainbowTick(.01,true,true);kfRainbowBolts(.01)}
-if(hits.length!==10)return false;
+if(hits.length!==20)return false;
 kfWeakTick(9);if(!front.kfWeak)return false;kfWeakTick(1.1);
 return nearEq(front.max,1e9)&&nearEq(front.hp,1e9)&&kfWeakRatio(front)===1
 """,
@@ -663,9 +663,9 @@ return kFinalOn()&&KF.cT>0&&KRB.bolts.length>0&&KRB.bolts[0].face===-1&&playerHi
 EMBS.kFinal=true;kfMode='on';auto=true;e.x=P.x+220;e.y=P.y;e.hp=e.max=1e99;KF.ccd=999;KF.cd=0;thunderWant=true;
 let hits=[];teamHit=(q,d)=>hits.push([d,KD()]);let waves=0,omni=0;const _w=kfWave,_r=kfRainbowStrike;kfWave=function(...args){if(args[3])waves++;return _w(...args)};kfRainbowStrike=function(...args){omni++;return _r(...args)};
 for(let i=0;i<200;i++){kfTick(.01);kfRainbowBolts(.01)}
-if(waves!==2||omni!==5||!hits.some(([d,k])=>nearEq(d,k*100))||!hits.some(([d,k])=>nearEq(d,k*5))||!hits.some(([d,k])=>nearEq(d,k*20)))return [waves,omni,hits.map(([d,k])=>d/k)];
+if(waves!==2||omni!==10||!hits.some(([d,k])=>nearEq(d,k*100))||!hits.some(([d,k])=>nearEq(d,k*5))||!hits.some(([d,k])=>nearEq(d,k*20)))return [waves,omni,hits.map(([d,k])=>d/k)];
 auto=false;for(let i=0;i<120;i++){kfTick(.01);kfRainbowBolts(.01)}
-if(waves!==2||omni!==5)return false;
+if(waves!==2||omni!==10)return false;
 kfMode='off';kfTick(.01);return KF.waves.length===0&&KF.pul.length===0&&KF.minis.length===0;
 """,
     "Normal wave respects automatic setting and transition": """
@@ -719,10 +719,10 @@ EMBS.kFinal=true;kfMode='on';auto=true;KF.ccd=99;KF.cd=99;KRB.land=land;KRB.age=
 let n=0;const old=kfRainbowStrike;kfRainbowStrike=function(...a){n++;return old(...a)};
 for(let i=0;i<100;i++)kfTick(.01);
 if(n!==0)return false;
-thunderWant=true;for(let i=0;i<200;i++)kfTick(.01);if(n!==5)return false;
-thunderWant=true;kfTick(.01);if(n!==5)return false;
-for(let i=0;i<399;i++)kfTick(.01);if(n!==5)return false;
-thunderWant=true;kfTick(.01);return n===6&&KRB.age<.1;
+thunderWant=true;for(let i=0;i<200;i++)kfTick(.01);if(n!==10)return false;
+thunderWant=true;kfTick(.01);if(n!==10)return false;
+for(let i=0;i<399;i++)kfTick(.01);if(n!==10)return false;
+thunderWant=true;kfTick(.01);return n===11&&KRB.age<.1;
 """,
     'Fivefold Dawn passive without Auto or enemies': """
 EMBS.kFinal=true;kfMode='on';auto=false;enemies=[];KF.ccd=0;

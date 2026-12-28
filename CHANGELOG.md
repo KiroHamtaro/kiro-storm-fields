@@ -1,5 +1,13 @@
 # Changelog
 
+## v58-qa41 (2026-12-28)
+- Ultimate Kiro's Omni Slash now strikes 10 times in the same 2 seconds (was 5). Every strike throws twice as many lightning bolts (10 instead of 5; the final strike 20), and the frenzy at the end has twice the lightning too.
+- Unbound Storm:
+  - Thousand Cuts of Silence uses a darker set of colours: near-black, deep crimson, dark violet, ash grey and blood red. The silence is deeper, with a crimson edge, and the title is blood red.
+  - A slow, heavy heartbeat thumps while the form lasts, quickening in its last 10 seconds.
+  - He leaves scorched footprints where he walks: black burns with glowing crimson cracks that fade after 4 seconds.
+  - The Atlas help page shows the live recharge time, with how much your cooldown cuts take off.
+
 ## v58-qa40 (2026-12-28)
 - Unbound Storm:
   - First time only: a short scene where the narrator who drew Kiro watches him come undone.

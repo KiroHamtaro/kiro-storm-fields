@@ -8316,10 +8316,10 @@ function queenChains(T){const pool=enemies.filter(e=>!e.dead&&!(e.hd1>0)&&d2(e,T
  if(!pool.length)return false;T.face=pool[0].x<T.x?-1:1;T.ha=.25;for(let i=0;i<pool.length;i++){const e=pool[i];queenFx('chain',e.x,e.y,30,{sx:T.x,sy:T.y-50,target:e,idx:i});teamHit(e,a2d()*3,G);e.slow=Math.max(e.slow||0,3)}return true}
 function kfRainbowStrike(i,face){const x=P.x,y=P.y,edge=face>0?WORLD:0;KRB.bolts.push({x,y,visualStart:Math.max(P.r*2.8,finalBodyScale(-KIRO_FACE_Y)*135),edge,face,i,t:0,T:.55,hit:new Set(),dmg:KD()*5});KF.atk=.35;KRB.strike=i;KF.an=face>0?0:Math.PI;P.face=face}
 function kfRainbowTick(dt,want,any,autoAim=true){
- if(KRB.land!==land){KRB.land=land;KRB.bolts.length=0;KRB.count=5}
+ if(KRB.land!==land){KRB.land=land;KRB.bolts.length=0;KRB.count=10}
  if(KRB.age>=6-1e-8){KRB.age=6;if(!want||!any)return;const e=autoAim?kfNear(P):null;KRB.face=e?(e.x<P.x?-1:1):(P.face||1);KRB.age=0;KRB.count=0}
  KRB.age=Math.min(6,KRB.age+dt);
- while(KRB.count<5&&KRB.age+1e-7>=KRB.count*.4){kfRainbowStrike(KRB.count,KRB.face);KRB.count++}
+ while(KRB.count<10&&KRB.age+1e-7>=KRB.count*.2){kfRainbowStrike(KRB.count<9?KRB.count%4:4,KRB.face);KRB.count++}
 }
 function kfRainbowBolts(dt){for(const b of KRB.bolts){b.t+=dt;const u=Math.min(1,b.t/.1),screen=Math.min(Math.abs(b.edge-b.x),VW/cam.s*.9),dist=u<.5?screen*(u*2):screen+(Math.abs(b.edge-b.x)-screen)*((u-.5)*2);
    b.end=b.x+b.face*dist;for(const e of enemies){if(e.dead||b.hit.has(e)||((e.x-b.x)*b.face)<0||((e.x-b.end)*b.face)>0)continue;b.hit.add(e);teamHit(e,b.dmg,P);if(!e.dead)kfApplyWeak(e)}}
@@ -9175,7 +9175,7 @@ var navFrameOk=false,navErr='';
   if(!navFrameOk&&state==='play'&&!dlg){try{const ot=objTarget();if(ot){ctx.save();ctx.setTransform(DPR,0,0,DPR,0,0);ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';ctx.filter='none';ctx.shadowBlur=0;try{drawNavHud(ot)}finally{ctx.restore()}}}catch(e){navErr=String(e).slice(0,120)}}
   if(ex)throw ex}}
 /* BUILD_TAG_V1: the pause menu shows which build is running, so an old cached copy is easy to spot */
-var KIRO_BUILD='v58-qa40';
+var KIRO_BUILD='v58-qa41';
 {const _pzB=pause;pause=function(){const r=_pzB.apply(this,arguments);try{let t=document.getElementById('buildTag');const ov=document.getElementById('pauseOv');if(ov&&!t){t=document.createElement('p');t.id='buildTag';t.style.cssText='margin:6px 0 0;font-size:11px;opacity:.55;text-align:center';const ms=document.getElementById('msRow');(ms&&ms.parentNode===ov.firstElementChild?ms:null);(ms?ms.after(t):ov.appendChild(t))}if(t)t.textContent='Build '+KIRO_BUILD+(navErr?' · arrow note: '+navErr:'')}catch(e){}return r}}
 
 /* NAV_CLEAR_V1: a target only counts as "on screen" when no button or card covers it */
@@ -9800,7 +9800,7 @@ function drawRainbowBolts(){if(state!=='play'&&state!=='over')return;const flick
     const tipW=b.x+b.face*(b.visualStart||P.r*2.8),[tx,ty]=scr(tipW,b.y-(P.r||20)*.3),[ex]=scr(b.end,b.y),reach=Math.abs(ex-tx);
     const split=0,sx=tx+b.face*split,col=RB_COL[(b.i*2)%7],w=b.i===4?16:11;
     
-    const nb=(fxLow?3:5)*(b.i===4?2:1);for(let k=0;k<nb;k++){const spread=(k/(nb-1)-.5)*2.1+(b.i-2)*.07,a=b.face>0?spread:Math.PI-spread,L=Math.hypot(VW,VH)*Math.min(1,.55+u*4)/Math.max(.35,Math.cos(spread));
+    const nb=(fxLow?6:10)*(b.i===4?2:1);for(let k=0;k<nb;k++){const spread=(k/(nb-1)-.5)*2.1+(b.i-2)*.07,a=b.face>0?spread:Math.PI-spread,L=Math.hypot(VW,VH)*Math.min(1,.55+u*4)/Math.max(.35,Math.cos(spread));
       const ux=sx+Math.cos(a)*L,uy=ty+Math.sin(a)*L,cl=1;
       rbBolt(sx,ty,sx+(ux-sx)*Math.max(.05,cl),ty+(uy-ty)*Math.max(.05,cl),w*.8,RB_COL[(b.i*2+k+1)%7],.45*fade,flick*17+b.i*5+k,2)}
     ctx.globalAlpha=.7*fade;const g=ctx.createRadialGradient(tx,ty,0,tx,ty,26);g.addColorStop(0,'#fff');g.addColorStop(1,'rgba(255,255,255,0)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(tx,ty,26,0,TAU);ctx.fill()}
@@ -9821,7 +9821,7 @@ function rbAddScorch(){const D=Math.hypot(VW,VH)/cam.s,n=fxLow?6:12;for(let k=0;
   for(const e of enemies)if(e.rbF>0)e.rbF-=dt}catch(x){}return r}}
 {const _ksR=kfRainbowStrike;kfRainbowStrike=function(i,face){const r=_ksR.apply(this,arguments);try{rbCrackle(i===4?9:5)}catch(x){}return r}}
 {const _kbR=kfRainbowBolts;kfRainbowBolts=function(dt){const before=new Map();for(const b of KRB.bolts)before.set(b,new Set(b.hit));const r=_kbR.apply(this,arguments);try{
-  for(const [b,old] of before){const tip=b.x+b.face*(b.visualStart||P.r*2.8),nb=(fxLow?3:5)*(b.i===4?2:1);for(const e of b.hit)if(!old.has(e)){
+  for(const [b,old] of before){const tip=b.x+b.face*(b.visualStart||P.r*2.8),nb=(fxLow?6:10)*(b.i===4?2:1);for(const e of b.hit)if(!old.has(e)){
     const ang=Math.atan2(e.y-b.y,Math.max(1,(e.x-tip)*b.face)),q=Math.max(0,Math.min(nb-1,Math.round((ang/2.1+.5)*(nb-1))));e.rbF=.3;e.rbC=RB_COL[(b.i*2+q+1)%7]}}}catch(x){}return r}}
 function drawRainbowExtra(){ctx.save();ctx.setTransform(DPR,0,0,DPR,0,0);ctx.globalCompositeOperation='lighter';
   for(const s of rbScorch){const [x,y]=scr(s.x,s.y);if(x<-40||y<-40||x>VW+40||y>VH+40)continue;const a=s.t/s.T,R=s.r*cam.s;ctx.globalAlpha=.45*a;
@@ -9840,7 +9840,7 @@ var fbForceGold=false,fbMassBusy=false,goldCdT=0,goldGoldSeen=null;function gold
   return _ffM.apply(this,arguments)}}
 function goldZeroCd(){try{cdCut(99)}catch(e){}try{P.tcd=0;P.cd=0;P.omniCd=0;if(P.omniUses!=null)P.omniUses=5}catch(e){}
   try{for(const b of[O,G,D])if(b){b.c5=0;b.c4=0}}catch(e){}try{if(typeof JFcd!=='undefined')JFcd=0}catch(e){}
-  try{if(typeof EMT!=='undefined'&&EMT)EMT.c5=0}catch(e){}try{if(typeof KRB!=='undefined'&&KRB.count>=5)KRB.age=6}catch(e){}}
+  try{if(typeof EMT!=='undefined'&&EMT)EMT.c5=0}catch(e){}try{if(typeof KRB!=='undefined'&&KRB.count>=10)KRB.age=6}catch(e){}}
 {const _upGC=update;update=function(dt){const r=_upGC.apply(this,arguments);try{const g=(F&&F.fbGold)||0;if(goldGoldSeen===null)goldGoldSeen=g;
   if(g>goldGoldSeen){goldGoldSeen=g;if(!(goldCdT>0))toast('Golden blow: no cooldowns for 10 seconds!','#ffe066');goldCdT=10}
   if(goldCdT>0){goldCdT-=dt;goldZeroCd()}
@@ -10117,7 +10117,7 @@ function goldZeroCd(){const M=.5,cap=(o,k)=>{if(o&&typeof o[k]==='number'&&o[k]>
   try{for(const b of[O,G,D])if(b)for(const k of['c2','c3','c4','c5'])cap(b,k)}catch(e){}
   try{for(const k of['tcd','cd','omniCd'])cap(P,k)}catch(e){}try{if(typeof JFcd!=='undefined'&&JFcd>M)JFcd=M}catch(e){}
   try{if(typeof EMT!=='undefined'&&EMT)cap(EMT,'c5')}catch(e){}try{if(typeof CE!=='undefined')for(const k of['tcd','wcd','ecd'])cap(CE,k)}catch(e){}
-  try{if(typeof EMU!=='undefined'&&EMU.cd)EMU.cd=EMU.cd.map(v=>Math.min(v,M))}catch(e){}try{if(typeof KRB!=='undefined'&&KRB.count>=5)KRB.age=Math.max(KRB.age,6)}catch(e){}}
+  try{if(typeof EMU!=='undefined'&&EMU.cd)EMU.cd=EMU.cd.map(v=>Math.min(v,M))}catch(e){}try{if(typeof KRB!=='undefined'&&KRB.count>=10)KRB.age=Math.max(KRB.age,6)}catch(e){}}
 var ulEmb=[];
 {const _upPh=update;update=function(dt){const r=_upPh.apply(this,arguments);try{for(const c of ulCrack)for(const k of c.rocks||[]){if(k.done&&!k.emb){k.emb=1;const n=fxLow?4:9;for(let i=0;i<n;i++){const a=rnd(-Math.PI,0),v=rnd(80,220);ulEmb.push({x:k.tx,y:k.ty,vx:Math.cos(a)*v,vy:Math.sin(a)*v,t:rnd(.5,.9),T:.9,r:rnd(2,4),sk:i<2?(i?1:-1):0})}}}
   for(const e of ulEmb){e.t-=dt;e.x+=e.vx*dt;e.y+=e.vy*dt;e.vy+=300*dt}ulEmb=ulEmb.filter(e=>e.t>0)}catch(x){}return r}}
@@ -10161,7 +10161,7 @@ var omniFz=null,omniPrev4=false,sinCrown=null,sinChimeT=0,gfPrev=null,mirPrev=nu
   }catch(x){}return r}}
 function drawOmniSinTop(){if(state!=='play'&&state!=='over')return;
   ctx.save();ctx.setTransform(DPR,0,0,DPR,0,0);ctx.globalCompositeOperation='lighter';
-  if(omniFz){const f=Math.floor(time*20),n=fxLow?3:6,[px]=scr(P.x+omniFz.face*P.r*2.8,P.y),cols=['#ff315b','#ff9d32','#fff05b','#4dff95','#43c9ff','#a66bff'];
+  if(omniFz){const f=Math.floor(time*20),n=fxLow?6:12,[px]=scr(P.x+omniFz.face*P.r*2.8,P.y),cols=['#ff315b','#ff9d32','#fff05b','#4dff95','#43c9ff','#a66bff'];
     for(let k=0;k<n;k++){const R=rbRand(f*13+k+omniFz.seed),x=omniFz.face>0?px+R()*(VW-px):R()*px,up=R()<.5;rbBolt(x,up?0:VH,x+(R()-.5)*80,up?VH:0,9,cols[(k+f)%6],.55*Math.min(1,omniFz.t/.3),f*7+k,2)}}
   if(typeof sinMini!=='undefined'&&sinMini){for(const m of sinMini.l){const tr=m.tr||[];for(let i=0;i<tr.length;i++){const u=(time-tr[i][2])/.35,[x,y]=scr(tr[i][0],tr[i][1]-12);ctx.globalAlpha=Math.max(0,1-u)*.5;const R=(26-16*u)*Math.max(.7,cam.s);const g=ctx.createRadialGradient(x,y,0,x,y,R);g.addColorStop(0,m.c);g.addColorStop(1,m.c+'00');ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,R,0,TAU);ctx.fill()}}}
   ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';ctx.restore();
@@ -10618,7 +10618,7 @@ function ubHoleAt(e){const S=UB.hS;if(!S)return null;const ix=Math.floor(e.x/S),
     /* Thousand Cuts of Silence */
     UB.tc.cd=Math.max(0,UB.tc.cd-dt);
     if(UB.tc.t>0){UB.tc.t-=dt;UB.tc.tk-=dt;for(const e of enemies)if(!e.dead){e.frz=Math.max(e.frz||0,.2);e.ab=Math.max(e.ab||0,.2)}try{if(typeof shots!=='undefined')for(const s2 of shots)if(s2&&s2.own!==P){s2.vx=(s2.vx||0)*.0;s2.vy=(s2.vy||0)*.0}}catch(x){}
-      while(UB.tc.tk<=0&&UB.tc.t>-.05){UB.tc.tk+=.1;const C=['255,255,255','20,20,20','255,210,80','255,50,70','170,90,255'];let nv=0;
+      while(UB.tc.tk<=0&&UB.tc.t>-.05){UB.tc.tk+=.1;const C=['8,0,10','110,0,22','60,0,100','150,150,150','200,0,40'];let nv=0;
         for(const e of enemies.slice()){if(e.dead)continue;damage(e,dm*333,P,true);if(nv<(fxLow?20:45)&&Math.abs(e.x-cam.x)<VW/cam.s*.6&&Math.abs(e.y-cam.y)<VH/cam.s*.6){nv++;const R=er(e)*1.8+30;UB.cuts.push({x:e.x,y:e.y,a:Math.random()*Math.PI,L:R,c:C[(Math.random()*5)|0],t:.22,T:.22})}}}
       if(UB.tc.t<=0){UB.tc.t=0;UB.tc.cd=6;flash=Math.max(flash,.35)}}}
   }catch(x){}return r}}
@@ -10643,9 +10643,9 @@ function drawUB(){if(state!=='play'&&state!=='over')return;const on=ubOn();if(!o
       ctx.globalCompositeOperation='lighter';for(const [rr,al,w] of [[.27,.9,1.4],[.31,.35,4],[.36,.15,8]]){ctx.globalAlpha=life*al;ctx.strokeStyle=`hsla(${(time*40+h.ph*60)%360},80%,92%,1)`;ctx.lineWidth=w;ctx.beginPath();ctx.arc(x,y,r*rr,0,TAU);ctx.stroke()}if(!fxLow)for(let k=0;k<5;k++){const an=-sp*2+k*1.26,rr=r*(.08+.12*((k*.3+time*.4)%1));ctx.globalAlpha=life*.8;ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(x+Math.cos(an)*rr,y+Math.sin(an)*rr,.9,0,TAU);ctx.fill()}ctx.globalAlpha=life*.9;ctx.fillStyle='rgba(255,255,255,.95)';ctx.beginPath();ctx.arc(x+Math.cos(sp*2)*r*.08,y+Math.sin(sp*2)*r*.04,1.6,0,TAU);ctx.fill()}
     /* streaks on enemies being sucked */
     ctx.globalCompositeOperation='lighter';ctx.strokeStyle='rgba(220,200,255,.6)';ctx.lineWidth=1.5;let ns=0;for(const e of enemies){if(e.dead||ns>40)continue;const q=ubHoleAt(e);if(!q||q[1]>3*CM())continue;ns++;const [x,y]=scr(e.x,e.y),[hx,hy]=scr(q[0].x,q[0].y);ctx.globalAlpha=.5;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+(hx-x)*.6,y+(hy-y)*.6);ctx.stroke()}}
-  if(on&&UB.tc.t>0){ctx.globalCompositeOperation='saturation';ctx.globalAlpha=.92;ctx.fillStyle='#808080';ctx.fillRect(0,0,VW,VH);ctx.globalCompositeOperation='source-over';ctx.globalAlpha=.25;ctx.fillStyle='#000';ctx.fillRect(0,0,VW,VH);
-    ctx.globalAlpha=1;ctx.font='700 22px Fredoka,sans-serif';ctx.textAlign='center';ctx.lineWidth=5;ctx.strokeStyle='#000';const tt='THOUSAND CUTS OF SILENCE';ctx.strokeText(tt,VW/2,VH*.18);ctx.fillStyle='#fff';ctx.fillText(tt,VW/2,VH*.18)}
-  for(const c of UB.cuts){const [x,y]=scr(c.x,c.y),L=c.L*cam.s,u=1-c.t/c.T,a=1-u;ctx.save();ctx.translate(x,y);ctx.rotate(c.a);const ext=L*(.4+.8*Math.min(1,u*4));ctx.globalCompositeOperation=c.c==='20,20,20'?'source-over':'lighter';ctx.globalAlpha=a;ctx.strokeStyle=`rgba(${c.c},1)`;ctx.lineWidth=4*(1-u)+1;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(-ext,0);ctx.lineTo(ext,0);ctx.stroke();if(c.c!=='20,20,20'){ctx.strokeStyle='rgba(255,255,255,.9)';ctx.lineWidth=1.2;ctx.stroke()}ctx.restore()}
+  if(on&&UB.tc.t>0){ctx.globalCompositeOperation='saturation';ctx.globalAlpha=.92;ctx.fillStyle='#808080';ctx.fillRect(0,0,VW,VH);ctx.globalCompositeOperation='source-over';ctx.globalAlpha=.45;ctx.fillStyle='#050008';ctx.fillRect(0,0,VW,VH);{const g=ctx.createRadialGradient(VW/2,VH/2,Math.min(VW,VH)*.25,VW/2,VH/2,Math.max(VW,VH)*.7);g.addColorStop(0,'rgba(60,0,15,0)');g.addColorStop(1,'rgba(60,0,15,.55)');ctx.globalAlpha=1;ctx.fillStyle=g;ctx.fillRect(0,0,VW,VH)}
+    ctx.globalAlpha=1;ctx.font='700 22px Fredoka,sans-serif';ctx.textAlign='center';ctx.lineWidth=5;ctx.strokeStyle='#000';const tt='THOUSAND CUTS OF SILENCE';ctx.strokeText(tt,VW/2,VH*.18);ctx.fillStyle='#d4143c';ctx.fillText(tt,VW/2,VH*.18)}
+  for(const c of UB.cuts){const [x,y]=scr(c.x,c.y),L=c.L*cam.s,u=1-c.t/c.T,a=1-u;ctx.save();ctx.translate(x,y);ctx.rotate(c.a);const ext=L*(.4+.8*Math.min(1,u*4));const dk=c.c==='8,0,10'||c.c==='110,0,22'||c.c==='60,0,100';ctx.globalCompositeOperation=dk?'source-over':'lighter';ctx.globalAlpha=a;ctx.strokeStyle=`rgba(${c.c},1)`;ctx.lineWidth=4*(1-u)+1;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(-ext,0);ctx.lineTo(ext,0);ctx.stroke();if(!dk){ctx.strokeStyle='rgba(255,220,225,.75)';ctx.lineWidth=1;ctx.stroke()}else{ctx.globalCompositeOperation='lighter';ctx.strokeStyle='rgba(160,0,40,.55)';ctx.lineWidth=1;ctx.stroke()}ctx.restore()}
   ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';ctx.restore()}
 {const _drUB=draw;draw=function(){const r=_drUB.apply(this,arguments);try{drawUB()}catch(e){}return r}}
 /* the possessed body */
@@ -10724,6 +10724,20 @@ function ubDarkFlame(x,y,w,h,ph,a){const fl=Math.sin(time*9+ph)*.18,tip=Math.sin
 function ubCdK(){try{return Math.max(.1,(typeof cdM==='function'?cdM():1)*(typeof infOn==='function'&&infOn()?.5:1))}catch(e){return 1}}
 {const _ccUB=cdCut;cdCut=function(f){const r=_ccUB.apply(this,arguments);try{if(!UB.on&&UB.cd>0&&f>0)UB.cd=Math.max(0,UB.cd-120*cdM()*f)}catch(e){}return r}}
 {const _gzUB=goldZeroCd;goldZeroCd=function(){const r=_gzUB.apply(this,arguments);try{if(!UB.on&&UB.cd>.5)UB.cd=.5}catch(e){}return r}}
+
+/* UB_MORE_V1: a heartbeat while the Unbound Storm lasts, scorched footprints, and the Atlas shows the live recharge time */
+var ubHB=0,ubScorch=[],ubLastStep=null;
+{const _upHB2=update;update=function(dt){const r=_upHB2.apply(this,arguments);try{
+  if(ubOn()&&state==='play'&&!dlg){ubHB-=dt;if(ubHB<=0){ubHB=UB.t<10?.55:.9;try{if(typeof fateSndOK==='function'&&fateSndOK()){const t=AC.currentTime+.01;tone(55,t,.2,'sine',.16,.004,sfxOut);tone(110,t,.08,'sine',.03,.002,sfxOut);noise(t,.06,.03,60,sfxOut);tone(47,t+.22,.18,'sine',.12,.004,sfxOut);noise(t+.22,.05,.02,60,sfxOut)}}catch(x){}}
+    if(!ubLastStep||Math.hypot(P.x-ubLastStep.x,P.y-ubLastStep.y)>22){ubLastStep={x:P.x,y:P.y};ubScorch.push({x:P.x+rnd(-6,6),y:P.y+rnd(-4,8),t:4,T:4,r:rnd(12,20),a:Math.random()*TAU,ph:Math.random()*9});if(ubScorch.length>90)ubScorch.shift()}}
+  else ubHB=0;
+  for(const s2 of ubScorch)s2.t-=dt;if(ubScorch.length&&ubScorch[0].t<=0)ubScorch=ubScorch.filter(s2=>s2.t>0)}catch(x){}return r}}
+{const _dgUB=drawGround;drawGround=function(){const r=_dgUB.apply(this,arguments);try{if(ubScorch.length){ctx.save();for(const s2 of ubScorch){const a=Math.min(1,s2.t/1.2),R=s2.r;ctx.save();ctx.translate(s2.x,s2.y);ctx.rotate(s2.a);ctx.scale(1,.55);
+    const g=ctx.createRadialGradient(0,0,0,0,0,R);g.addColorStop(0,`rgba(0,0,0,${.75*a})`);g.addColorStop(.6,`rgba(30,0,12,${.5*a})`);g.addColorStop(1,'rgba(30,0,12,0)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(0,0,R,0,TAU);ctx.fill();
+    if(!fxLow){ctx.globalCompositeOperation='lighter';ctx.strokeStyle=`rgba(200,0,40,${.5*a*(.6+.4*Math.sin(time*5+s2.ph))})`;ctx.lineWidth=1.2;for(let k=0;k<4;k++){const an=k*1.6+s2.ph;ctx.beginPath();ctx.moveTo(Math.cos(an)*R*.15,Math.sin(an)*R*.15);ctx.lineTo(Math.cos(an+.3)*R*.55,Math.sin(an+.3)*R*.55);ctx.lineTo(Math.cos(an-.1)*R*.85,Math.sin(an-.1)*R*.85);ctx.stroke()}ctx.globalCompositeOperation='source-over'}
+    ctx.restore()}ctx.restore()}}catch(e){}return r}}
+{const _auRE=atlasUlts;atlasUlts=function(){const r=_auRE.apply(this,arguments);try{const d=document.getElementById('atlasUlt'),u=d&&d.querySelector('.ubHelp');if(u){let p=u.querySelector('.ubRe');if(!p){p=document.createElement('p');p.className='ubRe';u.appendChild(p)}const k=ubCdK(),now=Math.round(120*k);
+  p.innerHTML='<span>Recharge now</span> '+now+' s (base 120 s'+(k<.999?', cut by '+Math.round((1-k)*100)+'% from Infernal Armour, star power and rarity':'')+'). Hero buffs and passives that cut all cooldowns cut it too, and Golden Blow holds it at 0.5 s.'+(UB.cd>0&&!UB.on?' Ready in '+Math.ceil(UB.cd*k)+' s.':'')}}catch(e){}return r}}
 }
 </script>
 <script>
