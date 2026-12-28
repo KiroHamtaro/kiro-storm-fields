@@ -1,5 +1,15 @@
 # Changelog
 
+## v58-qa39 (2026-12-28)
+- New: Unbound Storm, Ultimate Kiro's possessed form. Tap the rainbow button above Thunder while in Ultimate Kiro.
+  - Look: his samurai hair band snaps off and his hair burns straight up in rainbow flame; he hunches forward with long arms hanging to his knees and dark red talons; his eyes go white with red slits; rainbow lightning crackles around him.
+  - Black holes: every 3 s, ethereal black holes (5 cm, glowing white photon rings and drifting starlight) cover the whole map. Enemies within 3 cm are pulled in and take 10x a second; the core deals 100x every 0.25 s. Bosses take the damage but are not pulled.
+  - Claw waves: his main attack becomes dark red claw waves with double the hits and a longer wave.
+  - Thousand Cuts of Silence replaces Omni Slash (Thunder): everything stops and the world turns grey for 3 s while every enemy on the map takes 333x every 0.1 s, cut 30 times in white, black, gold, red and purple. Cooldown 6 s.
+  - His Ultimate Kiro passives still apply. After 3 minutes or 9,999 kills he comes back to himself ("Kyu? Where... am I?"), and the button recharges for 60 s.
+  - Its own sounds: a deep roar and crackle on transforming, a time-stop boom for the Cuts, a low hum for each wave of black holes, and a soft chime when he returns.
+  - Atlas help page has an Unbound Storm section.
+
 ## v58-qa38 (2026-12-28)
 - Fix: the hidden voice's "No. Not like that... Ultimate. Every time." line kept popping up after every boss that fell outside Ultimate Kiro (and again for each boss in mass kills). It now appears at most once every 10 minutes and never stacks on another dialogue. Bosses still count towards the secret as before.
 
