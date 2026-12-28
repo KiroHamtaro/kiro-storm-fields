@@ -1,5 +1,8 @@
 # Changelog
 
+## v59-qa3 (2026-12-29)
+- Story read-through from the Purge to Act 8. The Father now says Kiro once refused rebirth and was right to, so this time the choice is truly his. "Be reborn, one day" is a promise for when this life ends, so Acts IX to XI follow naturally. Act 8 now ends with "End of Act II" instead of "The End", and the closing message points to Begin Act IX in the Unified World.
+
 ## v59-qa2 (2026-12-29)
 - Story read-through from Nyxara's egg to Ashgrim's Hollow. A season now passes after the hatching, so Nyxara can talk on her first morning. The Unified World's grey shard, usually the first one found now, no longer says Kiro already carries the others, and newborn Nyxara no longer talks as if she knows the Masked Host.
 
