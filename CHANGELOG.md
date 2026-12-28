@@ -1,5 +1,10 @@
 # Changelog
 
+## v58-qa39v / k2-v118v (2026-12-28)
+- Art: Unbound Storm now looks like a black monster wearing Ultimate Kiro's shape: living shadow with a red rim, black smoke rising off him, burning red eyes and a jagged grin. The rainbow lightning around him is gone. Low effects mode skips the red glow.
+- Art: in Unbound Storm he slouches forward low, like a beast about to crawl.
+- Unbound Storm now lasts 60 seconds. It then recharges for 120 s, or sooner if Kiro defeats 9,999 enemies first (the button shows both). It no longer ends early at 9,999 kills.
+
 ## v58-qa39s / k2-v118s (2026-12-28)
 - Speed: during play Seven Sins is drawn once per frame instead of twice (owner chose speed over the doubled glow). Its glow is softer; Seven Sins fights take about 14% less drawing time.
 
