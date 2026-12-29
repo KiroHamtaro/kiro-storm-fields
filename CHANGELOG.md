@@ -1,5 +1,12 @@
 # Changelog
 
+## v59-qa13 (2026-12-30)
+- Fusion All defeats about twice as many: twice the zap targets (5 to 6 zaps plus the 3 extra zaps in seed form), Messiah Souls zap 40 at a time instead of 20, and Kiro's own hits while fused deal 4x. In a 20 s test it went from about 2,100 to about 4,700 kills.
+- In the Final Unbound, Black Field takes over the Unbound button, with its timer and the kill count, in the button's usual colours.
+- The dead suns are now quiet suns: dim and deep orange, with soft granulation, two sunspots and a faint corona.
+- The big skill names (Thousand Cuts of Silence, Black Field, Zillion Cuts) no longer cover the battlefield.
+- Upright phones: Forms, Ultimate Kiro, Cloud Nine, Trinity Summon and Fusion All stack in one column in the bottom-left corner.
+
 ## v59-qa12 (2026-12-30)
 - Ultimate Kiro's blue hair is brighter, with crisp outlines and clear strand lines on the hair, the loose front strands and every lock of the ponytail. The same hair shows in the Final Unbound.
 - New act: **Heart of the Balance**, right after the Purge, in three parts. The Purge now only lends Ultimate Kiro.

@@ -894,7 +894,7 @@ function updClouds(dt){if(P.lh>0){P.lh-=dt;P.hp=Math.min(pMax(),P.hp+pMax()*.1*d
     else if(live.length){const t=live.reduce((b,e)=>d2(e,c)<d2(b,c)?e:b,live[0]),dx=t.x-c.x,dy=t.y-c.y,d=Math.hypot(dx,dy)||1;fx+=dx/d*.8;fy+=dy/d*.8}
     const mg=300;if(c.x<mg)fx+=1;if(c.x>W-mg)fx-=1;if(c.y<mg)fy+=1;if(c.y>W-mg)fy-=1;
     const fm=Math.hypot(fx,fy);if(fm>.05){c.x+=fx/fm*sp*dt;c.y+=fy/fm*sp*dt}c.x+=Math.cos(time*.7+c.ph)*6*dt;c.y+=Math.sin(time*.9+c.ph)*4*dt;
-    c.k-=dt;if(c.k<=0&&live.length){c.k=shockCd();const ts=live.slice().sort((a,b)=>d2(a,c)-d2(b,c)).slice(0,20),dm=pDmg();
+    c.k-=dt;if(c.k<=0&&live.length){c.k=shockCd();const ts=live.slice().sort((a,b)=>d2(a,c)-d2(b,c)).slice(0,40),dm=pDmg();
       for(const t of ts){if(t.dead)continue;if(Math.abs(t.x-cam.x)<VW/cam.s&&Math.abs(t.y-cam.y)<VH/cam.s&&zaps.length<160)zap(c.x,c.y+10,t.x,t.y,CLD[c.idx||0].z,2.5);damage(t,dm*(c.zbT>0?1.5:1),P,!t.boss)}}
     soulPow(c,dt);c.th-=dt;if(c.th<=0){c.th=8;toast('CHAOS THUNDER!','#d8b0ff');Math.random()<.5?dThunder(c):lThunder(c)}}}
 const CLD=[{n:'Joy',a:'rgba(255,214,90,.92)',b:'rgba(255,236,150,.95)',c:'rgba(255,248,200,.98)',g:'#ffd34d',z:'#ffe680',f:'joy'},
@@ -2263,7 +2263,7 @@ function update(dt){
   {const calm=!P.mv&&!enemies.some(e=>!e.dead&&d2(e,P)<380*380);if(!calm){idleT=0;idleAct=null}else if(idleAct){idleAct.t-=dt;if(idleAct.t<=0){if(idleAct.kind==='skin')burst(P.x,P.y-20,SK_().zap,18);idleAct=null;idleT=0}}else{idleT+=dt;if(idleT>4)startIdle()}}
   if(!kFinalOn()&&(auto||shockHeld||keys.Space||keys.KeyJ)&&P.cd<=0&&tmu&&fused){const zr=zapR(),ts=enemies.filter(e=>!e.dead&&d2(e,P)<(zr+er(e))**2).sort((a,b)=>d2(a,P)-d2(b,P)).slice(0,5);if(ts.length){for(let i=0;i<5;i++){const t=ts[i%ts.length];zap(P.x,P.y-P.r*1.2,t.x+rnd(-10,10),t.y+rnd(-10,10),i%2?'#c77dff':'#ff4fd8',6);teamHit(t,pDmg(),P);darkField(t.x,t.y,pDmg()*.5)}allyWin=Math.max(allyWin,shockCd()+1);P.cd=shockCd()}}
   else if(!kFinalOn()&&(auto||shockHeld||keys.Space||keys.KeyJ)&&P.cd<=0&&seedOn()){if(trinityStorm()){allyWin=Math.max(allyWin,shockCd()+1);P.cd=shockCd()}}
-  else if(!kFinalOn()&&(auto||shockHeld||keys.Space||keys.KeyJ)&&P.cd<=0){const inf=infOn(),nz=(inf?5:isM()?3:isL()?2:1)*(fused?2:1),zr=fused?1e9:zapR(),ts=enemies.filter(e=>!e.dead&&d2(e,P)<(zr+er(e))**2).sort((a,b)=>d2(a,P)-d2(b,P)).slice(0,nz);
+  else if(!kFinalOn()&&(auto||shockHeld||keys.Space||keys.KeyJ)&&P.cd<=0){const inf=infOn(),nz=(inf?5:isM()?3:isL()?2:1)*(fused?4:1),zr=fused?1e9:zapR(),ts=enemies.filter(e=>!e.dead&&d2(e,P)<(zr+er(e))**2).sort((a,b)=>d2(a,P)-d2(b,P)).slice(0,nz);
     if(ts.length){const hitAll=new Set(ts.map(e=>e.id));for(const t of ts){zap(P.x,P.y-P.r*1.4,t.x,t.y,SK_().zap,inf?8:4.5,inf?.24:.12);teamHit(t,pDmg(),P);if(isL())lightOrb(t.x,t.y,pDmg()*.5,0,t);
       if(inf){let b2=null,bd=Infinity;for(const e of enemies){if(e.dead||hitAll.has(e.id))continue;const d=d2(e,t);if(d<bd&&d<(180+er(e))**2){bd=d;b2=e}}if(b2){hitAll.add(b2.id);zap(t.x,t.y,b2.x,b2.y,SK_().zap,7,.24);teamHit(b2,pDmg(),P)}}}
       if(fused)try{fuExtraZaps(hitAll)}catch(x){}
@@ -3856,10 +3856,10 @@ const SDC=['#ffd700','#ff2a4a','#b04dff'];
 function soulHold(e){if(e.dead&&!e.boss&&soulD.length<70){e.dead=false;e.hp=1;e.hd1=.5;e.frz=Math.max(e.frz||0,.6);e.soul=1;soulD.push(e);return true}return false}
 function soulFlames(src,n,dm,heal){const cr=(3*CM())**2;const near=enemies.filter(o=>!o.dead&&o!==src&&!(o.hd1>0)&&d2(o,src)<cr).sort((a,b)=>d2(a,src)-d2(b,src)).slice(0,n);for(const t of near)if(sflames.length<120)sflames.push({x:src.x,y:src.y,sx:src.x,sy:src.y,tg:t,t:0,T:.28,dm,heal})}
 function vCurse(x,y){const R=2*CM();vcurses.push({x,y,R,t:.6,T:.6});for(const e of enemies){if(e.dead||d2(e,{x,y})>(R+er(e))**2)continue;const was=e.dead;teamHit(e,pDmg(),P);if(!was&&e.dead)soulHold(e);e.buffT=0;if(e.boss){tele=tele.filter(q=>q.src!==e);e.judg=null;e.ab=Math.max(e.ab||0,3);if(texts.length<45&&!((e.cuT||0)>time)){e.cuT=time+3;texts.push({x:e.x,y:e.y-er(e)-16,v:'CURSED',t:.8,c:'#d8a8ff'})}}}}
-function trinityStorm(){const zr=zapR()*1.1,near=enemies.filter(e=>!e.dead&&!(e.hd1>0)&&d2(e,P)<(zr+er(e))**2),few=visible().length<=6,ts=near.sort((a,b)=>few&&a.boss!==b.boss?(a.boss?-1:1):d2(a,P)-d2(b,P)).slice(0,5);if(!ts.length)return false;P.tsN=(P.tsN||0)+1;const third=P.tsN%3===0;
-  for(let i=0;i<5;i++){const t=ts[i%ts.length];if(t.dead&&!(t.hd1>0))continue;zap(P.x,P.y-P.r*1.4,t.x+rnd(-6,6),t.y+rnd(-6,6),'#ffe680',15,.34,true);
+function trinityStorm(){const zr=zapR()*1.1,near=enemies.filter(e=>!e.dead&&!(e.hd1>0)&&d2(e,P)<(zr+er(e))**2),few=visible().length<=6,ts=near.sort((a,b)=>few&&a.boss!==b.boss?(a.boss?-1:1):d2(a,P)-d2(b,P)).slice(0,fused?6:5);if(!ts.length)return false;P.tsN=(P.tsN||0)+1;const third=P.tsN%3===0;
+  for(let i=0;i<(fused?6:5);i++){const t=ts[i%ts.length];if(t.dead&&!(t.hd1>0))continue;zap(P.x,P.y-P.r*1.4,t.x+rnd(-6,6),t.y+rnd(-6,6),'#ffe680',15,.34,true);
     const was=t.dead||t.hd1>0;t.gmT=4;teamHit(t,pDmg()*1.2,P);const held=!was&&t.dead?soulHold(t):false;soulFlames(t,3,pDmg()*.8,.005);if(third)vCurse(t.x,t.y)}
-  if(third){flash=Math.max(flash,.12)}return true}
+  if(fused)try{fuExtraZaps(new Set(ts.map(e=>e.id)))}catch(x){}if(third){flash=Math.max(flash,.12)}return true}
 function trinityThunder(){const hw=VW/2/cam.s,hh=VH/2/cam.s,vis=e=>!e.dead&&Math.abs(e.x-cam.x)<hw+er(e)&&Math.abs(e.y-cam.y)<hh+er(e);
   ucues.push({t:1.8,T:1.8,txt:'Kiro: Trinity Fusion',c:'#ffe680',hero:false});flash=.45;shake=14;
   for(const e of enemies){if(!vis(e))continue;zap(e.x+rnd(-40,40),cam.y-hh-30,e.x,e.y,'#fff1a0',18,.42,true);thImp(e,1,'255,215,0');e.gmT=6;e.slow=Math.max(e.slow||0,4.5);const was=e.dead;teamHit(e,pDmg()*3,P);if(!was&&e.dead)soulHold(e)}
@@ -9179,7 +9179,7 @@ var navFrameOk=false,navErr='';
   if(!navFrameOk&&state==='play'&&!dlg){try{const ot=objTarget();if(ot){ctx.save();ctx.setTransform(DPR,0,0,DPR,0,0);ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';ctx.filter='none';ctx.shadowBlur=0;try{drawNavHud(ot)}finally{ctx.restore()}}}catch(e){navErr=String(e).slice(0,120)}}
   if(ex)throw ex}}
 /* BUILD_TAG_V1: the pause menu shows which build is running, so an old cached copy is easy to spot */
-var KIRO_BUILD='v59-qa12';
+var KIRO_BUILD='v59-qa13';
 {const _pzB=pause;pause=function(){const r=_pzB.apply(this,arguments);try{let t=document.getElementById('buildTag');const ov=document.getElementById('pauseOv');if(ov&&!t){t=document.createElement('p');t.id='buildTag';t.style.cssText='margin:6px 0 0;font-size:11px;opacity:.55;text-align:center';const ms=document.getElementById('msRow');(ms&&ms.parentNode===ov.firstElementChild?ms:null);(ms?ms.after(t):ov.appendChild(t))}if(t)t.textContent='Build '+KIRO_BUILD+(navErr?' · arrow note: '+navErr:'')}catch(e){}return r}}
 
 /* NAV_CLEAR_V1: a target only counts as "on screen" when no button or card covers it */
@@ -10648,7 +10648,7 @@ function drawUB(){if(state!=='play'&&state!=='over')return;const on=ubOn();if(!o
     /* streaks on enemies being sucked */
     ctx.globalCompositeOperation='lighter';ctx.strokeStyle='rgba(220,200,255,.6)';ctx.lineWidth=1.5;let ns=0;for(const e of enemies){if(e.dead||ns>40)continue;const q=ubHoleAt(e);if(!q||q[1]>3*CM())continue;ns++;const [x,y]=scr(e.x,e.y),[hx,hy]=scr(q[0].x,q[0].y);ctx.globalAlpha=.5;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+(hx-x)*.6,y+(hy-y)*.6);ctx.stroke()}}
   if(on&&UB.tc.t>0){ctx.globalCompositeOperation='saturation';ctx.globalAlpha=.92;ctx.fillStyle='#808080';ctx.fillRect(0,0,VW,VH);ctx.globalCompositeOperation='source-over';ctx.globalAlpha=.45;ctx.fillStyle='#050008';ctx.fillRect(0,0,VW,VH);{const g=ctx.createRadialGradient(VW/2,VH/2,Math.min(VW,VH)*.25,VW/2,VH/2,Math.max(VW,VH)*.7);g.addColorStop(0,'rgba(60,0,15,0)');g.addColorStop(1,'rgba(60,0,15,.55)');ctx.globalAlpha=1;ctx.fillStyle=g;ctx.fillRect(0,0,VW,VH)}
-    ctx.globalAlpha=1;ctx.font='700 22px Fredoka,sans-serif';ctx.textAlign='center';ctx.lineWidth=5;ctx.strokeStyle='#000';const tt='THOUSAND CUTS OF SILENCE';ctx.strokeText(tt,VW/2,VH*.18);ctx.fillStyle='#d4143c';ctx.fillText(tt,VW/2,VH*.18)}
+    ctx.globalAlpha=1;ctx.font='700 22px Fredoka,sans-serif';ctx.textAlign='center';ctx.lineWidth=5;ctx.strokeStyle='#000';}
   for(const c of UB.cuts){const [x,y]=scr(c.x,c.y),L=c.L*cam.s,u=1-c.t/c.T,a=1-u;ctx.save();ctx.translate(x,y);ctx.rotate(c.a);const ext=L*(.4+.8*Math.min(1,u*4));const dk=c.c==='8,0,10'||c.c==='110,0,22'||c.c==='60,0,100';ctx.globalCompositeOperation=dk?'source-over':'lighter';ctx.globalAlpha=a;ctx.strokeStyle=`rgba(${c.c},1)`;ctx.lineWidth=4*(1-u)+1;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(-ext,0);ctx.lineTo(ext,0);ctx.stroke();if(!dk){ctx.strokeStyle='rgba(255,220,225,.75)';ctx.lineWidth=1;ctx.stroke()}else{ctx.globalCompositeOperation='lighter';ctx.strokeStyle='rgba(160,0,40,.55)';ctx.lineWidth=1;ctx.stroke()}ctx.restore()}
   ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';ctx.restore()}
 {const _drUB=draw;draw=function(){const r=_drUB.apply(this,arguments);try{drawUB()}catch(e){}return r}}
@@ -11376,7 +11376,7 @@ function drawFUB(){if((state!=='play'&&state!=='over')||(!fubOn()&&!FUB.split))r
   if(FUB.field>0){const a=Math.min(1,(10-FUB.field)/.4,FUB.field/.4);
     /* fire rocks spat from the floor */
     ctx.globalCompositeOperation='lighter';for(const k of FUB.rocks){const [x,y]=scr(k.x,k.y-k.z),rr=k.r*cam.s;ctx.globalAlpha=a;ulFlame(x,y,rr*2.4,.8,'rgba(255,140,40,.9)','rgba(255,40,0,0)');ctx.globalCompositeOperation='source-over';ctx.fillStyle='#2a1208';ctx.beginPath();ctx.arc(x,y,rr,0,TAU);ctx.fill();ctx.fillStyle='rgba(255,120,30,.9)';ctx.beginPath();ctx.arc(x-rr*.25,y-rr*.25,rr*.4,0,TAU);ctx.fill();ctx.globalCompositeOperation='lighter'}
-    ctx.globalCompositeOperation='source-over';ctx.globalAlpha=a;ctx.font='700 20px Fredoka,sans-serif';ctx.textAlign='center';ctx.lineWidth=5;ctx.strokeStyle='#000';ctx.strokeText('BLACK FIELD',VW/2,VH*.16);ctx.fillStyle='#c77dff';ctx.fillText('BLACK FIELD',VW/2,VH*.16)}
+    ctx.globalCompositeOperation='source-over';ctx.globalAlpha=a;ctx.font='700 20px Fredoka,sans-serif';ctx.textAlign='center';ctx.lineWidth=5;ctx.strokeStyle='#000';}
   if(FUB.split){const s=FUB.split,u=1-s.t/s.T,[,y]=scr(0,s.y),a=Math.max(0,1-u*1.1);ctx.globalCompositeOperation='source-over';ctx.globalAlpha=.22*a;ctx.fillStyle=s.upDie?'#3a0010':'#bfe8ff';ctx.fillRect(0,0,VW,y);ctx.fillStyle=s.upDie?'#bfe8ff':'#3a0010';ctx.fillRect(0,y,VW,VH-y);
     ctx.globalCompositeOperation='lighter';const ext=VW*Math.min(1,u*4);for(const [w,c] of [[16,'rgba(150,60,255,.35)'],[6,'rgba(230,200,255,.8)'],[2,'rgba(255,255,255,1)']]){ctx.globalAlpha=a;ctx.strokeStyle=c;ctx.lineWidth=w;ctx.beginPath();ctx.moveTo(VW/2-ext,y);ctx.lineTo(VW/2+ext,y);ctx.stroke()}}
   ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';ctx.restore()}
@@ -11655,12 +11655,38 @@ var ZC={t:0};
   zw=now;if(ZC.t>0)ZC.t=Math.max(0,ZC.t-dt)}catch(x){}return r}}
 function drawZC(){if(!(ZC.t>0)||(state!=='play'&&state!=='over'))return;ctx.save();ctx.setTransform(DPR,0,0,DPR,0,0);const ph=ZC.t>2?'ecl':'dead',u=ZC.t>2?(4-ZC.t)/2:(2-ZC.t)/2,R=10*CM()*cam.s,a=Math.min(1,u*5,(ZC.t>2?ZC.t-2:ZC.t)*3),sz=R*2*1.15;
   ctx.globalAlpha=.95*a;ctx.save();ctx.translate(VW/2,VH/2);if(ph==='dead')ctx.rotate(time*.2);ctx.drawImage(ubSprite(ph),-sz/2,-sz/2,sz,sz);ctx.restore();
-  ctx.globalAlpha=a;ctx.font='700 22px Fredoka,sans-serif';ctx.textAlign='center';ctx.lineWidth=5;ctx.strokeStyle='#000';ctx.strokeText('ZILLION CUTS',VW/2,VH*.24);ctx.fillStyle='#ffffff';ctx.fillText('ZILLION CUTS',VW/2,VH*.24);ctx.globalAlpha=1;ctx.restore()}
+  ctx.globalAlpha=a;ctx.font='700 22px Fredoka,sans-serif';ctx.textAlign='center';ctx.lineWidth=5;ctx.strokeStyle='#000';;ctx.globalAlpha=1;ctx.restore()}
 {const _drZC=draw;draw=function(){const r=_drZC.apply(this,arguments);try{drawZC()}catch(e){}return r}}
 {const _dmZC=damage;damage=function(e,amt,src,q){try{if(amt>0&&fubOn()){if(src===P&&e&&e!==P)amt*=10}}catch(x){}return _dmZC.call(this,e,amt,src,q)}}
 {const _phZC=hurtP;if(typeof _phZC==="function")hurtP=function(amt){try{if(fubOn())amt/=10}catch(x){}return _phZC.apply(this,arguments)}}
 {const _hZC=hud;hud=function(dt){const r=_hZC.apply(this,arguments);try{if(fubOn()){set('thunderTxt',UB.tc.t>0?'Zillion\nCuts!':UB.tc.cd>0?'Zillion\n'+Math.ceil(UB.tc.cd)+'s':'Zillion\nCuts');const fb=document.getElementById('fubFB'),ub=document.getElementById('ubB');if(fb&&ub&&!fb.hidden){const q=ub.getBoundingClientRect();fb.style.left=Math.round(q.left)+'px';fb.style.top=Math.round(q.top-74)+'px'}}}catch(x){}return r}}
 {const _dfZC=drawFinalFigure;drawFinalFigure=function(kind,x,feet,scale){try{if(kind==='kiroF'&&UB.fin&&ubOn())return _dfZC.call(this,kind,x,feet,scale*.6)}catch(e){}return _dfZC.apply(this,arguments)}}
+
+/* FUSION_X2_V1: Fusion All defeats about twice as many: twice the zap targets, Messiah Souls zap 40 instead of 20, and Kiro's hits while fused deal double */
+{const _dmX2=damage;damage=function(e,amt,src,q){try{if(fused&&amt>0&&src===P&&e!==P&&!(typeof emDmgCtx!=='undefined'&&emDmgCtx))amt*=4}catch(x){}return _dmX2.call(this,e,amt,src,q)}}
+
+/* ===== HUD_STACK_V1: a quiet dead sun (a real sun gone dim and still), Black Field takes over the Unbound button in the Final Unbound, skill names stay off the battlefield, and on upright phones the Forms, Ultimate Kiro, Cloud Nine, Trinity and Fusion buttons stack in the bottom-left corner ===== */
+delete ubSpr.dead;
+{const _usD=ubSprite;ubSprite=function(kind){if(kind!=='dead')return _usD.apply(this,arguments);if(ubSpr.dead)return ubSpr.dead;const S=128,c=document.createElement('canvas');c.width=c.height=S;const g=c.getContext('2d'),m=S/2,Rs=S*.3;
+  /* a faint, cooling corona */let r=g.createRadialGradient(m,m,Rs*.9,m,m,S*.5);r.addColorStop(0,'rgba(255,140,60,.35)');r.addColorStop(.4,'rgba(200,70,30,.12)');r.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=r;g.fillRect(0,0,S,S);
+  /* the photosphere, dim and deep orange, darker at the limb */r=g.createRadialGradient(m-Rs*.15,m-Rs*.18,Rs*.05,m,m,Rs);r.addColorStop(0,'#ffb46a');r.addColorStop(.45,'#e8742e');r.addColorStop(.82,'#a8381a');r.addColorStop(1,'#5a160c');g.fillStyle=r;g.beginPath();g.arc(m,m,Rs,0,Math.PI*2);g.fill();
+  g.save();g.beginPath();g.arc(m,m,Rs,0,Math.PI*2);g.clip();let sd=11;const R=()=>(sd=(sd*9301+49297)%233280)/233280;
+  /* granulation: soft convection cells */for(let k=0;k<160;k++){const a=R()*Math.PI*2,d=Math.sqrt(R())*Rs,x=m+Math.cos(a)*d,y=m+Math.sin(a)*d,rr=1.4+R()*2.6,l=R();g.fillStyle=l>.5?`rgba(255,200,130,${.12+.12*l})`:`rgba(90,20,8,${.1+.12*(1-l)})`;g.beginPath();g.arc(x,y,rr,0,Math.PI*2);g.fill()}
+  /* two quiet sunspots */for(const [x,y,rr] of [[m+Rs*.3,m-Rs*.2,Rs*.13],[m-Rs*.35,m+Rs*.3,Rs*.09]]){r=g.createRadialGradient(x,y,0,x,y,rr*1.8);r.addColorStop(0,'rgba(40,8,4,.85)');r.addColorStop(.45,'rgba(90,24,10,.55)');r.addColorStop(1,'rgba(120,40,16,0)');g.fillStyle=r;g.beginPath();g.arc(x,y,rr*1.8,0,Math.PI*2);g.fill()}
+  g.restore();
+  /* a small, still prominence on the rim */g.strokeStyle='rgba(255,150,80,.55)';g.lineWidth=2;g.beginPath();g.arc(m-Rs*.82,m-Rs*.52,Rs*.16,Math.PI*.9,Math.PI*1.95);g.stroke();
+  return ubSpr.dead=c}}
+/* Black Field lives on the Unbound button while in the Final Unbound */
+{const ub=document.getElementById('ubB');if(ub)ub.addEventListener('pointerdown',e=>{if(UB.fin&&UB.on){e.preventDefault();e.stopImmediatePropagation();fubFieldCast()}},true)}
+{const _hHS=hud;hud=function(dt){const r=_hHS.apply(this,arguments);try{const b=document.getElementById('ubB'),fb=document.getElementById('fubFB');if(fb)fb.hidden=true;if(b){b.classList.remove('fub');if(UB.fin&&UB.on&&!b.hidden){const k=fmtN(UB.k);const tx=FUB.field>0?'Black Field\n'+Math.ceil(FUB.field)+'s\n'+k:FUB.fcd>0?'Black Field\n'+Math.ceil(FUB.fcd)+'s\n'+k:'Black\nField\n'+k;if(b.textContent!==tx)b.textContent=tx;b.classList.toggle('cool',FUB.fcd>0&&!(FUB.field>0));b.classList.toggle('live',FUB.field>0)}}}catch(x){}return r}}
+/* upright phones: one column in the bottom-left corner */
+{const _spHS=spcPlace;spcPlace=function(){const r=_spHS.apply(this,arguments);try{const spc=document.querySelector('.spc');if(!spc||innerWidth>innerHeight)return r;const P=(k,v)=>spc.style.setProperty(k,v,'important');
+  P('top','auto');P('left','8px');P('bottom','calc(env(safe-area-inset-bottom,0px) + 14px)');P('grid-template-columns','94px');P('max-width','94px');P('gap','6px');
+  const order=['formsTg','kfB','cloudNineButton','tmuB','omnipresenceButton','fuse'];let row=1;const vis=[...spc.children].filter(c=>c.getBoundingClientRect().width>0||c.id==='omnipresenceButton');
+  const ids=order.filter(id=>vis.some(c=>c.id===id)).concat(vis.map(c=>c.id).filter(id=>!order.includes(id)));
+  for(const c of spc.children){c.style.setProperty('grid-column','1','important')}
+  for(const id of ids){if(id==='omnipresenceButton')continue;const c=document.getElementById(id);if(!c)continue;c.style.setProperty('grid-row',String(row),'important');if(id==='tmuB'){const o=document.getElementById('omnipresenceButton');if(o)o.style.setProperty('grid-row',String(row),'important')}row++}
+  if(!ids.includes('tmuB')){const o=document.getElementById('omnipresenceButton');if(o)o.style.setProperty('grid-row',String(row),'important')}}catch(e){}return r}}
 }
 </script>
 <script>
