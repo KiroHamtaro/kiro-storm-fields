@@ -1,5 +1,8 @@
 # Changelog
 
+## v59-qa7 (2026-12-29)
+- The Forms and Cloud Nine buttons moved out of the joystick area: under the stats card on upright screens and beside it on sideways ones. Opened forms appear in a small grid: Trinity Summon and Fusion All, with Ultimate Kiro under Fusion All. On short phones Ultimate Kiro goes at the end of the top row so nothing reaches the joystick. ATLAS and pause slide aside if anything would cover them. Ultimate Kiro's button is now 44 px tall too.
+
 ## v59-qa6 (2026-12-29) — sweep
 - The main screen's Settings no longer has Kiro's Wardrobe. It stays in the pause menu.
 - On short phones the hero ultimate buttons no longer cover ATLAS and pause. On sideways screens Release no longer covers them either: the HUD checks twice a second and moves them apart.
