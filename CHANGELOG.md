@@ -1,5 +1,15 @@
 # Changelog
 
+## v59-qa9 (2026-12-29)
+- Hades has his own look as the old King of Hell:
+  - a black iron crown with one spire broken, and golden dragon horns curling from its sides;
+  - a mantle of red dragon scales and a dragon-skull pauldron, gifts from his old friend Dravoryn;
+  - a long white beard and hair, calm soul-fire eyes, an obsidian robe with glowing cracks, a cape lit with embers;
+  - a bident topped with a soul flame, and another flame resting over his open hand.
+- The Storm Elders now look like ancient grandfather storms: dark thunderheads with long white cloud beards, bushy brows, moustaches, glowing eyes, wrinkles and lightning flickering inside. The eldest wears a crown of three lightning bolts, one holds an old staff, and one has wind curls like ram horns.
+- Hades and the Elders draw their own death faces, so their smiles fit their new looks.
+- Boss collapse smoke is softer: fewer, rounder bits of rubble and smoother puffs, with no line-like streaks.
+
 ## v59-qa8 (2026-12-29)
 - Boss death animations, played in place while the fight goes on:
   - Normal bosses (2.5 s): a blast, then they shake in pain and collapse like a falling building into smoke and rubble.
