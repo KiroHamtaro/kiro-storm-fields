@@ -1,5 +1,27 @@
 # Changelog
 
+## v59-qa11 (2026-12-30)
+- New act: **Bond of Legends**.
+  - It starts when all three heroes are transformed while Nyxara is Crowned on the map.
+  - Their powers become four threads (golden white, blood red, nightshade purple, dark violet) that knot into a swirling six-hued orb.
+  - The five travel to **Before Time**, a new pale-violet land, and fight **Time Itself**, an hourglass boss.
+  - The **Ethereal Queen** awakens and **Trinity Summon** unlocks. Saves that already had Trinity keep her.
+  - Three new scenes.
+- Ethereal Queen: four burning orbs (one per hero colour, a quarter of her size) circle her in heart-shaped orbits 8 cm wide. They hit twice a second, never grow, and every enemy they finish helps her galaxy orbs grow.
+- Nyxara rests during Fusion All and Ultimate Kiro, and stays with Trinity.
+- Fusion All:
+  - The main attack adds 3 zaps that can hit anything on screen.
+  - A Messiah Soul hit by Kiro's zaps deals 50% more and cools down 1 s faster per second of touch.
+  - Scales of Fate also wipes every enemy at or below Kiro's level, all over the map, every 0.5 s of its 5 s.
+- Unbound Storm: each Thousand Cuts of Silence has a 25% chance to add 15 s, or 50% if it defeated more than 100.
+- New form: **The Final Unbound**.
+  - It wakes after 9,999 defeated in one Unbound and lasts until you release him with the Unbound button.
+  - Look: Ultimate Kiro with eight feathered angel wings, black devil horns, red-black armour with violet lines and dark skin. His blue hair and eyes are kept.
+  - He uses the blade and the claws together, and his Sevenfold Dawn is six transparent black spirit copies.
+  - Every 4 s a slash splits the screen in two: one half dies and the other freezes for ever. Bosses take 300x instead.
+  - The new **Black Field** button: 10 s of a black map with a lava floor, poison bubbles and fire rocks. It hits for 1000x every 0.1 s with full penetration and block -100%, then needs 10 s to recharge.
+  - It has an unlock scene, and it appears under Ultimate Forms in customisation and in the Atlas.
+
 ## v59-qa10 (2026-12-29)
 - Dying faces now fit each kind of boss:
   - Snakes: slit eyes squeezed shut or rolled up, the jaw hanging open with two fangs, and a forked tongue lolling out.

@@ -9,6 +9,7 @@ html = (Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).resolve().par
 head, tail = html.split("}\n</script>", 1)
 html = head + "window.scenario = code => eval(code);}\n</script>" + tail
 setup = """
+try{localStorage.setItem('kiroBolV','1');localStorage.setItem('kiroTmuKeep','1')}catch(e){}
 slot='P'; fresh(); setupLand('meadow'); state='play'; dlg=null; trans=null;
 infU=armorSet=allyAtk=true; infOff=false;
 F.o=F.g=F.it=O.on=G.on=D.on=HERO.O=HERO.G=HERO.D=true;
@@ -317,7 +318,7 @@ for(const id of ['K','F','E','O','G','D']){
   ccId=id;
   for(const [form] of ccFormsFor(id)){
     ccForm=form;count=0;drawCC();
-    if(ccLookForm(id)!==form||count!==(id==='F'&&(form==='heart'||form==='unbound')?1:0))
+    if(ccLookForm(id)!==form||count!==(id==='F'&&(form==='heart'||form==='unbound'||form==='finalub')?1:0))
       throw Error(id+' '+form+' ultimate draws '+count);
   }
 }
@@ -584,7 +585,7 @@ F.egg=true;emberTick(.01);const pet=EMB;
 toggleFuse();if(!fused)toggleFuse();emberTick(.1);
 const n0=e.dots.length;ceDmg(()=>addDot(e,10,P));addDot(e,30,D);
 const h0=e.hp;teamHit(e,100,O);const h1=e.hp;ceDmg(()=>teamHit(e,100,P));
-return !!pet&&!!EMB&&fused&&e.dots.length===n0+1&&e.dots[e.dots.length-1].nyxara&&h1===h0&&e.hp<h1
+return !!pet&&!EMB&&fused&&e.dots.length===n0+1&&e.dots[e.dots.length-1].nyxara&&h1===h0&&e.hp<h1
 """,
     "Nimbus Mirage Trio duration and cooldown": """
 F.nimbus=true;mirageCd=0;mirageTick(.01);
@@ -917,6 +918,20 @@ for(const name of names){const kind=portraitKind(name);if(!kind)throw Error('mis
  let solid=0;for(let y=0;y<h;y++)for(let x=0;x<w;x++){if(buf[4*(y*w+x)+3]<200)continue;solid++;if(!x||!y||x===w-1||y===h-1)throw Error(name+' clipped')}
  if(solid<300)throw Error(name+' empty')
 }return true;
+""",
+    "Bond of Legends unlocks Trinity and Final Unbound wakes at 9,999": """
+localStorage.removeItem('kiroTmuKeep');localStorage.removeItem('kiroBolDone');delete F.bol;
+if(tmuOwned())throw Error('trinity should be locked');quickTmu();if(tmu)throw Error('summoned while locked');
+ng=2;setupLand('unified');state='play';dlg=trans=null;F.egg=1;F.emberAdult=1;F.emberCrown=1;emFormForce='crown';
+for(const k of ['O','G','D'])startHero(k);for(let i=0;i<8&&!(F.bol);i++){dlg=null;dlgQ.length=0;state='play';update(.05)}
+if(!F.bol||F.bol.st!=='bond')throw Error('bond did not start '+JSON.stringify(F.bol));
+const adv=()=>{let n=0;while(dlg&&n<20){n++;const cb=dlg.cb;dlg=null;state='play';if(cb)cb();if(!dlg&&dlgQ.length){const q=dlgQ.shift();dialog(q[0],q[1])}}};
+adv();if(land!=='timeless')throw Error('no travel');F.bol.st='trial';F.bol.sp=0;update(.05);
+const b=enemies.find(e=>e.boss==='hourtide');if(!b)throw Error('no Time Itself');
+damage(b,1e300,P,true);if(!b.dead)fbFinish(b);if(!b.dead)damage(b,1e300,P,true);for(let i=0;i<20&&!dlg;i++)update(.05);adv();
+if(!tmuOwned())throw Error('trinity not unlocked');
+window.__k=kFinalOn;kFinalOn=()=>true;localStorage.setItem('kiroUbU','1');UB.cd=0;UB.on=false;ubStart();UB.k=9999;dlg=null;state='play';update(.05);
+const ok=UB.fin&&fubOn()&&fubUnlocked();ubEnd();update(.05);const off=!UB.fin;kFinalOn=window.__k;return ok&&off;
 """,
     "update and canvas rendering": """
 enemies=[];quickTmu();
