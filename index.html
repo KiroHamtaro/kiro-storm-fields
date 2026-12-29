@@ -4746,7 +4746,7 @@ function draw0(){
     for(let i=0;i<40;i++){ell(hsh(i,1,13)*VW,hsh(i,2,13)*VH*.6,1.2,1.2,`rgba(255,255,255,${n*(.3+.4*Math.abs(Math.sin(time+i)))})`)}ctx.restore()}}
 
   if(nightAmt()>.05||fogT>0||['dark','void','origin','hell','kings','abyss','lcave','hgate','dball'].includes(curBK())){ctx.save();ctx.translate(VW/2+sx,VH/2+sy);ctx.scale(cam.s,cam.s);ctx.translate(-cam.x,-cam.y);drawLookFx();drawHolyFx();if(!fusedSolo())drawBuds();hero();ctx.restore()}
-  const clut=lblMode==='off'||(lblMode==='auto'&&list.filter(e=>!e.boss&&!e.dead&&onScreen(e)).length>12);const lcR=land==='lcave'?((solSt()>=2?300:70)**2):0;for(const e of list){if(e.boss)continue;if(lcR&&d2(e,P)>lcR)continue;if(clut&&!(e.ch&&e.ch.length&&lblMode!=='off'))continue;if(lblMode!=='on'&&!e.elite&&e.k<P.k&&!e.ch.length&&d2(e,P)>220*220&&e.hp>=e.max)continue;const r=er(e),col='#ff4b55';label(e.x,e.y-r-(e.elite?12:6),'Lv '+lvS(e.k),col,e.hp/e.max);if(e.ch.length){const [qx,qy]=scr(e.x,e.y-r-(e.elite?12:6));for(let i=0;i<e.ch.length;i++){const cx=qx+22+i*13,cy=qy-15;ctx.fillStyle='#8a5326';ctx.fillRect(cx-5,cy-3,11,8);ctx.fillStyle=RAR[e.ch[i]].c;ctx.fillRect(cx-5,cy-5,11,3);ctx.fillRect(cx-1,cy-2,3,3)}}}
+  const clut=lblMode==='off'||(lblMode==='auto'&&list.filter(e=>!e.boss&&!e.dead&&onScreen(e)).length>12);const lcR=land==='lcave'?((solSt()>=2?300:70)**2):0;for(const e of list){if(e.boss)continue;if(lcR&&d2(e,P)>lcR)continue;if(clut&&!(e.ch&&e.ch.length&&lblMode!=='off'))continue;if(lblMode==='on'&&!onScreen(e))continue;if(lblMode!=='on'&&!e.elite&&e.k<P.k&&!e.ch.length&&d2(e,P)>220*220&&e.hp>=e.max)continue;const r=er(e),col='#ff4b55';label(e.x,e.y-r-(e.elite?12:6),'Lv '+lvS(e.k),col,e.hp/e.max);if(e.ch.length){const [qx,qy]=scr(e.x,e.y-r-(e.elite?12:6));for(let i=0;i<e.ch.length;i++){const cx=qx+22+i*13,cy=qy-15;ctx.fillStyle='#8a5326';ctx.fillRect(cx-5,cy-3,11,8);ctx.fillStyle=RAR[e.ch[i]].c;ctx.fillRect(cx-5,cy-5,11,3);ctx.fillRect(cx-1,cy-2,3,3)}}}
   for(const e of list)if(e.boss)label(e.x,e.y-e.R*1.7,`${e.B.s} Lv ${lvS(e.k)}`,'#ff6b6b',e.hp/e.max,true);
   if(slot==='K')qLabels();if(gate)label(gate.x,gate.y-100,'To '+LANDS[gate.to].n,'#bff8ff');if(TB&&!TB.noLabel){
     const stance=TB.stance||'bow';
@@ -9173,7 +9173,7 @@ var navFrameOk=false,navErr='';
   if(!navFrameOk&&state==='play'&&!dlg){try{const ot=objTarget();if(ot){ctx.save();ctx.setTransform(DPR,0,0,DPR,0,0);ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';ctx.filter='none';ctx.shadowBlur=0;try{drawNavHud(ot)}finally{ctx.restore()}}}catch(e){navErr=String(e).slice(0,120)}}
   if(ex)throw ex}}
 /* BUILD_TAG_V1: the pause menu shows which build is running, so an old cached copy is easy to spot */
-var KIRO_BUILD='v59-qa3';
+var KIRO_BUILD='v59-qa4';
 {const _pzB=pause;pause=function(){const r=_pzB.apply(this,arguments);try{let t=document.getElementById('buildTag');const ov=document.getElementById('pauseOv');if(ov&&!t){t=document.createElement('p');t.id='buildTag';t.style.cssText='margin:6px 0 0;font-size:11px;opacity:.55;text-align:center';const ms=document.getElementById('msRow');(ms&&ms.parentNode===ov.firstElementChild?ms:null);(ms?ms.after(t):ov.appendChild(t))}if(t)t.textContent='Build '+KIRO_BUILD+(navErr?' · arrow note: '+navErr:'')}catch(e){}return r}}
 
 /* NAV_CLEAR_V1: a target only counts as "on screen" when no button or card covers it */
@@ -9281,7 +9281,7 @@ var statsOpen=false;
 /* 2: name tags */
 var tagBossX=null;
 {const _drT=draw;draw=function(){try{if(UX.tags!=='all'){const bs=enemies.filter(e=>e.boss&&!e.dead).map(e=>[Math.hypot(e.x-P.x,e.y-P.y),e]).sort((a,b)=>a[0]-b[0]).slice(0,UX.tags==='boss'?3:0);tagBossX=new Set(bs.map(b=>b[1].x))}else tagBossX=null}catch(e){tagBossX=null}return _drT.apply(this,arguments)}}
-{const _lb=label;label=function(x,y,txt,col,hpf,big,ally){if(UX.tags!=='all'&&tagBossX&&!ally){const s=String(txt);if(!/^To /.test(s)){if(big){if(!tagBossX.has(x))return}else return}}return _lb.apply(this,arguments)}}
+{const _lb=label;label=function(x,y,txt,col,hpf,big,ally){if(UX.tags!=='all'&&tagBossX&&!ally){const s=String(txt);if(!/^To /.test(s)&&!(UX.ehp!=='off'&&/^Lv /.test(s))){if(big){if(!tagBossX.has(x))return}else return}}return _lb.apply(this,arguments)}}
 /* 3: merged boss messages, at most 3 messages on screen */
 var bossNmC={t:-1,l:[]};function bossNames(){const now=performance.now();if(now-bossNmC.t>800){bossNmC.t=now;const l=[];try{for(const e of enemies)if(e.boss&&!e.dead&&e.B){if(e.B.s)l.push(e.B.s);if(e.B.n)l.push(e.B.n)}}catch(e){}bossNmC.l=[...new Set(l)].sort((a,b)=>b.length-a.length)}return bossNmC.l}
 {const _tsB=toast;toast=function(msg,c){if(UX.bmsg==='on'&&typeof msg==='string'){let m=msg;for(const n of bossNames())if(n&&m.startsWith(n)){const rest=m.slice(n.length);if(/^:\s/.test(rest))msg='Bosses · '+rest.replace(/^:\s*/,'');break}
@@ -10893,6 +10893,11 @@ function p2Begin(){if(!F||slot!=='P'||ng!==0||F.p2)return;F.p2=1;F.sv2=1;try{pet
   if(F.kgH1&&Object.keys(F.kgB).length>=3){F.kgL=1;save();const lines=narratorIntro(3).slice(0,-1).concat([kgLine("This time, keep him whole. Ultimate. Every time. I'll be ready.")],[kgLine("...Can you hear me? Properly, this time?"),kgLine("I can't talk long. If they notice, they'll write me out of the story."),kgLine("Make the squirrel everything he can be. Ultimate. Every time a boss falls, I can slip you one piece of me."),kgLine("Don't let him fight them any other way. Please. You might be the only one who's ever made it this far.")]);
     setTimeout(()=>{dialog(lines)},1400)}else save()}}catch(err){}return r}}
 {const _keS2=kgEnding;kgEnding=function(){const r=_keS2.apply(this,arguments);try{if(F&&slot==='P'){F.kgDone=1;F.kgUbQ=1;try{localStorage.setItem('kiroUbU','1')}catch(e){}save()}}catch(e){}return r}}
+
+/* EHP_V1: one clear setting for the bars over enemies. Show = every enemy on screen, even in big crowds; Auto = the old behaviour (nearby, hurt or stronger enemies, hidden in crowds); Hide = none. Name tags no longer hide them. */
+UX.ehp=UX.ehp||'show';
+{const row=['ehp','Enemy health bars',[['show','Show'],['auto','Auto'],['off','Hide']]];if(typeof UX_ROWS!=='undefined')UX_ROWS.unshift(row);if(typeof UXC_ROWS!=='undefined')UXC_ROWS.unshift(row)}
+{const _drE=draw;draw=function(){try{lblMode=UX.ehp==='show'?'on':UX.ehp==='off'?'off':'auto'}catch(e){}return _drE.apply(this,arguments)}}
 }
 </script>
 </body>

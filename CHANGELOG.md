@@ -1,5 +1,12 @@
 # Changelog
 
+## v59-qa4 (2026-12-29)
+- Fix: enemy health bars could vanish even when you wanted them. "Name tags" (Kiro and the 3 nearest bosses, by default) hid every normal enemy's bar, and crowds of more than 12 enemies hid them all. There is now one setting in the pause menu, **Enemy health bars**:
+  - Show (default): every enemy on screen gets its bar, even in big crowds.
+  - Auto: the old behaviour.
+  - Hide: no bars.
+  Name tags no longer affect enemy health bars.
+
 ## v59-qa3 (2026-12-29)
 - Story read-through from the Purge to Act 8. The Father now says Kiro once refused rebirth and was right to, so this time the choice is truly his. "Be reborn, one day" is a promise for when this life ends, so Acts IX to XI follow naturally. Act 8 now ends with "End of Act II" instead of "The End", and the closing message points to Begin Act IX in the Unified World.
 
