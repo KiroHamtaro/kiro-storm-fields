@@ -1,5 +1,8 @@
 # Changelog
 
+## v59-qa5 (2026-12-29)
+- New levelling curve. A level costs 10 kills, then 25 from level 200, 50 from level 1,000 and 100 from level 100,000. After the first star of star power (1,000,000 kills) a level costs 500 kills, after the second (6,000,000) 1,000, and after the last (36,000,000) 5,000. When both apply, the bigger cost wins. Stats (damage, HP, speed and the party level bonus) follow the new levels, so growth is slower. The same curve applies to heroes and enemy level tags. How to Play explains it.
+
 ## v59-qa4 (2026-12-29)
 - Fix: enemy health bars could vanish even when you wanted them. "Name tags" (Kiro and the 3 nearest bosses, by default) hid every normal enemy's bar, and crowds of more than 12 enemies hid them all. There is now one setting in the pause menu, **Enemy health bars**:
   - Show (default): every enemy on screen gets its bar, even in big crowds.

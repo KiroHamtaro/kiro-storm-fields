@@ -228,6 +228,7 @@ body.cine .u5row,body.cine #pauseBtn,body.cine .hud,body.cine .ctrl,body.cine .u
       <div class="spdrow"><span>Second journey (Infernal Armour): count your first journey's kills as strength</span><div class="seg bseg" data-b="Leg"></div></div>
       <div class="spdrow"><span>AtkSpd</span><div class="seg spdseg"></div></div>
       <details class="how"><summary>How to play</summary><ul>
+<li><b>Levels:</b> Each level costs 10 kills, then 25 from level 200, 50 from level 1,000 and 100 from level 100,000. After the first star of star power (1,000,000 kills) each level costs 500 kills, after the second (6,000,000) 1,000, and after the last (36,000,000) 5,000; the bigger cost always wins. Damage, HP and speed grow with every level.</li>
 <li><b>Combat:</b> Move, use Zap and Thunder, and collect chests. Auto attacks nearby enemies. Use Release and hero ultimates when they are ready.</li>
 <li><b>Story:</b> Follow the objective across the Meadow, Sky, Dark, Blossom, Hell and Void. Free the three heroes, defeat Heaven and Hell bosses, then face the Seneschal, the Father and his Shadow.</li>
 <li><b>Evolution:</b> Grow through Sprout, Bloomed, Fruited and True Fruited. Defeat two and eight corresponding bosses for Aurelith and Dravoryn; Vaelzareth needs six of each. Memory trials unlock further power.</li>
@@ -867,7 +868,7 @@ function fuseAura(hk){const r=P.r*hk,x=P.x,y=P.y-P.r*.3;ctx.save();ctx.globalCom
   ctx.restore()}
 
 let pStatsT=0,shAskS=false;const bigFight=()=>!!(F&&F.shRef&&!F.shadow)||enemies.some(e=>!e.dead&&(e.boss==='shadow'||e.boss==='father'));const fmtQ=n=>fmtN(n),fmtK=fmtQ;
-function drawPStats(){const el=$('pStats');if(!el||!P)return;const pc=v=>`${+(v*100).toFixed(v<10?1:0)}%`,armN=infOn()?'Infernal Divine (x3)':armorOn()?'Divine (x2)':'None',L=Math.floor(P.k/10)+1;
+function drawPStats(){const el=$('pStats');if(!el||!P)return;const pc=v=>`${+(v*100).toFixed(v<10?1:0)}%`,armN=infOn()?'Infernal Divine (x3)':armorOn()?'Divine (x2)':'None',L=kLv(P.k);
   const rows=[['Level',lvS(P.k)],['Kills',fmtK(P.k)],['HP',`${fmtQ(Math.ceil(P.hp))} / ${fmtQ(pMax())}`],['Damage',fmtQ(pDmg())],
    ['Blk',pc(pBlk())],['Pen',pc(penOf(P))],['AtkSpd',`x${pAtk().toFixed(2)}`],['Zap cooldown',`${shockCd().toFixed(2)}s`],
    ['AttUp',`+${pc(ef('atkB')+tmpB('atk'))}`],['DefUp',`+${pc(ef('defB'))}`],['HpUp',`+${pc(ef('hpB'))}`],['Move',`+${pc(ef('mvB')+tmpB('mv'))}`],
@@ -1133,7 +1134,7 @@ const htmlStars=t=>String(t).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 function fillTxt(txt,x,y,col,shadow){txt=String(txt);if(!/[]/.test(txt)){if(shadow){ctx.fillStyle=shadow;ctx.fillText(txt,x+1,y+1)}ctx.fillStyle=col;ctx.fillText(txt,x,y);return}
   const parts=txt.split(/([])/),pl=parts.map(q=>q===SR||q===SB?'★':q),W=ctx.measureText(pl.join('')).width,al=ctx.textAlign;let cx=x-W/2;ctx.textAlign='left';
   parts.forEach((q,i)=>{const t=pl[i];if(!t)return;if(shadow){ctx.fillStyle=shadow;ctx.fillText(t,cx+1,y+1)}if(q===SR)ctx.fillStyle='#ff3030';else if(q===SB){ctx.fillStyle='#000';ctx.strokeStyle='#fff';ctx.lineWidth=1.2;ctx.strokeText(t,cx,y)}else ctx.fillStyle=col;ctx.fillText(t,cx,y);cx+=ctx.measureText(t).width});ctx.textAlign=al}
-const SM=()=>{if(!bStar)return 1;const k=P?P.k:0;return k>=36e6?9.9:k>=6e6?6.6:k>=1e6?3.3:1};lvS=k=>{const L=Math.floor(k/10)+1;return infM()?'∞'+SB:fmtN(L)};
+const SM=()=>{if(!bStar)return 1;const k=P?P.k:0;return k>=36e6?9.9:k>=6e6?6.6:k>=1e6?3.3:1};lvS=k=>{const L=kLv(k);return infM()?'∞'+SB:fmtN(L)};
 function ftext(x,y,v,c){if(typeof v==='number')v=fmtN(v);if(texts.length<50)texts.push({x:x+rnd(-10,10),y,v,t:.7,c})}
 const COL={O:'#ffd36b',G:'#c08bff',D:'#ff5ac8'},SP='#5fe6ff',NR='#ffffff';
 const L={
@@ -4811,7 +4812,7 @@ const fullDone=b=>pOf(b)&&qOf(b)&&(b===P||(b===O?aLv3():b===G?uL3():dLv3()));
 function shareKills(src,n){const key=src===P?'K':src===O?'O':src===G?'G':'D';F.acc=F.acc||{};F.acc[key]=(F.acc[key]||0)+n;if(F.acc[key]<10)return;const packs=Math.floor(F.acc[key]/10);F.acc[key]-=packs*10;
   const rec=PSV.filter(q=>q[2]()&&!fullDone(q[1]())&&q[1]()!==src).map(q=>q[1]());if(!rec.length)return;src.k=Math.max(0,src.k-packs*6);if(src===P&&slot==='K')F.k2=Math.max(0,(F.k2||0)-packs*6);const give=packs*6/rec.length;for(const b of rec){const old=b.k;b.k+=give;if(b===P){F.rk=(F.rk||0)+give;if(slot==='K')F.k2=(F.k2||0)+give}else if(!b.shiny&&runK(b)>=30)makeShiny(b)}}
 const pOf=b=>b===P?F.pK:b===O?F.pO:b===G?F.pG:b===D?F.pD:false;
-const lvk=k=>Math.floor(k/10)+1,STG=['','Planted','Sprouted','Bloomed','Fruited','True Fruited'];
+const lvk=k=>kLv(k),STG=['','Planted','Sprouted','Bloomed','Fruited','True Fruited'];
 function lvOf(b){if(b.on&&fullDone(b))return 5;if(b.on&&pOf(b))return 4;if(!b.on)return 0;if(b===O)return aLv3()?3:O.shiny?2:1;if(b===G)return uL3()?3:G.shiny?2:1;return dLv3()?3:D.shiny?2:1}
 function budTxt(b,n,where){if(slot==='K'&&!b.on)return`${n}: resting (Swap)`;const hk=b===O?'O':b===G?'G':'D',hs=heroU(hk)&&b.on?(b.hf>0?` ⚔${Math.ceil(b.hf)}s`:b.c5>0?` ⏳${Math.ceil(b.c5)}`:' ⚔✓'):'';if(VW<520&&b.on){const SS=['','Planted','Sprout','Bloom','Fruit','True Fruit'];return`${n} ${lvS(b.k)} · ${SS[lvOf(b)]}${hs}`}return b.on?`${n} Lv ${lvS(b.k)} · ${STG[lvOf(b)]}${hs}`:`${n}: ${where}`}
 let hudT=0;
@@ -9176,7 +9177,7 @@ var navFrameOk=false,navErr='';
   if(!navFrameOk&&state==='play'&&!dlg){try{const ot=objTarget();if(ot){ctx.save();ctx.setTransform(DPR,0,0,DPR,0,0);ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';ctx.filter='none';ctx.shadowBlur=0;try{drawNavHud(ot)}finally{ctx.restore()}}}catch(e){navErr=String(e).slice(0,120)}}
   if(ex)throw ex}}
 /* BUILD_TAG_V1: the pause menu shows which build is running, so an old cached copy is easy to spot */
-var KIRO_BUILD='v59-qa4';
+var KIRO_BUILD='v59-qa5';
 {const _pzB=pause;pause=function(){const r=_pzB.apply(this,arguments);try{let t=document.getElementById('buildTag');const ov=document.getElementById('pauseOv');if(ov&&!t){t=document.createElement('p');t.id='buildTag';t.style.cssText='margin:6px 0 0;font-size:11px;opacity:.55;text-align:center';const ms=document.getElementById('msRow');(ms&&ms.parentNode===ov.firstElementChild?ms:null);(ms?ms.after(t):ov.appendChild(t))}if(t)t.textContent='Build '+KIRO_BUILD+(navErr?' · arrow note: '+navErr:'')}catch(e){}return r}}
 
 /* NAV_CLEAR_V1: a target only counts as "on screen" when no button or card covers it */
@@ -10901,6 +10902,16 @@ function p2Begin(){if(!F||slot!=='P'||ng!==0||F.p2)return;F.p2=1;F.sv2=1;try{pet
 UX.ehp=UX.ehp||'show';
 {const row=['ehp','Enemy health bars',[['show','Show'],['auto','Auto'],['off','Hide']]];if(typeof UX_ROWS!=='undefined')UX_ROWS.unshift(row);if(typeof UXC_ROWS!=='undefined')UXC_ROWS.unshift(row)}
 {const _drE=draw;draw=function(){try{lblMode=UX.ehp==='show'?'on':UX.ehp==='off'?'off':'auto'}catch(e){}return _drE.apply(this,arguments)}}
+
+/* LEVEL_CURVE_V1: kills needed per level.
+   By level: 10 each; 25 from level 200; 50 from level 1,000; 100 from level 100,000.
+   By star (kills): 500 each after the first star (1,000,000 kills); 1,000 after the second (6,000,000); 5,000 after the last (36,000,000).
+   When both apply, the bigger cost wins. Stats follow the level. */
+function kLv(k){k=+k||0;if(k<=0)return 1;if(!Number.isFinite(k))return Infinity;
+  const LB=[200,1000,100000,Infinity],LR=[10,25,50,100],SB=[1e6,6e6,36e6,Infinity],SR=[0,500,1000,5000];
+  let L=1,kk=0;for(let g=0;g<40&&kk<k;g++){const li=LB.findIndex(b=>L<b),si=SB.findIndex(b=>kk<b),r=Math.max(LR[li],SR[si]);
+    const toL=kk+(LB[li]-L)*r,toS=SB[si],end=Math.min(k,toL,toS);L+=(end-kk)/r;kk=end;if(end===toL)L=LB[li]}
+  return Math.floor(L+1e-9)}
 }
 </script>
 <script>
