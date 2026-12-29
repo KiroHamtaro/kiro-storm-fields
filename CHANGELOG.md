@@ -1,5 +1,12 @@
 # Changelog
 
+## v59-qa6 (2026-12-29) — sweep
+- The main screen's Settings no longer has Kiro's Wardrobe. It stays in the pause menu.
+- On short phones the hero ultimate buttons no longer cover ATLAS and pause. On sideways screens Release no longer covers them either: the HUD checks twice a second and moves them apart.
+- The Forms and Cloud Nine buttons are now 44 px tall, the minimum touch size.
+- Speed: the four Fivefold Dawn copies are drawn once and stamped four times. In a 250-enemy Unbound Storm test a frame took 26 ms to draw instead of 115 ms.
+- Checked with no problems found: no growing lists over a 55-second Unbound Storm crowd session, no page errors, every button on screen at 3 screen sizes.
+
 ## v59-qa5 (2026-12-29)
 - New levelling curve. A level costs 10 kills, then 25 from level 200, 50 from level 1,000 and 100 from level 100,000. After the first star of star power (1,000,000 kills) a level costs 500 kills, after the second (6,000,000) 1,000, and after the last (36,000,000) 5,000. When both apply, the bigger cost wins. Stats (damage, HP, speed and the party level bonus) follow the new levels, so growth is slower. The same curve applies to heroes and enemy level tags. How to Play explains it.
 
