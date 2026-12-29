@@ -9,7 +9,7 @@ html = (Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).resolve().par
 head, tail = html.split("}\n</script>", 1)
 html = head + "window.scenario = code => eval(code);}\n</script>" + tail
 setup = """
-try{localStorage.setItem('kiroBolV','1');localStorage.setItem('kiroTmuKeep','1')}catch(e){}
+try{localStorage.setItem('kiroBolV','1');localStorage.setItem('kiroTmuKeep','1');localStorage.setItem('kiroHotbV','1');localStorage.setItem('kiroHotb','3')}catch(e){}
 slot='P'; fresh(); setupLand('meadow'); state='play'; dlg=null; trans=null;
 infU=armorSet=allyAtk=true; infOff=false;
 F.o=F.g=F.it=O.on=G.on=D.on=HERO.O=HERO.G=HERO.D=true;
@@ -933,6 +933,22 @@ if(!tmuOwned())throw Error('trinity not unlocked');
 window.__k=kFinalOn;kFinalOn=()=>true;localStorage.setItem('kiroUbU','1');UB.cd=0;UB.on=false;ubStart();UB.k=9999;dlg=null;state='play';update(.05);
 const ok=UB.fin&&fubOn()&&fubUnlocked();ubEnd();update(.05);const off=!UB.fin;kFinalOn=window.__k;return ok&&off;
 """,
+    "Heart of the Balance act unlocks the three forms in order": """
+localStorage.setItem('kiroHotb','0');delete F.hb;EMBS.kFinal=1;kfMode='on';
+if(kfUnlocked()||ubUnlocked()||fubUnlocked())throw Error('forms should be locked');
+ng=0;F.p2=1;F.n2={st:'done'};delete F.n3;setupLand('meadow');state='play';dlg=trans=null;
+const adv=()=>{let n=0;while(dlg&&n<20){n++;const cb=dlg.cb;dlg=null;state='play';if(cb)cb();if(!dlg&&dlgQ.length){const q=dlgQ.shift();dialog(q[0],q[1])}}};
+for(let p=1;p<=3;p++){
+  for(let i=0;i<6&&!(F.hb&&F.hb.p===p&&F.hb.st!=='gap');i++){if(F.hb&&F.hb.st==='gap')F.hb.g0=-1e9;dlg=null;dlgQ.length=0;state='play';update(.05)}
+  if(!F.hb||F.hb.p!==p)throw Error('part '+p+' did not start '+JSON.stringify(F.hb));adv();
+  if(hbForce()!==p||!kFinalOn())throw Error('form not lent '+p);
+  F.hb.k=HB_GOAL[p];update(.05);adv();for(let i=0;i<3;i++){dlg=null;state='play';update(.05);adv()}
+  if(F.hb.st!=='trial')throw Error('no trial '+p+' '+F.hb.st);hbSpawnTrial();const b=enemies.find(e=>e.boss==='hotb'+p);if(!b)throw Error('no boss '+p);
+  damage(b,1e300,P,true);if(!b.dead)fbFinish(b);if(!b.dead)damage(b,1e300,P,true);for(let i=0;i<20&&!dlg;i++)update(.05);adv();
+  if(hotb()<p)throw Error('not unlocked '+p);
+}
+return kfUnlocked()&&ubUnlocked()&&fubUnlocked()&&F.hb.done
+""",
     "update and canvas rendering": """
 enemies=[];quickTmu();
 for(let i=0;i<90;i++){if(i===30)toggleFuse();if(i===60)quickTmu();update(1/60);if(i%15===0)draw()}
@@ -1422,7 +1438,7 @@ return ok1&&land==='hell'&&!r1&&ng===0;
 """
 cases['NG+1 tells the narrator story and unlocks Unbound Storm after The Last Room'] = r"""
 const drain=()=>{for(let i=0;i<60&&dlg;i++){skipDlg();nextDlg()}};
-localStorage.removeItem('kiroKagami');localStorage.removeItem('kiroUbU');ng=1;delete F.kgH1;delete F.kgL;delete F.kgIds;
+localStorage.setItem('kiroHotb','1');localStorage.removeItem('kiroKagami');localStorage.removeItem('kiroUbU');ng=1;delete F.kgH1;delete F.kgL;delete F.kgIds;
 const out={};out.ub0=ubUnlocked();out.intro=narratorIntro(1).some(l=>/I'm talking to you/.test(l[1]));
 const ids=Object.keys(BOSS).filter(k=>!['host','father','shadow'].includes(k));let n=0;
 const kill=id=>{let b;try{b=spawnBoss(id,P.x+200,P.y)}catch(e){return false}if(!b)return false;b.dead=true;bossDown(b);enemies=enemies.filter(q=>q!==b);drain();return true};
@@ -1434,9 +1450,9 @@ while(!F.kgDoor&&i<ids.length){kill(ids[i]);i++;const d=document.getElementById(
 out.door=!!F.kgDoor;out.letters=Object.keys(F.kgIds||{}).length;
 const d=document.getElementById('kgDoor');if(d)d.remove();state='play';dlg=null;
 localStorage.setItem('kiroKagami','1');kgEnding();drain();
-for(let j=0;j<10;j++){state='play';update(.05);if(dlg){out.after=dlg.lines.some(l=>/Unbound Storm unlocked/.test(l[1]));drain()}}
+for(let j=0;j<10;j++){state='play';update(.05);if(dlg){out.after=dlg.lines.some(l=>/The band holds/.test(l[1]));drain()}}
 out.done=!!F.kgDone;out.ub1=ubUnlocked();out.ngok=ngOK(loadSave('P'));
-return !out.ub0&&out.intro&&out.h1&&out.kgL&&out.kgOn&&out.door&&out.letters===9&&out.after&&out.done&&out.ub1&&out.ngok;
+return !out.ub0&&out.intro&&out.h1&&out.kgL&&out.kgOn&&out.door&&out.letters===9&&out.after&&out.done&&!out.ub1&&out.ngok;
 
 """
 

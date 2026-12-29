@@ -1,5 +1,27 @@
 # Changelog
 
+## v59-qa12 (2026-12-30)
+- Ultimate Kiro's blue hair is brighter, with crisp outlines and clear strand lines on the hair, the loose front strands and every lock of the ponytail. The same hair shows in the Final Unbound.
+- New act: **Heart of the Balance**, right after the Purge, in three parts. The Purge now only lends Ultimate Kiro.
+  - Each part has a scene, a kill goal in that form, a scene, a trial boss and a closing scene.
+  - Part 1, Ultimate Kiro: 1,000 kills, then the Hollow Outline.
+  - Part 2, Unbound Storm: 3,000 kills, then the Sealed One.
+  - Part 3, the Final Unbound: 9,999 kills, then the Unchosen.
+  - Saves that already had these forms keep them. NG+1's narrator no longer hands out Unbound Storm.
+- Final Unbound:
+  - It ends only with End Ultimate.
+  - Thunder becomes **Zillion Cuts**: it gathers every chest on the map, a 10 cm eclipse then a dead sun fill the middle of the screen, and every enemy it cuts takes 100x poison and 100x burn every 0.5 s for 10 s and is frozen 10 s.
+  - The Black Field button sits above the Unbound button.
+  - Its damage is 10x and it takes a tenth of the damage.
+  - Grey hair, a third eye on the forehead, and the right look in customisation and in dialogue portraits (no longer cut off).
+- The Unbound button shows a 60 s countdown and the count to 9,999.
+- Fusion All's 3 extra zaps go for off-screen enemies first.
+- Dialogue and pause names: Vaelzareth dark red, Dravoryn purple, Nyxara pink.
+- The Fusion All, Scales of Fate and Unbound buttons hide during scenes.
+- The Forms buttons sit under the buff line, and move left when the first column is empty.
+- Unified World, first journey: 1,000 defeated to find the egg, 1,000 more for the Masked Host, then 1,000 more until the Storm Cloud comes and the journey moves on to Ashgrim's Hollow.
+- Lava glints are soft dots instead of short lines.
+
 ## v59-qa11 (2026-12-30)
 - New act: **Bond of Legends**.
   - It starts when all three heroes are transformed while Nyxara is Crowned on the map.

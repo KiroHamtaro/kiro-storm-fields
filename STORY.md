@@ -109,3 +109,11 @@ The story is no longer split across odd and even New Game+ runs.
 - **Time Itself**, an hourglass the size of a mountain with its sand running upward, guards the place before it began. When it breaks, it is relieved: it has waited a long time for someone to start the clock.
 - **The Ethereal Queen** is not born, she is remembered: every time the four chose each other, more of her was written down. She answers Kiro's three seeds "not as a weapon, but as a promise". Four burning orbs circle her in a heart, one for each who held on.
 - **The Final Unbound**: after 9,999 defeated in one Unbound Storm, the darkness in Kiro stops fighting him. He does not cast it out; he holds its hand. Eight soft angel wings (Aurelith's first morning) and two black horns (Vaelzareth's night of the fall) open. Nyxara: "He is neither. He is what both of them were before anyone made them choose." Kagami Ren admits she never drew this part, and decides to watch.
+
+## Heart of the Balance (Dec 2026)
+
+- The Purge only lends Kiro his final form. Right after it, **Act · Heart of the Balance** makes it his, in three parts.
+- **Part 1:** the form will not let go of him, or he will not let go of it. "Power that comes in a crisis leaves with the crisis, unless you give it a reason to stay." The Hollow Outline (the Purge's empty shape) tests whether he is worthy of wearing it. "It stayed." "Because he asked it to."
+- **Part 2:** the gold hair band is a seal (Vaelzareth knows seals; he wore one for sixty years). It cracks. The Sealed One is everything it held back. Kiro does not destroy it: "It was only scared of being locked up again."
+- **Part 3:** the storm is not trying to take him; it is trying to finish something. After 9,999 it becomes the Final Unbound, then the Unchosen (half white, half black, a coin that has not landed) is laid to rest. "Kiro picks both."
+- **The Unified World**, first journey: the egg waits until 1,000 have fallen, the Masked Host comes after another 1,000, and the Storm Cloud after another 1,000, before Ashgrim's Hollow.
