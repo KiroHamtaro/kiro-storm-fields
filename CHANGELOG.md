@@ -1,5 +1,14 @@
 # Changelog
 
+## v59-qa8 (2026-12-29)
+- Boss death animations, played in place while the fight goes on:
+  - Normal bosses (2.5 s): a blast, then they shake in pain and collapse like a falling building into smoke and rubble.
+  - Angel bosses: light pierces out of the body again and again until it implodes in a flash.
+  - Devil bosses: a dark tunnel opens behind them and shrinks them into nothing, then blinks shut.
+  - Story bosses last 5 s: an agony face, then looking up in pain.
+  - Kind bosses smile while they go: the Father, Hades, Ashgrim, and the ones who turn good (the Masked Host, Envy, Solvane, the Storm Elders).
+  - At most 4 play in full at once; any others get a short fade, so big crowds stay smooth.
+
 ## v59-qa7 (2026-12-29)
 - The Forms and Cloud Nine buttons moved out of the joystick area: under the stats card on upright screens and beside it on sideways ones. Opened forms appear in a small grid: Trinity Summon and Fusion All, with Ultimate Kiro under Fusion All. On short phones Ultimate Kiro goes at the end of the top row so nothing reaches the joystick. ATLAS and pause slide aside if anything would cover them. Ultimate Kiro's button is now 44 px tall too.
 
