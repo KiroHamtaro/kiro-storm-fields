@@ -5565,7 +5565,7 @@ $('mSet').onclick=()=>{$('mMain').hidden=true;mm.p.hidden=true;$('setPanel').hid
 $('setBack').onclick=mmRefresh;
 function msRefresh(){const sM=loadSave('M'),can=slot==='P'&&(!sM||(campaignId(sM)&&F&&(campaignId(sM)===campaignId({F}))));$('msBtn').hidden=!can;$('msTxt').innerHTML=htmlStars(can?(sM?'Saved slot: '+slotInfo(sM).replace(/<[^>]*>/g,'')+' · '+new Date(sM.ts||Date.now()).toLocaleString():'Your manual save slot is empty.'):'The manual save slot belongs to another game. Delete it in Load Saved Data on the main menu to save this game there.')}
 $('msBtn').onclick=()=>{if(slot!=='P')return;const sM=loadSave('M');if(sM&&!(campaignId(sM)&&F&&(campaignId(sM)===campaignId({F}))))return;try{localStorage.setItem(key('M'),JSON.stringify(saveObj()))}catch(e){toast('Could not save the game. Free up storage and try again.','#ff8a8a');return}save();msRefresh();toast('Game saved to the manual save slot.','#9dff9a')};
-let ascSet=false,ascMode='off';try{ascMode=localStorage.getItem('kiroAsc')||'off';if(!['on','auto','off'].includes(ascMode))ascMode='off';ascSet=ascMode!=='off'}catch(e){}const ascU=()=>{try{if(typeof ng!=='undefined'&&ng>=1&&slot==='P'){if(localStorage.getItem('kiroAscU')!=='1')localStorage.setItem('kiroAscU','1');return true}return localStorage.getItem('kiroAscU')==='1'||TITLES.slice(0,4).every(t=>titles[t[0]])}catch(e){return false}},ascOn=()=>ascSet&&ascU();
+let ascSet=false,ascMode='off';try{ascMode=localStorage.getItem('kiroAsc')||'off';if(!['on','auto','off'].includes(ascMode))ascMode='off';ascSet=ascMode!=='off'}catch(e){}const ascU=()=>{try{return typeof ng!=='undefined'&&ng>=1}catch(e){return false}},ascOn=()=>ascSet&&ascU();
 let lblMode='auto',dmgNums=true;try{lblMode=localStorage.getItem('kiroLbl')||'auto';dmgNums=localStorage.getItem('kiroDN')!=='off'}catch(e){}
 function buildOpts(){const mk=(sel,opts,cur,fn)=>document.querySelectorAll(sel).forEach(el=>{el.innerHTML=opts.map(o=>`<button data-v="${o[0]}" class="${cur===o[0]?'on':''}">${o[1]}</button>`).join('');el.querySelectorAll('button').forEach(b=>b.onclick=()=>{fn(b.dataset.v);buildOpts()})});
  mk('.lblseg',[['auto','Auto'],['on','Always'],['off','Off']],lblMode,v=>{lblMode=v;try{localStorage.setItem('kiroLbl',v)}catch(e){}});
@@ -9174,7 +9174,7 @@ var navFrameOk=false,navErr='';
   if(!navFrameOk&&state==='play'&&!dlg){try{const ot=objTarget();if(ot){ctx.save();ctx.setTransform(DPR,0,0,DPR,0,0);ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';ctx.filter='none';ctx.shadowBlur=0;try{drawNavHud(ot)}finally{ctx.restore()}}}catch(e){navErr=String(e).slice(0,120)}}
   if(ex)throw ex}}
 /* BUILD_TAG_V1: the pause menu shows which build is running, so an old cached copy is easy to spot */
-var KIRO_BUILD='v59-qa9';
+var KIRO_BUILD='v59-qa10';
 {const _pzB=pause;pause=function(){const r=_pzB.apply(this,arguments);try{let t=document.getElementById('buildTag');const ov=document.getElementById('pauseOv');if(ov&&!t){t=document.createElement('p');t.id='buildTag';t.style.cssText='margin:6px 0 0;font-size:11px;opacity:.55;text-align:center';const ms=document.getElementById('msRow');(ms&&ms.parentNode===ov.firstElementChild?ms:null);(ms?ms.after(t):ov.appendChild(t))}if(t)t.textContent='Build '+KIRO_BUILD+(navErr?' · arrow note: '+navErr:'')}catch(e){}return r}}
 
 /* NAV_CLEAR_V1: a target only counts as "on screen" when no button or card covers it */
@@ -10977,7 +10977,7 @@ var BDIE=[];const BDIE_MAX=4;
 function bdKind(e){const id=String(e.boss||''),B=e.B||{},t=(id+' '+(B.n||'')+' '+(B.art||'')).toLowerCase();
   if(/belial|demon|devil|lucifer|hades|pride|wrath|envy|greed|lust|gluttony|sloth|vaelzareth|echog|dravoryn|echod|dragon|ashgrim|ashecho|purge|shadow|void|mask|host|solvane|sunless|hell|abyss|behemoth|devourer|crown|wyrm|serpent|memg|memd/.test(t))return 'devil';
   if(/angel|seraph|seneschal|aurelith|echoo|\bgod\b|father|overbright|heaven|holy|light|archangel|michael|gabriel|raphael|uriel|memo/.test(t))return 'angel';return 'normal'}
-function bdNice(e){const id=String(e.boss||''),n=String((e.B&&e.B.n)||'');return /^(father|memD|hades|ashecho|host|elders|solvane|envy)$/.test(id)||/Ashgrim|Hades|The Father|Masked Host|Storm Elders|Solvane|Envy/.test(n)}
+function bdNice(e){const id=String(e.boss||''),n=String((e.B&&e.B.n)||'');return /^(father|memD|hades|ashecho|host|elders|solvane|envy)$/.test(id)||/^(Ashgrim|Hades|The Father|The Masked Host|The Storm Elders|Solvane|Envy)\b/.test(n)}
 function bdStory(e){const id=String(e.boss||'');return !id.startsWith('field_')&&!(e.B&&e.B.cat==='quest')&&land!=='unified'}
 /* find where the face is: draw the boss once off-screen and look at the top of its shape */
 function bdFace(c){if(c.e&&c.e.B&&c.e.B.art==='slimeking')return {x:0,y:-c.R*.42,w:c.R*.55,col:'rgb(160,100,230)'};try{const R=c.R,S=256,k=150/Math.max(20,R),cv=document.createElement('canvas');cv.width=cv.height=S;const g=cv.getContext('2d'),old=ctx;ctx=g;try{g.translate(S/2,S*.66);g.scale(k,k);drawBoss(c.e,R)}catch(x){}finally{ctx=old}
@@ -11151,6 +11151,74 @@ function elderBeard(t,len,ph){/* a soft cloud beard hanging under the thunderhea
 /* these two draw their own death faces */
 {const _bfd=bdFaceDraw;bdFaceDraw=function(c,mode){const a=c&&c.e&&c.e.B&&c.e.B.art;if(a==='hades'||a==='elders'||c.e.boss==='elders')return;return _bfd.apply(this,arguments)}
  const _bdd=bdDraw;bdDraw=function(c){if(c&&c.full){const p=Math.min(1,Math.max(0,c.t/c.dur));BDMOOD=c.nice?'smile':c.story?(p<.5?'agony':'up'):'agony'}try{return _bdd.apply(this,arguments)}finally{BDMOOD=null}}}
+
+/* ===== BD_FACES_V2: dying faces fit each kind of boss (snakes, beasts, dragons, demons, people) and take the boss's own colours ===== */
+function bdSpecies(e){const a=(e&&e.B&&e.B.art)||'',id=(e&&e.boss)||'',n=((e&&e.B&&e.B.n)||'').toLowerCase();
+  if(a==='slimeking')return 'slime';
+  if(a==='serpent'||/serpent|snake|jormungandr|leviathan|devourer|typhon|naga|viper|wurm/.test(id+' '+n))return 'snake';
+  if(a==='wyrm'||a==='ashecho'||/^echoD/.test(a)||/dragon|drake|wyrm/.test(n))return 'dragon';
+  if(a==='beast'||/wolf|fenrir|cerberus|hound|boar|stag|roc|bear|beast/.test(id+' '+n))return 'beast';
+  if(a==='demon'||/demon|behemoth|beelzebub|asmodeus|mammon|belial|abaddon|azazel|mastema|shemihaza/.test(id+' '+n))return 'demon';
+  return 'person'}
+function bdRgb(s){const m=String(s).match(/\d+/g);return m?m.slice(0,3).map(Number):[200,180,160]}
+/* sample the boss's real colour around the face, not one lucky pixel */
+{const _bf=bdFace;bdFace=function(c){let f=_bf.apply(this,arguments);if(!c||!c.e)return f;if(c.e.B&&c.e.B.art==='slimeking')return f;if(c.e.B&&c.e.B.art==='serpent')f={x:c.R*.3,y:-c.R*.8,w:c.R*.55,col:(f&&f.col)||'rgb(60,160,80)'};if(!f)return f;try{
+  const R=c.R,S=256,k=150/Math.max(20,R),cv=document.createElement('canvas');cv.width=cv.height=S;const g=cv.getContext('2d'),old=ctx;ctx=g;try{g.translate(S/2,S*.66);g.scale(k,k);drawBoss(c.e,R)}catch(x){}finally{ctx=old}
+  const cx=S/2+f.x*k,cy=S*.66+f.y*k,r=Math.max(4,f.w*k*.55),x0=Math.max(0,cx-r|0),y0=Math.max(0,cy-r|0),W=Math.min(S-x0,2*r|0),H=Math.min(S-y0,2*r|0);if(W<2||H<2)return f;
+  const d=g.getImageData(x0,y0,W,H).data,rs=[],gs=[],bs=[];for(let i=0;i<d.length;i+=8){if(d[i+3]<200)continue;const l=d[i]*.3+d[i+1]*.59+d[i+2]*.11;if(l<18)continue;rs.push(d[i]);gs.push(d[i+1]);bs.push(d[i+2])}
+  if(rs.length>8){const md=a=>{a.sort((p,q)=>p-q);return a[a.length>>1]};f.col=`rgb(${md(rs)},${md(gs)},${md(bs)})`}}catch(x){}return f}}
+function bdFeather(f,w,sh){const [r,g,b]=bdRgb(f.col),G=ctx.createRadialGradient(0,w*.06,0,0,w*.06,w*.64);G.addColorStop(0,`rgba(${r},${g},${b},.97)`);G.addColorStop(.72,`rgba(${r},${g},${b},.93)`);G.addColorStop(1,`rgba(${r},${g},${b},0)`);ctx.fillStyle=G;ctx.beginPath();ctx.ellipse(0,w*.06,w*.64*(sh||1),w*.52,0,0,TAU);ctx.fill()}
+function bdFangs(xs,y,len,w,down){ctx.fillStyle='#f6f2e8';for(const x of xs){ctx.beginPath();ctx.moveTo(x-w*.045,y);ctx.lineTo(x+w*.045,y);ctx.lineTo(x,y+(down?len:-len));ctx.closePath();ctx.fill()}}
+function bdXEyes(ex,ey,w,ink){ctx.strokeStyle=ink;for(const s of[-1,1]){const x=s*ex,r=w*.08;ctx.beginPath();ctx.moveTo(x-r,ey-r);ctx.lineTo(x+r,ey+r);ctx.moveTo(x+r,ey-r);ctx.lineTo(x-r,ey+r);ctx.stroke()}}
+bdFaceDraw=function(c,mode){if(!c||!c.e)return;const art=c.e.B&&c.e.B.art;if(art==='hades'||art==='elders'||c.e.boss==='elders')return;const f=c.fc;if(!f)return;
+  const sp=c.sp||(c.sp=bdSpecies(c.e)),w=f.w,t=time,p=Math.min(1,c.t/c.dur),[r,g,b]=bdRgb(f.col),lum=r*.3+g*.59+b*.11,dark=lum<95;
+  const ink=dark?'rgba(255,236,226,.95)':'rgba(20,10,20,.95)',maw='rgba(40,0,10,.96)',glow=(c.e.B&&c.e.B.pal&&c.e.B.pal[2])||'#ff5030';
+  ctx.save();ctx.translate(f.x,f.y);if(mode==='up')ctx.translate(0,-w*.08);
+  const lw=Math.max(1.5,w*.08);ctx.lineWidth=lw;ctx.lineCap='round';ctx.lineJoin='round';const ex=w*.26,ey=-w*.1,q=Math.sin(t*30)*w*.015;
+  const tears=()=>{ctx.fillStyle='rgba(170,220,255,.85)';for(const s of[-1,1]){ctx.beginPath();ctx.ellipse(s*(ex+w*.04),ey+w*.12+((t*2+s)%1)*w*.3,w*.03,w*.055,0,0,TAU);ctx.fill()}};
+  const squeeze=()=>{ctx.strokeStyle=ink;for(const s of[-1,1]){ctx.beginPath();ctx.moveTo(s*(ex-w*.12),ey-w*.06+q);ctx.lineTo(s*(ex+w*.02),ey+q);ctx.lineTo(s*(ex-w*.12),ey+w*.06+q);ctx.stroke();ctx.beginPath();ctx.moveTo(s*(ex-w*.16),ey-w*.2);ctx.lineTo(s*(ex+w*.12),ey-w*.12);ctx.stroke()}};
+  const rolled=(slit)=>{for(const s of[-1,1]){ctx.fillStyle=slit?'#ffe27a':'#fff';ctx.strokeStyle=ink;ctx.beginPath();ctx.ellipse(s*ex,ey,w*.11,w*.09,0,0,TAU);ctx.fill();ctx.stroke();ctx.fillStyle='rgba(20,10,20,.95)';ctx.beginPath();if(slit)ctx.ellipse(s*ex,ey-w*.04,w*.022,w*.05,0,0,TAU);else ctx.arc(s*ex,ey-w*.05,w*.045,0,TAU);ctx.fill()}};
+  const happy=()=>{ctx.strokeStyle=ink;for(const s of[-1,1]){ctx.beginPath();ctx.arc(s*ex,ey+w*.04,w*.12,Math.PI*1.1,Math.PI*1.9);ctx.stroke()}};
+  if(sp==='snake'){bdFeather(f,w,1.1);
+    if(mode==='smile'){happy();ctx.strokeStyle=ink;ctx.beginPath();ctx.arc(0,w*.1,w*.22,Math.PI*.15,Math.PI*.85);ctx.stroke();ctx.strokeStyle='#e0304a';ctx.lineWidth=lw*.8;ctx.beginPath();ctx.moveTo(0,w*.3);ctx.lineTo(0,w*.4);ctx.lineTo(-w*.05,w*.46);ctx.moveTo(0,w*.4);ctx.lineTo(w*.05,w*.46);ctx.stroke()}
+    else{if(p>.72&&!c.story)bdXEyes(ex,ey,w,ink);else if(mode==='up')rolled(true);else{/* slit eyes squeezed, brow scales knotted */squeeze()}
+      /* the jaw hangs wide open, two fangs, the forked tongue lolling out */
+      const o=w*(.16+Math.abs(Math.sin(t*10))*.04);ctx.fillStyle=maw;ctx.beginPath();ctx.moveTo(-w*.3,w*.1);ctx.quadraticCurveTo(0,w*.04,w*.3,w*.1);ctx.quadraticCurveTo(w*.12,w*.14+o*1.6,0,w*.16+o*1.7);ctx.quadraticCurveTo(-w*.12,w*.14+o*1.6,-w*.3,w*.1);ctx.fill();if(dark){ctx.strokeStyle='rgba(255,220,210,.5)';ctx.lineWidth=lw*.5;ctx.stroke();ctx.lineWidth=lw}
+      bdFangs([-w*.17,w*.17],w*.09,w*.17,w,true);
+      const sw=Math.sin(t*7)*w*.06,L=w*(.42+.06*Math.sin(t*5));ctx.strokeStyle='#e0304a';ctx.lineWidth=lw*.9;ctx.beginPath();ctx.moveTo(0,w*.2);ctx.quadraticCurveTo(sw,w*.2+L*.6,sw*1.4,w*.2+L);ctx.lineTo(sw*1.4-w*.07,w*.2+L+w*.08);ctx.moveTo(sw*1.4,w*.2+L);ctx.lineTo(sw*1.4+w*.07,w*.2+L+w*.08);ctx.stroke();ctx.lineWidth=lw;
+      if(mode!=='up')tears()}}
+  else if(sp==='beast'||sp==='dragon'){bdFeather(f,w,1.05);
+    /* a lighter muzzle and a dark nose */
+    ctx.fillStyle=`rgba(${Math.min(255,r+38)},${Math.min(255,g+34)},${Math.min(255,b+30)},.95)`;ctx.beginPath();ctx.ellipse(0,w*.17,w*.3,w*.2,0,0,TAU);ctx.fill();ctx.fillStyle=dark?'#1a1014':'#2a1a1a';ctx.beginPath();ctx.moveTo(-w*.08,w*.04);ctx.lineTo(w*.08,w*.04);ctx.lineTo(0,w*.11);ctx.closePath();ctx.fill();
+    if(sp==='dragon'){ctx.fillStyle='rgba(120,110,110,.4)';for(const s of[-1,1]){const a=(t*1.5+s*.3)%1;ctx.beginPath();ctx.arc(s*w*(.06+a*.1),w*.04-a*w*.35,w*(.03+a*.06),0,TAU);ctx.fill()}}
+    if(mode==='smile'){happy();ctx.strokeStyle=ink;ctx.beginPath();ctx.arc(0,w*.17,w*.14,Math.PI*.15,Math.PI*.85);ctx.stroke();ctx.fillStyle='#e8607a';ctx.beginPath();ctx.ellipse(w*.04,w*.33,w*.06,w*.08,0,0,TAU);ctx.fill()}
+    else if(mode==='up'){/* a long howl of pain */rolled(sp==='dragon');ctx.fillStyle=maw;ctx.beginPath();ctx.ellipse(0,w*.24,w*.12,w*.15+Math.sin(t*9)*w*.02,0,0,TAU);ctx.fill();bdFangs([-w*.08,w*.08],w*.11,w*.09,w,true);bdFangs([-w*.08,w*.08],w*.38,w*.08,w,false)}
+    else{if(p>.72&&!c.story)bdXEyes(ex,ey,w,ink);else squeeze();
+      /* a snarl of pain: jaws apart, fangs bared, tongue hanging to one side */
+      const o=Math.abs(Math.sin(t*14))*w*.04;ctx.fillStyle=maw;ctx.beginPath();ctx.moveTo(-w*.24,w*.17);ctx.quadraticCurveTo(0,w*.11,w*.24,w*.17);ctx.quadraticCurveTo(w*.14,w*.36+o,0,w*.37+o);ctx.quadraticCurveTo(-w*.14,w*.36+o,-w*.24,w*.17);ctx.fill();
+      bdFangs([-w*.15,-w*.07,w*.07,w*.15],w*.15,w*.08,w,true);bdFangs([-w*.11,w*.11],w*.34+o,w*.07,w,false);
+      ctx.fillStyle='#e8607a';ctx.beginPath();ctx.ellipse(w*.13,w*.38+o+Math.sin(t*6)*w*.02,w*.06,w*.1,-.3,0,TAU);ctx.fill();tears()}}
+  else if(sp==='demon'){bdFeather(f,w);
+    const fl=.55+.45*Math.sin(t*23)*Math.sin(t*7.3),fade=mode==='up'?1-Math.min(1,(p-.5)*2):1;
+    ctx.save();ctx.shadowColor=glow;ctx.shadowBlur=w*.25;ctx.strokeStyle=glow;ctx.globalAlpha=Math.max(.15,fl*fade);
+    if(mode==='smile'){for(const s of[-1,1]){ctx.beginPath();ctx.arc(s*ex,ey+w*.04,w*.12,Math.PI*1.1,Math.PI*1.9);ctx.stroke()}}
+    else if(mode==='up'){for(const s of[-1,1]){ctx.fillStyle=glow;ctx.beginPath();ctx.ellipse(s*ex,ey-w*.05,w*.1,w*.05,s*.3,0,TAU);ctx.fill()}}
+    else{for(const s of[-1,1]){ctx.beginPath();ctx.moveTo(s*(ex-w*.13),ey-w*.07+q);ctx.lineTo(s*(ex+w*.03),ey+q);ctx.lineTo(s*(ex-w*.13),ey+w*.07+q);ctx.stroke()}}
+    ctx.restore();ctx.strokeStyle=ink;for(const s of[-1,1]){ctx.beginPath();ctx.moveTo(s*(ex-w*.18),ey-w*.24);ctx.lineTo(s*(ex+w*.12),ey-w*.12);ctx.stroke()}
+    if(mode==='smile'){ctx.strokeStyle=ink;ctx.beginPath();ctx.arc(0,w*.12,w*.2,Math.PI*.15,Math.PI*.85);ctx.stroke();bdFangs([-w*.1,w*.1],w*.26,w*.06,w,true)}
+    else{/* a jagged screaming maw full of teeth */const o=mode==='up'?w*.08:Math.abs(Math.sin(t*14))*w*.05;ctx.fillStyle=maw;ctx.beginPath();ctx.moveTo(-w*.26,w*.14);ctx.quadraticCurveTo(0,w*.08,w*.26,w*.14);ctx.quadraticCurveTo(w*.16,w*.36+o,0,w*.38+o);ctx.quadraticCurveTo(-w*.16,w*.36+o,-w*.26,w*.14);ctx.fill();
+      bdFangs([-w*.18,-w*.09,0,w*.09,w*.18],w*.12,w*.07,w,true);bdFangs([-w*.13,-w*.04,w*.05,w*.14],w*.35+o,w*.06,w,false);
+      ctx.save();ctx.globalCompositeOperation='lighter';ctx.fillStyle=`rgba(${bdRgb(glow).join(',')},.35)`;ctx.beginPath();ctx.ellipse(0,w*.27+o*.5,w*.08,w*.05,0,0,TAU);ctx.fill();ctx.restore()}}
+  else{bdFeather(f,w);ctx.strokeStyle=ink;ctx.fillStyle=ink;
+    if(mode==='smile'){happy();ctx.beginPath();ctx.arc(0,w*.12,w*.2,Math.PI*.15,Math.PI*.85);ctx.stroke();ctx.fillStyle='rgba(255,150,170,.55)';for(const s of[-1,1]){ctx.beginPath();ctx.ellipse(s*w*.4,w*.1,w*.1,w*.06,0,0,TAU);ctx.fill()}ctx.fillStyle='rgba(190,235,255,.9)';ctx.beginPath();ctx.ellipse(ex+w*.05,ey+w*.16+((t*1.3)%1)*w*.25,w*.035,w*.06,0,0,TAU);ctx.fill()}
+    else if(mode==='up'){rolled(false);ctx.strokeStyle=ink;for(const s of[-1,1]){ctx.beginPath();ctx.moveTo(s*(ex-w*.14),ey-w*.18);ctx.lineTo(s*(ex+w*.1),ey-w*.24);ctx.stroke()}ctx.fillStyle=maw;ctx.beginPath();ctx.ellipse(0,w*.2,w*.12,w*.16+Math.sin(t*9)*w*.02,0,0,TAU);ctx.fill()}
+    else{squeeze();ctx.fillStyle=maw;ctx.beginPath();ctx.ellipse(0,w*.22,w*.18,w*.15+Math.abs(Math.sin(t*14))*w*.05,0,0,TAU);ctx.fill();ctx.fillStyle='rgba(255,90,110,.9)';ctx.beginPath();ctx.ellipse(0,w*.29,w*.09,w*.05,0,0,TAU);ctx.fill();tears()}}
+  ctx.restore()};
+
+/* ===== PAUSE_KEEP_V1: options stay in their sections after a tap; the boss-ready counter hides in dialogue and scenes ===== */
+{const _pdK=pauseDisplay;pauseDisplay=function(){const r=_pdK.apply(this,arguments);try{if(document.getElementById('pTidy'))pauseTidy()}catch(e){}return r}}
+{const st=document.createElement('style');st.textContent='body.indlg #fbCount,body.cine #fbCount{display:none!important}';document.head.appendChild(st);
+ const _drC=draw;draw=function(){const r=_drC.apply(this,arguments);try{const c=document.getElementById('fbCount');if(c&&!c.hidden&&(state!=='play'||dlg||trans||cine||!fbReadyList().length))c.hidden=true}catch(e){}return r}}
 }
 </script>
 </body>

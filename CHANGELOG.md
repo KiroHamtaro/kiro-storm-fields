@@ -1,5 +1,18 @@
 # Changelog
 
+## v59-qa10 (2026-12-29)
+- Dying faces now fit each kind of boss:
+  - Snakes: slit eyes squeezed shut or rolled up, the jaw hanging open with two fangs, and a forked tongue lolling out.
+  - Beasts and dragons: a lighter muzzle and nose, bared fangs, a snarl or a howl of pain, and the tongue hanging out. Dragons puff smoke from their nostrils.
+  - Demons: glowing eyes that flicker and fade, and a jagged screaming maw full of teeth.
+  - People and angels: the face from before.
+  - Normal snakes and beasts get X eyes at the very end.
+- The face takes the boss's own colour (the middle colour of the area around its face, not a single pixel), and its edge fades into the body, so it no longer looks like a sticker. Dark bosses get light lines so their faces still show.
+- Cerberus no longer smiles as he dies: only the kind bosses do.
+- Pause screen: tapping an option no longer hides it, or the rows around it, in the hidden Display box. This covers Ascended Forms, Party health bars and the other options.
+- The "1 boss ready" counter no longer shows during dialogue or scenes.
+- Ascended Forms unlock only from New Game+ 1. An old unlock left over from an earlier save, or from titles, no longer opens them on a first run.
+
 ## v59-qa9 (2026-12-29)
 - Hades has his own look as the old King of Hell:
   - a black iron crown with one spire broken, and golden dragon horns curling from its sides;
