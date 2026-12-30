@@ -1,5 +1,14 @@
 # Changelog
 
+## v59-qa20 (2026-12-31)
+- Unbound Storm stands upright again. The two long arms are gone, and he has long dark red claws for nails instead.
+- Scenes: the bottom-left buttons (Dismount, Forms, Trinity Summon, Fusion All, Ultimate Kiro) and the attack buttons hide during cutscenes and dialogue.
+- Zillion Cuts: the Final Unbound stays visible in the middle with strong outlines, and enemies show faintly over the eclipse and dead sun.
+- The Final Unbound's orbiting eclipses: on touch, 50% of the enemy's health once a second for 2 s, and a 10 s curse (cursed enemies cannot heal, violet ring).
+- The Final Unbound's orbiting dead suns: on touch, 50% of the enemy's health once a second for 2 s, and Kiro heals exactly the health they take.
+- Unbound Storm recharge: the button now counts to 1,000 (it still showed /9999), and every enemy defeated while it recharges counts, including instant kills.
+- Heart of the Balance part 3 text now says 10,000 and how to tap into the Final Unbound.
+
 ## v59-qa19 (2026-12-30)
 - Customisation: the Final Unbound's wings are no longer cut off at the top of the preview.
 - The Final Unbound now has Unbound Storm's floating eclipses and dead suns around him, the same designs as Zillion Cuts and Black Field.
