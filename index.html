@@ -9176,7 +9176,7 @@ var navFrameOk=false,navErr='';
   if(!navFrameOk&&state==='play'&&!dlg){try{const ot=objTarget();if(ot){ctx.save();ctx.setTransform(DPR,0,0,DPR,0,0);ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';ctx.filter='none';ctx.shadowBlur=0;try{drawNavHud(ot)}finally{ctx.restore()}}}catch(e){navErr=String(e).slice(0,120)}}
   if(ex)throw ex}}
 /* BUILD_TAG_V1: the pause menu shows which build is running, so an old cached copy is easy to spot */
-var KIRO_BUILD='v59-qa13';
+var KIRO_BUILD='v59-qa14';
 {const _pzB=pause;pause=function(){const r=_pzB.apply(this,arguments);try{let t=document.getElementById('buildTag');const ov=document.getElementById('pauseOv');if(ov&&!t){t=document.createElement('p');t.id='buildTag';t.style.cssText='margin:6px 0 0;font-size:11px;opacity:.55;text-align:center';const ms=document.getElementById('msRow');(ms&&ms.parentNode===ov.firstElementChild?ms:null);(ms?ms.after(t):ov.appendChild(t))}if(t)t.textContent='Build '+KIRO_BUILD+(navErr?' · arrow note: '+navErr:'')}catch(e){}return r}}
 
 /* NAV_CLEAR_V1: a target only counts as "on screen" when no button or card covers it */
@@ -11544,7 +11544,6 @@ function spcCardBottom(card){const cb=card.getBoundingClientRect();let b=cb.bott
 /* Unbound button: a 60 s countdown and the count to the Final Unbound; the Final Unbound cannot be switched off here */
 {const _hUB=hud;hud=function(dt){const r=_hUB.apply(this,arguments);try{const b=document.getElementById('ubB');if(b&&UB.on&&!b.hidden){let tx;if(UB.fin)tx='Final\nUnbound\n'+fmtN(UB.k)+' kills';else{const goal=(typeof hbForce==='function'&&hbForce()===3)?'':'\n'+fmtN(Math.min(9999,UB.k))+'/9,999';tx=(UB.tc.t>0?'Silence':Math.ceil(UB.t)+'s')+goal}if(b.textContent!==tx)b.textContent=tx}
 }catch(x){}return r}}
-{const ub=document.getElementById('ubB');if(ub)ub.addEventListener('pointerdown',e=>{if(UB.fin&&UB.on){e.preventDefault();e.stopImmediatePropagation();toast('The Final Unbound stays until you End Ultimate.','#f3e6ff')}},true)}
 /* Unified World, first journey: 1,000 defeated to find the egg, 1,000 more for the Masked Host, 1,000 more until the Storm Cloud comes */
 function uniPaceOn(){try{return slot==='P'&&ng===0&&!!F&&!F.p2&&!!F.shadow}catch(e){return false}}
 {const _dmUP=damage;damage=function(e,amt,src,q){const al=e&&!e.dead;const r=_dmUP.call(this,e,amt,src,q);try{if(al&&e.dead&&land==='unified'&&slot==='P'&&F&&(src===P||src===O||src===G||src===D||(typeof emDmgCtx!=='undefined'&&emDmgCtx)))F.uK=(F.uK||0)+1}catch(x){}return r}}
@@ -11652,7 +11651,7 @@ var ZC={t:0};
   zw=now;if(ZC.t>0)ZC.t=Math.max(0,ZC.t-dt)}catch(x){}return r}}
 function drawZC(){if(!(ZC.t>0)||(state!=='play'&&state!=='over'))return;ctx.save();ctx.setTransform(DPR,0,0,DPR,0,0);const ph=ZC.t>2?'ecl':'dead',u=ZC.t>2?(4-ZC.t)/2:(2-ZC.t)/2,R=10*CM()*cam.s,a=Math.min(1,u*5,(ZC.t>2?ZC.t-2:ZC.t)*3),sz=R*2*1.15;
   ctx.globalAlpha=.95*a;ctx.save();ctx.translate(VW/2,VH/2);if(ph==='dead')ctx.rotate(time*.2);ctx.drawImage(ubSprite(ph),-sz/2,-sz/2,sz,sz);ctx.restore();
-  ctx.globalAlpha=a;ctx.font='700 22px Fredoka,sans-serif';ctx.textAlign='center';ctx.lineWidth=5;ctx.strokeStyle='#000';;ctx.globalAlpha=1;ctx.restore()}
+  ctx.globalAlpha=1;ctx.font='700 26px Fredoka,sans-serif';ctx.textAlign='center';ctx.lineWidth=6;ctx.strokeStyle='#000';ctx.strokeText('ZILLION CUTS',VW/2,VH*.24);ctx.fillStyle='#ffffff';ctx.fillText('ZILLION CUTS',VW/2,VH*.24);ctx.globalAlpha=1;ctx.restore()}
 {const _drZC=draw;draw=function(){const r=_drZC.apply(this,arguments);try{drawZC()}catch(e){}return r}}
 {const _dmZC=damage;damage=function(e,amt,src,q){try{if(amt>0&&fubOn()){if(src===P&&e&&e!==P)amt*=10}}catch(x){}return _dmZC.call(this,e,amt,src,q)}}
 {const _phZC=hurtP;if(typeof _phZC==="function")hurtP=function(amt){try{if(fubOn())amt/=10}catch(x){}return _phZC.apply(this,arguments)}}

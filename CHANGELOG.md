@@ -1,5 +1,9 @@
 # Changelog
 
+## v59-qa14 (2026-12-30)
+- Final Unbound: Black Field works again from the Unbound button. An old tap guard was blocking it.
+- Zillion Cuts shows its name on screen again, in a large solid title, while the eclipse and the dead sun play.
+
 ## v59-qa13 (2026-12-30)
 - Fusion All defeats about twice as many: twice the zap targets (5 to 6 zaps plus the 3 extra zaps in seed form), Messiah Souls zap 40 at a time instead of 20, and Kiro's own hits while fused deal 4x. In a 20 s test it went from about 2,100 to about 4,700 kills.
 - In the Final Unbound, Black Field takes over the Unbound button, with its timer and the kill count, in the button's usual colours.
