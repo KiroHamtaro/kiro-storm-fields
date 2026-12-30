@@ -1,5 +1,14 @@
 # Changelog
 
+## v59-qa15 (2026-12-30)
+- Skill names are back on screen when used: OMNI SLASH (gold), THOUSAND CUTS OF SILENCE (red) and BLACK FIELD (violet) each show a large title for about 2 s, like Zillion Cuts.
+- The Black Field is a quiet end of the world:
+  - a still, deep-indigo dark with a pale dying moon;
+  - ash drifting down like snow;
+  - lava veins breathing slowly under the floor;
+  - poison bubbles rising gently and popping into light;
+  - fire rocks falling as slow embers with soft tails.
+
 ## v59-qa14 (2026-12-30)
 - Final Unbound: Black Field works again from the Unbound button. An old tap guard was blocking it.
 - Zillion Cuts shows its name on screen again, in a large solid title, while the eclipse and the dead sun play.
