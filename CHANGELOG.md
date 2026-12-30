@@ -1,5 +1,8 @@
 # Changelog
 
+## v59-qa16 (2026-12-30)
+- Black Field: the falling ash now drifts at the same speed on every screen. On 120 Hz phones it was falling twice as fast.
+
 ## v59-qa15 (2026-12-30)
 - Skill names are back on screen when used: OMNI SLASH (gold), THOUSAND CUTS OF SILENCE (red) and BLACK FIELD (violet) each show a large title for about 2 s, like Zillion Cuts.
 - The Black Field is a quiet end of the world:

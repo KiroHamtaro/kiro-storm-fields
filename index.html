@@ -9176,7 +9176,7 @@ var navFrameOk=false,navErr='';
   if(!navFrameOk&&state==='play'&&!dlg){try{const ot=objTarget();if(ot){ctx.save();ctx.setTransform(DPR,0,0,DPR,0,0);ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';ctx.filter='none';ctx.shadowBlur=0;try{drawNavHud(ot)}finally{ctx.restore()}}}catch(e){navErr=String(e).slice(0,120)}}
   if(ex)throw ex}}
 /* BUILD_TAG_V1: the pause menu shows which build is running, so an old cached copy is easy to spot */
-var KIRO_BUILD='v59-qa15';
+var KIRO_BUILD='v59-qa16';
 {const _pzB=pause;pause=function(){const r=_pzB.apply(this,arguments);try{let t=document.getElementById('buildTag');const ov=document.getElementById('pauseOv');if(ov&&!t){t=document.createElement('p');t.id='buildTag';t.style.cssText='margin:6px 0 0;font-size:11px;opacity:.55;text-align:center';const ms=document.getElementById('msRow');(ms&&ms.parentNode===ov.firstElementChild?ms:null);(ms?ms.after(t):ov.appendChild(t))}if(t)t.textContent='Build '+KIRO_BUILD+(navErr?' · arrow note: '+navErr:'')}catch(e){}return r}}
 
 /* NAV_CLEAR_V1: a target only counts as "on screen" when no button or card covers it */
@@ -11715,7 +11715,7 @@ function drawBF2Sky(){if((state!=='play'&&state!=='over')||!fubOn()||!(FUB.field
   ctx.globalAlpha=a*.9;ctx.fillStyle='#0c0a1c';ctx.beginPath();ctx.arc(mx+mr*.38,my-mr*.12,mr*.92,0,TAU);ctx.fill();
   /* ash falling like snow */
   if(BF2.ash.length<(fxLow?40:90))for(let i=0;i<3;i++)BF2.ash.push({x:Math.random()*VW,y:-10,v:12+Math.random()*22,s:1+Math.random()*2.2,ph:Math.random()*TAU,c:Math.random()<.2});
-  for(const p of BF2.ash){p.y+=p.v*(1/60);p.x+=Math.sin(t*.7+p.ph)*.25;ctx.globalAlpha=a*(p.c?.8:.5);ctx.fillStyle=p.c?'rgba(255,150,90,1)':'rgba(205,200,225,1)';ctx.beginPath();ctx.arc(p.x,p.y,p.s,0,TAU);ctx.fill()}BF2.ash=BF2.ash.filter(p=>p.y<VH+10);
+  const bfN=performance.now()/1000,bfD=Math.min(.05,Math.max(0,bfN-(BF2.lt||bfN)));BF2.lt=bfN;for(const p of BF2.ash){p.y+=p.v*bfD;p.x+=Math.sin(t*.7+p.ph)*15*bfD;ctx.globalAlpha=a*(p.c?.8:.5);ctx.fillStyle=p.c?'rgba(255,150,90,1)':'rgba(205,200,225,1)';ctx.beginPath();ctx.arc(p.x,p.y,p.s,0,TAU);ctx.fill()}BF2.ash=BF2.ash.filter(p=>p.y<VH+10);
   /* fire rocks: slow embers falling from nowhere, with soft tails */
   ctx.globalCompositeOperation='lighter';for(const k of FUB.rocks){const [x,y]=scr(k.x,k.y-k.z),rr=k.r*cam.s*.8,tx=-k.vx*.12*cam.s,ty=(k.vz*.12)*cam.s;ctx.globalAlpha=a*.8;const g=ctx.createLinearGradient(x,y,x+tx,y+ty);g.addColorStop(0,'rgba(255,170,90,.85)');g.addColorStop(1,'rgba(180,30,60,0)');ctx.strokeStyle=g;ctx.lineWidth=rr*1.3;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+tx,y+ty);ctx.stroke();ctx.fillStyle='rgba(255,220,170,.95)';ctx.beginPath();ctx.arc(x,y,rr*.55,0,TAU);ctx.fill()}
   ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';ctx.restore()}
