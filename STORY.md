@@ -109,6 +109,7 @@ The story is no longer split across odd and even New Game+ runs.
 - **Time Itself**, an hourglass the size of a mountain with its sand running upward, guards the place before it began. When it breaks, it is relieved: it has waited a long time for someone to start the clock.
 - **The Ethereal Queen** is not born, she is remembered: every time the four chose each other, more of her was written down. She answers Kiro's three seeds "not as a weapon, but as a promise". Four burning orbs circle her in a heart, one for each who held on.
 - **The Final Unbound**: after 10,000 defeated in one Unbound Storm and a tap of the button above Thousand Cuts, the darkness in Kiro stops fighting him. He does not cast it out; he holds its hand. Eight soft angel wings (Aurelith's first morning) and two black horns (Vaelzareth's night of the fall) open. Nyxara: "He is neither. He is what both of them were before anyone made them choose." Kagami Ren admits she never drew this part, and decides to watch.
+  - Ren begs him not to. Ren sealed this part of Kiro under every ending, and drew the line between light and dark so the story would be easy to read. Seeing Kiro hold his darkness's hand, Ren admits each ending was "a cage with a kind name" and lets him go: "Become the ending I was too afraid to imagine." Eclipses and dead suns turn around him, the same as his Zillion Cuts and Black Field.
 
 ## Heart of the Balance (Dec 2026)
 

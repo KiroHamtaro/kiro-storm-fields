@@ -1,5 +1,10 @@
 # Changelog
 
+## v59-qa19 (2026-12-30)
+- Customisation: the Final Unbound's wings are no longer cut off at the top of the preview.
+- The Final Unbound now has Unbound Storm's floating eclipses and dead suns around him, the same designs as Zillion Cuts and Black Field.
+- The Final Unbound's awakening scene is rewritten: Ren begs Kiro not to open the sealed page, then admits every ending was a cage and lets him go.
+
 ## v59-qa18 (2026-12-30)
 - The hero cards in the top-right corner no longer blink or shift: one place updates them, a change must last half a second, and each card keeps room for its bar.
 - Bottom-left column, top to bottom: Dismount, Forms, Trinity Summon, Fusion All, Ultimate Kiro.
