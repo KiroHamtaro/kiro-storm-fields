@@ -1,5 +1,8 @@
 # Changelog
 
+## v59-qa21 (2026-12-31)
+- Unbound Storm and the Final Unbound are now the same size as Ultimate Kiro everywhere: in Character Customisation (the preview sits lower so the wings fit), in the pause screen, in dialogue portraits and in scenes and gameplay.
+
 ## v59-qa20 (2026-12-31)
 - Unbound Storm stands upright again. The two long arms are gone, and he has long dark red claws for nails instead.
 - Scenes: the bottom-left buttons (Dismount, Forms, Trinity Summon, Fusion All, Ultimate Kiro) and the attack buttons hide during cutscenes and dialogue.
