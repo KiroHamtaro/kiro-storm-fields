@@ -9176,7 +9176,7 @@ var navFrameOk=false,navErr='';
   if(!navFrameOk&&state==='play'&&!dlg){try{const ot=objTarget();if(ot){ctx.save();ctx.setTransform(DPR,0,0,DPR,0,0);ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';ctx.filter='none';ctx.shadowBlur=0;try{drawNavHud(ot)}finally{ctx.restore()}}}catch(e){navErr=String(e).slice(0,120)}}
   if(ex)throw ex}}
 /* BUILD_TAG_V1: the pause menu shows which build is running, so an old cached copy is easy to spot */
-var KIRO_BUILD='v59-qa16';
+var KIRO_BUILD='v59-qa17';
 {const _pzB=pause;pause=function(){const r=_pzB.apply(this,arguments);try{let t=document.getElementById('buildTag');const ov=document.getElementById('pauseOv');if(ov&&!t){t=document.createElement('p');t.id='buildTag';t.style.cssText='margin:6px 0 0;font-size:11px;opacity:.55;text-align:center';const ms=document.getElementById('msRow');(ms&&ms.parentNode===ov.firstElementChild?ms:null);(ms?ms.after(t):ov.appendChild(t))}if(t)t.textContent='Build '+KIRO_BUILD+(navErr?' · arrow note: '+navErr:'')}catch(e){}return r}}
 
 /* NAV_CLEAR_V1: a target only counts as "on screen" when no button or card covers it */
@@ -11720,6 +11720,33 @@ function drawBF2Sky(){if((state!=='play'&&state!=='over')||!fubOn()||!(FUB.field
   ctx.globalCompositeOperation='lighter';for(const k of FUB.rocks){const [x,y]=scr(k.x,k.y-k.z),rr=k.r*cam.s*.8,tx=-k.vx*.12*cam.s,ty=(k.vz*.12)*cam.s;ctx.globalAlpha=a*.8;const g=ctx.createLinearGradient(x,y,x+tx,y+ty);g.addColorStop(0,'rgba(255,170,90,.85)');g.addColorStop(1,'rgba(180,30,60,0)');ctx.strokeStyle=g;ctx.lineWidth=rr*1.3;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+tx,y+ty);ctx.stroke();ctx.fillStyle='rgba(255,220,170,.95)';ctx.beginPath();ctx.arc(x,y,rr*.55,0,TAU);ctx.fill()}
   ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';ctx.restore()}
 {const _dfBF=drawFUB;drawFUB=function(){const rk=FUB.rocks;FUB.rocks=[];try{return _dfBF.apply(this,arguments)}finally{FUB.rocks=rk;try{drawBF2Sky()}catch(e){}}}}
+
+/* STORY_MISSIONS_V1: long scenes take a break. A scene of 12 lines or more that nothing waits on plays its first part,
+   then gives Kiro a short mission (defeat enemies, or any boss); the rest of the scene plays when it is done.
+   Missions are saved, so a reload keeps them. Settings › Story missions turns this off. */
+UX.msn=UX.msn||'on';
+{const row=['msn','Story missions (long scenes pause for a short fight)',[['on','On'],['off','Off']]];if(typeof UX_ROWS!=='undefined')UX_ROWS.push(row)}
+function msnActive(){try{return UX.msn!=='off'&&(!navigator.webdriver||window.__msnForce)}catch(e){return false}}
+function msnFoes(){let n=0;for(const e of enemies)if(!e.dead&&!e.boss)n++;return n}
+function msnWho(lines){for(const l of lines){const n=l&&l[0];if(n&&n!==WITNESS&&n!=='Kiro'&&!/^\?/.test(n)&&String(n).length<24)return n}return null}
+function msnText(){const m=F&&F.msn;if(!m)return'';const n=Math.min(m.need,Math.max(0,P.k-m.k0));return `Mission · ${m.who?m.who+' is waiting. ':''}Defeat enemies ${n}/${m.need} or a boss`}
+{const _dM=dialog;dialog=function(lines,cb){try{
+  if(msnActive()&&!cb&&!dlg&&state!=='cine'&&Array.isArray(lines)&&lines.length>=12&&F&&!F.msn&&!F.sgate&&(typeof slot==='undefined'||slot==='P')&&!trans&&!(typeof bigFight==='function'&&bigFight())&&msnFoes()>=3){
+    let cut=Math.min(8,Math.ceil(lines.length/2));for(let i=cut;i<Math.min(lines.length-4,cut+3);i++){if(lines[i]&&(lines[i][0]===WITNESS||lines[i][0]==='Kiro')){cut=i;break}}
+    const part=lines.slice(0,cut),rest=lines.slice(cut);
+    return _dM.call(this,part,()=>{try{F.msn={lines:rest,k0:P.k,need:ng>=1?300:120,boss:0,t:0,who:msnWho(rest)};save();toast(msnText(),'#ffe08a')}catch(e){}})}
+ }catch(e){}return _dM.apply(this,arguments)}}
+{const _bdM=bossDown;bossDown=function(e){const r=_bdM.apply(this,arguments);try{if(F&&F.msn&&e&&e.boss)F.msn.boss=1}catch(err){}return r}}
+{const _upM=update;update=function(dt){_upM(dt);try{const m=F&&F.msn;
+  const show=!!m&&state==='play'&&!dlg&&!cine;qolLabel('msnLbl',show,show?msnText():'');
+  if(!m||state!=='play'||dlg||trans||cine||(typeof bigFight==='function'&&bigFight()))return;
+  m.t=(m.t||0)+dt;const n=P.k-m.k0;
+  if(n>=m.need||m.boss||m.t>240){F.msn=null;save();toast('Mission complete','#9dffb0');dialog(m.lines)}}catch(e){}}}
+
+/* HUD_STEADY_V1: the boss bar faded in and out when the number of bosses hovered around five. It now fades at six and
+   comes back only below four. */
+{const _hdS=hud;let many=false;hud=function(){const r=_hdS.apply(this,arguments);try{let n=0;for(const e of enemies)if(e.boss&&!e.dead)n++;
+  many=many?n>=4:n>5;if(document.body.classList.contains('many-boss')!==many)document.body.classList.toggle('many-boss',many)}catch(e){}return r}}
 }
 </script>
 </body>

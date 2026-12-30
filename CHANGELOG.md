@@ -1,5 +1,9 @@
 # Changelog
 
+## v59-qa17 (2026-12-30)
+- Story missions: long scenes now take a break. After the first part, Kiro gets a short mission (defeat 120 enemies, 300 in New Game+, or any boss) shown under the objective, and the rest of the scene plays when it is done. Saved across reloads. Settings › Story missions turns it off.
+- The boss bar no longer fades in and out when the number of bosses hovers around five.
+
 ## v59-qa16 (2026-12-30)
 - Black Field: the falling ash now drifts at the same speed on every screen. On 120 Hz phones it was falling twice as fast.
 
