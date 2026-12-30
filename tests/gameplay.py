@@ -930,7 +930,7 @@ adv();if(land!=='timeless')throw Error('no travel');F.bol.st='trial';F.bol.sp=0;
 const b=enemies.find(e=>e.boss==='hourtide');if(!b)throw Error('no Time Itself');
 damage(b,1e300,P,true);if(!b.dead)fbFinish(b);if(!b.dead)damage(b,1e300,P,true);for(let i=0;i<20&&!dlg;i++)update(.05);adv();
 if(!tmuOwned())throw Error('trinity not unlocked');
-window.__k=kFinalOn;kFinalOn=()=>true;localStorage.setItem('kiroUbU','1');UB.cd=0;UB.on=false;ubStart();UB.k=9999;dlg=null;state='play';update(.05);
+window.__k=kFinalOn;kFinalOn=()=>true;localStorage.setItem('kiroUbU','1');UB.cd=0;UB.on=false;ubStart();UB.k=9999;dlg=null;state='play';update(.05);if(UB.fin)throw Error('Final Unbound must wait for a tap');UB.k=10000;update(.05);document.getElementById('ubB').dispatchEvent(new PointerEvent('pointerdown',{bubbles:true,cancelable:true}));dlg=null;state='play';update(.05);
 const ok=UB.fin&&fubOn()&&fubUnlocked();ubEnd();update(.05);const off=!UB.fin;kFinalOn=window.__k;return ok&&off;
 """,
     "Heart of the Balance act unlocks the three forms in order": """

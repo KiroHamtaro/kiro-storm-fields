@@ -1,5 +1,13 @@
 # Changelog
 
+## v59-qa18 (2026-12-30)
+- The hero cards in the top-right corner no longer blink or shift: one place updates them, a change must last half a second, and each card keeps room for its bar.
+- Bottom-left column, top to bottom: Dismount, Forms, Trinity Summon, Fusion All, Ultimate Kiro.
+- Bosses only appear on open paths Kiro can walk to, with room around them; a boss pushed somewhere unreachable comes back to the nearest path.
+- The Final Unbound no longer starts by itself. After 10,000 defeated in one Unbound Storm, the button above Thousand Cuts glows "Final Unbound · Tap!" and tapping it awakens him.
+- Unbound Storm recharges after 120 s or 1,000 defeated, whichever comes first (was 9,999).
+- Heart of the Balance part 3 goal is now 10,000.
+
 ## v59-qa17 (2026-12-30)
 - Story missions: long scenes now take a break. After the first part, Kiro gets a short mission (defeat 120 enemies, 300 in New Game+, or any boss) shown under the objective, and the rest of the scene plays when it is done. Saved across reloads. Settings › Story missions turns it off.
 - The boss bar no longer fades in and out when the number of bosses hovers around five.
