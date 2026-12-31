@@ -9179,7 +9179,7 @@ var navFrameOk=false,navErr='';
   if(!navFrameOk&&state==='play'&&!dlg){try{const ot=objTarget();if(ot){ctx.save();ctx.setTransform(DPR,0,0,DPR,0,0);ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';ctx.filter='none';ctx.shadowBlur=0;try{drawNavHud(ot)}finally{ctx.restore()}}}catch(e){navErr=String(e).slice(0,120)}}
   if(ex)throw ex}}
 /* BUILD_TAG_V1: the pause menu shows which build is running, so an old cached copy is easy to spot */
-var KIRO_BUILD='v59-qa25';
+var KIRO_BUILD='v59-qa26';
 {const _pzB=pause;pause=function(){const r=_pzB.apply(this,arguments);try{let t=document.getElementById('buildTag');const ov=document.getElementById('pauseOv');if(ov&&!t){t=document.createElement('p');t.id='buildTag';t.style.cssText='margin:6px 0 0;font-size:11px;opacity:.55;text-align:center';const ms=document.getElementById('msRow');(ms&&ms.parentNode===ov.firstElementChild?ms:null);(ms?ms.after(t):ov.appendChild(t))}if(t)t.textContent='Build '+KIRO_BUILD+(navErr?' · arrow note: '+navErr:'')}catch(e){}return r}}
 
 /* NAV_CLEAR_V1: a target only counts as "on screen" when no button or card covers it */
@@ -11351,7 +11351,7 @@ function fubHorns(){if(!fubHeadT)return;ctx.save();ctx.setTransform(fubHeadT);
 function fubSplitCast(){const hw=VW/2/cam.s,hh=VH/2/cam.s,y0=P.y-40,upDie=Math.random()<.5;FUB.split={y:y0,t:.9,T:.9,upDie};shake=Math.max(shake,14);flash=Math.max(flash,.2);
   let nd=0,nf=0;for(const e of enemies){if(e.dead||e.hd1>0)continue;const up=e.y<y0,die=up===upDie;
     splitHit(e,die);if(!e.dead)nf++;else nd++}
-  texts.push({x:P.x,y:P.y-P.r-90,v:'Split Attack',t:1.2,c:'#f3e6ff'});try{ubSnd('tc')}catch(e){}}
+  texts.push({x:P.x,y:P.y-P.r-90,v:'Split Attack',t:1.2,c:'#f3e6ff'});try{ubSnd('split')}catch(e){}}
 /* the Black Field: the whole map turns black, poison bubbles and a lava floor spitting fire rocks; 1000x every 0.1 s for 10 s with full penetration; then 10 s to recharge */
 function fubFieldCast(){if(!fubOn()||state!=='play')return;if(FUB.field>0)return;if(FUB.fcd>0){toast('Black Field recharges: '+Math.ceil(FUB.fcd)+'s','#d8b0ff');return}FUB.field=10;FUB.ft=0;flash=Math.max(flash,.5);shake=Math.max(shake,20);toast('BLACK FIELD. Nothing here is protected any more.','#d8b0ff')}
 {const _edFU=eDef;eDef=function(e){if(e&&e.fubPen>time)return 0;return _edFU.apply(this,arguments)}}
@@ -11889,7 +11889,7 @@ function bfxStage(){try{if(kfMode!=='on')return 0;if(UB.fin)return 3;if(UB.on)re
 {const _scV=fubSplitCast;fubSplitCast=function(){const r=_scV.apply(this,arguments);BFX.vq=.45;return r}}
 function fubVSplitCast(){const x0=P.x,leftDie=Math.random()<.5;BFX.vs={x:x0,t:.9,T:.9,leftDie};shake=Math.max(shake,14);flash=Math.max(flash,.2);
   for(const e of enemies){if(e.dead||e.hd1>0)continue;const left=e.x<x0,die=left===leftDie;splitHit(e,die)}
-  texts.push({x:P.x,y:P.y-P.r-110,v:'Split Attack',t:1.2,c:'#f3e6ff'});try{ubSnd('tc')}catch(e){}}
+  texts.push({x:P.x,y:P.y-P.r-110,v:'Split Attack',t:1.2,c:'#f3e6ff'});try{ubSnd('split')}catch(e){}}
 {const _upVS=update;update=function(dt){const r=_upVS.apply(this,arguments);try{if(BFX.vs){BFX.vs.t-=dt;if(BFX.vs.t<=0)BFX.vs=null}
   if(BFX.vq>0&&fubOn()&&state==='play'&&!dlg){BFX.vq-=dt;if(BFX.vq<=0){BFX.vq=0;fubVSplitCast()}}}catch(x){}return r}}
 {const _drVS=draw;draw=function(){const r=_drVS.apply(this,arguments);try{const s=BFX.vs;if(!s||(state!=='play'&&state!=='over'))return r;ctx.save();ctx.setTransform(DPR,0,0,DPR,0,0);
@@ -12060,6 +12060,21 @@ function splitHit(e,die){if(die&&e.boss!=='father'&&e.boss!=='shadow'){e.shield=
       ctx.fillStyle='rgba(20,0,30,.65)';ctx.beginPath();ctx.ellipse(x,yy,w+2.5,h+2.5,0,0,TAU);ctx.fill();ctx.fillStyle='#f4e8ff';ctx.beginPath();ctx.ellipse(x,yy,w,h*bl,0,0,TAU);ctx.fill();
       ctx.fillStyle='#c040ff';ctx.beginPath();ctx.arc(x,yy,h*.9*bl,0,TAU);ctx.fill();ctx.fillStyle='#14001f';ctx.beginPath();ctx.ellipse(x,yy,h*.28,h*.8*bl,0,0,TAU);ctx.fill()}}
   ctx.restore()}catch(e){}return r}}
+
+/* SPLIT_SFX_V1: sounds for the Split Attacks. The slash is a held breath of silence and then one deep tearing crack.
+   The chains are ghostly echoing clinks that end in one heavy lock. The fear is a low eerie whisper as the eye opens,
+   fading as they run. */
+{const _usSP=ubSnd;ubSnd=function(kind){if(kind!=='split'&&kind!=='chain'&&kind!=='fear')return _usSP.apply(this,arguments);
+  try{if(typeof fateSndOK!=='function'||!fateSndOK())return;const t=AC.currentTime+.02;
+  if(kind==='split'){noise(t,.16,.012,4200,sfxOut);const c=t+.24;noise(c,.38,.13,55,sfxOut);tone(44,c,1,'sine',.15,.005,sfxOut);tone(66,c,.7,'triangle',.05,.005,sfxOut,-25);
+    for(let i=0;i<6;i++)noise(c+.02+i*.045,.06,.05-.006*i,2600-i*300,sfxOut);tone(1568,c+.03,.5,'sine',.012,.01,sfxOut,30)}
+  else if(kind==='chain'){for(let i=0;i<6;i++){const at=t+i*.06+Math.random()*.03,f=1900+Math.random()*1500;tone(f,at,.09,'triangle',0.0528,.002,sfxOut);tone(f*1.5,at,.06,'sine',0.024,.002,sfxOut);tone(f,at+.14,.08,'triangle',0.0192,.002,sfxOut)}
+    const L=t+.42;tone(98,L,.3,'square',0.108,.004,sfxOut);noise(L,.09,0.168,900,sfxOut);tone(196,L,.5,'sine',0.06,.004,sfxOut);tone(2350,L+.01,.35,'sine',0.024,.003,sfxOut)}
+  else{noise(t,1.1,0.072,2400,sfxOut);noise(t+.25,.8,0.0432,3800,sfxOut);tone(207.7,t,1.3,'sine',0.0528,.25,sfxOut,-30);tone(311,t+.1,1.1,'sine',0.0288,.3,sfxOut,25);tone(880,t,.6,'sine',0.0288,.05,sfxOut,-15)}}catch(e){}}}
+var SPS={chainT:-9,fearT:-9};
+{const _upSS=update;update=function(dt){const r=_upSS.apply(this,arguments);try{if(state!=='play')return r;let bound=false,fear=false;
+  for(const e of enemies){if(e.dead)continue;if(e.fubBind>time&&e.fubBind-time>2.85)bound=true;if(e.sfS&&time>=e.sfS&&time-e.sfS<.15)fear=true}
+  if(bound&&time-SPS.chainT>.8){SPS.chainT=time;ubSnd('chain')}if(fear&&time-SPS.fearT>1.2){SPS.fearT=time;ubSnd('fear')}}catch(x){}return r}}
 }
 </script>
 <script>

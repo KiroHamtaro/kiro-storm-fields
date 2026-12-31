@@ -1,5 +1,8 @@
 # Changelog
 
+## v59-qa26 (2027-01-01)
+- Split Attack sounds: the slash is a held breath of silence and then one deep tearing crack. The chains are ghostly echoing clinks that end in one heavy lock. The fear is a low eerie whisper as the eye opens, fading as they run. All are about as loud as his other skills.
+
 ## v59-qa25 (2027-01-01)
 - The Final Unbound's two splits are now called the Split Attacks. One side takes instant death (100% of its health). The other takes 300x or 50% of its health, whichever is more.
 - Survivors are bound in violet chains for 3 s, held still with no ice. Then they run from Kiro in fear for 4 s, marked by an all-seeing eye like Vaelzareth's.
