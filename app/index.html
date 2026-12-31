@@ -9179,7 +9179,7 @@ var navFrameOk=false,navErr='';
   if(!navFrameOk&&state==='play'&&!dlg){try{const ot=objTarget();if(ot){ctx.save();ctx.setTransform(DPR,0,0,DPR,0,0);ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';ctx.filter='none';ctx.shadowBlur=0;try{drawNavHud(ot)}finally{ctx.restore()}}}catch(e){navErr=String(e).slice(0,120)}}
   if(ex)throw ex}}
 /* BUILD_TAG_V1: the pause menu shows which build is running, so an old cached copy is easy to spot */
-var KIRO_BUILD='v59-qa22';
+var KIRO_BUILD='v59-qa23';
 {const _pzB=pause;pause=function(){const r=_pzB.apply(this,arguments);try{let t=document.getElementById('buildTag');const ov=document.getElementById('pauseOv');if(ov&&!t){t=document.createElement('p');t.id='buildTag';t.style.cssText='margin:6px 0 0;font-size:11px;opacity:.55;text-align:center';const ms=document.getElementById('msRow');(ms&&ms.parentNode===ov.firstElementChild?ms:null);(ms?ms.after(t):ov.appendChild(t))}if(t)t.textContent='Build '+KIRO_BUILD+(navErr?' · arrow note: '+navErr:'')}catch(e){}return r}}
 
 /* NAV_CLEAR_V1: a target only counts as "on screen" when no button or card covers it */
@@ -11681,7 +11681,7 @@ delete ubSpr.dead;
   return ubSpr.dead=c}}
 /* Black Field lives on the Unbound button while in the Final Unbound */
 {const ub=document.getElementById('ubB');if(ub)ub.addEventListener('pointerdown',e=>{if(UB.fin&&UB.on){e.preventDefault();e.stopImmediatePropagation();fubFieldCast()}},true)}
-{const _hHS=hud;hud=function(dt){const r=_hHS.apply(this,arguments);try{const b=document.getElementById('ubB'),fb=document.getElementById('fubFB');if(fb)fb.hidden=true;if(b){b.classList.remove('fub');if(UB.fin&&UB.on&&!b.hidden){const k=fmtN(UB.k);const tx=FUB.field>0?'Black Field\n'+Math.ceil(FUB.field)+'s\n'+k:FUB.fcd>0?'Black Field\n'+Math.ceil(FUB.fcd)+'s\n'+k:'Black\nField\n'+k;if(b.textContent!==tx)b.textContent=tx;b.classList.toggle('cool',FUB.fcd>0&&!(FUB.field>0));b.classList.toggle('live',FUB.field>0)}}}catch(x){}return r}}
+{const _hHS=hud;hud=function(dt){const r=_hHS.apply(this,arguments);try{const b=document.getElementById('ubB'),fb=document.getElementById('fubFB');if(fb)fb.hidden=true;if(b){b.classList.remove('fub');if(UB.fin&&UB.on&&!b.hidden){const tx=FUB.field>0?'Black Field\n'+Math.ceil(FUB.field)+'s':FUB.fcd>0?'Black Field\n'+Math.ceil(FUB.fcd)+'s':'Black\nField';if(b.textContent!==tx)b.textContent=tx;b.classList.toggle('cool',FUB.fcd>0&&!(FUB.field>0));b.classList.toggle('live',FUB.field>0)}}}catch(x){}return r}}
 /* upright phones: one column in the bottom-left corner */
 {const _spHS=spcPlace;spcPlace=function(){const r=_spHS.apply(this,arguments);try{const spc=document.querySelector('.spc');if(!spc||innerWidth>innerHeight)return r;const P=(k,v)=>spc.style.setProperty(k,v,'important');
   P('top','auto');P('left','8px');P('bottom','calc(env(safe-area-inset-bottom,0px) + 14px)');P('grid-template-columns','94px');P('max-width','94px');P('gap','6px');
@@ -11871,7 +11871,7 @@ function bfxPct(e,f){const amt=Math.max(1,(e.max||e.hp||1)*f)/(10*bfxMul());e.fu
   if(bfxOn()&&fubOn()&&FUB.field>0){for(const e of enemies)if(!e.dead)e.bfxT=time+1}
   let fx=0;for(const e of enemies){if(e.dead||!(e.bfxT>time))continue;e.bfxC=(e.bfxC||0)-dt;if(e.bfxC>0)continue;e.bfxC=.2;bfxPct(e,.2);
     if(fx<(fxLow?12:36)&&Math.abs(e.x-cam.x)<VW/cam.s&&Math.abs(e.y-cam.y)<VH/cam.s){fx++;burst(e.x,e.y,fx%2?'#b04dff':'#ff4a8a',fxLow?3:6);if(fx%3===0)rings.push({x:e.x,y:e.y,r:0,R:er(e)+26,t:.25,T:.25,c:'176,77,255'})}}}catch(x){}return r}}
-{const _hdBX=hud;hud=function(dt){const r=_hdBX.apply(this,arguments);try{const b=document.getElementById('ubB');if(b&&UB.fin&&bfxOn()&&!b.hidden){const tx=b.textContent;if(tx&&tx.indexOf('Black Field')===0&&tx.indexOf('Black Field EX')!==0)b.textContent=tx.replace('Black Field','Black Field EX')}
+{const _hdBX=hud;hud=function(dt){const r=_hdBX.apply(this,arguments);try{const b=document.getElementById('ubB');if(b&&UB.fin&&bfxOn()&&!b.hidden){const tx=b.textContent;if(tx==='Black\nField')b.textContent='Black Field\nEX';else if(tx&&tx.indexOf('Black Field\n')===0&&tx.indexOf('Black Field EX')!==0)b.textContent=tx.replace('Black Field','Black Field EX')}
   const f=F&&F.fubSt,show=fubOn()&&state==='play'&&!dlg&&f&&f.n>0;const t=show?`Stolen power ×${bfxMul().toFixed(bfxMul()<10?3:1)} · ${fmtN(f.n)} taken`+(bfxOn()?'':` · Black Field EX ${fmtN(Math.min(BFX_NEED,F.fubKills||0))}/100,000`):'';
   qolLabel('bfxLbl',!!show||(fubOn()&&!bfxOn()&&state==='play'&&!dlg),show?t:(fubOn()&&!bfxOn()?`Black Field EX ${fmtN(Math.min(BFX_NEED,(F&&F.fubKills)||0))}/100,000`:''))}catch(x){}return r}}
 
@@ -11929,9 +11929,10 @@ function swaPartyHeal(){P.hp=pMax();for(const k of ['O','G','D']){const b={O,G,D
   if(!fubOn()){BFX.sw=[];BFX.swT=3;return r}if(state!=='play'||dlg)return r;
   BFX.swT-=dt;if(BFX.swT<=0){BFX.swT=8;swaCast()}
   for(const s of BFX.sw){s.age+=dt;const v=s.age<3?s.v:Math.min(4200,s.v+(s.age-3)*5200);s.x+=s.ax*v*dt;s.y+=s.ay*v*dt;
+    if(!s.healed){for(const h of [P,O,G,D]){if(!h||(h!==P&&!h.on))continue;{const dx=h.x-s.x,dy=(h.y-30)-s.y,al=dx*s.ax+dy*s.ay,ac=-dx*s.ay+dy*s.ax,hr=(h.r||18)+12;if(Math.abs(al)<s.W/2+hr&&Math.abs(ac)<s.L/2+hr){s.healed=true;swaPartyHeal();break}}}}
     if(s.x<-200||s.y<-200||s.x>WORLD+200||s.y>WORLD+200)s.dead=true;
     for(const e of enemies){if(e.dead||!swaHitsE(s,e))continue;const nt=s.hit.get(e)||0;if(time<nt)continue;s.hit.set(e,time+.1);
-      if(!s.touched.has(e)){s.touched.add(e);bfxSteal(e,'aura');addDot(e,KD()*500,P,100,.1);if(!s.healed){s.healed=true;swaPartyHeal()}}
+      if(!s.touched.has(e)){s.touched.add(e);bfxSteal(e,'aura');addDot(e,KD()*500,P,100,.1)}
       e.fubPen=time+.3;damage(e,KD()*10000,P,true)}}
   BFX.sw=BFX.sw.filter(s=>!s.dead)}catch(x){}return r}}
 function drawSwa(s){const [x,y]=scr(s.x,s.y),L=s.L*cam.s,W=s.W*cam.s,t=time,fade=s.age<.25?s.age/.25:1;ctx.save();ctx.translate(x,y);ctx.rotate(s.an);ctx.globalAlpha=fade;
@@ -11947,6 +11948,87 @@ function drawSwa(s){const [x,y]=scr(s.x,s.y),L=s.L*cam.s,W=s.W*cam.s,t=time,fade
   /* the hero stays visible, faintly, over the aura */
   ctx.save();ctx.setTransform(DPR*cam.s,0,0,DPR*cam.s,DPR*(VW/2-cam.x*cam.s),DPR*(VH/2-cam.y*cam.s));ctx.globalAlpha=.45;ctx.translate(P.x,P.y);const hk=(KF&&KF.hkv)||1;ctx.scale(hk,hk);try{drawHero()}catch(x){}ctx.restore()}catch(e){}return r}}
 {const _fsBX=fubStop;fubStop=function(){const r=_fsBX.apply(this,arguments);BFX.sw=[];BFX.vs=null;BFX.vq=0;BFX.zc=[];return r}}
+
+/* SWORD_AURA_V2: the sword aura redrawn to look natural. A tapered crescent of layered violet flame with a white-hot
+   cutting edge, soft dark haze behind it, and real flame wisps and embers that peel off the trailing edge and stay
+   behind in the world as it travels. */
+const SWA_SPR={};
+function swaBlob(k,c0,c1){if(SWA_SPR[k])return SWA_SPR[k];const c=document.createElement('canvas');c.width=c.height=64;const x=c.getContext('2d');const g=x.createRadialGradient(32,32,0,32,32,32);g.addColorStop(0,c0);g.addColorStop(.45,c1);g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(0,0,64,64);return SWA_SPR[k]=c}
+function swaCurve(u,W,L,o,now,k){const t=Math.max(0,1-u*u),w=W*Math.pow(t,.72),bul=W*1.05*t,wob=Math.sin(u*8.3+now*11+k*1.9)*w*.07*(1-o)+Math.sin(u*17-now*15+k)*w*.03;
+  return [bul-w*.62+w*o+wob,u*L/2]}
+function swaBand(W,L,o1,o2,now,k){const N=fxLow?16:34;ctx.beginPath();for(let i=0;i<=N;i++){const u=-1+2*i/N,[px,py]=swaCurve(u,W,L,o2,now,k);i?ctx.lineTo(px,py):ctx.moveTo(px,py)}
+  for(let i=N;i>=0;i--){const u=-1+2*i/N,[px,py]=swaCurve(u,W,L,o1,now,k);ctx.lineTo(px,py)}ctx.closePath()}
+drawSwa=function(s){const now=time,dt=Math.min(.05,Math.max(0,now-(s.lt==null?now:s.lt)));s.lt=now;const [x,y]=scr(s.x,s.y),L=s.L*cam.s,W=s.W*cam.s,fade=Math.min(1,s.age/.18),ca=Math.cos(s.an),sa=Math.sin(s.an);
+  /* wisps and embers peel off the trailing edge, in world space, so they stay behind as the blade moves */
+  s.fx=s.fx||[];const cap=fxLow?50:150,ns=fxLow?3:8;
+  for(let i=0;i<ns&&s.fx.length<cap;i++){const u=rnd(-.92,.92),[lx,ly]=swaCurve(u,W,L,rnd(0,.35),now,0),wx=s.x+(lx*ca-ly*sa)/cam.s,wy=s.y+(lx*sa+ly*ca)/cam.s,em=Math.random()<.18;
+    s.fx.push({x:wx,y:wy,vx:-s.ax*rnd(30,110)-s.ay*rnd(-25,25),vy:-s.ay*rnd(30,110)+s.ax*rnd(-25,25),l:em?rnd(.5,1):rnd(.3,.7),L:0,r:(em?rnd(.04,.08):rnd(.22,.5))*W/cam.s,em,sd:Math.random()*9})}
+  for(const p of s.fx){p.L+=dt;p.vx+=Math.sin(now*5+p.sd)*40*dt;p.vy+=Math.cos(now*4.3+p.sd)*40*dt-18*dt;p.vx*=.97;p.vy*=.97;p.x+=p.vx*dt;p.y+=p.vy*dt}
+  s.fx=s.fx.filter(p=>p.L<p.l);
+  ctx.save();ctx.globalAlpha=fade;
+  /* deep haze behind */ctx.save();ctx.translate(x,y);ctx.rotate(s.an);const hz=ctx.createRadialGradient(0,0,W*.2,0,0,L*.75);hz.addColorStop(0,'rgba(36,0,70,.5)');hz.addColorStop(.55,'rgba(20,0,40,.25)');hz.addColorStop(1,'rgba(0,0,0,0)');
+  ctx.fillStyle=hz;ctx.beginPath();ctx.ellipse(-W*.2,0,W*1.7,L*.66,0,0,TAU);ctx.fill();ctx.restore();
+  /* flame wisps */ctx.globalCompositeOperation='lighter';const bv=swaBlob('v','rgba(170,90,255,.9)','rgba(80,20,170,.35)'),bw=swaBlob('w','rgba(255,245,255,1)','rgba(200,150,255,.5)');
+  for(const p of s.fx){const [px,py]=scr(p.x,p.y),k=1-p.L/p.l,R=p.r*cam.s*(p.em?1:(.6+.7*(1-k)));ctx.globalAlpha=fade*(p.em?k:k*k*.75);ctx.drawImage(p.em?bw:bv,px-R,py-R,R*2,R*2)}
+  ctx.globalAlpha=fade;ctx.save();ctx.translate(x,y);ctx.rotate(s.an);
+  /* the blade: dark body, then violet flame layers, then the white-hot edge */
+  ctx.globalCompositeOperation='source-over';ctx.fillStyle='rgba(16,0,30,.88)';swaBand(W,L,0,1,now,0);ctx.fill();
+  ctx.globalCompositeOperation='lighter';
+  const g1=ctx.createLinearGradient(-W*.5,0,W*1.1,0);g1.addColorStop(0,'rgba(60,10,140,0)');g1.addColorStop(.6,'rgba(110,40,220,.55)');g1.addColorStop(1,'rgba(160,80,255,.7)');ctx.fillStyle=g1;swaBand(W,L,.2,1,now,1);ctx.fill();
+  ctx.fillStyle='rgba(190,120,255,.55)';swaBand(W,L,.55,1,now,2);ctx.fill();
+  ctx.fillStyle='rgba(240,225,255,.8)';swaBand(W,L,.84,1,now,3);ctx.fill();
+  if(!fxLow){ctx.shadowColor='#a35cff';ctx.shadowBlur=30}ctx.strokeStyle='rgba(255,255,255,.95)';ctx.lineWidth=Math.max(1.2,W*.035);ctx.lineCap='round';ctx.beginPath();
+  for(let i=0;i<=30;i++){const u=-.97+1.94*i/30,[px,py]=swaCurve(u,W,L,1,now,3);i?ctx.lineTo(px,py):ctx.moveTo(px,py)}ctx.stroke();ctx.shadowBlur=0;
+  ctx.restore();ctx.restore()};
+
+/* the stolen power line is small and quiet; Black Field no longer shows a kill count */
+{const st=document.createElement('style');st.textContent='#bfxLbl{font-size:11px!important;line-height:1.25;opacity:.78;font-weight:500}';document.head.appendChild(st)}
+
+/* BF_TIMER_V1: Black Field shows its cooldown like the other skills (name on top, big seconds), and the sword aura's heal
+   and shield come from touching Kiro or a teammate. */
+{const st=document.createElement('style');st.textContent='#ubB .bft{display:block;font-size:.58em;line-height:1.05;opacity:.92}#ubB .bfs{display:block;font-size:1.55em;line-height:1;font-weight:800}';document.head.appendChild(st)}
+{const _hdBT=hud;hud=function(dt){const r=_hdBT.apply(this,arguments);try{const b=document.getElementById('ubB');if(!b||!UB.fin||!UB.on||b.hidden)return r;const nm=bfxOn()?'Black Field EX':'Black Field';
+  let h;if(FUB.field>0)h=`<span class="bft">${nm}</span><b class="bfs">${Math.ceil(FUB.field)}s</b>`;else if(FUB.fcd>0)h=`<span class="bft">${nm}</span><b class="bfs">${Math.ceil(FUB.fcd)}s</b>`;else h=`<span class="bft" style="font-size:.9em">${nm.replace(' Field',' Field<br>')}</span>`;
+  b.innerHTML=h}catch(x){}return r}}
+
+/* SWORD_AURA_V3: the sword aura drawn as living flame. Dozens of thin flowing strands make a crescent that bows forward,
+   tapering to fine points: deep violet smoke at the back, glowing amethyst through the middle, a white-hot cutting edge.
+   The strands ripple like fire, a soft glow blooms around the whole blade, and smoke and embers peel off behind it. */
+const SWA3={cv:null,cx:null};
+function swa3Noise(u,f,t,k){return Math.sin(u*7.1+t*9.3+k*1.7+f*3.1)*.55+Math.sin(u*13.7-t*12.1+k*.9+f*5.3)*.3+Math.sin(u*23.3+t*17+k*2.3)*.15}
+drawSwa=function(s){const now=time,dt=Math.min(.05,Math.max(0,now-(s.lt3==null?now:s.lt3)));s.lt3=now;
+  const L=s.L*cam.s,W=s.W*cam.s,fade=Math.min(1,s.age/.16)*(s.age<3?1:1),[sx,sy]=scr(s.x,s.y),ca=Math.cos(s.an),sa=Math.sin(s.an);
+  const bul=W*.85,PW=Math.ceil(W*3.2+40),PH=Math.ceil(L*1.08+40),ox=Math.round(PW*.42),oy=Math.round(PH/2);
+  if(!SWA3.cv){SWA3.cv=document.createElement('canvas');SWA3.cx=SWA3.cv.getContext('2d')}
+  const cv=SWA3.cv,c=SWA3.cx;if(cv.width<PW||cv.height<PH){cv.width=Math.max(cv.width,PW);cv.height=Math.max(cv.height,PH)}
+  c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,cv.width,cv.height);c.translate(ox,oy);c.lineCap='round';c.lineJoin='round';
+  const N=fxLow?16:38,M=fxLow?18:34;
+  const P2=(u,f,k)=>{const q=Math.max(0,1-u*u),th=W*Math.pow(q,.78),xc=bul*q,depth=(1-f);
+    const n=swa3Noise(u,f,now,k)*th*(.06+.22*depth*depth);return [xc-th*depth*1.05+n,u*L/2*(1-.04*depth)+Math.sin(now*6+u*5+k)*th*.04*depth]};
+  for(let j=0;j<=N;j++){const f=j/N;let col,a,lw;
+    if(f<.35){const k=f/.35;col=[22+40*k,0,40+70*k];a=.55-.2*k;c.globalCompositeOperation='source-over'}
+    else if(f<.9){const k=(f-.35)/.55;col=[80+95*k,20+60*k,170+80*k];a=.32+.2*k;c.globalCompositeOperation='lighter'}
+    else{const k=(f-.9)/.1;col=[175+70*k,120+110*k,255];a=.3+.4*k;c.globalCompositeOperation='lighter'}
+    lw=Math.max(.7,W/N*(f>.9?1.1:3));c.strokeStyle=`rgba(${col[0]|0},${col[1]|0},${col[2]|0},${a})`;c.lineWidth=lw;c.beginPath();
+    const span=f<.35?.88:f<.9?.95:.985;for(let i=0;i<=M;i++){const u=-span+2*span*i/M,[x,y]=P2(u,f,j*.37);i?c.lineTo(x,y):c.moveTo(x,y)}c.stroke()}
+  /* flame tongues licking backwards off the trailing edge */
+  {const T=fxLow?9:26;for(let i=0;i<T;i++){const u=-.82+1.64*(i+.5)/T+Math.sin(now*2+i)*.03,q=Math.max(0,1-u*u),[bx,by]=P2(u,0,i*.7),len=W*(.55+.55*q)*(.75+.35*Math.sin(now*7.3+i*2.1)),sw=Math.sin(now*5.1+i*1.3)*W*.22;
+    const g=c.createLinearGradient(bx,by,bx-len,by+sw);g.addColorStop(0,'rgba(120,50,230,.32)');g.addColorStop(.45,'rgba(70,15,150,.16)');g.addColorStop(1,'rgba(20,0,40,0)');c.fillStyle=g;c.globalCompositeOperation='lighter';
+    const hw=W*.05*(.6+q);c.beginPath();c.moveTo(bx+W*.05,by-hw);c.quadraticCurveTo(bx-len*.45,by-hw*.6+sw*.6,bx-len,by+sw);c.quadraticCurveTo(bx-len*.5,by+hw*.7+sw*.4,bx+W*.05,by+hw);c.closePath();c.fill()}}
+  /* white-hot cutting edge */c.globalCompositeOperation='lighter';c.strokeStyle='rgba(255,250,255,.85)';c.lineWidth=Math.max(1,W*.022);c.beginPath();
+  for(let i=0;i<=M;i++){const u=-.97+1.94*i/M,[x,y]=P2(u,1,0);i?c.lineTo(x,y):c.moveTo(x,y)}c.stroke();
+  /* smoke and embers peel off the trailing edge (world space, so they stay behind) */
+  s.sm=s.sm||[];const cap=fxLow?40:120;for(let i=0;i<(fxLow?2:6)&&s.sm.length<cap;i++){const u=rnd(-.85,.85),[lx,ly]=P2(u,0,0),wx=s.x+(lx*ca-ly*sa)/cam.s,wy=s.y+(lx*sa+ly*ca)/cam.s,em=Math.random()<.22;
+    s.sm.push({x:wx,y:wy,vx:-s.ax*rnd(20,90)+rnd(-20,20),vy:-s.ay*rnd(20,90)+rnd(-20,20),l:em?rnd(.4,.9):rnd(.5,1.1),t:0,r:(em?rnd(.03,.06):rnd(.25,.55))*W/cam.s,em,sd:Math.random()*9})}
+  for(const p of s.sm){p.t+=dt;p.vx+=Math.sin(now*4+p.sd)*30*dt;p.vy+=Math.cos(now*3.6+p.sd)*30*dt-14*dt;p.x+=p.vx*dt;p.y+=p.vy*dt}s.sm=s.sm.filter(p=>p.t<p.l);
+  ctx.save();const smk=swaBlob('s3','rgba(40,0,70,.55)','rgba(20,0,40,.22)'),emb=swaBlob('e3','rgba(255,240,255,1)','rgba(190,120,255,.5)');
+  for(const p of s.sm){const [px,py]=scr(p.x,p.y),k=1-p.t/p.l,R=p.r*cam.s*(p.em?1:(.7+1.1*(1-k)));ctx.globalCompositeOperation=p.em?'lighter':'source-over';ctx.globalAlpha=fade*(p.em?k:k*.8);ctx.drawImage(p.em?emb:smk,px-R,py-R,R*2,R*2)}
+  /* blade onto the world: wide soft bloom first, then the sharp blade */
+  ctx.translate(sx,sy);ctx.rotate(s.an);ctx.globalCompositeOperation='lighter';
+  const bl=fxLow?[[1.08,.12]]:[[1.22,.05],[1.12,.09],[1.05,.14]];for(const [k,a] of bl){ctx.globalAlpha=fade*a;ctx.drawImage(cv,0,0,PW,PH,-ox*k,-oy*k,PW*k,PH*k)}
+  ctx.globalCompositeOperation='source-over';ctx.globalAlpha=fade;ctx.drawImage(cv,0,0,PW,PH,-ox,-oy,PW,PH);
+  ctx.globalCompositeOperation='lighter';ctx.globalAlpha=fade*.18;ctx.drawImage(cv,0,0,PW,PH,-ox,-oy,PW,PH);
+  ctx.restore()};
 }
 </script>
 <script>

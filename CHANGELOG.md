@@ -1,5 +1,11 @@
 # Changelog
 
+## v59-qa23 (2026-12-31)
+- Sword aura redrawn as living flame: dozens of rippling strands form a tapered crescent (deep violet smoke at the back, glowing amethyst through the middle, a white-hot edge), with a soft bloom, flame tongues, smoke and embers trailing behind.
+- The sword aura's full heal, regeneration and shield now trigger when it touches Kiro or a teammate (not an enemy).
+- Black Field shows its cooldown like the other skills: name on top, big seconds. The kill count is gone from the button.
+- The stolen power line is smaller and quieter.
+
 ## v59-qa22 (2026-12-31)
 - Black Field EX: after 100,000 defeated as the Final Unbound (counted across every time), Black Field becomes Black Field EX. Enemies it touches explode for 20% of their health every 0.2 s.
 - With EX, the Ultimate Kiro button cycles: Ultimate Kiro, Unbound Ultimate, Final Unbound, End Ultimate.
