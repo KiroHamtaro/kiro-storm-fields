@@ -1,5 +1,13 @@
 # Changelog
 
+## v59-qa22 (2026-12-31)
+- Black Field EX: after 100,000 defeated as the Final Unbound (counted across every time), Black Field becomes Black Field EX. Enemies it touches explode for 20% of their health every 0.2 s.
+- With EX, the Ultimate Kiro button cycles: Ultimate Kiro, Unbound Ultimate, Final Unbound, End Ultimate.
+- Stolen power: enemies that die in Black Field EX, and everything the sword aura touches, give the Final Unbound more damage and toughness (+0.05% each, +5% per boss). It only works as the Final Unbound and is kept for next time. Shown under the objective.
+- Zillion Cuts calls 4 more eclipses and 4 more dead suns across the map that curse and sap like his orbiting ones.
+- The screen-splitting slash is followed by a vertical split (left from right).
+- Sword aura, every 8 s: a dark purple flame blade (5 cm long, 2 cm thick) drifts for 3 s, then tears to the edge of the map. 10,000x every 0.1 s on touch, plus 500x every 0.1 s for 10 s. Its first hit heals the whole party to full, regenerates 50% every 0.5 s for 5 s, and gives Kiro a shield worth 100% of his health for 5 s. It is drawn over everything; Kiro shows faintly on top.
+
 ## v59-qa21 (2026-12-31)
 - Unbound Storm and the Final Unbound are now the same size as Ultimate Kiro everywhere: in Character Customisation (the preview sits lower so the wings fit), in the pause screen, in dialogue portraits and in scenes and gameplay.
 
