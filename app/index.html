@@ -9179,7 +9179,7 @@ var navFrameOk=false,navErr='';
   if(!navFrameOk&&state==='play'&&!dlg){try{const ot=objTarget();if(ot){ctx.save();ctx.setTransform(DPR,0,0,DPR,0,0);ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';ctx.filter='none';ctx.shadowBlur=0;try{drawNavHud(ot)}finally{ctx.restore()}}}catch(e){navErr=String(e).slice(0,120)}}
   if(ex)throw ex}}
 /* BUILD_TAG_V1: the pause menu shows which build is running, so an old cached copy is easy to spot */
-var KIRO_BUILD='v59-qa28';
+var KIRO_BUILD='v59-qa29';
 {const _pzB=pause;pause=function(){const r=_pzB.apply(this,arguments);try{let t=document.getElementById('buildTag');const ov=document.getElementById('pauseOv');if(ov&&!t){t=document.createElement('p');t.id='buildTag';t.style.cssText='margin:6px 0 0;font-size:11px;opacity:.55;text-align:center';const ms=document.getElementById('msRow');(ms&&ms.parentNode===ov.firstElementChild?ms:null);(ms?ms.after(t):ov.appendChild(t))}if(t)t.textContent='Build '+KIRO_BUILD+(navErr?' · arrow note: '+navErr:'')}catch(e){}return r}}
 
 /* NAV_CLEAR_V1: a target only counts as "on screen" when no button or card covers it */
@@ -11925,7 +11925,7 @@ function swaPartyHeal(){P.hp=pMax();for(const k of ['O','G','D']){const b={O,G,D
   if(BFX.shT>0){BFX.shT-=dt;if(BFX.shT<=0){BFX.shT=0;BFX.sh=0}}
   if(BFX.reg>0&&state==='play'){BFX.reg-=dt;BFX.regT-=dt;if(BFX.regT<=0){BFX.regT=.5;P.hp=Math.min(pMax(),P.hp+pMax()*.5);for(const k of ['O','G','D']){const b={O,G,D}[k];if(b&&b.on&&Number.isFinite(b.hp)&&typeof partyMax==='function')b.hp=Math.min(partyMax(k),b.hp+partyMax(k)*.5)}}}
   if(!fubOn()){BFX.sw=[];BFX.swT=3;return r}if(state!=='play'||dlg)return r;
-  BFX.swT-=dt;if(BFX.swT<=0){BFX.swT=8;swaCast()}
+  BFX.swT-=dt;if(BFX.swT<=0){BFX.swT=7;swaCast()}
   for(const s of BFX.sw){s.age+=dt;const v=s.age<3?s.v:Math.min(4200,s.v+(s.age-3)*5200);s.x+=s.ax*v*dt;s.y+=s.ay*v*dt;
     if(!s.healed){for(const h of [P,O,G,D]){if(!h||(h!==P&&!h.on))continue;{const dx=h.x-s.x,dy=(h.y-30)-s.y,al=dx*s.ax+dy*s.ay,ac=-dx*s.ay+dy*s.ax,hr=(h.r||18)+12;if(Math.abs(al)<s.W/2+hr&&Math.abs(ac)<s.L/2+hr){s.healed=true;swaPartyHeal();break}}}}
     if(s.x<-200||s.y<-200||s.x>WORLD+200||s.y>WORLD+200)s.dead=true;
@@ -12271,6 +12271,18 @@ function kbgDemoWall(){try{kbgPanel('The story goes on',`<p style="font-size:16p
   <a href="${KBG_STORE_URL}" target="_blank" rel="noopener" style="${KBG_BTN};text-align:center;text-decoration:none;background:#ffcf4a;color:#2a1a00;border:0">Get the full game</a>`)}catch(e){}}
 if(typeof KBG_DEMO!=='undefined'&&KBG_DEMO){const _slDm=setupLand;setupLand=function(l){if(l&&LANDS[l]&&!KBG_DEMO_LANDS.includes(l)){kbgDemoWall();if(typeof land==='undefined'||!land||!KBG_DEMO_LANDS.includes(land))return _slDm.call(this,'meadow');return}return _slDm.apply(this,arguments)}}
 
+
+/* KILL_RATE_V1: more for the strongest forms to cut through.
+   - Twice as many enemies on the map while Kiro is Ultimate Kiro, the Unbound Storm or the Final Unbound.
+   - The sword aura (every 7 s) drags enemies in its way toward its path.
+   - Black Field EX explosions catch enemies nearby, who explode in turn, so they chain. */
+{const _cmKR=crowdMul;crowdMul=function(){let m=1;try{m=_cmKR()}catch(e){}try{if((typeof kfMode!=='undefined'&&kfMode==='on')||ubOn())m*=(typeof ftAvg!=='undefined'&&ftAvg>30)?1.5:2}catch(e){}return m}}
+{const _upPL=update;update=function(dt){const r=_upPL.apply(this,arguments);try{if(state!=='play'||dlg||!BFX.sw.length)return r;const cm=CM(),k=Math.min(1,dt*3.2);
+  for(const s of BFX.sw){for(const e of enemies){if(e.dead||e.boss)continue;const dx=e.x-s.x,dy=e.y-s.y,al=dx*s.ax+dy*s.ay,ac=-dx*s.ay+dy*s.ax;
+    if(al<-s.W||al>9*cm||Math.abs(ac)>s.L/2+3.5*cm)continue;const lim=s.L*.35,want=Math.max(-lim,Math.min(lim,ac)),d=(want-ac)*0+(-(ac-want*.4))*k;e.x+=-s.ay*d;e.y+=s.ax*d;if(al>s.W)e.x-=s.ax*Math.min(al-s.W,120*dt),e.y-=s.ay*Math.min(al-s.W,120*dt)}}}catch(x){}return r}}
+{const _upCH=update;update=function(dt){const r=_upCH.apply(this,arguments);try{if(state!=='play'||dlg||!bfxOn())return r;const R=1.6*CM(),R2=R*R;let n=0;
+  for(const e of enemies){if(e.dead||!(e.bfxT>time)||!(e.bfxC>.17))continue;/* this one just exploded */if(++n>60)break;
+    for(const o of enemies){if(o===e||o.dead||o.bfxT>time)continue;const dx=o.x-e.x,dy=o.y-e.y;if(dx*dx+dy*dy>R2)continue;o.bfxT=time+1;o.bfxC=.05;bfxPct(o,.2)}}}catch(x){}return r}}
 }
 </script>
 <script>

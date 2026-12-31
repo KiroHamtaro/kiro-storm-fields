@@ -1,5 +1,10 @@
 # Changelog
 
+## v59-qa29 (2027-01-01)
+- Twice as many enemies come at Kiro while he is Ultimate Kiro, the Unbound Storm or the Final Unbound, so his strongest forms have more to cut through.
+- The Final Unbound's sword aura comes every 7 s (was 8) and drags enemies in its way toward its path.
+- Black Field EX explosions catch enemies nearby, who explode in turn, so they chain.
+
 ## v59-qa28 (2027-01-01): Kiro: Before the Gods
 - Storm Fields is now **Kiro: Before the Gods**, the commercial edition, at the same link with the same saves.
 - Game Options on the pause panel: Difficulty (Normal, Hard, Storm), 34 achievements, Controls (rebindable keys and controller support for Xbox, PlayStation and Steam Deck), Save backup to a file and restore, Report a problem (a copyable log), and About.
