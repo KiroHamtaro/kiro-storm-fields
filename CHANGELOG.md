@@ -1,5 +1,10 @@
 # Changelog
 
+## v59-qa30 (2027-01-01)
+- Pause screen: the hero names under the figures now use the dialogue colours. Vaelzareth is dark red, Dravoryn purple, Nyxara pink.
+- Boss fights: the status chips (Burn, Sealed, TAP to finish) now sit above the boss name, instead of sliding under the bottom-left buttons and the "boss ready" badge.
+- White screen flashes are capped while Ultimate Kiro, Unbound or the Final Unbound is out, so stacked skills no longer turn the whole screen white.
+
 ## v59-qa29 (2027-01-01)
 - Twice as many enemies come at Kiro while he is Ultimate Kiro, the Unbound Storm or the Final Unbound, so his strongest forms have more to cut through.
 - The Final Unbound's sword aura comes every 7 s (was 8) and drags enemies in its way toward its path.

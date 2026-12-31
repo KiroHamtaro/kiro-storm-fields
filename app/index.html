@@ -5294,7 +5294,7 @@ function drawPortrait(){const sp=dlg&&dlg.lines[dlg.i]?witnessLine(dlg.lines[dlg
   onCanvas(dpc,(w,h)=>{const g=ctx.createRadialGradient(w/2,h*.54,4,w/2,h*.54,Math.min(w,h)*.45);g.addColorStop(0,'rgba(255,240,200,.28)');g.addColorStop(1,'rgba(255,240,200,0)');ctx.fillStyle=g;ctx.fillRect(0,0,w,h);
     ctx.globalAlpha=ap;const t0=time,kv=[kwS,kwN,azS,azN];time=pn;try{ctx.save();ctx.translate(w/2,h*.92);ctx.scale(1+Math.sin(pn*1.6)*.012,1+Math.sin(pn*1.6)*.02+talk*.004);ctx.rotate(Math.sin(pn*.9)*.02);ctx.translate(-w/2,-h*.92);window.__port=true;try{drawActor(kind,w/2,h*.66+bob-talk+(1-ap)*(kind==='kiroF'||kind==='emberC'||kind==='trinity'?4:20),h)}finally{window.__port=false}ctx.restore()}finally{time=t0;[kwS,kwN,azS,azN]=kv}})}
 function drawShowcase(){const oldTime=time,oldAnim=[kwS,kwN,azS,azN];time=performance.now()/1000;try{onCanvas(psc,(w,h)=>{const list=[['kiro','Kiro',SP,true]];const K=slot==='K';
-  if(F&&(F.o||K))list.push(['sol','Aurelith',COL.O,K?F.bud==='O':O.on]);if(F&&(F.g||K))list.push(['azm','Vaelzareth',COL.G,K?F.bud==='G':G.on]);if(F&&(F.it||K))list.push(['vym','Dravoryn','#a82035',K?F.bud==='D':D.on]);if(F&&F.egg&&!K){const ad=typeof emberAdult==='function'&&emberAdult();list.push(['ember',(LK('E').name||'').trim()||'Nyxara','#ff8fc8',true,ad])}
+  if(F&&(F.o||K))list.push(['sol','Aurelith',COL.O,K?F.bud==='O':O.on]);if(F&&(F.g||K))list.push(['azm','Vaelzareth','#d02a44',K?F.bud==='G':G.on]);if(F&&(F.it||K))list.push(['vym','Dravoryn','#c08bff',K?F.bud==='D':D.on]);if(F&&F.egg&&!K){const ad=typeof emberAdult==='function'&&emberAdult();list.push(['ember',(LK('E').name||'').trim()||'Nyxara','#ff6ec7',true,ad])}
   const n=list.length,bob=performance.now()/450,PSZ={kiro:1.02,azm:.95,sol:1.16,vym:1.42,ember:1},PWT={kiro:kFinalOn()?1.25:.95,azm:.95,sol:1.05,vym:1.65,ember:1.25},tw=list.reduce((t,it)=>t+(PWT[it[0]]||1),0)+(list.length>4?.5:0);let acc0=list.length>4?.25:0;let acc=acc0/tw*w;const xs=list.map(it=>{const wi=(PWT[it[0]]||1)/tw*w,cx=acc+wi/2;acc+=wi;return cx});list.forEach((it,i)=>{const x=xs[i]+(it[0]==='kiro'&&!kFinalOn()?w*.03:0),y=h*.62+Math.sin(bob+i)*(it[0]==='vym'?.6:2.5);ctx.globalAlpha=it[3]?1:.45;const fit=n>4?.8:1;
     const finalKind=it[0]==='kiro'&&kFinalOn()?'kiroF':it[0]==='ember'&&emberCrowned()?'emberC':null;
     if(finalKind){
@@ -9179,7 +9179,7 @@ var navFrameOk=false,navErr='';
   if(!navFrameOk&&state==='play'&&!dlg){try{const ot=objTarget();if(ot){ctx.save();ctx.setTransform(DPR,0,0,DPR,0,0);ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';ctx.filter='none';ctx.shadowBlur=0;try{drawNavHud(ot)}finally{ctx.restore()}}}catch(e){navErr=String(e).slice(0,120)}}
   if(ex)throw ex}}
 /* BUILD_TAG_V1: the pause menu shows which build is running, so an old cached copy is easy to spot */
-var KIRO_BUILD='v59-qa29';
+var KIRO_BUILD='v59-qa30';
 {const _pzB=pause;pause=function(){const r=_pzB.apply(this,arguments);try{let t=document.getElementById('buildTag');const ov=document.getElementById('pauseOv');if(ov&&!t){t=document.createElement('p');t.id='buildTag';t.style.cssText='margin:6px 0 0;font-size:11px;opacity:.55;text-align:center';const ms=document.getElementById('msRow');(ms&&ms.parentNode===ov.firstElementChild?ms:null);(ms?ms.after(t):ov.appendChild(t))}if(t)t.textContent='Build '+KIRO_BUILD+(navErr?' · arrow note: '+navErr:'')}catch(e){}return r}}
 
 /* NAV_CLEAR_V1: a target only counts as "on screen" when no button or card covers it */
@@ -12283,6 +12283,12 @@ if(typeof KBG_DEMO!=='undefined'&&KBG_DEMO){const _slDm=setupLand;setupLand=func
 {const _upCH=update;update=function(dt){const r=_upCH.apply(this,arguments);try{if(state!=='play'||dlg||!bfxOn())return r;const R=1.6*CM(),R2=R*R;let n=0;
   for(const e of enemies){if(e.dead||!(e.bfxT>time)||!(e.bfxC>.17))continue;/* this one just exploded */if(++n>60)break;
     for(const o of enemies){if(o===e||o.dead||o.bfxT>time)continue;const dx=o.x-e.x,dy=o.y-e.y;if(dx*dx+dy*dy>R2)continue;o.bfxT=time+1;o.bfxC=.05;bfxPct(o,.2)}}}catch(x){}return r}}
+
+/* QA_REC_V1 (from the recorded Father and Shadow fights): the boss status chips sit above the boss name, so they no
+   longer slide under the bottom-left buttons or the "boss ready" badge; and white screen flashes are capped while
+   the strongest forms are out, so stacked skills never turn the whole screen white. */
+{const st=document.createElement('style');st.textContent='#bossSt{position:absolute;left:0;right:0;bottom:100%;margin:0 0 4px!important}';document.head.appendChild(st)}
+{const _drFL=draw;draw=function(){try{if(typeof flash!=='undefined'&&((typeof kfMode!=='undefined'&&kfMode==='on')||ubOn()))flash=Math.min(flash,.22)}catch(e){}return _drFL.apply(this,arguments)}}
 }
 </script>
 <script>
