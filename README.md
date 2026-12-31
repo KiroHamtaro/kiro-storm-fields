@@ -1,4 +1,4 @@
-# Kiro: Storm Fields
+# Kiro: Before the Gods (formerly Kiro: Storm Fields)
 
 A top-down action RPG that runs in any browser, on phone or desktop. You play Kiro, a small storm spirit who frees three legendary heroes (Aurelith, Vaelzareth and Dravoryn), shares three seeds with them, and finally faces the Father who made him.
 

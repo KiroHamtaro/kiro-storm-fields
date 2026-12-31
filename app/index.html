@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>Kiro: Storm Fields — World Expansion & Fix Pack</title>
+<title>Kiro: Before the Gods</title>
 <meta name="theme-color" content="#111522">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" href="./icons/kiro-app-icon.svg" type="image/svg+xml">
@@ -184,7 +184,7 @@ body.cine .u5row,body.cine #pauseBtn,body.cine .hud,body.cine .ctrl,body.cine .u
 </style>
 <div class="ov" id="startOv">
   <div class="box">
-    <h1>Kiro: Storm Fields</h1>
+    <h1>Kiro: Before the Gods</h1>
     <p>You are Kiro, a one-year-old lightning squirrel who has forgotten that he is the First Creation. Defeat creatures to grow, gather three legendary companions and face the Seneschal.</p>
     <div class="mm" id="mMain">
       <button class="go" id="mNew">New Game</button>
@@ -8098,7 +8098,7 @@ function n3Choice(){const s=n3S();s.st='choosing';state='pause';const ov=documen
   document.body.appendChild(ov);ov.querySelectorAll('button').forEach(b=>b.onclick=()=>{ov.remove();n3FinishChoice(b.dataset.c)})}
 function n3FinishChoice(choice){const s=n3S();if(!s||s.a!==8||s.st==='done'||!['reborn','live'].includes(choice))return;state='play';s.st='choosing';s.choice=choice;save();dialog(L.n3[choice==='reborn'?'a8reborn':'a8live'],()=>{s.st='done';save();grantTitle('unwritten');n3Credits()})}
 function n3Credits(){const ov=document.createElement('div');ov.id='n3Credits';ov.style.cssText='position:fixed;inset:0;z-index:99999;overflow:hidden;background:radial-gradient(circle at 50% 30%,#2a2048,#08060f);font-family:Fredoka,sans-serif;color:#fff;text-align:center';
-  const C=[['Kiro: Storm Fields',''],['Kiro','the little spark'],['Aurelith','the golden queen'],['Vaelzareth','the demon who chose kindness'],['Dravoryn','the dragon king, who is not crying'],['Nyxara','the Queen Between'],['Nimbus','the First Rain'],['The Father','who carries the darkness now'],['The Shadow','who keeps the balance'],['The Masked Host','who opened every window'],['Envy','who found a chair'],['Ashgrim','who knew everyone\'s name'],['Hades','who still hates singing'],['',''],['End of Act II',''],['Thank you for playing this far','']];
+  const C=[['Kiro: Before the Gods',''],['Kiro','the little spark'],['Aurelith','the golden queen'],['Vaelzareth','the demon who chose kindness'],['Dravoryn','the dragon king, who is not crying'],['Nyxara','the Queen Between'],['Nimbus','the First Rain'],['The Father','who carries the darkness now'],['The Shadow','who keeps the balance'],['The Masked Host','who opened every window'],['Envy','who found a chair'],['Ashgrim','who knew everyone\'s name'],['Hades','who still hates singing'],['',''],['End of Act II',''],['Thank you for playing this far','']];
   ov.innerHTML='<div id="n3Roll" style="position:absolute;left:0;right:0;top:100%;transition:transform 26s linear">'+C.map(([a,b])=>`<div style="margin:26px 0"><div style="font-size:${b?22:30}px;font-weight:600;color:#ffe08a">${a}</div><div style="font-size:15px;opacity:.85">${b}</div></div>`).join('')+'</div><div style="position:absolute;bottom:14px;left:0;right:0;font-size:13px;opacity:.6">Tap to close</div>';
   document.body.appendChild(ov);state='pause';requestAnimationFrame(()=>{const r=document.getElementById('n3Roll');r.style.transform=`translateY(-${r.offsetHeight+window.innerHeight}px)`});const close=()=>{if(!ov.parentNode)return;ov.remove();state='play';toast('Act II is complete, but the story is not over. When you are ready, go to the Unified World and tap Begin Act IX.','#ffe08a')/*ACT8_FREE_V1*/};ov.onclick=close;setTimeout(close,27000)}
 // Nimbus, the First Rain: golden rain that heals the team and strikes nearby enemies
@@ -9179,7 +9179,7 @@ var navFrameOk=false,navErr='';
   if(!navFrameOk&&state==='play'&&!dlg){try{const ot=objTarget();if(ot){ctx.save();ctx.setTransform(DPR,0,0,DPR,0,0);ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';ctx.filter='none';ctx.shadowBlur=0;try{drawNavHud(ot)}finally{ctx.restore()}}}catch(e){navErr=String(e).slice(0,120)}}
   if(ex)throw ex}}
 /* BUILD_TAG_V1: the pause menu shows which build is running, so an old cached copy is easy to spot */
-var KIRO_BUILD='v59-qa26';
+var KIRO_BUILD='v59-qa28';
 {const _pzB=pause;pause=function(){const r=_pzB.apply(this,arguments);try{let t=document.getElementById('buildTag');const ov=document.getElementById('pauseOv');if(ov&&!t){t=document.createElement('p');t.id='buildTag';t.style.cssText='margin:6px 0 0;font-size:11px;opacity:.55;text-align:center';const ms=document.getElementById('msRow');(ms&&ms.parentNode===ov.firstElementChild?ms:null);(ms?ms.after(t):ov.appendChild(t))}if(t)t.textContent='Build '+KIRO_BUILD+(navErr?' · arrow note: '+navErr:'')}catch(e){}return r}}
 
 /* NAV_CLEAR_V1: a target only counts as "on screen" when no button or card covers it */
@@ -12075,6 +12075,202 @@ var SPS={chainT:-9,fearT:-9};
 {const _upSS=update;update=function(dt){const r=_upSS.apply(this,arguments);try{if(state!=='play')return r;let bound=false,fear=false;
   for(const e of enemies){if(e.dead)continue;if(e.fubBind>time&&e.fubBind-time>2.85)bound=true;if(e.sfS&&time>=e.sfS&&time-e.sfS<.15)fear=true}
   if(bound&&time-SPS.chainT>.8){SPS.chainT=time;ubSnd('chain')}if(fear&&time-SPS.fearT>1.2){SPS.fearT=time;ubSnd('fear')}}catch(x){}return r}}
+
+/* SWORD_AURA_V4: the sword aura as a thick blade slash. A solid crescent blade (thick in the middle, razor tips) filled
+   with glowing amethyst light so it reads on dark ground too, rippling flame strands over it, flame tongues off the back,
+   a white-hot cutting edge, a violet bloom, and three fading afterimages trailing behind it. */
+const SWA4={cv:null,cx:null};
+drawSwa=function(s){const now=time,dt=Math.min(.05,Math.max(0,now-(s.lt4==null?now:s.lt4)));s.lt4=now;
+  const L=s.L*cam.s,W=s.W*cam.s,fade=Math.min(1,s.age/.14),[sx,sy]=scr(s.x,s.y),ca=Math.cos(s.an),sa=Math.sin(s.an);
+  const bul=W*.95,PW=Math.ceil(W*3.4+60),PH=Math.ceil(L*1.1+60),ox=Math.round(PW*.45),oy=Math.round(PH/2);
+  if(!SWA4.cv){SWA4.cv=document.createElement('canvas');SWA4.cx=SWA4.cv.getContext('2d')}
+  const cv=SWA4.cv,c=SWA4.cx;if(cv.width<PW||cv.height<PH){cv.width=Math.max(cv.width,PW);cv.height=Math.max(cv.height,PH)}
+  c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,cv.width,cv.height);c.translate(ox,oy);c.lineCap='round';c.lineJoin='round';
+  const M=fxLow?22:40,th=u=>W*Math.pow(Math.max(0,1-u*u),.62),front=(u,k)=>bul*(1-u*u)+Math.sin(u*9+now*10+k)*W*.025,back=(u,k)=>front(u,k)-th(u)*(1+.08*Math.sin(u*7-now*12+k));
+  const path=(k)=>{c.beginPath();for(let i=0;i<=M;i++){const u=-1+2*i/M;i?c.lineTo(front(u,k),u*L/2):c.moveTo(front(u,k),u*L/2)}for(let i=M;i>=0;i--){const u=-1+2*i/M;c.lineTo(back(u,k),u*L/2*.96)}c.closePath()};
+  /* solid blade body */let g=c.createLinearGradient(-W*.4,0,bul,0);g.addColorStop(0,'rgba(60,8,120,.85)');g.addColorStop(.45,'rgba(130,50,235,.92)');g.addColorStop(.8,'rgba(200,130,255,.96)');g.addColorStop(1,'rgba(250,240,255,1)');
+  c.globalCompositeOperation='source-over';c.fillStyle=g;path(0);c.fill();
+  /* rippling flame strands across the blade */c.globalCompositeOperation='lighter';const N=fxLow?8:20;
+  for(let j=0;j<N;j++){const f=(j+.5)/N;c.strokeStyle=`rgba(${(150+90*f)|0},${(70+120*f)|0},255,${.12+.22*f})`;c.lineWidth=Math.max(1,W/N*2.2);c.beginPath();
+    for(let i=0;i<=M;i++){const u=-.94+1.88*i/M,x=back(u,j)+(front(u,j)-back(u,j))*f+Math.sin(u*11+now*13+j*1.9)*W*.05*(1-f);i?c.lineTo(x,u*L/2):c.moveTo(x,u*L/2)}c.stroke()}
+  /* flame tongues licking off the back */const T=fxLow?10:24;for(let i=0;i<T;i++){const u=-.86+1.72*(i+.5)/T,q=Math.max(0,1-u*u),bx=back(u,0),by=u*L/2,len=W*(.45+.6*q)*(.7+.4*Math.sin(now*8.1+i*2.3)),sw=Math.sin(now*5.7+i)*W*.25,hw=W*.07*(.5+q);
+    const tg=c.createLinearGradient(bx,by,bx-len,by+sw);tg.addColorStop(0,'rgba(150,70,255,.55)');tg.addColorStop(.5,'rgba(90,25,190,.25)');tg.addColorStop(1,'rgba(30,0,70,0)');c.fillStyle=tg;
+    c.beginPath();c.moveTo(bx+W*.08,by-hw);c.quadraticCurveTo(bx-len*.5,by-hw*.4+sw*.5,bx-len,by+sw);c.quadraticCurveTo(bx-len*.45,by+hw*.6+sw*.4,bx+W*.08,by+hw);c.closePath();c.fill()}
+  /* white-hot cutting edge */c.strokeStyle='rgba(255,255,255,.95)';c.lineWidth=Math.max(1.5,W*.045);c.beginPath();for(let i=0;i<=M;i++){const u=-.98+1.96*i/M;i?c.lineTo(front(u,0)-W*.02,u*L/2):c.moveTo(front(u,0)-W*.02,u*L/2)}c.stroke();
+  /* smoke and embers peel off behind (world space) */
+  s.sm=s.sm||[];const cap=fxLow?40:110;for(let i=0;i<(fxLow?2:5)&&s.sm.length<cap;i++){const u=rnd(-.85,.85),lx=back(u,0),ly=u*L/2,wx=s.x+(lx*ca-ly*sa)/cam.s,wy=s.y+(lx*sa+ly*ca)/cam.s,em=Math.random()<.25;
+    s.sm.push({x:wx,y:wy,vx:-s.ax*rnd(20,90)+rnd(-20,20),vy:-s.ay*rnd(20,90)+rnd(-20,20),l:em?rnd(.4,.9):rnd(.5,1.1),t:0,r:(em?rnd(.03,.06):rnd(.25,.55))*W/cam.s,em,sd:Math.random()*9})}
+  for(const p of s.sm){p.t+=dt;p.vx+=Math.sin(now*4+p.sd)*30*dt;p.vy+=Math.cos(now*3.6+p.sd)*30*dt-14*dt;p.x+=p.vx*dt;p.y+=p.vy*dt}s.sm=s.sm.filter(p=>p.t<p.l);
+  ctx.save();const smk=swaBlob('s4','rgba(70,10,130,.5)','rgba(30,0,60,.2)'),emb=swaBlob('e4','rgba(255,240,255,1)','rgba(190,120,255,.5)');
+  for(const p of s.sm){const [px,py]=scr(p.x,p.y),k=1-p.t/p.l,R=p.r*cam.s*(p.em?1:(.7+1.1*(1-k)));ctx.globalCompositeOperation='lighter';ctx.globalAlpha=fade*(p.em?k:k*.6);ctx.drawImage(p.em?emb:smk,px-R,py-R,R*2,R*2)}
+  ctx.translate(sx,sy);ctx.rotate(s.an);
+  /* afterimages trailing behind, then bloom, then the blade */
+  ctx.globalCompositeOperation='lighter';for(const [k,a] of (fxLow?[[1,.18]]:[[1,.22],[2,.13],[3,.07]])){ctx.globalAlpha=fade*a;ctx.drawImage(cv,0,0,PW,PH,-ox-k*W*.55,-oy,PW,PH)}
+  for(const [k,a] of (fxLow?[[1.1,.12]]:[[1.25,.07],[1.12,.12],[1.05,.16]])){ctx.globalAlpha=fade*a;ctx.drawImage(cv,0,0,PW,PH,-ox*k,-oy*k,PW*k,PH*k)}
+  ctx.globalCompositeOperation='source-over';ctx.globalAlpha=fade;ctx.drawImage(cv,0,0,PW,PH,-ox,-oy,PW,PH);
+  ctx.restore()};
+
+/* ===== KIRO: BEFORE THE GODS (commercial edition) ===== */
+/* ---- 100-pc-controls.js ---- */
+
+/* KBG_PC_CONTROLS_V1 (commercial build only): gamepad support (Xbox, PlayStation, Steam Deck) and rebindable keys.
+   Gamepad: left stick moves, A zap (hold) / next line, X Thunder, B Release, Y Fusion, LB/RB/RT hero ultimates 1-3,
+   LT Cloud Nine, Start pause, Back World Atlas. Keys: Settings › Controls lets the player rebind every action. */
+const KBG_ACTIONS=[
+  ['up','Move up','KeyW'],['down','Move down','KeyS'],['left','Move left','KeyA'],['right','Move right','KeyD'],
+  ['zap','Zap (hold)','Space'],['thunder','Thunder','KeyE'],['release','Release','KeyR'],['fuse','Fusion','KeyF'],
+  ['cloud','Cloud Nine','KeyN'],['ult1','Aurelith ultimate','Digit1'],['ult2','Vaelzareth ultimate','Digit2'],['ult3','Dravoryn ultimate','Digit3'],
+  ['pause','Pause','KeyP']];
+const KBG_DEFAULT=Object.fromEntries(KBG_ACTIONS.map(a=>[a[0],a[2]]));
+let KBG_KEYS={...KBG_DEFAULT};try{Object.assign(KBG_KEYS,JSON.parse(localStorage.getItem('kbgKeys')||'{}'))}catch(e){}
+function kbgSaveKeys(){try{localStorage.setItem('kbgKeys',JSON.stringify(KBG_KEYS))}catch(e){}}
+function kbgKeyName(c){return String(c||'').replace(/^Key/,'').replace(/^Digit/,'').replace(/^Arrow/,'Arrow ')}
+/* A rebound key is translated to the game's own default key before the game sees it, so every system keeps working. */
+function kbgMapCode(code){for(const [a,c] of Object.entries(KBG_KEYS)){if(c===code&&KBG_DEFAULT[a]!==code)return KBG_DEFAULT[a]}
+  for(const [a,c] of Object.entries(KBG_KEYS)){if(KBG_DEFAULT[a]===code&&c!==code)return '__unbound'}return null}
+let kbgRebinding=null;const KBG_HELD=new Set();
+for(const type of ['keydown','keyup'])addEventListener(type,e=>{
+  if(e.__kbg)return;
+  if(kbgRebinding&&type==='keydown'){e.preventDefault();e.stopImmediatePropagation();if(e.code!=='Escape'){for(const k in KBG_KEYS)if(KBG_KEYS[k]===e.code)KBG_KEYS[k]=KBG_KEYS[kbgRebinding];KBG_KEYS[kbgRebinding]=e.code;kbgSaveKeys()}kbgRebinding=null;kbgDrawControls();return}
+  const m=kbgMapCode(e.code);if(!m)return;e.stopImmediatePropagation();e.preventDefault();if(m==='__unbound'){queueMicrotask(kbgClearMoved);return}
+  if(type==='keydown')KBG_HELD.add(m);else KBG_HELD.delete(m);
+  const ne=new KeyboardEvent(type,{code:m,key:e.key,repeat:e.repeat,bubbles:true,cancelable:true});ne.__kbg=1;dispatchEvent(ne)},true);
+/* a default key that was moved to another key never counts as held, even if an earlier listener saw it */
+function kbgClearMoved(){for(const a in KBG_KEYS){const d=KBG_DEFAULT[a];if(KBG_KEYS[a]!==d&&!KBG_HELD.has(d))keys[d]=false}}
+
+/* ---- gamepad ---- */
+const KBG_PAD={prev:[],on:false,zap:false};
+function kbgPad(){let gp=null;try{for(const g of navigator.getGamepads?navigator.getGamepads():[])if(g&&g.connected){gp=g;break}}catch(e){}return gp}
+function kbgPadTick(){const gp=kbgPad();if(!gp){if(KBG_PAD.on){KBG_PAD.on=false;if(joy.id==='pad'){joy.id=null;joy.vx=joy.vy=0}if(KBG_PAD.zap){shockHeld=false;KBG_PAD.zap=false}}return}
+  KBG_PAD.on=true;const b=i=>!!(gp.buttons[i]&&gp.buttons[i].pressed),was=i=>!!KBG_PAD.prev[i],tap=i=>b(i)&&!was(i);
+  let x=gp.axes[0]||0,y=gp.axes[1]||0;if(b(14))x=-1;if(b(15))x=1;if(b(12))y=-1;if(b(13))y=1;const d=Math.hypot(x,y);
+  if(state==='play'){if(d>.18){const k=Math.min(1,(d-.18)/.82)/d;joy.id='pad';joy.vx=x*k;joy.vy=y*k}else if(joy.id==='pad'){joy.id=null;joy.vx=joy.vy=0}
+    if(b(0)!==KBG_PAD.zap){KBG_PAD.zap=b(0);shockHeld=KBG_PAD.zap}
+    try{if(tap(2))thunderWant=true;if(tap(1))release();if(tap(3))toggleFuse();if(tap(4))ult4('O');if(tap(5))ult4('G');if(tap(7))ult4('D');if(tap(6))toggleCloudNine()}catch(e){}}
+  else{if(joy.id==='pad'){joy.id=null;joy.vx=joy.vy=0}if(KBG_PAD.zap){shockHeld=false;KBG_PAD.zap=false}}
+  try{if(tap(0)&&state==='dlg')advDlg();if(tap(9)&&(state==='play'||state==='pause'))pause(state==='play');if(tap(8)&&state==='play'&&typeof openAtlas==='function')openAtlas();else if(tap(8)&&state==='atlas')closeAtlas();
+    if(tap(1)&&state==='pause')pause(false)}catch(e){}
+  KBG_PAD.prev=gp.buttons.map(x=>x.pressed)}
+{const _upKP=update;update=function(dt){try{kbgClearMoved();kbgPadTick()}catch(e){}return _upKP.apply(this,arguments)}}
+addEventListener('gamepadconnected',()=>{try{toast('Controller connected','#9dffb0')}catch(e){}});
+
+/* ---- Settings › Controls panel ---- */
+function kbgDrawControls(){const box=document.getElementById('kbgCtl');if(!box)return;
+  box.innerHTML='<h2 style="margin:0 0 8px">Controls</h2><p style="opacity:.75;margin:0 0 10px">Tap an action, then press the new key. Esc cancels.</p>'+
+    KBG_ACTIONS.map(a=>`<button class="kbgRow" data-a="${a[0]}" style="display:flex;justify-content:space-between;width:100%;margin:4px 0;padding:10px 12px;min-height:44px;border-radius:10px;border:1px solid #445;background:#1b1d2b;color:#fff;font:600 15px Fredoka,sans-serif"><span>${a[1]}</span><b style="color:#ffe08a">${kbgRebinding===a[0]?'press a key…':kbgKeyName(KBG_KEYS[a[0]])}</b></button>`).join('')+
+    '<p style="opacity:.75;margin:10px 0 6px">Controller: left stick move · A zap / next · X Thunder · B Release · Y Fusion · LB RB RT ultimates · LT Cloud Nine · Start pause · Back Atlas</p>'+
+    '<div style="display:flex;gap:8px;margin-top:8px"><button id="kbgReset" style="flex:1;min-height:44px;border-radius:10px;border:0;background:#2a3350;color:#fff;font:700 15px Fredoka,sans-serif">Reset keys</button><button id="kbgClose" style="flex:1;min-height:44px;border-radius:10px;border:0;background:#ffcf4a;color:#2a1a00;font:700 15px Fredoka,sans-serif">Done</button></div>';
+  box.querySelectorAll('.kbgRow').forEach(r=>r.onclick=()=>{kbgRebinding=r.dataset.a;kbgDrawControls()});
+  box.querySelector('#kbgReset').onclick=()=>{KBG_KEYS={...KBG_DEFAULT};kbgSaveKeys();kbgDrawControls()};
+  box.querySelector('#kbgClose').onclick=()=>{kbgRebinding=null;document.getElementById('kbgCtlOv').remove()}}
+function kbgOpenControls(){if(document.getElementById('kbgCtlOv'))return;const ov=document.createElement('div');ov.id='kbgCtlOv';
+  ov.style.cssText='position:fixed;inset:0;z-index:99999;background:rgba(5,6,14,.82);display:flex;align-items:center;justify-content:center;padding:16px';
+  ov.innerHTML='<div id="kbgCtl" style="width:min(460px,100%);max-height:92vh;overflow:auto;background:#12141f;border:1px solid #334;border-radius:16px;padding:18px;color:#fff;font:15px Fredoka,sans-serif"></div>';
+  document.body.appendChild(ov);kbgDrawControls()}
+/* a Controls button at the top of the pause panel */
+{const add=()=>{try{const host=document.querySelector('#pauseOv .box')||document.querySelector('#pauseOv');if(!host||document.getElementById('kbgCtlB'))return;const b=document.createElement('button');b.id='kbgCtlB';b.textContent='Controls';b.className='btn';b.style.cssText='min-height:44px;margin:6px 0';b.onclick=kbgOpenControls;host.insertBefore(b,host.querySelector('button'))}catch(e){}};
+  const _pzK=pause;pause=function(){const r=_pzK.apply(this,arguments);add();return r}}
+
+/* ---- 110-game-options.js ---- */
+
+/* KBG_GAME_OPTIONS_V1 (Kiro: Before the Gods): one Game Options menu on the pause panel with Difficulty, Achievements,
+   Controls, Save backup, Report a problem and About. Everything here is stored on the device under "kbg" keys and never
+   touches the Storm Fields save keys. */
+const KBG_VER=(typeof KIRO_BUILD!=='undefined'?KIRO_BUILD:'kbg');
+function kbgLS(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
+function kbgEsc(t){return String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+const KBG_BTN='display:block;width:100%;margin:6px 0;min-height:46px;border-radius:12px;border:1px solid #3a3f5c;background:#1b1e2e;color:#fff;font:700 16px Fredoka,sans-serif;text-align:left;padding:10px 14px';
+function kbgPanel(title,html){const old=document.getElementById('kbgOv');if(old)old.remove();const ov=document.createElement('div');ov.id='kbgOv';
+  ov.style.cssText='position:fixed;inset:0;z-index:99998;background:rgba(5,6,14,.84);display:flex;align-items:center;justify-content:center;padding:14px';
+  ov.innerHTML=`<div style="width:min(480px,100%);max-height:92vh;overflow:auto;background:#12141f;border:1px solid #334;border-radius:18px;padding:18px;color:#fff;font:15px Fredoka,sans-serif">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px"><h2 style="margin:0;font-size:22px;color:#ffd36b">${title}</h2><button id="kbgX" aria-label="Close" style="min-width:44px;min-height:44px;border-radius:12px;border:0;background:#2a2f48;color:#fff;font:700 18px Fredoka,sans-serif">✕</button></div>${html}</div>`;
+  document.body.appendChild(ov);ov.querySelector('#kbgX').onclick=()=>ov.remove();return ov}
+
+/* ---------- difficulty ---------- */
+const KBG_DIFF={normal:{n:'Normal',hp:1,dmg:1,d:'The story as written.'},hard:{n:'Hard',hp:2.5,dmg:1.6,d:'Enemies have 2.5x health and hit 1.6x harder.'},storm:{n:'Storm',hp:6,dmg:2.5,d:'For the Unbound: 6x health, 2.5x damage.'}};
+function kbgDiff(){const d=kbgLS('kbgDiff');return KBG_DIFF[d]?d:'normal'}
+{const _saD=spawnAt;spawnAt=function(){const e=_saD.apply(this,arguments);try{const m=KBG_DIFF[kbgDiff()].hp;if(e&&m!==1&&isFinite(e.max)){e.max*=m;e.hp*=m}}catch(x){}return e}}
+{const _sbD=spawnBoss;spawnBoss=function(){const e=_sbD.apply(this,arguments);try{const m=KBG_DIFF[kbgDiff()].hp;if(e&&m!==1&&isFinite(e.max)&&e.max<1e290){e.max*=m;e.hp*=m}}catch(x){}return e}}
+{const _hpD=hurtP;hurtP=function(amt,e){try{const m=KBG_DIFF[kbgDiff()].dmg;if(amt>0&&m!==1)amt*=m}catch(x){}return _hpD.call(this,amt,e)}}
+function kbgOpenDiff(){const cur=kbgDiff();const ov=kbgPanel('Difficulty','<p style="opacity:.8;margin:0 0 8px">Change it any time. It applies to enemies that appear from now on.</p>'+
+  Object.entries(KBG_DIFF).map(([k,v])=>`<button data-d="${k}" style="${KBG_BTN};${k===cur?'border-color:#ffd36b;background:#2b2412':''}"><b>${v.n}</b>${k===cur?' · current':''}<br><span style="font-weight:500;opacity:.8;font-size:13px">${v.d}</span></button>`).join(''));
+  ov.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{kbgLS('kbgDiff',b.dataset.d);try{toast('Difficulty: '+KBG_DIFF[b.dataset.d].n,'#ffd36b')}catch(e){}kbgOpenDiff()})}
+
+/* ---------- achievements ---------- */
+const KBG_ACH=[
+ ['k100','First Spark','Defeat 100 enemies.',()=>P.k>=100],['k1k','Gathering Storm','Defeat 1,000 enemies.',()=>P.k>=1e3],['k10k','Stormbringer','Defeat 10,000 enemies.',()=>P.k>=1e4],
+ ['k100k','Tempest','Defeat 100,000 enemies.',()=>P.k>=1e5],['k1m','The Sky Falls Silent','Defeat 1,000,000 enemies.',()=>P.k>=1e6],
+ ['lv10','Growing Spark','Reach level 10.',()=>(P.lv||0)>=10],['lv50','Bright Spark','Reach level 50.',()=>(P.lv||0)>=50],['lv100','Living Lightning','Reach level 100.',()=>(P.lv||0)>=100],
+ ['aur','A Phoenix Answers','Have Aurelith fight beside you.',()=>!!O.on],['vae','The Blind Lord Walks With You','Have Vaelzareth fight beside you.',()=>!!G.on],['dra','The Dragon Bows','Have Dravoryn fight beside you.',()=>!!D.on],
+ ['party','Three Kings, One Squirrel','Have all three heroes on the map together.',()=>O.on&&G.on&&D.on],
+ ['sky','Above the Clouds','Reach Sky Land.',()=>land==='sky'],['dark','Into the Dark','Reach Dark Land.',()=>land==='dark'],['hell','Through the Fire','Reach Hell Land.',()=>land==='hell'],
+ ['origin','Where It Began','Reach The Origin.',()=>land==='origin'],['unified','One World','Reach the Unified World.',()=>land==='unified'],['void','Nothing Left','Reach the Void.',()=>land==='void'],
+ ['fuse','Fusion All','Fuse with the heroes.',()=>!!fused],['queen','The Ethereal Queen','Call the Ethereal Queen.',()=>!!tmu],
+ ['ult','Heart of the Balance','Become Ultimate Kiro.',()=>typeof kfMode!=='undefined'&&kfMode==='on'],['ub','Unbound Storm','Let the storm loose.',()=>!!(UB&&UB.on)],
+ ['fub','The Final Unbound','Become the Final Unbound.',()=>!!(UB&&UB.fin)],['tc','Thousand Cuts of Silence','Use Thousand Cuts.',()=>!!(UB&&UB.tc&&UB.tc.t>0&&!UB.fin)],
+ ['zc','Zillion Cuts','Use Zillion Cuts.',()=>typeof ZC!=='undefined'&&ZC.t>0],['bf','Black Field','Open the Black Field.',()=>typeof FUB!=='undefined'&&FUB.field>0],
+ ['bfx','Black Field EX','Earn Black Field EX.',()=>!!(F&&F.bfx)],['steal','Power Has a Price','Steal power from 1,000 enemies.',()=>!!(F&&F.fubSt&&F.fubSt.n>=1000)],
+ ['ng1','Again, From the Beginning','Start New Game+.',()=>typeof ng!=='undefined'&&ng>=1],['ng3','The Story Remembers','Reach New Game+ 3.',()=>typeof ng!=='undefined'&&ng>=3],
+ ['hard','Hard Choice','Play on Hard.',()=>kbgDiff()==='hard'&&state==='play'],['storm','Eye of the Storm','Play on Storm.',()=>kbgDiff()==='storm'&&state==='play'],
+ ['pad','Hands on the Controller','Play with a controller.',()=>typeof KBG_PAD!=='undefined'&&KBG_PAD.on],['backup','Safe Keeping','Back up your save.',()=>kbgLS('kbgBackedUp')==='1']];
+function kbgAchGot(){try{return JSON.parse(kbgLS('kbgAch')||'{}')}catch(e){return {}}}
+let kbgAchT=0;
+{const _upAc=update;update=function(dt){const r=_upAc.apply(this,arguments);try{kbgAchT-=dt;if(kbgAchT>0)return r;kbgAchT=1.5;const got=kbgAchGot();let ch=false;
+  for(const [id,nm,,test] of KBG_ACH){if(got[id])continue;let ok=false;try{ok=!!test()}catch(x){}if(ok){got[id]=Date.now();ch=true;try{toast('Achievement unlocked: '+nm,'#ffd36b')}catch(x){}try{if(window.kbgSteam&&kbgSteam.unlock)kbgSteam.unlock(id)}catch(x){}}}
+  if(ch)kbgLS('kbgAch',JSON.stringify(got))}catch(x){}return r}}
+function kbgOpenAch(){const got=kbgAchGot(),n=KBG_ACH.filter(a=>got[a[0]]).length;kbgPanel(`Achievements ${n}/${KBG_ACH.length}`,KBG_ACH.map(([id,nm,d])=>{const g=got[id];
+  return `<div style="display:flex;gap:10px;align-items:center;padding:8px 6px;border-bottom:1px solid #23263a;opacity:${g?1:.55}"><div style="width:30px;height:30px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;background:${g?'#ffd36b':'#2a2f48'};color:#1b1300;font-weight:800">${g?'★':'?'}</div><div><b>${kbgEsc(nm)}</b><br><span style="font-size:13px;opacity:.8">${kbgEsc(d)}</span></div></div>`}).join(''))}
+
+/* ---------- save backup ---------- */
+function kbgSaveData(){const out={};try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(/^(kiro|sparkit|kbg)/i.test(k))out[k]=localStorage.getItem(k)}}catch(e){}return out}
+function kbgExport(){try{save()}catch(e){}const data={game:'Kiro: Before the Gods',build:KBG_VER,date:new Date().toISOString(),keys:kbgSaveData()};
+  const blob=new Blob([JSON.stringify(data)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='kiro-save-'+new Date().toISOString().slice(0,10)+'.json';document.body.appendChild(a);a.click();
+  setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000);kbgLS('kbgBackedUp','1');try{toast('Save backed up to your downloads.','#9dffb0')}catch(e){}}
+function kbgImport(file){const fr=new FileReader();fr.onload=()=>{try{const d=JSON.parse(fr.result);if(!d||!d.keys)throw Error('This is not a Kiro save file.');
+  if(!confirmKbg('Load this save? Your current progress on this device will be replaced.'))return;for(const [k,v] of Object.entries(d.keys))if(/^(kiro|sparkit|kbg)/i.test(k))localStorage.setItem(k,v);location.reload()}catch(e){try{toast(e.message||'Could not read that file.','#ffb0b0')}catch(x){}}};fr.readAsText(file)}
+function confirmKbg(q){try{return window.confirm(q)}catch(e){return true}}
+function kbgOpenSave(){const ov=kbgPanel('Save backup','<p style="opacity:.8;margin:0 0 8px">Your progress is saved on this device. Back it up to a file to keep it safe or move it to another device.</p>'+
+  `<button id="kbgExp" style="${KBG_BTN}">⬇ Back up save to a file</button><label style="${KBG_BTN};cursor:pointer">⬆ Load a save file<input id="kbgImp" type="file" accept=".json,application/json" style="display:none"></label>`);
+  ov.querySelector('#kbgExp').onclick=kbgExport;ov.querySelector('#kbgImp').onchange=e=>{const f=e.target.files&&e.target.files[0];if(f)kbgImport(f)}}
+
+/* ---------- problem log ---------- */
+const KBG_ERR=[];try{KBG_ERR.push(...JSON.parse(kbgLS('kbgErr')||'[]'))}catch(e){}
+function kbgLogErr(m){try{KBG_ERR.push({t:new Date().toISOString(),b:KBG_VER,land:typeof land!=='undefined'?land:'',m:String(m).slice(0,400)});while(KBG_ERR.length>40)KBG_ERR.shift();kbgLS('kbgErr',JSON.stringify(KBG_ERR))}catch(e){}}
+addEventListener('error',e=>kbgLogErr((e.message||'error')+' @'+(e.lineno||'?')+':'+(e.colno||'?')));
+addEventListener('unhandledrejection',e=>kbgLogErr('promise: '+((e.reason&&e.reason.message)||e.reason)));
+function kbgOpenLog(){const txt=`Kiro: Before the Gods ${KBG_VER}\n${navigator.userAgent}\nDifficulty: ${kbgDiff()}\n\n`+(KBG_ERR.length?KBG_ERR.map(x=>`${x.t} [${x.land}] ${x.m}`).join('\n'):'No problems recorded.');
+  const ov=kbgPanel('Report a problem',`<p style="opacity:.8;margin:0 0 8px">Copy this and send it with a short note about what happened. It holds no personal data.</p><textarea readonly style="width:100%;height:220px;box-sizing:border-box;background:#0b0c14;color:#cfd3ff;border:1px solid #334;border-radius:10px;padding:8px;font:12px monospace">${kbgEsc(txt)}</textarea>
+    <button id="kbgCopy" style="${KBG_BTN}">Copy report</button><button id="kbgClr" style="${KBG_BTN}">Clear the log</button>`);
+  ov.querySelector('#kbgCopy').onclick=()=>{try{navigator.clipboard.writeText(txt);toast('Report copied.','#9dffb0')}catch(e){ov.querySelector('textarea').select()}};
+  ov.querySelector('#kbgClr').onclick=()=>{KBG_ERR.length=0;kbgLS('kbgErr','[]');kbgOpenLog()}}
+
+/* ---------- about ---------- */
+function kbgOpenAbout(){kbgPanel('About',`<p style="margin:0 0 6px"><b style="font-size:18px">Kiro: Before the Gods</b><br>Build ${kbgEsc(KBG_VER)}</p>
+  <p style="opacity:.85">A lightning squirrel, a phoenix queen, a blind demon lord and a dragon king walk out of a story that was written to end. Created by KiroHamtaro.</p>
+  <p style="opacity:.85">Your Storm Fields progress carries over. Thank you for playing.</p>`)}
+
+/* ---------- the hub ---------- */
+function kbgOpenHub(){const got=kbgAchGot(),n=KBG_ACH.filter(a=>got[a[0]]).length;const ov=kbgPanel('Game Options',
+  `<button data-o="diff" style="${KBG_BTN}">⚔ Difficulty · ${KBG_DIFF[kbgDiff()].n}</button><button data-o="ach" style="${KBG_BTN}">★ Achievements · ${n}/${KBG_ACH.length}</button>`+
+  `<button data-o="ctl" style="${KBG_BTN}">🎮 Controls · keys and controller</button><button data-o="save" style="${KBG_BTN}">💾 Save backup</button>`+
+  `<button data-o="log" style="${KBG_BTN}">🛠 Report a problem</button><button data-o="about" style="${KBG_BTN}">ⓘ About</button>`);
+  ov.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{const o=b.dataset.o;if(o==='diff')kbgOpenDiff();else if(o==='ach')kbgOpenAch();else if(o==='ctl'){ov.remove();kbgOpenControls()}else if(o==='save')kbgOpenSave();else if(o==='log')kbgOpenLog();else kbgOpenAbout()})}
+{const add=()=>{try{const box=document.querySelector('#pauseOv .box');if(!box||document.getElementById('kbgHubB'))return;const old=document.getElementById('kbgCtlB');if(old)old.remove();
+  const b=document.createElement('button');b.id='kbgHubB';b.textContent='Game Options';b.style.cssText='min-height:44px;margin:4px auto 8px;display:block;padding:8px 22px;border-radius:12px;border:1px solid #ffd36b;background:#2b2412;color:#ffd36b;font:700 16px Fredoka,sans-serif';
+  b.onclick=kbgOpenHub;const h=box.querySelector('h2');if(h&&h.nextSibling)box.insertBefore(b,h.nextSibling);else box.appendChild(b)}catch(e){}};
+  const _pzH=pause;pause=function(){const r=_pzH.apply(this,arguments);add();return r}}
+
+/* ---- 160-demo.js ---- */
+
+/* KBG_DEMO_V1: the free demo build (npm run build:demo sets KBG_DEMO). The Forgotten Meadow and Sky Land are free;
+   travelling further shows the full-game screen. Progress carries over into the full game. */
+const KBG_DEMO_LANDS=['meadow','sky'];
+const KBG_STORE_URL=(typeof KBG_STORE!=='undefined'&&KBG_STORE)||'https://kirohamtaro.itch.io/kiro-before-the-gods';
+function kbgDemoWall(){try{kbgPanel('The story goes on',`<p style="font-size:16px">Kyu! (There is so much more beyond this sky.)</p>
+  <p style="opacity:.85">The demo ends here. The full game has every land, Vaelzareth and Dravoryn, Nyxara, Ultimate Kiro, the Unbound Storm and the Final Unbound. Your progress carries over.</p>
+  <a href="${KBG_STORE_URL}" target="_blank" rel="noopener" style="${KBG_BTN};text-align:center;text-decoration:none;background:#ffcf4a;color:#2a1a00;border:0">Get the full game</a>`)}catch(e){}}
+if(typeof KBG_DEMO!=='undefined'&&KBG_DEMO){const _slDm=setupLand;setupLand=function(l){if(l&&LANDS[l]&&!KBG_DEMO_LANDS.includes(l)){kbgDemoWall();if(typeof land==='undefined'||!land||!KBG_DEMO_LANDS.includes(land))return _slDm.call(this,'meadow');return}return _slDm.apply(this,arguments)}}
+
 }
 </script>
 <script>

@@ -1,5 +1,13 @@
 # Changelog
 
+## v59-qa28 (2027-01-01): Kiro: Before the Gods
+- Storm Fields is now **Kiro: Before the Gods**, the commercial edition, at the same link with the same saves.
+- Game Options on the pause panel: Difficulty (Normal, Hard, Storm), 34 achievements, Controls (rebindable keys and controller support for Xbox, PlayStation and Steam Deck), Save backup to a file and restore, Report a problem (a copyable log), and About.
+- The app is renamed Kiro: Before the Gods.
+
+## v59-qa27 (2027-01-01)
+- The Final Unbound's sword aura is now a thick blade slash: a solid crescent blade, thick in the middle with razor tips, filled with glowing amethyst light so it reads on dark ground. It has rippling flame strands, flame tongues off the back, a white-hot edge, a violet bloom and three fading afterimages.
+
 ## v59-qa26 (2027-01-01)
 - Split Attack sounds: the slash is a held breath of silence and then one deep tearing crack. The chains are ghostly echoing clinks that end in one heavy lock. The fear is a low eerie whisper as the eye opens, fading as they run. All are about as loud as his other skills.
 

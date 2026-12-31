@@ -1,8 +1,8 @@
 {
   "id": "./",
-  "name": "Kiro: Storm Fields",
-  "short_name": "Kiro Storm",
-  "description": "A cozy storm-field adventure with story quests, companions and evolving forms.",
+  "name": "Kiro: Before the Gods",
+  "short_name": "Kiro",
+  "description": "A lightning squirrel walks out of a story written to end. Grow from a spark into the Final Unbound beside a phoenix queen, a blind demon lord and a dragon king.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
