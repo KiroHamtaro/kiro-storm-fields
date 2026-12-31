@@ -1,5 +1,9 @@
 # Changelog
 
+## v59-qa25 (2027-01-01)
+- The Final Unbound's two splits are now called the Split Attacks. One side takes instant death (100% of its health). The other takes 300x or 50% of its health, whichever is more.
+- Survivors are bound in violet chains for 3 s, held still with no ice. Then they run from Kiro in fear for 4 s, marked by an all-seeing eye like Vaelzareth's.
+
 ## v59-qa24 (2026-12-31)
 - Zillion Cuts now lasts exactly as long as Thousand Cuts (3 s): the eclipse shows for 1.5 s, then the dead sun for 1.5 s, and their poison and burn are extra damage on top. It no longer freezes enemies for 10 s.
 - The Final Unbound's splits (horizontal and vertical) strike every enemy. Only those that survive the hit are bound for 3 s, held still under violet bands, with no ice.
