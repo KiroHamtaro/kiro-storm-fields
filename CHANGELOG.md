@@ -1,5 +1,10 @@
 # Changelog
 
+## v59-qa24 (2026-12-31)
+- Zillion Cuts now lasts exactly as long as Thousand Cuts (3 s): the eclipse shows for 1.5 s, then the dead sun for 1.5 s, and their poison and burn are extra damage on top. It no longer freezes enemies for 10 s.
+- The Final Unbound's splits (horizontal and vertical) strike every enemy. Only those that survive the hit are bound for 3 s, held still under violet bands, with no ice.
+- Black Field EX: an enemy explodes the moment the field first hurts it, then every 0.2 s.
+
 ## v59-qa23 (2026-12-31)
 - Sword aura redrawn as living flame: dozens of rippling strands form a tapered crescent (deep violet smoke at the back, glowing amethyst through the middle, a white-hot edge), with a soft bloom, flame tongues, smoke and embers trailing behind.
 - The sword aura's full heal, regeneration and shield now trigger when it touches Kiro or a teammate (not an enemy).
