@@ -9176,7 +9176,7 @@ var navFrameOk=false,navErr='';
   if(!navFrameOk&&state==='play'&&!dlg){try{const ot=objTarget();if(ot){ctx.save();ctx.setTransform(DPR,0,0,DPR,0,0);ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';ctx.filter='none';ctx.shadowBlur=0;try{drawNavHud(ot)}finally{ctx.restore()}}}catch(e){navErr=String(e).slice(0,120)}}
   if(ex)throw ex}}
 /* BUILD_TAG_V1: the pause menu shows which build is running, so an old cached copy is easy to spot */
-var KIRO_BUILD='v59-qa32';
+var KIRO_BUILD='v59-qa33';
 {const _pzB=pause;pause=function(){const r=_pzB.apply(this,arguments);try{let t=document.getElementById('buildTag');const ov=document.getElementById('pauseOv');if(ov&&!t){t=document.createElement('p');t.id='buildTag';t.style.cssText='margin:6px 0 0;font-size:11px;opacity:.55;text-align:center';const ms=document.getElementById('msRow');(ms&&ms.parentNode===ov.firstElementChild?ms:null);(ms?ms.after(t):ov.appendChild(t))}if(t)t.textContent='Build '+KIRO_BUILD+(navErr?' · arrow note: '+navErr:'')}catch(e){}return r}}
 
 /* NAV_CLEAR_V1: a target only counts as "on screen" when no button or card covers it */
@@ -12294,7 +12294,7 @@ if(typeof KBG_DEMO!=='undefined'&&KBG_DEMO){const _slDm=setupLand;setupLand=func
    towns are safe and heal; fainting costs half the current quest's progress. On for new first-run games on Slot 1;
    older saves keep the classic pacing. */
 var CHR={pos:{},items:[],pat:[],kl:null,hold:0,spawnT:0,card:null,saidAt:-1,busy:false,wg:-1};
-const CHC={K:'#5fe6ff',N:'#ffffff',V:'#fff6c8',O:'#ffd36b',BR:'#d9b38c',TK:'#ff9a5a',MG:'#c7a8e8',BJ:'#a8c070',CI:'#bfe4ff',WI:'#e8f6ff',HA:'#ffe9a8',G:'#c08bff',YS:'#b9a6e0',NL:'#f0d8ff',GR:'#a9b89a',PL:'#ffc6d9',KY:'#ffb070',BO:'#ff7a6a',SK:'#bfeeff',D:'#ff5ac8',VA:'#ffb27a',CN:'#ffd24a',MS:'#c8a898',WR:'#d8f0ff',MO:'#c0d0e8',QV:'#ff7a5a'};
+const CHC={K:'#5fe6ff',N:'#ffffff',V:'#fff6c8',O:'#ffd36b',BR:'#d9b38c',TK:'#ff9a5a',MG:'#c7a8e8',BJ:'#a8c070',CI:'#bfe4ff',WI:'#e8f6ff',HA:'#ffe9a8',G:'#c08bff',YS:'#b9a6e0',NL:'#f0d8ff',GR:'#a9b89a',PL:'#ffc6d9',KY:'#ffb070',BO:'#ff7a6a',SK:'#bfeeff',D:'#ff5ac8',VA:'#ffb27a',CN:'#ffd24a',MS:'#c8a898',WR:'#d8f0ff',MO:'#c0d0e8',QV:'#ff7a5a',NY:'#ff86ca'};
 const chrW=t=>[(typeof WITNESS!=='undefined'?WITNESS:'? ? ?'),t,(typeof WITNESS_GOLD!=='undefined'?WITNESS_GOLD:'#f2d99b')];
 const CHR_TOWNS={
  acorn:{n:'Acornhollow',at:[260,-160],roof:'#8a5a2a',wall:'#c9a676',npc:[['Old Bramble','hedgehog',CHC.BR],['Tuck','squirrel',CHC.TK],['Marigold','mole',CHC.MG]]},
@@ -12302,6 +12302,7 @@ const CHR_TOWNS={
  moss:{n:'Mosshollow',at:[260,-160],roof:'#3a3448',wall:'#5a5466',style:'dark',npc:[['Keeper Ysolde','keeper',CHC.YS],['Nell','child',CHC.NL],['Old Grieve','digger',CHC.GR]]},
  ash:{n:'Ashforge',at:[260,-160],roof:'#2a2020',wall:'#4a3a34',style:'forge',npc:[['Forgemaster Varka','smith',CHC.VA],['Cinder','imp',CHC.CN],['Mother Soot','soot',CHC.MS]]},
  highfold:{n:'Highfold, a thousand years ago',at:[260,-160],roof:'#8aa0c0',wall:'#f4f0ff',npc:[['Wren','shepherd2',CHC.WR],['Gran Moira','shepherd',CHC.MO]]},
+ willow:{n:'Acornhollow',at:[260,-160],roof:'#8a5a2a',wall:'#c9a676',ring:1,npc:[['Old Bramble','hedgehog',CHC.BR],['Tuck','squirrel',CHC.TK],['Marigold','mole',CHC.MG],['Cirra','shepherd',CHC.CI],['Wisp','shepherd2',CHC.WI],['Brother Halo','angel',CHC.HA],['Keeper Ysolde','keeper',CHC.YS],['Nell','child',CHC.NL],['Koyu','fox',CHC.KY],['Abbess Plum','abbess',CHC.PL],['Cinder','imp',CHC.CN],['Forgemaster Varka','smith',CHC.VA]]},
  lotus:{n:'Lotus Temple',at:[260,-160],roof:'#c0392b',wall:'#f3e2c8',style:'temple',npc:[['Abbess Plum','abbess',CHC.PL],['Koyu','fox',CHC.KY],['Big Bo','oni',CHC.BO]]}};
 Object.assign(BOSS,{bramblejaw:{cat:'quest',chr:1,n:'Bramblejaw, the Thorn Badger',s:'Bramblejaw',art:'beast',pal:['#2a2016','#6a5030','#c8e078'],R:92,hx:7,ka:8,km:0,ab:['rain','nova','summon'],sum:'sprout'}});
 const CK=CHC.K,NRc=CHC.N;
@@ -12977,25 +12978,168 @@ const CHR_CH=[
     ['Kiro','Kyu! (Kiro has never seen anything so big. He has never felt less small.)',CK]]}],
   side:[],
   close:[['Vaelzareth','Listen. Somewhere out there, something very small and very warm is waiting for someone.',CHC.G]],
-  sum:'The Father told Kiro that height was never his size: he is connected to the whole world. The Shadow was only tired of keeping the balance alone. At the Origin, Kiro understood whose hands held him before the meadow, one black and one white. Beyond the edge, every land had become one.'}
+  sum:'The Father told Kiro that height was never his size: he is connected to the whole world. The Shadow was only tired of keeping the balance alone. At the Origin, Kiro understood whose hands held him before the meadow, one black and one white. Beyond the edge, every land had become one.'}, /* ---------------- BOOK V: THE EMBER AND THE CROWN ---------------- */
+ {id:'c22',book:5,no:22,n:'An Egg Wants Warmth',land:'unified',
+  ready:()=>land==='unified'&&uniPaceOn()&&!F.egg&&(F.uK||0)>=1000,
+  epi:'Every fire starts small. Some of them need to be held first.',
+  drawW:()=>{if(F.egg)return;const e=chrPt([20,520]);ctx.save();if((F.chr.s||0)>=1){for(let i=0;i<14;i++){const a=i/14*6.283;ell(e.x+Math.cos(a)*30,e.y+14+Math.sin(a)*12,11,6,i%2?'#cdbb90':'#e8dcc0')}}
+    const w=F.chr.s>=6?1+Math.sin(time*6)*.04:1;ctx.shadowColor='#b48cff';ctx.shadowBlur=(F.chr.s||0)*4+6;ell(e.x,e.y,17*w,22*w,'#15101e');ctx.shadowBlur=0;ell(e.x-5,e.y-8,4,6,'rgba(190,150,255,.35)');
+    for(let i=0;i<3;i++){const a=time*.7+i*2.1;ell(e.x+Math.cos(a)*8,e.y+Math.sin(a)*12,1.6,1.6,'#c8a0ff')}ctx.restore()},
+  open:[['','In the long grass of the Unified World, something round glows between the roots of an old tree: an egg, black as night, no bigger than Kiro.',NRc],
+   ['Dravoryn','...An egg. A DRAGON egg! Abandoned! Who abandons a dragon egg?!',CHC.D],
+   ['Vaelzareth','Listen. There is a heartbeat inside. Very faint. It is cold, Dravoryn. Far too cold.',CHC.G],
+   ['Dravoryn','Then we WARM it! Stand back! I will breathe on it!',CHC.D],
+   ['Aurelith','Dravoryn, no. You will cook it.',CHC.O],
+   ['Dravoryn','...I will breathe on it GENTLY.',CHC.D],
+   ['','Dravoryn breathes on the egg, very gently. The shell stays cold. The heartbeat inside grows a little slower.',NRc],
+   ['Dravoryn','It is not working. Why is it not working? Bird. BIRD. Why is it not working?',CHC.D],
+   ['Aurelith','Because fire is not warmth, old king. Not on its own.',CHC.O]],
+  q:[{t:'get',n:5,item:'thistledown',col:'#f0e6d0',band:[500,1300],goal:'Gather soft things for a nest',say:[
+    ['Aurelith','An egg needs a nest before it needs a fire. Soft things, Kiro. Moss, thistledown, anything that holds warmth.',CHC.O]],done:[
+    ['','Kiro builds a nest around the egg: lumpy, lopsided and very soft. Dravoryn rearranges it four times.',NRc]]},
+   {t:'go',at:[20,520],name:'the egg',goal:'Return to the egg',lines:[
+    ['Aurelith','My turn. I burned a whole sky once. Let me see if I can do the opposite.',CHC.O],
+    ['','Aurelith folds her wings around the egg and makes the smallest flame she knows: the candle flame from Lantern Night. It does not burn. It glows.',NRc],
+    ['Vaelzareth','The heartbeat. It is steadier.',CHC.G]]},
+   {t:'hold',s:45,at:[20,520],name:'the nest',goal:'Guard the nest',say:[
+    ['','Something has noticed the warmth. Creatures from every land come creeping through the grass towards the nest.',NRc],
+    ['Dravoryn','NOBODY touches the egg. NOBODY.',CHC.D]],done:[
+    ['Dravoryn','HA! Nobody touched the egg!',CHC.D]]},
+   {t:'go',at:[20,520],name:'the egg',goal:'Sit with the egg',lines:[
+    ['Vaelzareth','Nell\'s lullaby. My mother\'s. I have not sung it aloud in sixty years.',CHC.G],
+    ['','Vaelzareth kneels by the nest and hums, low and careful, the lullaby a blind girl once heard through a castle wall.',NRc],
+    ['','Inside the egg, something shifts, as if it is turning towards the sound.',NRc]]},
+   {t:'kill',n:80,goal:'Keep the frost creatures away from the nest',say:[
+    ['','The first frost of the year comes down over the Unified World, and the night creatures come with it.',NRc]]},
+   {t:'go',at:[20,520],name:'the egg',goal:'Go back to the nest',lines:[
+    ['Dravoryn','...My turn. I know what I have to do. I just do not know how.',CHC.D],
+    ['Dravoryn','Ashgrim used to sit with the eggs. Every night. He did not breathe on them. He did not roar. He just sat, and talked to them. I thought it was silly.',CHC.D],
+    ['','The Last King of Hell lies down in the frost and curls his enormous body around the little nest, as carefully as if it were made of glass.',NRc],
+    ['Dravoryn','Hello, little one. I am not very good at this. I have never been good at this. But I am here, and I will not go away. I promise.',CHC.D],
+    ['','The egg grows warm. Very warm. It does not hatch.',NRc]]},
+   {t:'go',at:[20,520],name:'the egg',goal:'Sit with the egg one last time',lines:[
+    ['Dravoryn','WHY? We have done everything! Fire, song, ME! What else does it want?',CHC.D],
+    ['Aurelith','Perhaps it does not need anything bigger. Perhaps it needs something smaller.',CHC.O],
+    ['','Everyone looks at Kiro.',NRc],
+    ['Kiro','Kyu? (Kiro points at himself.)',CK],
+    ['Vaelzareth','The smallest heartbeat in the world is in that egg. Perhaps it wants to hear the second smallest.',CHC.G],
+    ['','Kiro climbs into the nest and curls up around the egg. It is exactly his size. He has never once in his life been exactly the right size for anything.',NRc],
+    ['Kiro','Kyu... (Kiro tells the egg, very quietly, that it is all right to be small. That small things keep each other warm. That he will be right here when it comes out.)',CK]]}],
+  side:[],
+  close:[['','For a long moment, nothing.',NRc],
+   ['','Then: tap. Tap. A crack, thin as a hair, runs across the black shell, right under Kiro\'s paw.',NRc],
+   ['','The shell breaks. A tiny black dragon tumbles into the nest, sneezes a puff of purple fire and stares straight at Dravoryn.',NRc],
+   ['Dravoryn','She is looking at me. Bird, she is LOOKING at me. Everyone who ever looked at me like that, I...',CHC.D],
+   ['Aurelith','Ask her a question, old king.',CHC.O],
+   ['Dravoryn','...Little one. Are you happy?',CHC.D],
+   ['','The baby dragon squeaks, climbs up his nose and settles on his head, where she clearly intends to live forever.',NRc],
+   ['Dravoryn','Tonight is the first night in more ages than I can count that I have not been alone. Not for one moment of it.',CHC.D],
+   ['Dravoryn','So I will call you Nyxara. Night that is not lonely. ...And you may argue with me whenever you like.',CHC.D],
+   ['Kiro','Kyu. (Kiro is crying. He does not care who sees.)',CK],
+   ['','Far away, at the Ember Peaks, flowers begin to grow on Ashgrim\'s grave.',NRc]],
+  onDone:()=>{F.egg=1;F.uKe=F.uK||0;window.__eggPend=0;save()},
+  sum:'In the Unified World, the friends found a dragon egg too cold to hatch. Kiro built a nest; Aurelith warmed it with a flame that did not burn; Vaelzareth sang it Nell\'s lullaby; Dravoryn curled around it as Ashgrim used to. It hatched only when Kiro, the smallest, curled up beside it. Dravoryn named her Nyxara: night that is not lonely.'},
+ {id:'c23',book:5,no:23,n:'Unfinished',land:'unified',
+  ready:()=>land==='unified'&&uniPaceOn()&&F.egg&&!F.hostSeen,
+  epi:'A queen once told a stray chick that she was not useless, only unfinished. The words were still good.',
+  open:[['','Three days old, and Nyxara is already trying to fly. She jumps off a root. She falls. She jumps off a bigger root.',NRc],
+   ['Dravoryn','STOP HER. Somebody stop her. She will break her tiny neck!',CHC.D]],
+  q:[{t:'go',at:[-40,700],name:'the tall root',goal:'Find Nyxara at the tall root',lines:[
+    ['Nyxara','I CAN\'T. My wings are too small. I am useless.',CHC.NY],
+    ['Aurelith','...Oh. I know those words. I said them once, on a cliff above the clouds.',CHC.O],
+    ['Aurelith','You are not useless, little one. You are unfinished. Every fall teaches your wings something a lesson never could. Do not ask "am I good at this?" Ask "what did this fall teach me?"',CHC.O],
+    ['Aurelith','A queen told me that, a very long time ago. She would have liked you.',CHC.O]]},
+   {t:'kill',n:100,goal:'Keep the field safe while Nyxara practises',done:[
+    ['','On the fortieth try Nyxara catches the wind, wobbles, and flies three whole wingbeats before landing on Dravoryn\'s face.',NRc],
+    ['Dravoryn','SHE FLEW! Did you see?! She FLEW! On my FACE!',CHC.D]]},
+   {t:'go',at:[130,900],name:'the quiet stone',goal:'Vaelzareth has a lesson too',lines:[
+    ['Vaelzareth','Close your eyes, Nyxara. Tell me what you hear.',CHC.G],
+    ['Nyxara','...Grass. Father snoring. A squirrel eating something he should not.',CHC.NY],
+    ['Kiro','Kyu! (It was a very good acorn.)',CK],
+    ['Vaelzareth','Good. The world is always talking. Most people never stop to listen.',CHC.G]]},
+   {t:'get',n:5,item:'small treasure',col:'#c8f0ff',band:[500,1300],goal:'Hunt for the smallest treasures with Nyxara',say:[
+    ['Kiro','Kyu! (Kiro has a lesson too. He takes Nyxara hunting for the smallest treasures in the whole Unified World.)',CK]],done:[
+    ['Nyxara','A seed. A pebble. A snail\'s shell. One of Aurelith\'s feathers. A drop of dew. They are all so small.',CHC.NY],
+    ['Kiro','Kyu. Kyu kyu. (The seed becomes a tree. The pebble holds up a wall. The feather marked a mountain. Small things are where big things start.)',CK],
+    ['Nyxara','...Like you.',CHC.NY],
+    ['Kiro','Kyu?',CK],
+    ['Nyxara','You are small. And everything started with you.',CHC.NY]]}],
+  side:[],
+  close:[['Dravoryn','Three days old. Flying, listening, collecting pebbles. She will be ruling Hell by Tuesday.',CHC.D],
+   ['Vaelzareth','Listen. Something is coming through the grass. It is smiling. I can hear it smile.',CHC.G]],
+  sum:'Nyxara learned to fly from the words Queen Auralis once gave Aurelith: not useless, only unfinished. Vaelzareth taught her to listen. Kiro took her hunting for the smallest treasures, and she told him: you are small, and everything started with you.'},
+ {id:'c24',book:5,no:24,n:'The Way Home',land:'*',go:'meadow',
+  ready:()=>!!(F.n4&&F.n4.done),
+  epi:'After the balloons, after the last trial, after everything, there was one place left to go.',
+  open:[['','The Celebration Garden is still full of balloons. Kiro looks at them for a long time. Then he looks the other way, towards a meadow he can only feel.',NRc],
+   ['Aurelith','You want to go home.',CHC.O],
+   ['Kiro','Kyu. (He does. There is someone he promised to tell what the mountains looked like.)',CK],
+   ['Nyxara','Then we all go. Obviously.',CHC.NY]],
+  q:[],side:[],close:[],
+  sum:'After the Celebration Garden, Kiro wanted to go home to Acornhollow, to tell Old Bramble what the mountains looked like.'},
+ {id:'c25',book:5,no:25,n:'The Measuring Willow',land:'meadow',town:'willow',end:1,
+  ready:()=>land==='meadow'&&!!(F.n4&&F.n4.done),
+  epi:'Every morning, the kits of Acornhollow measured themselves against the old willow. This morning was different.',
+  open:[['','Acornhollow has never been so full. Somebody sent word across every land, and everybody came.',NRc],
+   ['','Shepherds from Cloudrest. Lantern-keepers from Mosshollow. A fox, an abbess, an oni who claims he is on his break. An imp from Hell carrying a very large spoon.',NRc],
+   ['Old Bramble','Well, well. The High Wind came back down, and look what it brought with it.',CHC.BR],
+   ['Kiro','Kyu! (Kiro runs all the way across the square and into the old hedgehog\'s arms, spines and all.)',CK]],
+  q:[{t:'talk',who:'Old Bramble',goal:'Tell Old Bramble what the mountains looked like',lines:[
+    ['Kiro','Kyu! Kyu kyu kyu! (Kiro tells him everything. The clouds that squeak. The cage. The poem. The dark, the spring, the stone dragon. It takes a very long time.)',CK],
+    ['Old Bramble','And after all that... did the mountains make you tall?',CHC.BR],
+    ['Kiro','Kyu. (Kiro shakes his head. Not one whisker.)',CK],
+    ['Old Bramble','Ha. Told you. The wind carries the small ones farthest. I never said it makes them bigger.',CHC.BR],
+    ['Old Bramble','Measuring morning, little spark. Go on. Stand against the willow. Everybody is waiting.',CHC.BR]]},
+   {t:'talk',who:'Tuck',goal:'Tuck is waiting by the willow',lines:[
+    ['Tuck','Hey. Kiro. ...I\'m not going to call you Thimble any more. I stopped the day you flew off.',CHC.TK],
+    ['Tuck','I used to think the notch was the whole of you. It isn\'t. It\'s just the bit the tree can reach.',CHC.TK]]},
+   {t:'talk',who:'Cirra',goal:'Cirra has brought something from Cloudrest',lines:[
+    ['Cirra','I brought a lantern from Lantern Night. And a nimbus who insisted. He is raining on your Old Bramble a little. It means he likes him.',CHC.CI],
+    ['Aurelith','Cirra. Thank you for coming all this way.',CHC.O],
+    ['Cirra','Wren built her home high so the fire could not reach it. I think she would be glad to know the fire comes to visit now, as a friend.',CHC.CI]]},
+   {t:'talk',who:'Nell',goal:'Nell heard you come in',lines:[
+    ['Nell','I heard you the moment you came over the hill. You walk exactly the same as before. Small and fast.',CHC.NL],
+    ['Vaelzareth','Nell. Clap for me.',CHC.G],
+    ['','Nell claps. Across the square, twelve little bell-flowers she planted on the way ring back at once.',NRc],
+    ['Nell','Now this place knows I am here too.',CHC.NL]]},
+   {t:'talk',who:'Cinder',goal:'Cinder has a present for the dragon',lines:[
+    ['Cinder','You said you\'d come back with a present. You didn\'t. So I brought YOU one. It\'s a spoon. Ashforge made it. It\'s very big.',CHC.CN],
+    ['Dravoryn','...It is the best spoon I have ever seen. I am not crying. It is LAVA.',CHC.D],
+    ['Cinder','There\'s no lava here.',CHC.CN],
+    ['Dravoryn','There is now.',CHC.D]]},
+   {t:'go',at:'willow',name:'the Measuring Willow',goal:'Stand against the Measuring Willow',lines:[
+    ['','Kiro stands against the Measuring Willow, heels down, no tiptoes. Old Bramble runs a claw along the bark above his ears. The same notch. Exactly where it has always been.',NRc],
+    ['','Then Tuck steps up and cuts a notch of his own, right beside Kiro\'s. Then Cirra. Then Nell, finding the place by touch. Then Koyu, Abbess Plum, Forgemaster Varka, Cinder, Halo, Ysolde, Marigold, Wisp.',NRc],
+    ['','Aurelith marks hers with the same golden feather she used on the highest mountain. Vaelzareth finds the spot by the sound of the bark. Dravoryn\'s is far too big and takes off a whole strip of willow.',NRc],
+    ['Nyxara','Mine goes right next to his. Exactly the same height. I am small too, Kiro. You mattered before I was even an egg.',CHC.NY],
+    ['','When they are done, the lowest notch on the Measuring Willow is surrounded on every side by notches of every size, all the way round the trunk.',NRc],
+    ['Kiro','Kyu. (Kiro looks at the willow for a long time. It is the same notch. It has never looked so big.)',CK]]}],
+  side:[],
+  close:[chrW('And that is the tale of the smallest squirrel in the meadow, who climbed the highest mountain to grow and came down exactly the same size.'),
+   chrW('He never grew one whisker taller. I should know. I counted.'),
+   chrW('But look at the willow. Look how far the wind carried him, and how many came back with him.'),
+   chrW('A squirrel who never grows any taller... but at last, truly, grows up.')],
+  sum:'Kiro came home to Acornhollow, and everybody he had met came with him. His notch on the Measuring Willow was exactly where it had always been. One by one, every friend from every land carved their own notch beside it, until the smallest mark on the tree was the centre of all of them.'}
 ];
 const CHR_BOOKS={1:'The Smallest Squirrel',2:'What the Blind Hear',3:'The Dragon Made of Stone',4:'The Seneschal\'s Archive',5:'The Ember and the Crown'};
 const CHR_ROMAN=['','I','II','III','IV','V'];
 
 function chrOn(){try{return !!(F&&F.chr&&slot==='P'&&ng===0&&(!navigator.webdriver||window.__chrTest))}catch(e){return false}}
 function chrCur(){if(!chrOn())return null;const c=CHR_CH[F.chr.i||0];return c||null}
-function chrActive(){const c=chrCur();return !!(c&&c.land===land&&c.ready())}
+function chrHere(c){return !!c&&(c.land==='*'||c.land===land)}
+function chrActive(){const c=chrCur();return !!(c&&chrHere(c)&&c.ready())}
 function chrPt(at){const k=worldGeneration+':'+land;if(CHR.wg!==k){CHR.wg=k;CHR.pos={};CHR.items=[]}
+  if(at==='willow'){const T=chrTownPos();return{x:T.x+150,y:T.y-50}}
   if(at==='cage')at='lm:sky';if(typeof at==='string'&&at.startsWith('lm:')){const m=LM&&LM[at.slice(3)];return m?{x:m.x,y:m.y+(at==='lm:dark'?70:0)}:{x:P.x,y:P.y}}
   const key=JSON.stringify(at);if(CHR.pos[key])return CHR.pos[key];
     const T=chrTownPos(),a=at[0]*Math.PI/180;const p=bwSpot(clamp(T.x+Math.cos(a)*at[1],200,WORLD-200),clamp(T.y+Math.sin(a)*at[1],200,WORLD-200));
   CHR.pos[key]=p;return p}
 function chrTownPos(){const c=chrCur();const T=c&&CHR_TOWNS[c.town];const k=worldGeneration+':'+land;if(CHR.wg!==k){CHR.wg=k;CHR.pos={};CHR.items=[]}
   if(CHR.pos.town)return CHR.pos.town;const s=MZ&&MZ.start?MZ.start:{x:WORLD/2,y:WORLD/2};const at=T?T.at:[260,-160];CHR.pos.town=bwSpot(s.x+at[0],s.y+at[1]);return CHR.pos.town}
-function chrNpcPos(who){const c=chrCur(),T=c&&c.town&&CHR_TOWNS[c.town];if(!T)return null;const i=T.npc.findIndex(n=>n[0]===who);if(i<0)return null;const p=chrTownPos();return{x:p.x-140+i*140,y:p.y+56+(i===1?18:0)}}
+function chrNpcPos(who){const c=chrCur(),T=c&&c.town&&CHR_TOWNS[c.town];if(!T)return null;const i=T.npc.findIndex(n=>n[0]===who);if(i<0)return null;const p=chrTownPos();if(T.ring){const k='npc'+i;if(CHR.pos[k])return CHR.pos[k];const a=Math.PI*.15+i/T.npc.length*Math.PI*2;return CHR.pos[k]=bwSpot(p.x+Math.cos(a)*330,p.y+40+Math.sin(a)*210)}return{x:p.x-140+i*140,y:p.y+56+(i===1?18:0)}}
 function chrSay(lines,cb){if(!lines||!lines.length){if(cb)cb();return}dialog(lines,cb||(()=>{}))}
 function chrQ(){const c=chrCur();if(!c||F.chr.st!==2)return null;return c.q[F.chr.s||0]||null}
-function chrSides(){const c=chrCur();return c&&c.land===land?c.side||[]:[]}
+function chrSides(){const c=chrCur();return c&&chrHere(c)?c.side||[]:[]}
 function chrTarget(){const q=chrQ();if(!q)return null;
   if(q.t==='talk')return chrNpcPos(q.who);
   if(q.t==='go'||q.t==='boss'||q.t==='hold'){if(q.t==='boss'){const b=enemies.find(e=>e.boss===q.id&&!e.dead);if(b)return b}return chrPt(q.at)}
@@ -13020,11 +13164,13 @@ function chrAdv(){const c=chrCur();if(!c)return;F.chr.s=(F.chr.s||0)+1;F.chr.n=0
 function chrFinish(c){F.chr.log=F.chr.log||[];if(!F.chr.log.includes(c.id))F.chr.log.push(c.id);F.chr.i=(F.chr.i||0)+1;F.chr.s=0;F.chr.n=0;F.chr.st=0;const to=c.go,pend=F.chr.pend;F.chr.pend=null;save();
   toast(`Chapter ${c.no} complete: ${c.n}`,'#f2d99b');
   if(c.end)chrCard(c,true);
-  const dest=(to&&land===c.land)?to:pend;if(dest){gate=null;trans={t:0,to:dest,sw:false}}}
+  try{if(c.onDone)c.onDone()}catch(e){}
+  const dest=(to&&chrHere(c))?to:pend;if(dest){gate=null;trans={t:0,to:dest,sw:false}}}
 function chrStart(c){F.chr.st=1;F.chr.s=0;F.chr.n=0;CHR.hold=0;CHR.saidAt=-1;save();chrCard(c);CHR.busy=true;chrSay(c.open,()=>{CHR.busy=false;F.chr.st=2;save();if(CHR_TOWNS[c.town]&&c.q.some(q=>q.t==='talk'))toast(`${CHR_TOWNS[c.town].n}: people with ! want to talk to you.`,'#ffe9a0')})}
 function chrTick(dt){if(!chrOn()){CHR.kl=null;return}
   const tot=(P.k||0)+(O.k||0)+(G.k||0)+(D.k||0);if(CHR.kl==null||!isFinite(tot))CHR.kl=tot;let dk=tot-CHR.kl;CHR.kl=tot;if(!(dk>0&&dk<5000))dk=0;
-  const c=chrCur();if(!c||c.land!==land||!c.ready())return;
+  const c=chrCur();if(!c||!chrHere(c)||!c.ready())return;
+  if(c.id==='c22'&&!F.egg)window.__eggPend=1;
   if(state!=='play'||dlg||trans||CHR.busy)return;
   if(!F.chr.st){chrStart(c);return}
   if(F.chr.st===1){F.chr.st=2}
@@ -13073,7 +13219,7 @@ function chrCritter(x,y,kind,col,mark){ctx.save();ctx.translate(x,y+Math.sin(tim
   else{poly([[-9,12],[9,12],[6,-4],[-6,-4]],kind==='shepherd2'?'#a8c8f0':'#7fa0d0');ell(0,-9,7,7,'#f1c9a0');ell(-2.5,-9,1,1.2,'#222');ell(2.5,-9,1,1.2,'#222');ell(0,-15,9,4,'#f4f8ff');if(kind==='shepherd'){ctx.strokeStyle='#8a6a3a';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(12,12);ctx.lineTo(12,-18);ctx.arc(8,-18,4,0,Math.PI,true);ctx.stroke()}}
   if(mark){const by=-38+Math.sin(time*4)*3;ctx.shadowColor='#ffd24a';ctx.shadowBlur=10;ctx.fillStyle=mark==='!'?'#ffd24a':'#7fe6ff';ctx.font='700 22px Fredoka,sans-serif';ctx.textAlign='center';ctx.fillText(mark,0,by);ctx.shadowBlur=0}ctx.restore()}
 function chrDrawWorld(){if(!chrOn()){CHR.pat=[];return}const c=chrCur();
-  if(c&&c.land===land&&c.ready()&&F.chr.st){const T=CHR_TOWNS[c.town],p=chrTownPos();
+  if(c&&chrHere(c)&&c.ready()&&F.chr.st){const T=CHR_TOWNS[c.town],p=chrTownPos();if(c.drawW)try{c.drawW()}catch(e){}
     if(T&&Math.abs(p.x-cam.x)<VW/cam.s+400&&Math.abs(p.y-cam.y)<VH/cam.s+400){ctx.save();
       ell(p.x,p.y+22,200,96,land==='sky'?'rgba(255,255,255,.35)':land==='dark'?'rgba(150,120,200,.18)':land==='blossom'?'rgba(255,200,220,.3)':land==='hell'?'rgba(40,20,16,.45)':'rgba(120,90,50,.32)');
       ctx.strokeStyle='rgba(255,233,160,.18)';ctx.lineWidth=2;ctx.setLineDash([8,10]);ctx.beginPath();ctx.ellipse(p.x,p.y+10,230,230*.62,0,0,6.3);ctx.stroke();ctx.setLineDash([]);
@@ -13084,7 +13230,7 @@ function chrDrawWorld(){if(!chrOn()){CHR.pat=[];return}const c=chrCur();
         else if(T.style==='temple'){ctx.fillStyle=T.wall;ctx.fillRect(hx-22,hy-8,44,28);poly([[hx-34,hy-6],[hx-26,hy-20],[hx+26,hy-20],[hx+34,hy-6]],T.roof);poly([[hx-24,hy-20],[hx-16,hy-32],[hx+16,hy-32],[hx+24,hy-20]],T.roof);ctx.fillStyle='#6a2a1a';ctx.fillRect(hx-6,hy+4,12,16);ctx.fillStyle='rgba(255,200,120,.8)';ctx.fillRect(hx+9,hy,6,6)}
         else{ell(hx,hy+2,28,20,T.wall);ell(hx-10,hy-10,16,13,'#ffffff');ell(hx+10,hy-12,17,14,'#ffffff');ell(hx,hy+9,7,8,T.roof)}}
       ell(p.x,p.y+6,10,5,'#5a4030');ctx.shadowColor='#ff9a3a';ctx.shadowBlur=12;ell(p.x,p.y+2,5+Math.sin(time*9),7,'#ffb040');ctx.shadowBlur=0;
-      if(land==='meadow'&&c.id==='c1'){const wx=p.x+150,wy=p.y-70;ell(wx,wy+30,14,5,'rgba(0,0,0,.3)');ctx.fillStyle='#5a4028';ctx.fillRect(wx-6,wy-40,12,70);ctx.fillStyle='#e9d7a0';for(let k=0;k<6;k++)ctx.fillRect(wx-6,wy+22-k*9,7,1.6);ctx.fillStyle='#5fe6ff';ctx.fillRect(wx-6,wy+24,9,2);
+      if(land==='meadow'&&(c.id==='c1'||c.id==='c25')){const wx=p.x+150,wy=p.y-70;if(c.id==='c25'){const cols=['#ff9a5a','#bfe4ff','#f0d8ff','#ffd24a','#ffb070','#ffd36b','#c08bff','#ff5ac8','#ff86ca'];for(let k=0;k<Math.min(cols.length,(F.chr.s||0)*2+1);k++){ctx.fillStyle=cols[k];ctx.fillRect(wx-6+(k%2)*3,wy+23-(k%3)*1.5,7,1.6)}}ell(wx,wy+30,14,5,'rgba(0,0,0,.3)');ctx.fillStyle='#5a4028';ctx.fillRect(wx-6,wy-40,12,70);ctx.fillStyle='#e9d7a0';for(let k=0;k<6;k++)ctx.fillRect(wx-6,wy+22-k*9,7,1.6);ctx.fillStyle='#5fe6ff';ctx.fillRect(wx-6,wy+24,9,2);
         for(let k=0;k<7;k++){const a=-1.2+k*.4;ctx.strokeStyle='rgba(120,170,80,.8)';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(wx,wy-40);ctx.quadraticCurveTo(wx+Math.cos(a)*40,wy-60,wx+Math.cos(a)*46,wy-10+Math.sin(time+k)*2);ctx.stroke()}}
       T.npc.forEach((n,i)=>{const np=chrNpcPos(n[0]);chrCritter(np.x,np.y,n[1],n[2],chrMark(n[0]))});ctx.restore()}
     const q=chrQ();for(const it of CHR.items){if(it.got)continue;if(Math.abs(it.x-cam.x)>VW/cam.s+100||Math.abs(it.y-cam.y)>VH/cam.s+100)continue;const pu=1+.15*Math.sin(time*4+it.ph);ctx.save();ctx.shadowColor=it.col;ctx.shadowBlur=16;ell(it.x,it.y,9*pu,7*pu,it.col);ell(it.x,it.y-2,4,3,'#ffffff');ctx.restore()}
@@ -13096,7 +13242,7 @@ function chrArrowTo(t,txt,col){if(!t)return;const dist=Math.hypot(t.x-P.x,t.y-P.
   if(!onS){const cx=VW/2,cy=VH/2,nw=navStep(P.x,P.y,t.x,t.y),[nx,ny]=scr(nw.x,nw.y),a=Math.atan2(ny-cy,nx-cx),k=Math.min((VW/2-m)/Math.abs(Math.cos(a)||1e-6),(VH/2-m-60)/Math.abs(Math.sin(a)||1e-6)),ax=cx+Math.cos(a)*k,ay=cy+Math.sin(a)*k;
     ctx.save();ctx.translate(ax,ay);ctx.rotate(a);ctx.shadowColor=col;ctx.shadowBlur=12;poly([[18,0],[-9,-12],[-4,0],[-9,12]],col);ctx.restore();ctx.font='700 11px Fredoka,sans-serif';ctx.textAlign='center';fillTxt(Math.round(dist/40)+'m',ax-Math.cos(a)*25,ay-Math.sin(a)*25,'#fff3c8','rgba(0,0,0,.6)')}
   return dist}
-function chrDrawScreen(){if(!chrOn())return;const c=chrCur();if(!c||c.land!==land||!c.ready()||!F.chr.st)return;const T=CHR_TOWNS[c.town],p=chrTownPos();
+function chrDrawScreen(){if(!chrOn())return;const c=chrCur();if(!c||!chrHere(c)||!c.ready()||!F.chr.st)return;const T=CHR_TOWNS[c.town],p=chrTownPos();
   if(T){label(p.x,p.y-104,T.n,'#ffe9a0',null,true,true);T.npc.forEach(n=>{const np=chrNpcPos(n[0]);label(np.x,np.y-34,n[0],n[2],null,false,true)})}
   for(const it of CHR.items)if(!it.got&&Math.hypot(it.x-P.x,it.y-P.y)<420)label(it.x,it.y-14,it.name,it.col,null,false,true);
   const q=chrQ();if(q&&(q.t==='go'||q.t==='hold'||(q.t==='boss'&&!enemies.some(e=>e.boss===q.id&&!e.dead)))){const p2=chrPt(q.at);label(p2.x,p2.y-(q.t==='hold'?120:70),q.name||'','#ffe07a',null,true,true)}
@@ -13134,9 +13280,9 @@ function chrJournal(){const log=(F&&F.chr&&F.chr.log)||[];const cur=chrCur();
   kbgPanel('The Story So Far',h)}
 
 /* ---------- hooks ---------- */
-{const _pg=progress;progress=function(){try{if(chrActive()&&!chrCur().hold)return}catch(e){}return _pg.apply(this,arguments)}}
+{const _pg=progress;progress=function(){try{if(chrActive()&&!chrCur().hold)return;if(chrOn()&&F.chr.i>=CHR_CH.length&&land==='meadow'&&F.n4&&F.n4.done)return}catch(e){}return _pg.apply(this,arguments)}}
 {const _uq=updGate;updGate=function(dt){try{chrTick(dt);chrPatTick(dt)}catch(e){if(!CHR.err){CHR.err=1;console.error('chronicle',e)}}return _uq.apply(this,arguments)}}
-{const _gl=goLand;goLand=function(l){try{const c=chrCur();if(c&&c.hold===l&&c.land===land&&c.ready()&&!(F.chr.log||[]).includes(c.id)){F.chr.pend=l;return}}catch(e){}return _gl.apply(this,arguments)}}
+{const _gl=goLand;goLand=function(l){try{const c=chrCur();if(c&&c.hold===l&&chrHere(c)&&c.ready()&&!(F.chr.log||[]).includes(c.id)){F.chr.pend=l;return}}catch(e){}return _gl.apply(this,arguments)}}
 {const _qb=qBossDown;qBossDown=function(e){try{if(chrOn()&&e&&e.B&&(e.chrQ||e.B.chr)){const q=chrQ();burst(e.x,e.y,'#ffffff',60);if(q&&q.t==='boss'&&q.id===e.boss){F.chr.bk=e.boss}try{giveItem(3)}catch(x){}save();return}}catch(x){}return _qb.apply(this,arguments)}}
 {const _dsr=drawSpringRitual;drawSpringRitual=function(){const r=_dsr.apply(this,arguments);try{chrDrawWorld()}catch(e){}return r}}
 {const _ga=gateArrow;gateArrow=function(){const r=_ga.apply(this,arguments);try{chrDrawScreen()}catch(e){}return r}}

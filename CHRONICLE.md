@@ -88,23 +88,20 @@ Chronicle mode is on for every new game on Slot 1 (first run only). Older saves 
 20. **The Campfire** (Hearth). Each friend sits with Kiro. Dravoryn asks "Are YOU happy, little spark?" and Kiro realises he has not thought about being small for days. Then the classic campfire scene, the Seed trials, the Father and the Shadow.
 21. **Two Hands** (the Origin). Kiro stands where warm meets cool and knows whose hands held him before the meadow. "Somewhere out there, something very small and very warm is waiting for someone." End of Book IV.
 
-### Book V: The Ember and the Crown (the Unified World to the Celebration Garden)
+### Book V: The Ember and the Crown (the Unified World to the Celebration Garden, then home)
 *Theme: growing up. Passing it on.*
 
-22. **An Egg Wants Warmth** (Unified World): 1,000, then 1,000, then 1,000 (the classic pacing). Nyxara hatches; the Storm Cloud settles on Kiro's head.
-23. **First Frost** (Unified World): Aurelith weaves Nyxara's cloak. Dravoryn names her softly.
-24. **Ashgrim's Hollow** (Nyxara's Act).
-25. **The Purge and the Hollow Crown.**
-26. **Heart of the Balance** (three parts): the gold band is a seal, and it cracks.
-27. **Before Time**: Vaelzareth sees for the first time.
-28. **The Celebration Garden**: "A squirrel who never grows any taller... but at last, truly, grows up."
+22. **An Egg Wants Warmth** (Unified World, after the first 1,000). The emotional peak. The egg is too cold; fire alone is not warmth. Kiro builds a nest; Aurelith warms it with the Lantern Night candle flame; Vaelzareth sings Nell's lullaby; Dravoryn lies in the frost and curls round it as Ashgrim did, and promises not to go away. It warms but does not hatch. "Perhaps it needs something smaller." Kiro curls up beside it; it is exactly his size, the first time he has ever been exactly the right size for anything. It hatches under his paw. Dravoryn asks "Are you happy?" and names her Nyxara: night that is not lonely. Flowers grow on Ashgrim's grave.
+23. **Unfinished** (Unified World). Aurelith gives Nyxara Queen Auralis's lesson. Vaelzareth teaches her to listen. Kiro teaches that small things are where big things start. Nyxara: "You are small. And everything started with you." Then the Masked Host and the classic Act II: the Storm Cloud, the cloak, Ashgrim's Hollow, the Purge, Heart of the Balance, Before Time, Acts IX to XI and the Celebration Garden.
+24. **The Way Home** (after the Celebration Garden). Kiro wants to tell Old Bramble what the mountains looked like.
+25. **The Measuring Willow** (Acornhollow). Every town comes. Tuck stops calling him Thimble: "The notch is just the bit the tree can reach." Cirra, Nell, Cinder and her very large spoon. Kiro's notch has not moved; every friend carves one beside it, until the lowest notch is the centre of all of them. Nyxara: "You mattered before I was even an egg." The narrator closes: "A squirrel who never grows any taller... but at last, truly, grows up." End of Book V.
 
 ## Setups and payoffs
 
 | Setup (Book I unless noted) | Payoff |
 |---|---|
-| Kiro's notch on the Measuring Willow never moves | The Father: height was never his size (Book IV); the epilogue |
-| Old Bramble: "the wind carries the small ones farthest" | Kiro carries the whole team to the Celebration Garden |
+| Kiro's notch on the Measuring Willow never moves | The Father (Book IV); every friend carves a notch beside it (Book V) |
+| Old Bramble: "the wind carries the small ones farthest" | Bramble at the Measuring Willow: "I never said it makes them bigger" (Book V) |
 | The gold band in his fur nobody remembers tying | Heart of the Balance, Part 2: it is a seal (Book V) |
 | Two hands in the dark, black and white | The Father and the Shadow (Book IV); the Final Unbound holds both |
 | Bramblejaw was only in pain | The Slime King and the Demon Lord each have a reason (Books II and III) |

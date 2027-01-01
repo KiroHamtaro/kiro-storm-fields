@@ -1,5 +1,12 @@
 # Changelog
 
+## v59-qa33 (2027-01-02)
+- **The Chronicle, Book V: The Ember and the Crown.** The whole first journey is now told as a novel in five Books and 25 chapters.
+  - **An Egg Wants Warmth** (the emotional peak): the egg found in the Unified World is too cold to hatch. Kiro builds a nest, Aurelith warms it with the candle flame from Lantern Night, Vaelzareth sings it Nell's lullaby, and Dravoryn curls round it the way his teacher Ashgrim once did. It still does not hatch, until Kiro, the smallest, curls up beside it. Dravoryn names her softly: Nyxara, night that is not lonely.
+  - **Unfinished:** Aurelith passes Queen Auralis's words on to Nyxara ("You are not useless. You are unfinished"), Vaelzareth teaches her to listen, and Kiro takes her hunting for the smallest treasures. "You are small. And everything started with you."
+  - **The Way Home** and **The Measuring Willow:** after the Celebration Garden, Kiro goes home to Acornhollow, and everyone from every town comes too. His notch has not moved. One by one, every friend carves a notch beside it.
+- The Chronicle journal now covers every chapter, and there is an End of Book card for each Book.
+
 ## v59-qa32 (2027-01-02)
 - **The Chronicle, Book IV: The Seneschal's Archive** (9 chapters, from the dry spring through the Void, the three memories, Cloudrest, the Campfire and the Origin).
   - **The Year the Sky Burned**, at last: in Aurelith's memory, after Queen Auralis falls, she sets every cloud alight for a year to flush out the traitors and never looks down. The shepherd camp of Highfold burns with its flock. A girl named Wren survives, swears she will never forgive, and says someone else will have to. Wren founded Cloudrest.
