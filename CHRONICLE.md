@@ -25,7 +25,7 @@ Chronicle mode is on for every new game on Slot 1 (first run only). Older saves 
 | Character | Starts as | The wound | What changes them | Ends as |
 |---|---|---|---|---|
 | Kiro | the smallest kit in Acornhollow, measuring himself every morning | believes being small means not mattering | every friend he makes is a thread to the world | grows up without growing taller |
-| Aurelith | a proud queen who chose her own cage | "the Year the Sky Burned": grief made her burn what she loved | being forgiven by someone too small to lie: Kiro, and the angel who read to her | lets herself be loved again, and learns that a phoenix is allowed to begin again |
+| Aurelith | a proud queen who chose her own cage | "the Year the Sky Burned": grief made her burn what she loved | being forgiven: by Kiro, too small to lie; by the angel who read to her; and at last by Cirra, whose founder she wronged | lets herself be loved again, and learns that a phoenix is allowed to begin again |
 | Vaelzareth | a blind boy-lord chained since he was sixty | fears his own power, and the giant demons of his past lives | a squirrel who reads to him without fear | chooses who he is, in spite of what he was |
 | Dravoryn | a furious dragon king, turned to stone | rage, because kindness once cost him everything | a bottle of water carried for weeks | kind enough that an egg forms: Nyxara |
 | Nyxara | an egg that will not hatch in the cold | born into a war she did not choose | Kiro teaching her that small things matter | Crowned, and the one who answers Kiro's question out loud |
@@ -75,26 +75,29 @@ Chronicle mode is on for every new game on Slot 1 (first run only). Older saves 
 11. **A Bottle of Weeks** (Hell). Dravoryn wakes (classic beat), cries, and says it is lava. He tells Ashforge to simply stop making chains. When Cinder tells him Kiro used the water on her first, he goes quiet for a long time: "Do dragons cry? Sometimes. When somebody is kind to them." Ashforge melts every chain it ever made.
 12. **The Demon Lord Who Remembered** (Hell, epilogue). The Demon Lord falls (classic boss); the last seed. Ashforge makes bells and a very large spoon. At the broken throne Dravoryn remembers Hades: "a king is the one who gets up first when somebody falls." End of Book III.
 
-### Book IV: The Seneschal's Archive (the Void, Heaven, the Memories, the Origin)
+### Book IV: The Seneschal's Archive (Blossom Field, the Void, the memories, Cloudrest, the Origin)
 *Theme: small is the shape you were given. The turn.*
 
-13. **The Keeper of No Genies** (Void): the Seneschal fights with echoes of old bosses, then tells Kiro he is not ill.
-14. **Walking in Their Memories** (Cradle, Kings, Abyss): payoff of "the Year the Sky Burned" (Aurelith), of Vaelzareth's sixty years, and of the dragon king's lost kindness.
-15. **The Campfire** (Hearth of Bonds): Kiro realises he has not thought about being small for days.
-16. **The Trials of the Seed** (Lightless Cave, Skeleton Gate, Grand Ball, Seed Gate).
-17. **The Father** (Origin): height was never Kiro's size. The two hands from the opening, one black and one white, are named.
-18. **The Shadow** (Origin): the world has been scrubbing itself, and running out. Act 8's choice.
+13. **The Spring Runs Dry** (Blossom, Lotus Temple). After the classic dry-spring scene. The Spring Keeper has gone missing; Koyu smelled cold smoke and heard polite laughing (the Masked Host). The Keeper's note: something drank the spring.
+14. **The Keeper of No Genies** (the Void). A gate with no wall. Torn archive pages: "In the first days there was one heart... It was cut." Signed by the Seneschal (setup for Trinity). Then the Seneschal and his echoes (classic).
+15. **The Year the Sky Burned** (the Cradle, memory town **Highfold**). Centrepiece. After Queen Auralis falls, the young queen burns every cloud for a year to flush out Duke Cindrel's traitors and never looks down. Highfold, a shepherd camp, burns with its flock and Gran Moira. Kiro promises Gran to hold Wren's hand, stands in front of the flock, gathers the ash-grey nimbi. Wren survives and swears: "I will never forgive her. Someone else will have to, or she will burn forever." She founds Cloudrest, high where fire cannot reach. Then the Queen of Vengeance (classic boss).
+16. **Someone Who Can Answer** (the Cradle). "Forgiving myself was the easy part." Aurelith asks Kiro to take her to Cloudrest.
+17. **What Cloudrest Remembers** (Sky, Cloudrest, Lantern Night). Cloudrest has sung Wren's words for a thousand years. Aurelith tells Cirra the truth, lights the lanterns with a flame no bigger than a candle, and at Wren's mark beside Kiro's on the Highest Peak, Cirra forgives her. Phoenix tears bloom into white flowers.
+18. **Are You Happy, Little King?** (Kings). Kiro gathers the questions nobody ever asked Dravoryn and asks them from his throne. Ashgrim, his teacher, is named and placed in a hollow to the east (setup for Book V). Then Hades (classic).
+19. **The Colour of the Sunset** (Abyss). Kiro tells Vaelzareth the sunset's colours, as Pip once did, and tells the sleeping young Pip too. Then Belial (classic).
+20. **The Campfire** (Hearth). Each friend sits with Kiro. Dravoryn asks "Are YOU happy, little spark?" and Kiro realises he has not thought about being small for days. Then the classic campfire scene, the Seed trials, the Father and the Shadow.
+21. **Two Hands** (the Origin). Kiro stands where warm meets cool and knows whose hands held him before the meadow. "Somewhere out there, something very small and very warm is waiting for someone." End of Book IV.
 
 ### Book V: The Ember and the Crown (the Unified World to the Celebration Garden)
 *Theme: growing up. Passing it on.*
 
-19. **An Egg Wants Warmth** (Unified World): 1,000, then 1,000, then 1,000 (the classic pacing). Nyxara hatches; the Storm Cloud settles on Kiro's head.
-20. **First Frost** (Unified World): Aurelith weaves Nyxara's cloak. Dravoryn names her softly.
-21. **Ashgrim's Hollow** (Nyxara's Act).
-22. **The Purge and the Hollow Crown.**
-23. **Heart of the Balance** (three parts): the gold band is a seal, and it cracks.
-24. **Before Time**: Vaelzareth sees for the first time.
-25. **The Celebration Garden**: "A squirrel who never grows any taller... but at last, truly, grows up."
+22. **An Egg Wants Warmth** (Unified World): 1,000, then 1,000, then 1,000 (the classic pacing). Nyxara hatches; the Storm Cloud settles on Kiro's head.
+23. **First Frost** (Unified World): Aurelith weaves Nyxara's cloak. Dravoryn names her softly.
+24. **Ashgrim's Hollow** (Nyxara's Act).
+25. **The Purge and the Hollow Crown.**
+26. **Heart of the Balance** (three parts): the gold band is a seal, and it cracks.
+27. **Before Time**: Vaelzareth sees for the first time.
+28. **The Celebration Garden**: "A squirrel who never grows any taller... but at last, truly, grows up."
 
 ## Setups and payoffs
 
@@ -105,9 +108,9 @@ Chronicle mode is on for every new game on Slot 1 (first run only). Older saves 
 | The gold band in his fur nobody remembers tying | Heart of the Balance, Part 2: it is a seal (Book V) |
 | Two hands in the dark, black and white | The Father and the Shadow (Book IV); the Final Unbound holds both |
 | Bramblejaw was only in pain | The Slime King and the Demon Lord each have a reason (Books II and III) |
-| "The Year the Sky Burned" | Aurelith's memory in the Cradle (Book IV) |
+| "The Year the Sky Burned" (Cirra's song, Book I) | Highfold burns in Aurelith's memory; Wren founds Cloudrest; Cirra forgives on Lantern Night (Book IV) |
 | Halo's poem, and the jailer who read to a prisoner | The Guardian Angel's last words; Halo keeps heaven's library (Book IV) |
-| The summit rock with Kiro's feather mark | Revisited in the Unified World: the mark is still there, and Nyxara adds hers |
+| The summit rock with Kiro's feather mark | Wren's older mark beside it (Book IV); in Book V Nyxara adds hers |
 | A pencil smudge in the epigraphs | Kagami Ren (NG+1) |
 
 ## How a chapter plays

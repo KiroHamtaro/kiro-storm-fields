@@ -9176,7 +9176,7 @@ var navFrameOk=false,navErr='';
   if(!navFrameOk&&state==='play'&&!dlg){try{const ot=objTarget();if(ot){ctx.save();ctx.setTransform(DPR,0,0,DPR,0,0);ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';ctx.filter='none';ctx.shadowBlur=0;try{drawNavHud(ot)}finally{ctx.restore()}}}catch(e){navErr=String(e).slice(0,120)}}
   if(ex)throw ex}}
 /* BUILD_TAG_V1: the pause menu shows which build is running, so an old cached copy is easy to spot */
-var KIRO_BUILD='v59-qa31';
+var KIRO_BUILD='v59-qa32';
 {const _pzB=pause;pause=function(){const r=_pzB.apply(this,arguments);try{let t=document.getElementById('buildTag');const ov=document.getElementById('pauseOv');if(ov&&!t){t=document.createElement('p');t.id='buildTag';t.style.cssText='margin:6px 0 0;font-size:11px;opacity:.55;text-align:center';const ms=document.getElementById('msRow');(ms&&ms.parentNode===ov.firstElementChild?ms:null);(ms?ms.after(t):ov.appendChild(t))}if(t)t.textContent='Build '+KIRO_BUILD+(navErr?' · arrow note: '+navErr:'')}catch(e){}return r}}
 
 /* NAV_CLEAR_V1: a target only counts as "on screen" when no button or card covers it */
@@ -12294,13 +12294,14 @@ if(typeof KBG_DEMO!=='undefined'&&KBG_DEMO){const _slDm=setupLand;setupLand=func
    towns are safe and heal; fainting costs half the current quest's progress. On for new first-run games on Slot 1;
    older saves keep the classic pacing. */
 var CHR={pos:{},items:[],pat:[],kl:null,hold:0,spawnT:0,card:null,saidAt:-1,busy:false,wg:-1};
-const CHC={K:'#5fe6ff',N:'#ffffff',V:'#fff6c8',O:'#ffd36b',BR:'#d9b38c',TK:'#ff9a5a',MG:'#c7a8e8',BJ:'#a8c070',CI:'#bfe4ff',WI:'#e8f6ff',HA:'#ffe9a8',G:'#c08bff',YS:'#b9a6e0',NL:'#f0d8ff',GR:'#a9b89a',PL:'#ffc6d9',KY:'#ffb070',BO:'#ff7a6a',SK:'#bfeeff',D:'#ff5ac8',VA:'#ffb27a',CN:'#ffd24a',MS:'#c8a898'};
+const CHC={K:'#5fe6ff',N:'#ffffff',V:'#fff6c8',O:'#ffd36b',BR:'#d9b38c',TK:'#ff9a5a',MG:'#c7a8e8',BJ:'#a8c070',CI:'#bfe4ff',WI:'#e8f6ff',HA:'#ffe9a8',G:'#c08bff',YS:'#b9a6e0',NL:'#f0d8ff',GR:'#a9b89a',PL:'#ffc6d9',KY:'#ffb070',BO:'#ff7a6a',SK:'#bfeeff',D:'#ff5ac8',VA:'#ffb27a',CN:'#ffd24a',MS:'#c8a898',WR:'#d8f0ff',MO:'#c0d0e8',QV:'#ff7a5a'};
 const chrW=t=>[(typeof WITNESS!=='undefined'?WITNESS:'? ? ?'),t,(typeof WITNESS_GOLD!=='undefined'?WITNESS_GOLD:'#f2d99b')];
 const CHR_TOWNS={
  acorn:{n:'Acornhollow',at:[260,-160],roof:'#8a5a2a',wall:'#c9a676',npc:[['Old Bramble','hedgehog',CHC.BR],['Tuck','squirrel',CHC.TK],['Marigold','mole',CHC.MG]]},
  cloud:{n:'Cloudrest',at:[260,-160],roof:'#7a93b8',wall:'#eef4ff',npc:[['Cirra','shepherd',CHC.CI],['Wisp','shepherd2',CHC.WI],['Brother Halo','angel',CHC.HA]]},
  moss:{n:'Mosshollow',at:[260,-160],roof:'#3a3448',wall:'#5a5466',style:'dark',npc:[['Keeper Ysolde','keeper',CHC.YS],['Nell','child',CHC.NL],['Old Grieve','digger',CHC.GR]]},
  ash:{n:'Ashforge',at:[260,-160],roof:'#2a2020',wall:'#4a3a34',style:'forge',npc:[['Forgemaster Varka','smith',CHC.VA],['Cinder','imp',CHC.CN],['Mother Soot','soot',CHC.MS]]},
+ highfold:{n:'Highfold, a thousand years ago',at:[260,-160],roof:'#8aa0c0',wall:'#f4f0ff',npc:[['Wren','shepherd2',CHC.WR],['Gran Moira','shepherd',CHC.MO]]},
  lotus:{n:'Lotus Temple',at:[260,-160],roof:'#c0392b',wall:'#f3e2c8',style:'temple',npc:[['Abbess Plum','abbess',CHC.PL],['Koyu','fox',CHC.KY],['Big Bo','oni',CHC.BO]]}};
 Object.assign(BOSS,{bramblejaw:{cat:'quest',chr:1,n:'Bramblejaw, the Thorn Badger',s:'Bramblejaw',art:'beast',pal:['#2a2016','#6a5030','#c8e078'],R:92,hx:7,ka:8,km:0,ab:['rain','nova','summon'],sum:'sprout'}});
 const CK=CHC.K,NRc=CHC.N;
@@ -12746,7 +12747,237 @@ const CHR_CH=[
   side:[],
   close:[['Aurelith','Come. Back to the spring in the blossom fields. It will fill your bottle again, Kiro.',CHC.O],
    ['Kiro','Kyu! (Kiro would like that very much.)',CK]],
-  sum:'Kiro and his friends took back Dravoryn\'s throne and found the last seed. Ashforge began making bells and spoons instead of chains. At the broken throne, Dravoryn remembered what his friend Hades told him: a king is the one who gets up first when somebody falls. Kiro was still exactly the same size.'}
+  sum:'Kiro and his friends took back Dravoryn\'s throne and found the last seed. Ashforge began making bells and spoons instead of chains. At the broken throne, Dravoryn remembered what his friend Hades told him: a king is the one who gets up first when somebody falls. Kiro was still exactly the same size.'}, /* ---------------- BOOK IV: THE SENESCHAL'S ARCHIVE ---------------- */
+ {id:'c13',book:4,no:13,n:'The Spring Runs Dry',land:'blossom',town:'lotus',
+  ready:()=>land==='blossom'&&F.demon&&F.drySeen&&!F.genie,
+  epi:'The water that cured everything was gone. Someone had taken it, or the world had simply run out.',
+  open:[['Abbess Plum','Kiro! Oh, thank the petals. The spring dried up nine days ago. All at once, in the night, as if someone pulled a plug.',CHC.PL],
+   ['Abbess Plum','The Spring Keeper went up to look, and she has not come back.',CHC.PL],
+   ['Dravoryn','Then we go and get her back. And the water. And whoever took it gets a VERY loud talking-to.',CHC.D]],
+  q:[{t:'talk',who:'Koyu',goal:'Ask Koyu what she saw',lines:[
+    ['Koyu','I smelled something at the spring the night it dried. Smoke, but cold. Black and white, like a face that could not decide which to be.',CHC.KY],
+    ['Vaelzareth','A face that cannot decide. I have heard of such a face. It is usually smiling.',CHC.G],
+    ['Koyu','And there was laughing. Very polite laughing. I hate polite laughing.',CHC.KY]]},
+   {t:'kill',n:70,goal:'Drive off the creatures drawn to the dry spring',say:[
+    ['','Without the spring the blossom fields are wilting, and hungry things are coming down from the hills.',NRc]],done:[
+    ['Big Bo','Nice. Very violent. Very polite. I respect it.',CHC.BO]]},
+   {t:'get',n:5,item:'lotus seed',col:'#e0b8a8',band:[500,1300],goal:'Save the lotus seeds for the Abbess',say:[
+    ['Abbess Plum','The lotuses are dying. If we keep their seeds dry and warm, they will grow again when the water comes back. It will come back. It must.',CHC.PL]],done:[
+    ['Abbess Plum','Five seeds, kept warm. That is how you hope, little one. You keep the seeds warm.',CHC.PL]]},
+   {t:'go',at:[120,1100],name:'the Spring Keeper\'s hut',goal:'Search the Spring Keeper\'s hut',lines:[
+    ['','The Spring Keeper\'s hut is empty. On the table, held down by a jar, is a note in neat, stern handwriting.',NRc],
+    ['','"The spring did not dry by itself. Something drank it. Something down there is laughing, and I am going to find out what is so funny. Do not follow me."',NRc],
+    ['Aurelith','She knew you would follow. She underlined "do not" twice.',CHC.O]]}],
+  side:[],
+  close:[['','Down at the dry spring, something hums in the cracked mud. It sounds like a lamp.',NRc]],
+  sum:'The sacred spring dried up in a single night, and the Spring Keeper went to find out why and did not come back. Koyu smelled cold smoke and heard polite laughing. The Keeper left a note: something drank the spring, and it was laughing.'},
+ {id:'c14',book:4,no:14,n:'The Keeper of No Genies',land:'void',
+  ready:()=>land==='void'&&!F.god,
+  epi:'Heaven has a back door. It is dusty, and behind it is everything heaven would rather forget.',
+  open:[['','The ground tears open and drops them into the Void: grey corridors with no sky, where old echoes wander like lost dogs.',NRc],
+   ['Aurelith','The Void. The steward of heaven keeps his archive here, where nobody can read it.',CHC.O],
+   ['Vaelzareth','Nobody but me. I can hear the ink from here. Millions of pages, and every one of them is whispering.',CHC.G]],
+  q:[{t:'go',at:[20,1200],name:'the Archive Gate',goal:'Find the Seneschal\'s archive',lines:[
+    ['','A gate of grey stone stands alone in the corridor with no wall on either side. Carved above it: WHAT HEAVEN KEEPS, HEAVEN KEEPS.',NRc],
+    ['Dravoryn','A gate with no wall. You could just walk round it.',CHC.D],
+    ['Aurelith','That is the point. It is not there to stop you. It is there to make you feel you should not.',CHC.O],
+    ['Kiro','Kyu. (Kiro walks through it anyway. The middle is more polite.)',CK]]},
+   {t:'get',n:5,item:'torn page',col:'#e8e8ff',band:[600,1500],goal:'Gather the torn archive pages',say:[
+    ['Vaelzareth','The pages on the floor are louder than the rest. Someone tore them out. Bring them to me, Kiro.',CHC.G]],done:[
+    ['Vaelzareth','Listen. "In the first days there was one heart. It saw, understood and loved everything. It was too strong. It was cut." The rest is torn away.',CHC.G],
+    ['Aurelith','Cut into what?',CHC.O],
+    ['Vaelzareth','It does not say. But it is signed: the Seneschal, Steward of Heaven. He wrote it with a very shaky hand.',CHC.G]]},
+   {t:'kill',n:90,goal:'Fight through the wandering echoes',done:[
+    ['Dravoryn','Echoes! Of things we already beat! That is CHEATING. I LOVE it.',CHC.D]]},
+   {t:'go',at:[190,1500],name:'the Steward\'s door',goal:'Find the Steward\'s door',lines:[
+    ['','Deep in the archive is a plain wooden door. No carving, no guard, no lock. Behind it someone is pacing, and muttering, and tidying.',NRc],
+    ['Vaelzareth','He knows we are here. He has known since the gate. He is trying to decide whether to be frightened.',CHC.G],
+    ['Kiro','Kyu. (Kiro knocks.)',CK]]}],
+  side:[],
+  close:[['','The pacing stops. Out of the archive dust rise the echoes of every great foe Kiro has ever faced, and behind them, the steward of heaven.',NRc]],
+  sum:'In the Void, behind a gate with no wall, the Seneschal keeps heaven\'s archive. Vaelzareth heard the torn pages: in the first days there was one heart that saw, understood and loved everything, and it was cut. The page was signed by the Seneschal, in a very shaky hand.'},
+ {id:'c15',book:4,no:15,n:'The Year the Sky Burned',land:'cradle',town:'highfold',
+  ready:()=>land==='cradle'&&F.mem&&F.mem.cradle===3,
+  epi:'Grief is only love with nowhere to go. That year, hers went everywhere.',
+  open:[['','The memory does not end when Queen Auralis falls. It keeps going, and the sky turns from gold to red.',NRc],
+   ['Aurelith','Kiro. This is the part I never showed anyone. Not in a thousand years. Not even myself.',CHC.O],
+   ['','Below the burning spires, on the old cloud-pastures, a little shepherd camp is settling down for the night as if it were any other night: Highfold.',NRc],
+   ['Aurelith','They cannot see us. It is only a memory. But I never let myself look at them. I am going to look now.',CHC.O]],
+  q:[{t:'talk',who:'Wren',goal:'Walk into Highfold',lines:[
+    ['Wren','Oh! A squirrel! Up here? Are you lost? You can sleep by our fire. Gran says there is always room for one more small thing.',CHC.WR],
+    ['Kiro','Kyu... (Kiro knows she cannot really see him. She is a memory. She smiles at him anyway, as if she can.)',CK],
+    ['Wren','Look at the sky! The queen is dead, and the princess is hunting the ones who did it. Gran says she will burn every cloud until she finds them.',CHC.WR],
+    ['Wren','The traitors hide in the clouds, see. But we live in the clouds too. ...She knows that. Doesn\'t she?',CHC.WR],
+    ['Aurelith','...I did not.',CHC.O]]},
+   {t:'talk',who:'Gran Moira',goal:'Talk to Wren\'s grandmother',lines:[
+    ['Gran Moira','Wren, bring the nimbi in close tonight. The wind smells of fire.',CHC.MO],
+    ['Gran Moira','And you, little stranger. If the sky catches, you hold on to my granddaughter and you do not let go. Promise me.',CHC.MO],
+    ['Kiro','Kyu. (Kiro promises. He knows it is only a memory. He promises anyway.)',CK]]},
+   {t:'hold',s:40,at:[150,650],name:'Highfold\'s flock',goal:'Stand with the flock while the sky catches',say:[
+    ['','The first clouds catch. Fire runs across the pastures like spilled light, and out of the smoke come the fleeing traitors and the things that feed on fire.',NRc],
+    ['Aurelith','You cannot change a memory, Kiro. You can only stand in it.',CHC.O],
+    ['Kiro','Kyu! (Then Kiro will stand in it, right in front of the flock.)',CK]],done:[
+    ['','The memory does not change. It cannot. But for forty seconds, on the worst night the sky ever had, a small squirrel stood between a fire and a flock of weather-sheep.',NRc]]},
+   {t:'go',at:[-60,1300],name:'the Burning Ridge',goal:'Climb the Burning Ridge',lines:[
+    ['','On the ridge above Highfold the young queen hangs in the red sky, wings spread, burning so brightly she casts no shadow at all.',NRc],
+    ['','Far below her, Duke Cindrel dives into the clouds of Highfold to hide. She does not stop to look at what else is in those clouds.',NRc],
+    ['The Queen of Vengeance','Burn. All of it. Every cloud that ever hid a traitor.',CHC.QV],
+    ['','The pasture goes up like paper. The nimbi fall out of the sky in their hundreds, grey with ash, drifting down like snow.',NRc],
+    ['Aurelith','A whole year. Every cloud in the sky, one after another. I found Cindrel in the end. I found all of them. And I never once looked down.',CHC.O]]},
+   {t:'get',n:5,item:'fallen nimbus',col:'#a0a0aa',band:[500,1300],goal:'Gather the fallen nimbi',say:[
+    ['','The ash-grey nimbi lie where they fell, all across the pasture. They are only memories. Kiro gathers them anyway, one by one, as gently as if they were real.',NRc]],done:[
+    ['Kiro','Kyu... (They weigh nothing at all in his paws. That is the worst part.)',CK],
+    ['Aurelith','You do not have to carry them, Kiro.',CHC.O],
+    ['Kiro','Kyu. (Kiro carries them.)',CK]]},
+   {t:'talk',who:'Wren',goal:'Find Wren',lines:[
+    ['','When the smoke clears, Highfold is gone. Wren sits alone on a scorched stone, holding one singed nimbus against her chest. Gran Moira is nowhere.',NRc],
+    ['Kiro','Kyu. (Kiro holds Wren\'s hand, as he promised. She cannot feel it. He holds it anyway.)',CK],
+    ['Wren','I will build a new home. Higher than this. So high the fire can never reach it again.',CHC.WR],
+    ['Wren','And I will never forgive her. Never. I am too angry. Maybe that is all right. Maybe somebody else will have to, one day. Or she will burn forever.',CHC.WR],
+    ['Aurelith','...Kiro. The shepherds of Cloudrest. Cirra\'s people.',CHC.O],
+    ['Aurelith','Cloudrest is the new home. It is built so high because of me.',CHC.O]]}],
+  side:[],
+  close:[['','The red sky cracks. Out of the smoke steps the young queen herself, crowned in crimson fire, and she is looking straight at Aurelith.',NRc],
+   ['Aurelith','There she is. The one who never looked down. Stay beside me, Kiro. I am going to make her look.',CHC.O]],
+  sum:'Aurelith showed Kiro the Year the Sky Burned. Mad with grief for Queen Auralis, she set every cloud alight to flush out the traitors, and never looked down. The shepherd camp of Highfold burned with its flock. A girl named Wren survived, swore she would never forgive, and said that someone else would have to. Wren founded Cloudrest.'},
+ {id:'c16',book:4,no:16,n:'Someone Who Can Answer',land:'cradle',hold:'kings',go:'sky',
+  ready:()=>land==='cradle'&&F.mem&&F.mem.cradle>=5,
+  epi:'She had said sorry to herself. Now she had to say it to someone who could answer.',
+  open:[['','The Queen of Vengeance is gone, folded back into Aurelith\'s chest like a tired child coming home. But Aurelith does not rise to leave.',NRc],
+   ['Aurelith','Forgiving myself was the easy part, Kiro. That is a terrible thing to say, but it is true.',CHC.O],
+   ['Aurelith','Wren said someone else would have to do it. Before we go anywhere else... take me to Cloudrest.',CHC.O],
+   ['Kiro','Kyu. (Kiro takes her wing.)',CK]],
+  q:[],side:[],close:[],
+  sum:'Having forgiven her younger self, Aurelith asked Kiro to take her back to Cloudrest, to say sorry to someone who could answer.'},
+ {id:'c17',book:4,no:17,n:'What Cloudrest Remembers',land:'sky',town:'cloud',go:'kings',
+  ready:()=>land==='sky'&&F.mem&&F.mem.cradle>=5,
+  epi:'For a thousand years Cloudrest sang its founder\'s words on Lantern Night, without knowing who they were for.',
+  open:[['','Cloudrest is lighting its lanterns. Once a year, on Lantern Night, the shepherds send one up for every nimbus their founder lost.',NRc],
+   ['Cirra','Little storm! And... the queen. You came back on Lantern Night. Nobody comes back on Lantern Night.',CHC.CI]],
+  q:[{t:'talk',who:'Cirra',goal:'Tell Cirra the truth',lines:[
+    ['Aurelith','Cirra. Your founder. Was her name Wren?',CHC.O],
+    ['Cirra','...How do you know that name? Nobody outside Cloudrest knows that name.',CHC.CI],
+    ['Aurelith','Because I burned her home. Highfold, her grandmother, her flock. I was hunting the traitors who killed my mother, and I did not look down. Not once, for a whole year.',CHC.O],
+    ['','Cloudrest goes very quiet. Even the nimbi stop chewing.',NRc],
+    ['Cirra','...We have a song. Wren\'s song. We sing it every Lantern Night. I have sung it since I was smaller than you, Kiro.',CHC.CI],
+    ['Cirra','"I will never forgive her. Someone else will have to, or she will burn forever." I always thought it was about the fire.',CHC.CI]]},
+   {t:'get',n:6,item:'sky lantern',col:'#ffcf7a',band:[450,1200],goal:'Bring the Lantern Night lanterns to Cloudrest',say:[
+    ['Cirra','The lanterns are set out along the cliffs. We light them from the old flame, one by one. ...Tonight, I think the queen should light them.',CHC.CI],
+    ['Aurelith','With my fire? After what it did?',CHC.O],
+    ['Cirra','That is why.',CHC.CI]],done:[
+    ['','Aurelith lights each lantern with the smallest flame she has ever made, no bigger than a candle. Not one of them burns.',NRc]]},
+   {t:'talk',who:'Wisp',goal:'Wisp wants to see the fire queen',lines:[
+    ['Wisp','Are you the fire queen? From the song?',CHC.WI],
+    ['Aurelith','I am.',CHC.O],
+    ['Wisp','...You don\'t look like a fire. You look sad. My nimbus is raining on you. That means he likes you. I told him not to, but he does.',CHC.WI]]},
+   {t:'go',at:[-70,1750],name:'the Founder\'s Stone',goal:'Climb to the Founder\'s Stone on the Highest Peak',lines:[
+    ['','On the highest peak, beside the little line Aurelith scratched for Kiro, there is an older mark: a shepherd\'s crook carved deep, and one word. WREN.',NRc],
+    ['Cirra','She came up here every year until she was very old. She said it was the one place the fire never reached.',CHC.CI],
+    ['Cirra','Wren said it would not be her. She was right. It was never going to be her. It is me, Aurelith. I forgive you.',CHC.CI],
+    ['','Aurelith bows until her head touches the stone. When she lifts it, her eyes are wet. Phoenix tears fall on the old carving, and where they land the rock blooms with tiny white flowers.',NRc],
+    ['Aurelith','A thousand years in a cage, and it was a shepherd who opened the last lock.',CHC.O],
+    ['Kiro','Kyu. (Kiro sends up the last lantern himself. It is the only one he had to stand on tiptoe for.)',CK]]}],
+  side:[],
+  close:[['Cirra','Go on, both of you. You have more memories to walk through. We will keep a lantern lit for you.',CHC.CI],
+   ['Aurelith','Dravoryn is next. He will pretend he does not need us. Let us go and be needed.',CHC.O]],
+  sum:'On Lantern Night, Aurelith told Cloudrest the truth. For a thousand years they had sung Wren\'s words: someone else will have to forgive her. Aurelith lit every lantern with a flame no bigger than a candle, and at Wren\'s mark on the Highest Peak, Cirra forgave her.'},
+ {id:'c18',book:4,no:18,n:'Are You Happy, Little King?',land:'kings',
+  ready:()=>land==='kings'&&F.mem&&F.mem.kings===3,
+  epi:'He had every answer in the world, and nobody had ever asked him a single question.',
+  open:[['','The throne room of the Last King is enormous and completely silent. Billions of subjects frozen in a bow, and not one of them looking up.',NRc],
+   ['Dravoryn','...Do not look at me like that, bird. I know. I KNOW.',CHC.D]],
+  q:[{t:'get',n:5,item:'unasked question',col:'#ff9ad8',band:[500,1300],goal:'Gather the questions nobody asked',say:[
+    ['Vaelzareth','Listen. There are sounds in this memory that never happened. Questions nobody ever asked him. They are floating in the dark, waiting.',CHC.G]],done:[
+    ['','Kiro holds five small lights in his paws. Each one whispers a question that nobody ever asked the Last King.',NRc],
+    ['Dravoryn','What are those? Put those down. Kiro. Put those DOWN.',CHC.D]]},
+   {t:'go',at:[40,1200],name:'Ashgrim\'s ledge',goal:'Find the one dragon who did not bow',lines:[
+    ['','On a high ledge above the throne room sits an old grey dragon, the only creature in the memory who is not bowing: Ashgrim.',NRc],
+    ['Dravoryn','Ashgrim. My teacher. The only one who never bowed. He asked me once if I was happy, and I laughed at him, and I sent him away.',CHC.D],
+    ['Dravoryn','I never found out where he went. Some hollow, somewhere. I never looked.',CHC.D],
+    ['Aurelith','Ashgrim\'s Hollow. I have heard of it. Far to the east, where the old dragons go to sleep.',CHC.O]]},
+   {t:'kill',n:90,goal:'Stand with Dravoryn against the memory\'s armies',say:[
+    ['','The frozen armies wake all at once, the way they did in the old days whenever the king wanted to feel big.',NRc]],done:[
+    ['Dravoryn','HA! They used to fight FOR me. It is much more fun fighting WITH someone.',CHC.D]]},
+   {t:'go',at:[200,1500],name:'the empty throne',goal:'Climb the Last King\'s throne',lines:[
+    ['','Kiro climbs the Last King\'s throne, which takes a while, and sits in the middle of it with five small lights in his lap.',NRc],
+    ['Kiro','Kyu. (Are you all right?)',CK],
+    ['Dravoryn','...What?',CHC.D],
+    ['Kiro','Kyu. (Do you want to talk?)',CK],
+    ['Kiro','Kyu. Kyu kyu. (Are you happy, little king?)',CK],
+    ['','For a long time the oldest dragon in the world says nothing at all.',NRc],
+    ['Dravoryn','...Nobody ever asked. In all those ages. You are the first.',CHC.D],
+    ['Dravoryn','Today? Yes. Today I am. Do not tell anyone. ...No. Tell everyone. I do not care.',CHC.D]]}],
+  side:[],
+  close:[['','The throne room shakes. Out of the fire rises the one who held this throne first: Hades, come to ask his question one more time.',NRc]],
+  sum:'In the Last King\'s memory, Kiro gathered the questions nobody had ever asked Dravoryn, and asked them from the middle of his throne. Are you happy, little king? Dravoryn said that today, yes, he was. He remembered Ashgrim, the teacher he sent away, asleep somewhere in a hollow far to the east.'},
+ {id:'c19',book:4,no:19,n:'The Colour of the Sunset',land:'abyss',
+  ready:()=>land==='abyss'&&F.mem&&F.mem.abyss===3,
+  epi:'For fifty years a slime told a blind boy the colour of every sunset. Then there was nobody to tell him.',
+  open:[['','The forest of the memory is still dark where Pip sealed him. Vaelzareth stands at its edge and does not move.',NRc],
+   ['Vaelzareth','Sixty years ago the sunsets stopped. Not in the sky. In me. Nobody told me the colours any more.',CHC.G]],
+  q:[{t:'go',at:[30,1100],name:'the forest edge',goal:'Walk with Vaelzareth to the forest edge',lines:[
+    ['','At the edge of the forest, where a little slime first bonked into a blind boy\'s knee, the sun is going down.',NRc],
+    ['Vaelzareth','Kiro. ...What colour is it?',CHC.G],
+    ['Kiro','Kyu! Kyu kyu! (Orange. Orange like Dravoryn when he is embarrassed.)',CK],
+    ['Dravoryn','I do NOT go orange!',CHC.D],
+    ['Kiro','Kyu. (And purple at the top, like Vaelzareth\'s seed. And a little gold at the very edge, where Aurelith is.)',CK],
+    ['Vaelzareth','...Go on.',CHC.G]]},
+   {t:'get',n:5,item:'sunset shard',col:'#ff9a6a',band:[500,1300],goal:'Gather the fallen shards of sunset',say:[
+    ['','Small shards of sunset have fallen into the memory\'s grass. If Vaelzareth cannot see them, Kiro decides, he can hold them.',NRc]],done:[
+    ['','Five warm shards of sunset, each humming a different colour. Vaelzareth turns them over in his claws one at a time, listening.',NRc],
+    ['Vaelzareth','This one is red. This one is... I do not know. Tell me.',CHC.G],
+    ['Kiro','Kyu. (Pink. Like the blossom fields. Like Koyu\'s nose.)',CK],
+    ['Vaelzareth','Pink. I like pink. Do not tell anyone.',CHC.G]]},
+   {t:'kill',n:90,goal:'Drive off the black feathers',say:[
+    ['','Black feathers drift down over the memory, the way they did the night Belial found Pip. Where they land, things wake that should not.',NRc]],done:[
+    ['Aurelith','Fallen angel feathers. He is here, somewhere in this memory. He has been waiting for you.',CHC.O]]},
+   {t:'go',at:[210,1450],name:'Pip\'s hollow',goal:'Find the hollow under the roots',lines:[
+    ['','In a hollow under the roots a tiny purple slime is asleep, as he was on the last night before the black feathers came. He is smiling in his sleep.',NRc],
+    ['Vaelzareth','He was my eyes for fifty years. I never once told him what he was to me. I thought there would be time.',CHC.G],
+    ['Kiro','Kyu. (Kiro sits down by the sleeping slime and tells him, very quietly, what colour the sunset is tonight. Just in case.)',CK],
+    ['Vaelzareth','...Thank you, Kiro. For being my eyes today.',CHC.G]]}],
+  side:[],
+  close:[['','The black feathers gather into a shape with wings. Belial has come to see who dared to bloom.',NRc]],
+  sum:'In Vaelzareth\'s memory, Kiro told him the colour of the sunset for the first time in sixty years, and put shards of it in his claws. In a hollow under the roots, Kiro told the sleeping young Pip the colour too, just in case.'},
+ {id:'c20',book:4,no:20,n:'The Campfire',land:'hearth',
+  ready:()=>land==='hearth'&&F.mem&&F.mem.hearth===1,
+  epi:'One year was all the life Kiro could remember. Look how full it was.',
+  open:[['Dravoryn','A fire! Finally, a memory with snacks.',CHC.D]],
+  q:[{t:'go',at:[0,420],name:'Aurelith by the fire',goal:'Sit with Aurelith',lines:[
+    ['Aurelith','A year ago I was in a cage, certain nobody would ever come. I was wrong about that. I have been wrong about so many good things.',CHC.O],
+    ['Kiro','Kyu. (Kiro sits on her wing. She lets him.)',CK]]},
+   {t:'go',at:[120,420],name:'Vaelzareth by the fire',goal:'Sit with Vaelzareth',lines:[
+    ['Vaelzareth','I can hear the fire. I can hear the three of you breathing. I can hear Dravoryn pretending not to be asleep.',CHC.G],
+    ['Dravoryn','I AM NOT ASLEEP.',CHC.D],
+    ['Vaelzareth','Sixty years in chains, and tonight is the first night I do not want the dark to end. Only so that this can last a little longer.',CHC.G]]},
+   {t:'go',at:[240,420],name:'Dravoryn by the fire',goal:'Sit with Dravoryn',lines:[
+    ['Dravoryn','Spark. Come here. I have a question. I learned how to ask them. Watch.',CHC.D],
+    ['Dravoryn','...Are YOU happy, little spark?',CHC.D],
+    ['Kiro','Kyu... (Kiro thinks about it. He thinks about the Measuring Willow, and the notch that never moved.)',CK],
+    ['Kiro','Kyu. (And he realises, all at once, that he has not thought about being small for days.)',CK],
+    ['Dravoryn','HA! That is a yes! I can tell! Your tail is doing the thing!',CHC.D]]},
+   {t:'kill',n:60,goal:'Stir the memories in the fire'}],
+  side:[],
+  close:[['','The fire crackles. One by one, the memories floating above it drift down and settle on the four of them like fireflies.',NRc]],
+  sum:'Around a campfire made of one year of memories, each of Kiro\'s friends told him what the year had meant. Dravoryn asked Kiro if he was happy, and Kiro realised he had not thought about being small for days.'},
+ {id:'c21',book:4,no:21,n:'Two Hands',land:'origin',hold:'unified',end:1,
+  ready:()=>land==='origin'&&F.shadow,
+  epi:'Before the meadow, two hands held him in the dark, one black and one white. At last he knew whose they were.',
+  open:[['','The Origin is quiet. The Father has gone back to being light, the Shadow to being shade, and neither is fighting any more.',NRc]],
+  q:[{t:'go',at:[0,650],name:'where the Father stood',goal:'Stand where the Father and the Shadow stood',lines:[
+    ['','Where the Father stood, the ground is warm. Where the Shadow lay, it is cool. Kiro stands exactly between them, where warm meets cool.',NRc],
+    ['Kiro','Kyu... (Kiro remembers the darkness before the meadow, before everything. Two hands holding him, one black and one white. Then letting go.)',CK],
+    ['Aurelith','Kiro? What is it?',CHC.O],
+    ['Kiro','Kyu. (He knows whose hands they were now. Both of them. They let go together, so that he could begin.)',CK],
+    ['Vaelzareth','A father of light and a father of shade, and both of them holding you. No wonder you were never afraid of the dark.',CHC.G]]},
+   {t:'go',at:[160,1100],name:'the edge of the Origin',goal:'Walk to the edge of the Origin',lines:[
+    ['','At the edge of the Origin the ground gives way to something wide and unfinished, as if the world beyond were still waiting to be drawn.',NRc],
+    ['Dravoryn','What is out there?',CHC.D],
+    ['Aurelith','Everything. Every land at once. The walls are gone for good now.',CHC.O],
+    ['Kiro','Kyu! (Kiro has never seen anything so big. He has never felt less small.)',CK]]}],
+  side:[],
+  close:[['Vaelzareth','Listen. Somewhere out there, something very small and very warm is waiting for someone.',CHC.G]],
+  sum:'The Father told Kiro that height was never his size: he is connected to the whole world. The Shadow was only tired of keeping the balance alone. At the Origin, Kiro understood whose hands held him before the meadow, one black and one white. Beyond the edge, every land had become one.'}
 ];
 const CHR_BOOKS={1:'The Smallest Squirrel',2:'What the Blind Hear',3:'The Dragon Made of Stone',4:'The Seneschal\'s Archive',5:'The Ember and the Crown'};
 const CHR_ROMAN=['','I','II','III','IV','V'];
@@ -12761,7 +12992,7 @@ function chrPt(at){const k=worldGeneration+':'+land;if(CHR.wg!==k){CHR.wg=k;CHR.
   CHR.pos[key]=p;return p}
 function chrTownPos(){const c=chrCur();const T=c&&CHR_TOWNS[c.town];const k=worldGeneration+':'+land;if(CHR.wg!==k){CHR.wg=k;CHR.pos={};CHR.items=[]}
   if(CHR.pos.town)return CHR.pos.town;const s=MZ&&MZ.start?MZ.start:{x:WORLD/2,y:WORLD/2};const at=T?T.at:[260,-160];CHR.pos.town=bwSpot(s.x+at[0],s.y+at[1]);return CHR.pos.town}
-function chrNpcPos(who){const c=chrCur(),T=c&&CHR_TOWNS[c.town];if(!T)return null;const i=T.npc.findIndex(n=>n[0]===who);if(i<0)return null;const p=chrTownPos();return{x:p.x-140+i*140,y:p.y+56+(i===1?18:0)}}
+function chrNpcPos(who){const c=chrCur(),T=c&&c.town&&CHR_TOWNS[c.town];if(!T)return null;const i=T.npc.findIndex(n=>n[0]===who);if(i<0)return null;const p=chrTownPos();return{x:p.x-140+i*140,y:p.y+56+(i===1?18:0)}}
 function chrSay(lines,cb){if(!lines||!lines.length){if(cb)cb();return}dialog(lines,cb||(()=>{}))}
 function chrQ(){const c=chrCur();if(!c||F.chr.st!==2)return null;return c.q[F.chr.s||0]||null}
 function chrSides(){const c=chrCur();return c&&c.land===land?c.side||[]:[]}
@@ -12790,17 +13021,18 @@ function chrFinish(c){F.chr.log=F.chr.log||[];if(!F.chr.log.includes(c.id))F.chr
   toast(`Chapter ${c.no} complete: ${c.n}`,'#f2d99b');
   if(c.end)chrCard(c,true);
   const dest=(to&&land===c.land)?to:pend;if(dest){gate=null;trans={t:0,to:dest,sw:false}}}
-function chrStart(c){F.chr.st=1;F.chr.s=0;F.chr.n=0;CHR.hold=0;CHR.saidAt=-1;save();chrCard(c);CHR.busy=true;chrSay(c.open,()=>{CHR.busy=false;F.chr.st=2;save();toast(`${CHR_TOWNS[c.town]?CHR_TOWNS[c.town].n+': ':''}people with ! want to talk to you.`,'#ffe9a0')})}
+function chrStart(c){F.chr.st=1;F.chr.s=0;F.chr.n=0;CHR.hold=0;CHR.saidAt=-1;save();chrCard(c);CHR.busy=true;chrSay(c.open,()=>{CHR.busy=false;F.chr.st=2;save();if(CHR_TOWNS[c.town]&&c.q.some(q=>q.t==='talk'))toast(`${CHR_TOWNS[c.town].n}: people with ! want to talk to you.`,'#ffe9a0')})}
 function chrTick(dt){if(!chrOn()){CHR.kl=null;return}
   const tot=(P.k||0)+(O.k||0)+(G.k||0)+(D.k||0);if(CHR.kl==null||!isFinite(tot))CHR.kl=tot;let dk=tot-CHR.kl;CHR.kl=tot;if(!(dk>0&&dk<5000))dk=0;
   const c=chrCur();if(!c||c.land!==land||!c.ready())return;
   if(state!=='play'||dlg||trans||CHR.busy)return;
   if(!F.chr.st){chrStart(c);return}
   if(F.chr.st===1){F.chr.st=2}
+  if(F.chr.st===2&&!c.q.length){F.chr.st=3;save()}
   if(F.chr.st===3){CHR.busy=true;chrSay(c.close,()=>{CHR.busy=false;chrFinish(c)});return}
   /* town: safe and healing */
-  const T=chrTownPos();const inTown=Math.hypot(P.x-T.x,P.y-T.y)<230;if(inTown){P.hp=Math.min(pMax(),P.hp+pMax()*.1*dt);if(!F.chr.tip){F.chr.tip=1;save();toast('Towns are safe: no creatures come in, and Kiro heals here.','#9dff9a')}}
-  for(const e of enemies){if(e.dead||e.boss)continue;const dx=e.x-T.x,dy=e.y-T.y,d=Math.hypot(dx,dy);if(d<240){const k=(250-d)/(d||1);e.x+=dx*k;e.y+=dy*k}}
+  const T=chrTownPos();const hasTown=!!(c.town&&CHR_TOWNS[c.town]);const inTown=hasTown&&Math.hypot(P.x-T.x,P.y-T.y)<230;if(inTown){P.hp=Math.min(pMax(),P.hp+pMax()*.1*dt);if(!F.chr.tip){F.chr.tip=1;save();toast('Towns are safe: no creatures come in, and Kiro heals here.','#9dff9a')}}
+  if(hasTown)for(const e of enemies){if(e.dead||e.boss)continue;const dx=e.x-T.x,dy=e.y-T.y,d=Math.hypot(dx,dy);if(d<240){const k=(250-d)/(d||1);e.x+=dx*k;e.y+=dy*k}}
   /* side quests */
   for(const sq of chrSides()){F.chr.side=F.chr.side||{};F.chr.sn=F.chr.sn||{};const st=F.chr.side[sq.id];const np=chrNpcPos(sq.who);
     if(st==null&&np&&Math.hypot(P.x-np.x,P.y-np.y)<90&&!chrNpcBusy(sq.who)){F.chr.side[sq.id]=1;F.chr.sn[sq.id]=0;save();chrSay(sq.offer,()=>toast('Side quest: '+sq.goal,'#9fd8ff'));return}
@@ -12842,7 +13074,7 @@ function chrCritter(x,y,kind,col,mark){ctx.save();ctx.translate(x,y+Math.sin(tim
   if(mark){const by=-38+Math.sin(time*4)*3;ctx.shadowColor='#ffd24a';ctx.shadowBlur=10;ctx.fillStyle=mark==='!'?'#ffd24a':'#7fe6ff';ctx.font='700 22px Fredoka,sans-serif';ctx.textAlign='center';ctx.fillText(mark,0,by);ctx.shadowBlur=0}ctx.restore()}
 function chrDrawWorld(){if(!chrOn()){CHR.pat=[];return}const c=chrCur();
   if(c&&c.land===land&&c.ready()&&F.chr.st){const T=CHR_TOWNS[c.town],p=chrTownPos();
-    if(Math.abs(p.x-cam.x)<VW/cam.s+400&&Math.abs(p.y-cam.y)<VH/cam.s+400){ctx.save();
+    if(T&&Math.abs(p.x-cam.x)<VW/cam.s+400&&Math.abs(p.y-cam.y)<VH/cam.s+400){ctx.save();
       ell(p.x,p.y+22,200,96,land==='sky'?'rgba(255,255,255,.35)':land==='dark'?'rgba(150,120,200,.18)':land==='blossom'?'rgba(255,200,220,.3)':land==='hell'?'rgba(40,20,16,.45)':'rgba(120,90,50,.32)');
       ctx.strokeStyle='rgba(255,233,160,.18)';ctx.lineWidth=2;ctx.setLineDash([8,10]);ctx.beginPath();ctx.ellipse(p.x,p.y+10,230,230*.62,0,0,6.3);ctx.stroke();ctx.setLineDash([]);
       for(let i=0;i<3;i++){const hx=p.x-110+i*110,hy=p.y-44+(i===1?-18:0);ell(hx+6,hy+20,30,8,'rgba(0,0,0,.28)');
@@ -12865,7 +13097,7 @@ function chrArrowTo(t,txt,col){if(!t)return;const dist=Math.hypot(t.x-P.x,t.y-P.
     ctx.save();ctx.translate(ax,ay);ctx.rotate(a);ctx.shadowColor=col;ctx.shadowBlur=12;poly([[18,0],[-9,-12],[-4,0],[-9,12]],col);ctx.restore();ctx.font='700 11px Fredoka,sans-serif';ctx.textAlign='center';fillTxt(Math.round(dist/40)+'m',ax-Math.cos(a)*25,ay-Math.sin(a)*25,'#fff3c8','rgba(0,0,0,.6)')}
   return dist}
 function chrDrawScreen(){if(!chrOn())return;const c=chrCur();if(!c||c.land!==land||!c.ready()||!F.chr.st)return;const T=CHR_TOWNS[c.town],p=chrTownPos();
-  label(p.x,p.y-104,T.n,'#ffe9a0',null,true,true);T.npc.forEach(n=>{const np=chrNpcPos(n[0]);label(np.x,np.y-34,n[0],n[2],null,false,true)});
+  if(T){label(p.x,p.y-104,T.n,'#ffe9a0',null,true,true);T.npc.forEach(n=>{const np=chrNpcPos(n[0]);label(np.x,np.y-34,n[0],n[2],null,false,true)})}
   for(const it of CHR.items)if(!it.got&&Math.hypot(it.x-P.x,it.y-P.y)<420)label(it.x,it.y-14,it.name,it.col,null,false,true);
   const q=chrQ();if(q&&(q.t==='go'||q.t==='hold'||(q.t==='boss'&&!enemies.some(e=>e.boss===q.id&&!e.dead)))){const p2=chrPt(q.at);label(p2.x,p2.y-(q.t==='hold'?120:70),q.name||'','#ffe07a',null,true,true)}
   for(const sq of chrSides())if(sq.t==='go'&&(F.chr.side||{})[sq.id]===1){const p3=chrPt(sq.at);label(p3.x,p3.y-60,sq.name||'','#9fd8ff',null,false,true)}

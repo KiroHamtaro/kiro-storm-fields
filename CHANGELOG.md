@@ -1,5 +1,16 @@
 # Changelog
 
+## v59-qa32 (2027-01-02)
+- **The Chronicle, Book IV: The Seneschal's Archive** (9 chapters, from the dry spring through the Void, the three memories, Cloudrest, the Campfire and the Origin).
+  - **The Year the Sky Burned**, at last: in Aurelith's memory, after Queen Auralis falls, she sets every cloud alight for a year to flush out the traitors and never looks down. The shepherd camp of Highfold burns with its flock. A girl named Wren survives, swears she will never forgive, and says someone else will have to. Wren founded Cloudrest.
+  - **What Cloudrest Remembers:** Kiro takes Aurelith back to Cloudrest on Lantern Night. She tells Cirra the truth, lights every lantern with a flame no bigger than a candle, and Cirra forgives her at Wren's mark on the Highest Peak.
+  - Dravoryn's memory: Kiro asks the Last King the questions nobody ever asked. "Are you happy, little king?" Ashgrim, the teacher he sent away, is named.
+  - Vaelzareth's memory: Kiro tells him the colour of the sunset for the first time in sixty years.
+  - The Campfire: Dravoryn asks Kiro if he is happy, and Kiro realises he has not thought about being small for days.
+  - Two Hands: after the Shadow, Kiro knows whose hands held him before the meadow.
+- Chapters can now take place outside towns (the Void and the memories).
+- Book V (the Unified World to the Celebration Garden) still plays at the classic pace for now.
+
 ## v59-qa31 (2027-01-02)
 - **The Chronicle, Books I to III.** New first-run games on Slot 1 now tell the story as a novel in Books and chapters (see CHRONICLE.md).
   - Book I, The Smallest Squirrel (4 chapters, Forgotten Meadow and Sky Land): the towns of Acornhollow and Cloudrest.
