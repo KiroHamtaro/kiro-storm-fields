@@ -9179,7 +9179,7 @@ var navFrameOk=false,navErr='';
   if(!navFrameOk&&state==='play'&&!dlg){try{const ot=objTarget();if(ot){ctx.save();ctx.setTransform(DPR,0,0,DPR,0,0);ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';ctx.filter='none';ctx.shadowBlur=0;try{drawNavHud(ot)}finally{ctx.restore()}}}catch(e){navErr=String(e).slice(0,120)}}
   if(ex)throw ex}}
 /* BUILD_TAG_V1: the pause menu shows which build is running, so an old cached copy is easy to spot */
-var KIRO_BUILD='v59-qa30';
+var KIRO_BUILD='v59-qa31';
 {const _pzB=pause;pause=function(){const r=_pzB.apply(this,arguments);try{let t=document.getElementById('buildTag');const ov=document.getElementById('pauseOv');if(ov&&!t){t=document.createElement('p');t.id='buildTag';t.style.cssText='margin:6px 0 0;font-size:11px;opacity:.55;text-align:center';const ms=document.getElementById('msRow');(ms&&ms.parentNode===ov.firstElementChild?ms:null);(ms?ms.after(t):ov.appendChild(t))}if(t)t.textContent='Build '+KIRO_BUILD+(navErr?' · arrow note: '+navErr:'')}catch(e){}return r}}
 
 /* NAV_CLEAR_V1: a target only counts as "on screen" when no button or card covers it */
@@ -12289,6 +12289,638 @@ if(typeof KBG_DEMO!=='undefined'&&KBG_DEMO){const _slDm=setupLand;setupLand=func
    the strongest forms are out, so stacked skills never turn the whole screen white. */
 {const st=document.createElement('style');st.textContent='#bossSt{position:absolute;left:0;right:0;bottom:100%;margin:0 0 4px!important}';document.head.appendChild(st)}
 {const _drFL=draw;draw=function(){try{if(typeof flash!=='undefined'&&((typeof kfMode!=='undefined'&&kfMode==='on')||ubOn()))flash=Math.min(flash,.22)}catch(e){}return _drFL.apply(this,arguments)}}
+
+/* CHRONICLE_V1 (Kiro: Before the Gods, The Chronicle). The first journey retold as a novel in Books and chapters
+   (see CHRONICLE.md). Each chapter has a chapter card, an opening scene, a town with people to talk to, main quests
+   one at a time, side quests alongside, and a closing scene. The classic story beat (a key, a hero, a boss, a
+   portal) waits until the chapter's main quests are done. Bosses telegraph learnable attacks (marks, lines and rings);
+   towns are safe and heal; fainting costs half the current quest's progress. On for new first-run games on Slot 1;
+   older saves keep the classic pacing. */
+var CHR={pos:{},items:[],pat:[],kl:null,hold:0,spawnT:0,card:null,saidAt:-1,busy:false,wg:-1};
+const CHC={K:'#5fe6ff',N:'#ffffff',V:'#fff6c8',O:'#ffd36b',BR:'#d9b38c',TK:'#ff9a5a',MG:'#c7a8e8',BJ:'#a8c070',CI:'#bfe4ff',WI:'#e8f6ff',HA:'#ffe9a8',G:'#c08bff',YS:'#b9a6e0',NL:'#f0d8ff',GR:'#a9b89a',PL:'#ffc6d9',KY:'#ffb070',BO:'#ff7a6a',SK:'#bfeeff',D:'#ff5ac8',VA:'#ffb27a',CN:'#ffd24a',MS:'#c8a898'};
+const chrW=t=>[(typeof WITNESS!=='undefined'?WITNESS:'? ? ?'),t,(typeof WITNESS_GOLD!=='undefined'?WITNESS_GOLD:'#f2d99b')];
+const CHR_TOWNS={
+ acorn:{n:'Acornhollow',at:[260,-160],roof:'#8a5a2a',wall:'#c9a676',npc:[['Old Bramble','hedgehog',CHC.BR],['Tuck','squirrel',CHC.TK],['Marigold','mole',CHC.MG]]},
+ cloud:{n:'Cloudrest',at:[260,-160],roof:'#7a93b8',wall:'#eef4ff',npc:[['Cirra','shepherd',CHC.CI],['Wisp','shepherd2',CHC.WI],['Brother Halo','angel',CHC.HA]]},
+ moss:{n:'Mosshollow',at:[260,-160],roof:'#3a3448',wall:'#5a5466',style:'dark',npc:[['Keeper Ysolde','keeper',CHC.YS],['Nell','child',CHC.NL],['Old Grieve','digger',CHC.GR]]},
+ ash:{n:'Ashforge',at:[260,-160],roof:'#2a2020',wall:'#4a3a34',style:'forge',npc:[['Forgemaster Varka','smith',CHC.VA],['Cinder','imp',CHC.CN],['Mother Soot','soot',CHC.MS]]},
+ lotus:{n:'Lotus Temple',at:[260,-160],roof:'#c0392b',wall:'#f3e2c8',style:'temple',npc:[['Abbess Plum','abbess',CHC.PL],['Koyu','fox',CHC.KY],['Big Bo','oni',CHC.BO]]}};
+Object.assign(BOSS,{bramblejaw:{cat:'quest',chr:1,n:'Bramblejaw, the Thorn Badger',s:'Bramblejaw',art:'beast',pal:['#2a2016','#6a5030','#c8e078'],R:92,hx:7,ka:8,km:0,ab:['rain','nova','summon'],sum:'sprout'}});
+const CK=CHC.K,NRc=CHC.N;
+const CHR_CH=[
+ /* ---------------- BOOK I: THE SMALLEST SQUIRREL ---------------- */
+ {id:'c1',book:1,no:1,n:'The Notch on the Willow',land:'meadow',town:'acorn',go:'sky',
+  ready:()=>land==='meadow',
+  epi:'Every morning, the kits of Acornhollow measured themselves against the old willow. Every morning, one notch stayed exactly where it was.',
+  open:[['','Over the hill, smoke curls from a ring of round doors dug into the willow roots: Acornhollow, where Kiro was found as a tiny kit, asleep in a flower with lightning in his ears.',NRc],
+   ['Kiro','Kyu! (Kiro sprints home. It is measuring morning, and today, he is certain, is the day.)',CK],
+   ['','The Measuring Willow leans over the village square. Its bark is covered in little notches, one for every kit, climbing year after year.',NRc],
+   ['Tuck','Look who it is! Thimble! Go on then, stand against it. Maybe the tree shrank.',CHC.TK],
+   ['Kiro','Kyu. (Kiro stands very straight. He stands on tiptoe. He is caught standing on tiptoe.)',CK],
+   ['Old Bramble','Heels down, little spark. The willow only measures what is true. ...Same as last spring. Same as the spring before.',CHC.BR],
+   ['Kiro','Kyu... (His ears droop until they are exactly the height of his notch.)',CK],
+   ['Old Bramble','Now, now. You know what my grandmother used to say? The wind carries the small ones farthest.',CHC.BR],
+   ['Old Bramble','Come and find me when you have finished sulking. I have been meaning to tell you about the High Wind.',CHC.BR]],
+  q:[{t:'talk',who:'Old Bramble',goal:'Talk to Old Bramble in Acornhollow',lines:[
+    ['Old Bramble','Once a year the High Wind comes down off the Sky Mountains and turns straight back up again. Tonight is that night.',CHC.BR],
+    ['Old Bramble','When I was a young hedgehog we rode it on leaf-kites, up past the clouds to the roots of the mountains. Nobody has dared in thirty years.',CHC.BR],
+    ['Kiro','Kyu?! (Past the clouds? Where the mountains are? Where things get TALL?)',CK],
+    ['Old Bramble','...I should not have told you that. Your face is doing the thing.',CHC.BR],
+    ['Old Bramble','Fine. A kite needs five silk-leaves, good string, and the Windhill clear of beasts. But the seed store comes first. The thorn-slimes got in again, and no kite flies on an empty stomach.',CHC.BR]]},
+   {t:'kill',n:45,goal:'Drive the thorn-slimes away from the seed store',done:[
+    ['Old Bramble','Ha! Look at them run. Small, fast and full of lightning. You would make a terrible acorn and an excellent guard.',CHC.BR],
+    ['','Kiro is sure he grew a little during that fight. He checks. He did not.',NRc]]},
+   {t:'get',n:5,item:'silk-leaf',col:'#c8f59a',band:[650,1500],goal:'Gather silk-leaves from the silkwood',say:[
+    ['Old Bramble','Silk-leaves grow where the meadow turns into woods. They shine a little in the evening, as if they know they are special.',CHC.BR]],done:[
+    ['Kiro','Kyu! (Five silk-leaves, stacked, smoothed and counted three times.)',CK]]},
+   {t:'talk',who:'Marigold',goal:'Ask Marigold the mole for kite string',lines:[
+    ['Marigold','String? For a KITE? For the HIGH WIND? Oh, Bramble has finally lost his spines.',CHC.MG],
+    ['Marigold','...I have the best string in the meadow. Spun from spider-silk and my own stubbornness. Here.',CHC.MG],
+    ['Marigold','One thing, little spark. Everyone knows you were found in that flower with a gold band already tied in your fur.',CHC.MG],
+    ['Marigold','Nobody in Acornhollow tied it. I have always wondered who did. Whoever it was, they tied it very, very tight.',CHC.MG],
+    ['Kiro','Kyu? (Kiro touches the band in his fur. He has never once thought about it. Now he cannot stop.)',CK]]},
+   {t:'boss',id:'bramblejaw',at:[-35,1500],name:'the Windhill',goal:'Clear the Windhill: something is sleeping on it',say:[
+    ['','On top of the Windhill something huge is snoring. Its back is a thicket of thorns.',NRc],
+    ['Old Bramble','Bramblejaw. Oldest badger in the meadow, and the grumpiest. Watch the ground, Kiro. When it glows red under you, MOVE.',CHC.BR]],done:[
+    ['','Bramblejaw slumps down, panting. Deep in his front paw, Kiro sees a thorn as long as his own arm.',NRc],
+    ['Kiro','Kyu... (Kiro pulls. The thorn comes free. The badger blinks at him.)',CK],
+    ['Bramblejaw','...Thirty years. Thirty years it has been in there. Nobody ever came close enough to see it. Everyone just ran.',CHC.BJ],
+    ['Bramblejaw','Go on, fly your kite. I will keep the Windhill clear tonight.',CHC.BJ],
+    ['','Kiro learns something he will need again, in much darker places: some monsters are only hurting.',NRc]]},
+   {t:'hold',s:30,at:[-35,1500],name:'the Windhill',goal:'Hold the Windhill while the High Wind rises',say:[
+    ['','The kite is ready and the wind is coming. And every beast in the meadow has smelled the silk.',NRc],
+    ['Tuck','I am NOT here to help. I am here to watch you fail. ...Which way do they come from?',CHC.TK]]}],
+  side:[{id:'tuck',who:'Tuck',t:'go',at:[150,1100],name:'the Old Lightning Tree',goal:'Touch the Old Lightning Tree (Tuck\'s dare)',give:3,
+    offer:[['Tuck','Bet you won\'t touch the Old Lightning Tree. It\'s where lightning lives. Touch it and your fur stands up for a week.',CHC.TK],['Kiro','Kyu. (Kiro\'s fur is already standing up. It always is. He is not worried.)',CK]],
+    arrive:[['','The Old Lightning Tree is split down the middle and black as night. When Kiro touches it, it hums, and his fur crackles back.',NRc],['','Deep inside the trunk, something answers: a tiny spark that feels like hello.',NRc]],
+    done:[['Tuck','You actually DID it? Your fur... okay, it looks exactly the same. That\'s not fair.',CHC.TK],['Tuck','...Fine. You\'re brave, Thimble. Braver than me. Don\'t tell anyone I said that.',CHC.TK],['Kiro','Kyu! (Kiro tells everyone.)',CK]]},
+   {id:'glow',who:'Marigold',t:'get',n:6,item:'glowcap',col:'#7fd8ff',band:[400,1200],goal:'Gather glowcaps for Marigold\'s lanterns',give:3,
+    offer:[['Marigold','Dark comes early under the roots, and my old eyes want lanterns. Six glowcaps, please: the blue mushrooms that light up when you sing to them.',CHC.MG],['Kiro','Kyu~ (Kiro practises singing. Three sparrows leave.)',CK]],
+    done:[['Marigold','Six! Acornhollow will glow tonight. When you fly, look down: we will be the little blue lights.',CHC.MG]]}],
+  close:[['','The High Wind arrives all at once, like the whole sky breathing in.',NRc],
+   ['Old Bramble','Hold on with everything, Kiro! And come back and tell me what the mountains look like!',CHC.BR],
+   ['Tuck','...Hey. Thimble. Kiro. Don\'t fall off.',CHC.TK],
+   ['Kiro','Kyu! (Kiro grips the string. The kite leaps. Acornhollow shrinks below him until it is smaller than he is.)',CK],
+   ['Kiro','Kyu... (For the very first time, everything Kiro can see is smaller than him. It does not feel the way he thought it would.)',CK],
+   chrW('And so the smallest squirrel in the meadow went looking for the one thing you cannot find by looking.')],
+  sum:'In Acornhollow, Kiro\'s notch on the Measuring Willow has never moved. He pulled a thirty-year thorn from the paw of the badger everyone feared, and rode the High Wind on a leaf-kite towards the Sky Mountains, certain that the higher he climbed, the taller he would grow. Nobody knows who tied the gold band in his fur.'},
+ {id:'c2',book:1,no:2,n:'A Ladder Made of Weather',land:'sky',town:'cloud',
+  ready:()=>land==='sky'&&!F.key&&!F.o,
+  epi:'The clouds were not soft, as Kiro had hoped. They were busy.',
+  open:[['','The High Wind sets Kiro down on a cloud so thick it squeaks. All around him, little white shapes are grazing on mist.',NRc],
+   ['Kiro','Kyu?! (One of the clouds has legs. It is eating another cloud.)',CK],
+   ['Cirra','Mind the nimbi, they bite when startled. And YOU, little storm, startle everything.',CHC.CI],
+   ['Cirra','I am Cirra. We are the shepherds of Cloudrest, and these are our weather-sheep. A fat nimbus is a rain cloud. A happy flock makes a kind summer.',CHC.CI],
+   ['Cirra','A ground-squirrel on a leaf-kite. Thirty years, and it is always the smallest ones who ride the High Wind. Come and warm your paws, then tell me why you came.',CHC.CI]],
+  q:[{t:'talk',who:'Cirra',goal:'Talk to Cirra in Cloudrest',lines:[
+    ['Kiro','Kyu. Kyu kyu. (Kiro points at the peaks. Then at himself. Then he does a very big tiptoe.)',CK],
+    ['Cirra','You want to climb to the top and grow tall. ...Little one, I have lived on this mountain for sixty years and I am still short.',CHC.CI],
+    ['Cirra','The summit is shut in any case. A golden cage sits on the path, and the only key is the Sky Key.',CHC.CI],
+    ['Cirra','The three winds have kept it between them ever since the Year the Sky Burned. Wake the North Wind first. Its shrine is past the grazing cliffs.',CHC.CI]]},
+   {t:'go',at:[60,1300],name:'the North Shrine',goal:'Wake the North Wind at its shrine',lines:[
+    ['','The North Shrine is a ring of white stones humming with cold. As Kiro steps in, frost writes a single word in the air: LISTEN.',NRc],
+    ['Kiro','Kyu. (Kiro listens. The wind is whistling a tune. He whistles back, badly. The shrine lights up anyway.)',CK],
+    ['','The North Wind wakes, and points east.',NRc]]},
+   {t:'hold',s:35,at:[-20,1400],name:'the East Shrine',goal:'Hold the East Shrine while the wind gathers',say:[
+    ['','The East Shrine is already awake, and very angry. Harpies circle it, screaming, and the wind cannot gather while they are here.',NRc]],done:[
+    ['','The harpies scatter. The East Wind rises, warm and wild, spins Kiro round three times and points south.',NRc]]},
+   {t:'kill',n:60,goal:'Drive the harpies off the South Road',done:[
+    ['Cirra','The South Road is open! First time in a month. The flock can graze the low clouds again.',CHC.CI]]},
+   {t:'boss',id:'stormroc',at:[-100,1500],name:'the Roc\'s nest',goal:'Free the South Wind from the Storm Roc',say:[
+    ['Cirra','The South Wind is not asleep, Kiro. It is trapped. The Storm Roc has built its nest on the Sky Key and sits on the wind like an egg.',CHC.CI],
+    ['Cirra','When a roc dives, it draws its line first. Watch for the lane of light, and step out of it.',CHC.CI]],done:[
+    ['','The Storm Roc flees, shrieking, and its nest spills open. Inside, humming with holy light, lies the Sky Key.',NRc],
+    ['','The South Wind bursts free. All three winds blow together, straight up the mountain, towards a glint of gold.',NRc]]}],
+  side:[{id:'nimbi',who:'Wisp',t:'get',n:5,item:'lost nimbus',col:'#f4faff',band:[500,1400],goal:'Find Wisp\'s lost nimbi',give:3,
+    offer:[['Wisp','My nimbi ran off when the harpies came! Five of them. They\'re white and fluffy and they look like clouds.',CHC.WI],['Wisp','...Everything up here looks like clouds. I know. I KNOW.',CHC.WI]],
+    done:[['Wisp','You found ALL of them! This one likes you. He is raining on you a little. That means he likes you.',CHC.WI],['Kiro','Kyu. (Kiro is damp, and happy.)',CK]]},
+   {id:'halo',who:'Brother Halo',t:'kill',n:40,goal:'Keep the harpies away from Brother Halo',give:3,
+    offer:[['Brother Halo','Shh! You did not see me. I am not an angel. I am a very tall shepherd with a very bright hat.',CHC.HA],['Brother Halo','...Fine. I left heaven. I will tell you why one day. The harpies keep sniffing me out. Could you make them stop?',CHC.HA]],
+    done:[['Brother Halo','Thank you, little storm. If you ever reach the golden cage... no. Never mind. Forget I said anything.',CHC.HA]]}],
+  close:[['Cirra','The cage is up there. We shepherds never go near it. Whatever is inside has been silent for a thousand years.',CHC.CI],
+   ['Cirra','Be kind to it, little storm. Something kept in a cage that long forgets how to be anything else.',CHC.CI]],
+  sum:'On the Sky Mountains, the cloud-shepherds of Cloudrest told Kiro that the summit was locked behind a golden cage. He woke the three winds, drove off the harpies and freed the Sky Key from the Storm Roc\'s nest. The shepherds still sing about the Year the Sky Burned.'},
+ {id:'c3',book:1,no:3,n:'The Queen Who Chose Her Cage',land:'sky',town:'cloud',
+  ready:()=>land==='sky'&&F.o&&!F.angel,
+  epi:'A cage can be opened in a moment. Leaving it takes longer.',
+  open:[['','Aurelith circles above Cloudrest once, twice, a slow ring of gold. Then she lands, and every shepherd goes silent.',NRc],
+   ['Aurelith','Well. This is a warmer welcome than I expected. Nobody is throwing anything.',CHC.O],
+   ['Cirra','...The old songs say a phoenix set the sky on fire once. That the clouds burned for a whole year, and the flocks fell like snow.',CHC.CI],
+   ['Aurelith','The old songs are accurate. Good night, shepherd.',CHC.O],
+   ['Kiro','Kyu? (Kiro looks from Cirra to Aurelith. Nobody explains anything. This happens to him a lot.)',CK]],
+  q:[{t:'talk',who:'Cirra',goal:'Talk to Cirra',lines:[
+    ['Cirra','Forgive me. I should not have said that in front of her. She was the one in the cage?',CHC.CI],
+    ['Cirra','Then she has paid a thousand years for one bad year. That is a long time to be sorry.',CHC.CI],
+    ['Cirra','Go after her, little storm. Her feathers are all over the summit paths. A phoenix sheds when she grieves, and nobody ever gathered them.',CHC.CI]]},
+   {t:'get',n:4,item:'phoenix feather',col:'#ffd36b',band:[800,1700],goal:'Gather Aurelith\'s old feathers',say:[
+    ['Aurelith','Leave them. They are only old feathers.',CHC.O],['Kiro','Kyu. (Kiro does not leave them.)',CK]],done:[
+    ['Kiro','Kyu! (Kiro holds up four golden feathers, a little singed at the tips.)',CK],
+    ['Aurelith','...You are very stubborn for someone the size of a teacup.',CHC.O],
+    ['Aurelith','I shed those in the cage, one for each century I was certain nobody would come. You have four. I will not tell you how many there were.',CHC.O],
+    ['','She tucks them under her wing anyway, carefully, like letters she means to read later.',NRc]]},
+   {t:'kill',n:70,goal:'Drive off the storm-spirits on the summit',say:[
+    ['','Storm-spirits rise out of the cloud-sea, drawn by the phoenix fire. Aurelith fights beside Kiro for the first time, and she is terrifying.',NRc]],done:[
+    ['Aurelith','Not bad. You fight like lightning: no plan at all, and somehow it works.',CHC.O],
+    ['Kiro','Kyu! (Kiro takes this as the highest compliment. It was one.)',CK]]},
+   {t:'talk',who:'Brother Halo',goal:'Find Brother Halo',lines:[
+    ['Brother Halo','She is free. She is really free. I heard the cage open from the far side of the mountain.',CHC.HA],
+    ['Brother Halo','I have something of hers. My master read it to her every evening through the bars, when he thought she was asleep.',CHC.HA],
+    ['Brother Halo','He copied it out for me before I ran, so I would remember how it went. Will you give it to her? I cannot face her. I am one of them.',CHC.HA],
+    ['','Brother Halo hands Kiro a folded page. The ink is old. The poem is about a bird who forgot it could fly.',NRc]]},
+   {t:'go',at:'cage',name:'the golden cage',goal:'Take the poem to Aurelith at the cage',lines:[
+    ['','At the open cage, Aurelith sits on the summit rocks and looks at the bars she lived behind.',NRc],
+    ['Kiro','Kyu. (Kiro holds out the page.)',CK],
+    ['Aurelith','...I know this poem. Every word. Someone read it to me every night for a thousand years. I pretended to sleep so he would not stop.',CHC.O],
+    ['Aurelith','A jailer read me poetry, and I never once thanked him. I did not think I was allowed to be kind to.',CHC.O],
+    ['Aurelith','Kiro. If someone did something terrible once, a very long time ago... are they allowed to begin again?',CHC.O],
+    ['Kiro','Kyu. (Kiro nods so hard his ears flap. Then he thinks about it properly, and nods again, slower.)',CK],
+    ['Aurelith','A very small yes, and a very big one. I will accept both.',CHC.O],
+    ['','Aurelith takes one golden bar in her talons and bends it gently until it breaks. Then the next. She does not stop until nothing is left but sky.',NRc],
+    ['Aurelith','There. Now nothing up here can pretend to be a cage.',CHC.O]]}],
+  side:[],
+  close:[['','Far below, the clouds go dark. A horn sounds from the gates of heaven.',NRc],
+   ['Aurelith','They have noticed. Of course they have. Stay close, Kiro. The one who comes will not want to fight us, and he will fight anyway.',CHC.O],
+   ['','Watch how the Guardian Angel moves. Every great attack is announced before it lands.',NRc]],
+  sum:'Aurelith, the phoenix queen, had let the angels cage her a thousand years ago, because of something she did in the Year the Sky Burned. Kiro gathered the feathers she had shed in grief, and carried her a poem her jailer read to her every night. She broke the cage herself, bar by bar.'},
+ {id:'c4',book:1,no:4,n:'Not One Whisker',land:'sky',town:'cloud',hold:'dark',end:1,
+  ready:()=>land==='sky'&&F.angel,
+  epi:'He climbed the highest mountain in the world to grow. He came down exactly the same size, and not the same at all.',
+  open:[['','The angels fly home without a word. Cloudrest lights every lantern it owns, and the nimbi are fed until they are as round as moons.',NRc],
+   ['Cirra','A feast! For the small storm who opened the sky, and for the queen who finished the cage for good.',CHC.CI]],
+  q:[{t:'talk',who:'Brother Halo',goal:'Talk to Brother Halo at the feast',lines:[
+    ['Brother Halo','My master, the Guardian Angel. Is he...',CHC.HA],
+    ['Aurelith','Resting. He will wake with a sore head and a long report to write. I made sure of it.',CHC.O],
+    ['Aurelith','Halo. When he wakes, tell him the prisoner was never asleep. And tell him thank you.',CHC.O],
+    ['Brother Halo','...I will. I will go back, and keep his books, and read to whoever is next in a cage. If there is a next.',CHC.HA],
+    ['Aurelith','There will not be, if we have anything to say about it.',CHC.O]]},
+   {t:'go',at:[-70,1750],name:'the Highest Peak',goal:'Climb to the Highest Peak',lines:[
+    ['','The highest peak of the Sky Mountains. Above it, nothing at all. Below it, the whole world, quilted in clouds.',NRc],
+    ['Kiro','Kyu... (Kiro stands on the very top, on his very tiptoes, and measures himself against his tail.)',CK],
+    ['Kiro','Kyu. (Not one whisker taller.)',CK],
+    ['Aurelith','Oh, Kiro. Were you hoping the mountain would make you tall?',CHC.O],
+    ['Kiro','Kyu... (He was. He really, really was.)',CK],
+    ['Aurelith','Come here. Stand straight. Heels down, I can see you cheating.',CHC.O],
+    ['','With the tip of one golden feather, Aurelith scratches a small line into the summit rock, exactly level with the top of Kiro\'s ears.',NRc],
+    ['Aurelith','There. Now the highest place in the world remembers that you stood on it. Not many mountains can say that about anyone.',CHC.O],
+    ['Kiro','Kyu. (Kiro looks at the little line for a long time. The lowest mark on the highest mountain. Somehow it does not feel low at all.)',CK]]}],
+  side:[],
+  close:[['Aurelith','Below the clouds lies the Dark Land. Something young and furious is chained there. Its ruins hide old scriptures; if any page in the world knows why a creature stays small, it is there.',CHC.O],
+   ['Aurelith','And through my seed I can see a violet light down there, half-drowned in shadow. Your second seed. We go carefully.',CHC.O],
+   ['Kiro','Kyu! (Kiro says goodbye to Cirra, Wisp, Halo and every single nimbus, one by one. It takes a while.)',CK]],
+  sum:'At the Cloudrest feast, Aurelith sent her thanks to the jailer who had read to her. On the highest peak of the world, Kiro measured himself and was not one whisker taller. Aurelith marked his height on the summit rock with a feather, so the mountain would remember him. Then they went down towards the Dark Land.'},
+ /* ---------------- BOOK II: WHAT THE BLIND HEAR ---------------- */
+ {id:'c5',book:2,no:5,n:'Scriptures That Say Nothing',land:'dark',town:'moss',
+  ready:()=>land==='dark'&&!F.book&&!F.g,
+  epi:'In the Dark Land nobody lit a lantern to see by. They lit them so the dark would know where they were.',
+  open:[['','Below the clouds the world turns the colour of a bruise. Kiro and Aurelith land among crooked graves and trees that have forgotten their leaves.',NRc],
+   ['Aurelith','Stay close. The dark here is not empty. It is listening.',CHC.O],
+   ['','Through the mist, a ring of violet lanterns sways on poles, and beneath them lies a village of low stone houses: Mosshollow.',NRc],
+   ['Keeper Ysolde','Nobody visits Mosshollow for fifty years, and then a phoenix. Of course.',CHC.YS],
+   ['Keeper Ysolde','We keep the lanterns burning so the husks know this ground is spoken for. Come in, quickly. And keep your voice down near the castle.',CHC.YS]],
+  q:[{t:'talk',who:'Keeper Ysolde',goal:'Talk to Keeper Ysolde in Mosshollow',lines:[
+    ['Kiro','Kyu kyu! (Kiro mimes reading a very big book. Then he mimes being very tall.)',CK],
+    ['Keeper Ysolde','The old scriptures? Under the Sunken Library, past the graves. Nobody reads them. Nobody can. They only whisper.',CHC.YS],
+    ['Keeper Ysolde','And nobody goes near the castle. There is a boy chained up there. Sixty years ago he stopped a whole city breathing, just by being angry.',CHC.YS],
+    ['Aurelith','A boy.',CHC.O],
+    ['Keeper Ysolde','That is what frightens us most, phoenix. He was only a boy.',CHC.YS],
+    ['Keeper Ysolde','If you are going to the library anyway, the husks have been digging up our graves. Drive them back first, or there will be nobody left to bury anybody.',CHC.YS]]},
+   {t:'kill',n:60,goal:'Drive the husks out of the graveyard',done:[
+    ['Old Grieve','Ha! They will think twice before they dig MY graves again. Thank you, small one. One day I will dig you a lovely grave. A very small one.',CHC.GR],
+    ['Kiro','Kyu?! (Kiro does not want a very small grave, thank you.)',CK]]},
+   {t:'get',n:5,item:'scripture page',col:'#d6c8ff',band:[700,1600],goal:'Gather the loose scripture pages',say:[
+    ['','Loose pages drift between the graves, whispering. Each one glows a faint violet, as if it remembers being read.',NRc]],done:[
+    ['Kiro','Kyu! (Five pages, smoothed flat. Kiro reads every word. Some of them twice.)',CK],
+    ['Kiro','Kyu... (Not one explains why a squirrel stays small. One is a recipe for soup.)',CK],
+    ['Aurelith','The soup one is very old. I think I knew the cook.',CHC.O]]},
+   {t:'talk',who:'Nell',goal:'Someone in Mosshollow heard you reading',lines:[
+    ['Nell','You\'re the one who reads out loud. I heard you all the way from the well. You read the soup one three times.',CHC.NL],
+    ['Kiro','Kyu? (Kiro waves. Then he sees that Nell\'s eyes are cloudy and still, and that she is smiling at a spot just beside him.)',CK],
+    ['Nell','I can\'t see. It\'s all right, I hear everything instead. I hear the boy in the castle, too. He hums at night.',CHC.NL],
+    ['Nell','Everyone says he\'s a monster. But monsters don\'t hum lullabies. He hums the one my mum used to sing.',CHC.NL],
+    ['Nell','If you go up there... will you read to him? Nobody has talked to him in sixty years.',CHC.NL]]},
+   {t:'go',at:[200,1500],name:'the Sunken Library',goal:'Search the Sunken Library',lines:[
+    ['','The Sunken Library is half under the earth, its shelves leaning like tired old men. At the very bottom a book is chained to a lectern, and it is humming.',NRc],
+    ['Aurelith','Careful, Kiro. That is not a book you read. That is a book that reads you.',CHC.O],
+    ['Kiro','Kyu. (Kiro reads it anyway, carefully. The chains around it loosen one by one.)',CK],
+    ['','The Book of Unbinding. Its pages are black, and every word in it is a key.',NRc]]}],
+  side:[{id:'grieve',who:'Old Grieve',t:'kill',n:40,goal:'Quiet the wraiths for Old Grieve',give:3,
+    offer:[['Old Grieve','Wraiths. Every night, wraiths. They moan, they rattle, and they are bad for business.',CHC.GR],['Old Grieve','Be a dear and make them quieter? I will owe you one shovel.',CHC.GR]],
+    done:[['Old Grieve','Quiet! Lovely quiet. I said I owed you a shovel, but this was in a grave and I think it is worth more.',CHC.GR]]},
+   {id:'moths',who:'Keeper Ysolde',t:'get',n:4,item:'lantern moth',col:'#c8a0ff',band:[450,1200],goal:'Catch lantern moths for Keeper Ysolde',give:3,
+    offer:[['Keeper Ysolde','Our lanterns are dimming. The old ones burned on moths, the violet kind that glow. Could you bring me four?',CHC.YS]],
+    done:[['Keeper Ysolde','Four! The west lanterns will burn all winter now. Nell will hear the difference. She says they hum.',CHC.YS]]}],
+  close:[['Aurelith','That book will open his chains. You know that.',CHC.O],
+   ['Kiro','Kyu. (Kiro knows. He looks up at the black castle, where something is humming a lullaby in the dark.)',CK],
+   ['Aurelith','Then let us go and meet the monster who hums.',CHC.O]],
+  sum:'In Mosshollow, where the lanterns burn so the dark knows where you are, Kiro read every scripture in the Sunken Library. None of them said why he is small. A blind girl named Nell asked him to read to the boy chained in the castle, the one everybody calls a monster. Kiro found the Book of Unbinding.'},
+ {id:'c6',book:2,no:6,n:'The Boy in the Black Chains',land:'dark',town:'moss',
+  ready:()=>land==='dark'&&F.g&&!F.slime,
+  epi:'For sixty years everyone had been afraid of him. Nobody had ever asked whether he was afraid.',
+  open:[['','Mosshollow\'s lanterns flicker as Vaelzareth walks in behind Kiro. One by one, every door in the village closes.',NRc],
+   ['Vaelzareth','Ah. I know this sound. Sixty years, and it has not changed: the sound of people deciding not to breathe near me.',CHC.G],
+   ['Keeper Ysolde','You brought him HERE?',CHC.YS],
+   ['Kiro','Kyu! (Kiro stands between them with his arms spread as wide as they go. It is not very wide. He stands there anyway.)',CK]],
+  q:[{t:'talk',who:'Keeper Ysolde',goal:'Talk to Keeper Ysolde',lines:[
+    ['Keeper Ysolde','Small one, you do not understand what he is. My grandmother was in that city. She heard the air go still.',CHC.YS],
+    ['Vaelzareth','She is right to be afraid, Kiro. I remember that day. I was sixty, and frightened, and I did not yet know that my fear could kill.',CHC.G],
+    ['Vaelzareth','I will wait outside the lanterns. It is where I belong.',CHC.G],
+    ['Aurelith','No. It is where you have been put. That is different. I should know.',CHC.O]]},
+   {t:'hold',s:40,at:[160,700],name:'the lantern ring',goal:'Defend the lanterns through the night',say:[
+    ['','Night falls, and the husks come with it, drawn to the new darkness that walked in with Vaelzareth. The lanterns gutter.',NRc],
+    ['Vaelzareth','I could end this in one breath. I will not. If I open my power here, I cannot promise it stops at the husks.',CHC.G],
+    ['Kiro','Kyu! (Then Kiro will fight on the front line, so Vaelzareth does not have to.)',CK]],done:[
+    ['','The husks fall back. Vaelzareth did not use his full power once. He stood by the lanterns all night and held them up when the wind tried to blow them out.',NRc],
+    ['Keeper Ysolde','...He held up our lanterns.',CHC.YS]]},
+   {t:'kill',n:55,goal:'Hunt the husks back to their burrows',done:[
+    ['Vaelzareth','You fight as if nothing in the world has ever told you that you are small.',CHC.G],
+    ['Kiro','Kyu? (Things tell him constantly. He just does not listen.)',CK]]},
+   {t:'talk',who:'Nell',goal:'Nell wants to meet the humming boy',lines:[
+    ['Nell','Is he here? The humming boy? He breathes very carefully, like he\'s afraid of breaking something.',CHC.NL],
+    ['Vaelzareth','...You are blind.',CHC.G],
+    ['Nell','So are you. You walk like someone listening for walls.',CHC.NL],
+    ['Vaelzareth','Then let me teach you a trick. Clap once. Hear how the sound comes back? The well is there. The bench is there. And I am here.',CHC.G],
+    ['Nell','...I can hear the well! I can hear the WELL!',CHC.NL],
+    ['','Vaelzareth smiles. Kiro has never seen him do it. From the way his face does not know where to put it, neither has Vaelzareth, for sixty years.',NRc]]},
+   {t:'get',n:4,item:'bell-flower',col:'#e6d0ff',band:[600,1400],goal:'Find bell-flowers for Nell\'s garden',say:[
+    ['Nell','Bell-flowers ring when the wind touches them. If I had four, I could hear my whole garden at once.',CHC.NL]],done:[
+    ['Nell','They ring! Listen! That one\'s by the door, that one\'s by the well... I can HEAR my garden.',CHC.NL],
+    ['Vaelzareth','Ring them at night and you will always know where the wind is. It is how I learned to sleep in the dark.',CHC.G]]},
+   {t:'go',at:'lm:dark',name:'the castle chains',goal:'Walk Vaelzareth back to the castle',lines:[
+    ['','At the ruined castle, black slime still clings to the stones where the chains held him. Vaelzareth stops and goes no further.',NRc],
+    ['Vaelzareth','The one who chained me here was my closest friend. Pip. We played in these halls as boys. He was the only one who never flinched when I came near.',CHC.G],
+    ['Vaelzareth','Then the black wings came and offered him a crown, and he took it. I heard him crying the whole time he sealed me in.',CHC.G],
+    ['Kiro','Kyu... (Kiro takes Vaelzareth\'s hand. It is very cold, and trembling slightly.)',CK],
+    ['Vaelzareth','I never fought back. I told myself it was mercy. Perhaps it was only fear.',CHC.G],
+    ['Aurelith','A cage you choose is still a cage, Vaelzareth. I lived in one for a thousand years. I know the shape of it.',CHC.O]]}],
+  side:[],
+  close:[['','The slime on the stones begins to bubble. Something far below has noticed that its prisoner is gone.',NRc],
+   ['Vaelzareth','He is coming. Pip is coming. Kiro... whatever happens, do not let me lose my temper. Not completely.',CHC.G],
+   ['','The Slime King strikes with waves and marks. Learn them, and stay out of the red.',NRc]],
+  sum:'Vaelzareth came back to a village that closed its doors on him. He held their lanterns up through a night of husks without using his power once, and taught blind Nell to hear her well. At the castle he told Kiro who chained him: Pip, his closest friend, who took a crown from the black wings.'},
+ {id:'c7',book:2,no:7,n:'The Slime King\'s Crown',land:'dark',town:'moss',hold:'blossom',
+  ready:()=>land==='dark'&&F.slime,
+  epi:'Some people you forgive all at once. Some you forgive a little every day, for the rest of your life.',
+  open:[['','The Slime King is gone. Where he fell there is only a small puddle, and a little crown bent in the middle.',NRc],
+   ['Vaelzareth','...Pip.',CHC.G]],
+  q:[{t:'go',at:'lm:dark',name:'the bent crown',goal:'Sit with Vaelzareth',lines:[
+    ['','Vaelzareth kneels by the puddle and turns the little crown over and over in his fingers, listening to it.',NRc],
+    ['Vaelzareth','It hums like him. Nervous. He always hummed when he was nervous.',CHC.G],
+    ['Kiro','Kyu. (Kiro sits down beside him and says nothing. Sometimes that is the most helpful thing a squirrel can say.)',CK],
+    ['Vaelzareth','I told him that one day I would understand why he did it. I think I already do. He was afraid of me. Everyone was. How lonely, to be afraid of your only friend.',CHC.G],
+    ['Vaelzareth','I will keep the crown. Not to wear. To remember that the strongest chains are the ones we make ourselves.',CHC.G]]},
+   {t:'talk',who:'Keeper Ysolde',goal:'Return to Mosshollow',lines:[
+    ['Keeper Ysolde','The castle is quiet. For the first time in sixty years, Mosshollow slept through the night.',CHC.YS],
+    ['Keeper Ysolde','Vaelzareth. I am sorry we closed our doors. You held our lanterns up all night.',CHC.YS],
+    ['Vaelzareth','You were afraid for your children, Keeper. That is not a crime. It is the opposite of one.',CHC.G],
+    ['Keeper Ysolde','Then come back sometimes, and let the children be afraid of something better. Like Old Grieve\'s soup.',CHC.YS]]},
+   {t:'talk',who:'Nell',goal:'Say goodbye to Nell',lines:[
+    ['Nell','You\'re going away.',CHC.NL],
+    ['Vaelzareth','We are. But listen, Nell. Clap.',CHC.G],
+    ['','Nell claps. The bell-flowers answer, all four at once.',NRc],
+    ['Vaelzareth','That is the sound of a place that knows you are here. Wherever you go, you will always have that.',CHC.G],
+    ['Nell','...Come back and hum me the lullaby again.',CHC.NL],
+    ['Vaelzareth','I promise.',CHC.G]]}],
+  side:[],
+  close:[['Aurelith','The spring in the blossom fields, then. Shall we?',CHC.O],
+   ['Kiro','Kyu! (Kiro has already packed. He packed twice.)',CK]],
+  sum:'The Slime King was Pip, Vaelzareth\'s oldest friend. Vaelzareth kept his bent little crown, to remember that the strongest chains are the ones we make ourselves. Mosshollow apologised, and Nell could hear her whole garden. The road led on to the sacred spring in the blossom fields.'},
+ {id:'c8',book:2,no:8,n:'The Fox Who Could Be Anyone',land:'blossom',town:'lotus',
+  ready:()=>land==='blossom'&&!F.water&&!F.demon,
+  epi:'A fox can be any size she likes. Kiro had never wanted to be anyone bigger more, or anyone else less.',
+  open:[['','The blossom fields are so pink it almost hurts. Petals fall like slow snow, and at the heart of the valley a red temple stands on a lotus pond: the Lotus Temple.',NRc],
+   ['Vaelzareth','It smells like spring and sounds like bees. I like it. Do not tell anyone.',CHC.G],
+   ['Abbess Plum','Welcome, pilgrims! Mind the petals, they stick. Mind the foxes, they lie. Mind the oni, they are just rude.',CHC.PL]],
+  q:[{t:'talk',who:'Abbess Plum',goal:'Talk to Abbess Plum at the Lotus Temple',lines:[
+    ['Abbess Plum','The sacred spring? Up the pilgrim path. Or it was. Since the walls between the lands fell, the path has been crawling with oni and kitsune.',CHC.PL],
+    ['Abbess Plum','The pilgrims have stopped coming, and the sick in the valley villages are waiting for water that cannot reach them.',CHC.PL],
+    ['Kiro','Kyu! (Kiro rolls up the sleeves he does not have.)',CK],
+    ['Abbess Plum','Brave! Tiny, but brave. Clear the path and light the lotus lanterns, so the pilgrims can find their way again.',CHC.PL]]},
+   {t:'kill',n:65,goal:'Clear the pilgrim path',done:[
+    ['Big Bo','OI! You beat up my cousins! ...They deserved it. Nice work, little fuzzball.',CHC.BO]]},
+   {t:'get',n:5,item:'lotus lantern',col:'#ffb0d0',band:[700,1600],goal:'Light the lotus lanterns along the path',done:[
+    ['Abbess Plum','Look! The path glows again. By tonight the first pilgrims will be on their way.',CHC.PL]]},
+   {t:'talk',who:'Koyu',goal:'A fox in the temple wants a word',lines:[
+    ['Koyu','Psst. Lightning squirrel. I hear you want to be tall.',CHC.KY],
+    ['Koyu','I am a fox. I can be any size I like. Big, small, a teapot. I could make you tall. Right now. Want to see?',CHC.KY],
+    ['Kiro','Kyu?! (YES. Yes he does.)',CK],
+    ['','Koyu flicks her tails. In the lotus pond Kiro\'s reflection stretches up and up: long legs, broad shoulders, ears brushing the temple roof.',NRc],
+    ['Kiro','Kyu... (Kiro stares at the tall squirrel in the water. It waves when he waves. It does not look like anyone he knows.)',CK],
+    ['Kiro','Kyu. (He looks down at his own small paws. Then he asks Koyu, very politely, to put him back.)',CK],
+    ['Koyu','...Huh. Everyone always wants to keep it. You are a strange little squirrel.',CHC.KY],
+    ['Vaelzareth','He is. It is the best thing about him.',CHC.G]]},
+   {t:'hold',s:40,at:[-60,1400],name:'the Bridge of Petals',goal:'Hold the Bridge of Petals',say:[
+    ['','At the Bridge of Petals the last kitsune pack makes its stand, and every fox in it is pretending to be three foxes.',NRc]],done:[
+    ['Koyu','Fine! FINE! The bridge is yours. ...That was my auntie, by the way. She will be all right. She is very dramatic.',CHC.KY]]}],
+  side:[{id:'bo',who:'Big Bo',t:'kill',n:40,goal:'Send Big Bo\'s rowdy cousins home',give:3,
+    offer:[['Big Bo','My cousins are wrecking the tea fields. I would stop them, but I am on my break. Forever.',CHC.BO]],
+    done:[['Big Bo','They went home crying. Perfect. Here, for your trouble: something I found in a dumpling.',CHC.BO]]},
+   {id:'koi',who:'Abbess Plum',t:'get',n:5,item:'lost koi',col:'#ff9a5a',band:[400,1200],goal:'Return the Abbess\'s koi to the pond',give:3,
+    offer:[['Abbess Plum','Five of our koi jumped out of the pond when the oni came, and now they are flopping about the fields being dramatic. Would you?',CHC.PL]],
+    done:[['Abbess Plum','All five! The koi say thank you. Well, they say blub, but I know them.',CHC.PL]]}],
+  close:[['Abbess Plum','The path is open. The spring waits at the top, and the Spring Keeper with it. She is older than me, and stricter.',CHC.PL],
+   ['Abbess Plum','Go on, little one. Whatever she tells you, do it. She is usually right. It is very annoying.',CHC.PL]],
+  sum:'At the Lotus Temple, Kiro cleared the pilgrim path and lit its lanterns. A fox named Koyu showed him his own reflection made tall, and he asked her to put him back. The path to the sacred spring was open.'},
+ {id:'c9',book:2,no:9,n:'One Mouthful a Day',land:'blossom',town:'lotus',hold:'hell',end:1,
+  ready:()=>land==='blossom'&&F.water&&!F.demon,
+  epi:'Patience is not waiting. It is what you do while you wait.',
+  open:[['','The Spring Keeper lets Kiro stay at the Lotus Temple for as long as it takes. One mouthful a day, and not one drop more.',NRc],
+   ['Kiro','Kyu. (Kiro sets his bottle on the windowsill, where he can see it from his bed.)',CK]],
+  q:[{t:'go',at:'lm:spring',name:'the sacred spring',goal:'Day two: one mouthful at the spring',lines:[
+    ['','Day two. Kiro takes one mouthful, exactly one, and measures himself against the temple door.',NRc],
+    ['Kiro','Kyu. (Same.)',CK],
+    ['The Spring Keeper','Patience is not waiting, little one. It is what you do while you wait.',CHC.SK]]},
+   {t:'kill',n:50,goal:'Help the temple while the days pass',done:[
+    ['Abbess Plum','You have fixed three roofs, chased off two oni and taught the koi a trick. The koi trick is my favourite.',CHC.PL]]},
+   {t:'go',at:'lm:spring',name:'the sacred spring',goal:'Day nine: one more mouthful',lines:[
+    ['','Day nine. One mouthful. Kiro measures himself against the door, and for one wonderful moment he is sure he is taller.',NRc],
+    ['Vaelzareth','You are standing on a pebble, Kiro. I can hear it.',CHC.G],
+    ['Kiro','Kyu... (He steps off the pebble.)',CK]]},
+   {t:'talk',who:'Koyu',goal:'Koyu is waiting by the pond',lines:[
+    ['Koyu','Still small?',CHC.KY],['Kiro','Kyu. (Still small.)',CK],
+    ['Koyu','Good. I would not know who you were otherwise.',CHC.KY]]},
+   {t:'go',at:'lm:spring',name:'the sacred spring',goal:'Day thirty: fill the bottle',lines:[
+    ['','Day thirty. The bottle is full: weeks of sacred water, gathered one patient mouthful at a time.',NRc],
+    ['The Spring Keeper','There. Now you have enough to break a curse, if you find one. I suspect you will.',CHC.SK],
+    ['Aurelith','Far beneath us, under the fire, something huge has been asleep in stone for a very long time. I can hear it snoring.',CHC.O],
+    ['Vaelzareth','So can I. It snores like a dragon with opinions.',CHC.G]]}],
+  side:[],
+  close:[['Kiro','Kyu! (Kiro hugs the Abbess, Koyu, Big Bo and the Spring Keeper. The Spring Keeper allows it, briefly.)',CK]],
+  sum:'For thirty days Kiro took one mouthful of the sacred spring, exactly one, and stayed exactly the same size. He filled his bottle with weeks of patient water, enough to break a curse of stone. Below the blossom fields, something huge was snoring.'},
+ /* ---------------- BOOK III: THE DRAGON MADE OF STONE ---------------- */
+ {id:'c10',book:3,no:10,n:'The Skeleton Road',land:'hell',town:'ash',
+  ready:()=>land==='hell'&&!F.wd,
+  epi:'For the first time in his life, being kind was going to cost Kiro something he wanted.',
+  open:[['','Hell is hot enough to curl whiskers. The road down is paved with bones, each one polished by a thousand years of marching feet.',NRc],
+   ['Vaelzareth','Listen. Hammers. Hundreds of them, all in rhythm, like a heart that is not allowed to stop.',CHC.G],
+   ['','At the bottom of the Skeleton Road, a town of black iron clings to the edge of a lava river: Ashforge, where the chains of Hell are made.',NRc],
+   ['Forgemaster Varka','Visitors? Nobody visits Ashforge. Nobody LEAVES Ashforge. Those are the rules. Want a chain? We make all kinds. It is all we are allowed to make.',CHC.VA]],
+  q:[{t:'talk',who:'Forgemaster Varka',goal:'Talk to Forgemaster Varka in Ashforge',lines:[
+    ['Forgemaster Varka','Every chain in Hell is ours. The Demon Lord takes them all: for souls, for dragons, for anyone who argues.',CHC.VA],
+    ['Forgemaster Varka','We forge them because of our children. He lets them play where the stone-sickness spreads.',CHC.VA],
+    ['Aurelith','Stone-sickness?',CHC.O],
+    ['Forgemaster Varka','Since he turned the old dragon king to stone, the curse leaks out of the rock. Touch it long enough and you start turning grey.',CHC.VA],
+    ['Forgemaster Varka','Clear the hounds off the ore road, and then we can talk about whatever you came here for.',CHC.VA]]},
+   {t:'kill',n:70,goal:'Clear the hellhounds off the ore road',done:[
+    ['Forgemaster Varka','The ore carts are moving! Ha! Maybe small things CAN change Hell.',CHC.VA]]},
+   {t:'get',n:5,item:'cooling stone',col:'#8ad8ff',band:[700,1600],goal:'Gather cooling stones from the lava banks',say:[
+    ['Mother Soot','The forge water is boiling dry. Bring me cooling stones from the lava banks: the blue ones that hiss.',CHC.MS]],done:[
+    ['Mother Soot','Blue and hissing. Just right. You have good paws for a spark.',CHC.MS]]},
+   {t:'talk',who:'Cinder',goal:'Someone is sitting very still by the forge',lines:[
+    ['','Cinder, a small imp, sits very still by the forge. Her left arm is grey from the shoulder down, and it does not move.',NRc],
+    ['Cinder','It doesn\'t hurt. It just... stops. First my fingers, now up to here. Mum says it goes slower if I don\'t cry.',CHC.CN],
+    ['Kiro','Kyu... (Kiro looks at the bottle in his paws. Weeks of sacred water, enough to break a curse of stone. He was saving it for the dragon. He was saving a little for himself.)',CK],
+    ['Kiro','Kyu. (He uncorks it.)',CK],
+    ['Vaelzareth','Kiro. If you use it here, there may not be enough left for the dragon.',CHC.G],
+    ['Kiro','Kyu. (Kiro knows. He pours it anyway, slowly, over Cinder\'s arm, until the grey cracks and falls away like old paint.)',CK],
+    ['Cinder','...My fingers. I can feel my FINGERS!',CHC.CN],
+    ['Kiro','Kyu. (Kiro shakes the bottle. It sloshes, a little. Much less than before. He hugs it anyway.)',CK]]},
+   {t:'hold',s:40,at:[150,700],name:'the forge gates',goal:'Hold the forge gates against the skeleton guards',say:[
+    ['','Word travels fast in Hell. The Demon Lord\'s skeleton guards march on Ashforge to find out who is breaking the rules.',NRc]],done:[
+    ['Forgemaster Varka','They RAN! Skeletons ran from Ashforge! I am going to tell this story until I am ash myself.',CHC.VA]]},
+   {t:'go',at:'lm:hell',name:'the Stone Dragon',goal:'Find the Stone Dragon beyond the ruined gate',lines:[
+    ['','Beyond the ruined gate sits a great dragon carved of stone, its mouth open as if it fell asleep in the middle of a roar.',NRc],
+    ['Vaelzareth','It is breathing. Very slowly. Once every hundred years, perhaps. But it is breathing.',CHC.G],
+    ['Kiro','Kyu... (Kiro looks at his bottle. It is lighter now. He looks at the dragon. The dragon is enormous.)',CK]]}],
+  side:[{id:'wyrm',who:'Forgemaster Varka',t:'kill',n:45,goal:'Drive the rust-wyrms out of the smelter',give:4,
+    offer:[['Forgemaster Varka','Rust-wyrms in the smelter again. They eat iron and they are rude about it. Thin them out for me?',CHC.VA]],
+    done:[['Forgemaster Varka','Not a wyrm in sight. Take this. I made it on a day I was allowed to make something that was not a chain.',CHC.VA]]},
+   {id:'hammer',who:'Mother Soot',t:'go',at:[-120,1200],name:'Soot\'s old anvil',goal:'Find Mother Soot\'s lost hammer',give:4,
+    offer:[['Mother Soot','My first hammer. I dropped it by the old anvil on the lava flats, sixty years ago, the day they made us start forging chains. I never went back for it.',CHC.MS]],
+    arrive:[['','Half-buried in cooled lava by a cracked anvil lies a small hammer, worn smooth where a hand held it for years.',NRc]],
+    done:[['Mother Soot','...My hammer. I think I will make something with it. Something that opens, instead of something that holds.',CHC.MS]]}],
+  close:[['Aurelith','Whatever is left, Kiro, it is yours to pour. Nobody will blame you if it is not enough.',CHC.O],
+   ['Kiro','Kyu. (Kiro climbs onto the dragon\'s stone paw and pulls out the cork.)',CK]],
+  sum:'In Ashforge, where the chains of Hell are made, a little imp named Cinder was turning to stone. Kiro poured his precious water over her arm, knowing there might not be enough left for the dragon. Then he climbed onto the Stone Dragon\'s paw with what remained.'},
+ {id:'c11',book:3,no:11,n:'A Bottle of Weeks',land:'hell',town:'ash',
+  ready:()=>land==='hell'&&F.wd&&!F.demon,
+  epi:'The oldest dragon in the world woke up shouting. Then, very quietly, he did something else.',
+  open:[['','The stone has fallen away. The dragon king of Hell stretches, roars, knocks over a small mountain, and apologises to nobody.',NRc],
+   ['Dravoryn','FREE! Where is that thief? Where is my THRONE? Where is my... why is my face wet?',CHC.D],
+   ['Vaelzareth','You are crying, old king.',CHC.G],
+   ['Dravoryn','I AM NOT! It is LAVA! Hell is very SPLASHY!',CHC.D]],
+  q:[{t:'talk',who:'Forgemaster Varka',goal:'Bring Dravoryn to Ashforge',lines:[
+    ['Forgemaster Varka','You woke the dragon king. You actually woke the dragon king. The Demon Lord is going to melt us all.',CHC.VA],
+    ['Dravoryn','HA! Let him try! Who makes his chains? YOU do! So STOP making them!',CHC.D],
+    ['Forgemaster Varka','...Stop?',CHC.VA],
+    ['Dravoryn','STOP! It is very easy! You just do not do it! I was stone for a thousand years and I did not make ONE chain!',CHC.D],
+    ['Forgemaster Varka','That is... actually very good advice. From a dragon.',CHC.VA]]},
+   {t:'kill',n:80,goal:'Fight beside Dravoryn at the ore pits',done:[
+    ['Dravoryn','HAHA! You zap like a thunderstorm in a teacup! I LIKE you, spark!',CHC.D]]},
+   {t:'talk',who:'Cinder',goal:'Cinder wants to meet the dragon',lines:[
+    ['Cinder','Are you the dragon? The big one? Did you cry? Everyone says you cried.',CHC.CN],
+    ['Dravoryn','I did NOT... (He looks down at her small hand, warm and pink again.) ...Little one. Were you turning to stone too?',CHC.D],
+    ['Cinder','The squirrel fixed it. With his water. He used lots.',CHC.CN],
+    ['Dravoryn','...He used it on you first. And still there was enough for me.',CHC.D],
+    ['','Dravoryn is quiet for a long time. It is the longest Kiro has ever heard him be quiet.',NRc],
+    ['Dravoryn','Do dragons cry, small one? ...Sometimes. When somebody is kind to them, and they do not know what to do with it. Do not tell anyone.',CHC.D],
+    ['Cinder','I will tell EVERYONE.',CHC.CN]]},
+   {t:'hold',s:45,at:[-40,900],name:'the Chain Forge',goal:'Guard the Chain Forge while Ashforge melts its chains',say:[
+    ['Forgemaster Varka','Ashforge has decided. We are melting every chain we ever made. All of them. Tonight.',CHC.VA],
+    ['','The great Chain Forge roars. The Demon Lord feels it from his throne, and sends everything he has.',NRc]],done:[
+    ['','The last chain slides into the lava river with a hiss. For the first time in a thousand years, the hammers of Ashforge stop.',NRc],
+    ['Forgemaster Varka','Listen to that. Silence. I had forgotten the sound of it.',CHC.VA],
+    ['Vaelzareth','It sounds like a town deciding to breathe.',CHC.G]]}],
+  side:[],
+  close:[['Dravoryn','Now. The THRONE. My throne, carved from MY scales, with a thief sitting on it. Follow me, spark!',CHC.D],
+   ['','The Demon Lord waits on the throne. Watch his patterns, and stay out of the red.',NRc]],
+  sum:'Dravoryn, the last dragon king of Hell, woke from a thousand years of stone and cried, and said it was lava. When he learned that Kiro had spent his water on Cinder first, he went quiet for a very long time. Ashforge melted every chain it had ever made.'},
+ {id:'c12',book:3,no:12,n:'The Demon Lord Who Remembered',land:'hell',town:'ash',go:'blossom',end:1,
+  ready:()=>land==='hell'&&F.demon,
+  epi:'Three seeds, three friends, three hearts. And one small squirrel, still exactly the same size.',
+  open:[['','The Demon Lord is gone. Hellfire roars home in Dravoryn\'s chest, and the old throne lies split in two.',NRc]],
+  q:[{t:'talk',who:'Forgemaster Varka',goal:'Return to Ashforge',lines:[
+    ['Forgemaster Varka','No more chains. No more rules. We are going to make something else now. Pots! Bells! A very large spoon!',CHC.VA],
+    ['Dravoryn','A spoon. For what?',CHC.D],
+    ['Forgemaster Varka','We have not decided. That is the best part.',CHC.VA]]},
+   {t:'talk',who:'Mother Soot',goal:'Mother Soot has something to say',lines:[
+    ['Mother Soot','The stone-sickness has left every rock in Ashforge. The children are playing on the lava banks, which is dangerous for a completely different reason.',CHC.MS],
+    ['Mother Soot','You gave your water away twice, little spark. Once for a child and once for a king. I am four hundred years old and I have never seen anyone do it once.',CHC.MS]]},
+   {t:'talk',who:'Cinder',goal:'Say goodbye to Cinder',lines:[
+    ['Cinder','Are you going? Will you come back? Will the dragon come back?',CHC.CN],
+    ['Dravoryn','The dragon will come back. The dragon will bring you a present. The dragon will be VERY LOUD about it.',CHC.D],
+    ['Cinder','Promise?',CHC.CN],['Dravoryn','...Promise.',CHC.D]]},
+   {t:'go',at:'lm:throne',name:'the broken throne',goal:'Visit the broken throne',lines:[
+    ['','At the broken throne Dravoryn runs one claw down the split stone he ruled from for longer than memory.',NRc],
+    ['Dravoryn','Hades gave me his crown here. He said a king is not the one who sits highest. It is the one who gets up first when somebody falls.',CHC.D],
+    ['Dravoryn','I forgot that. For a very long time, I forgot it.',CHC.D],
+    ['Kiro','Kyu. (Kiro climbs up onto the broken throne. He is still exactly the same size. Even from up here, he is exactly the same size.)',CK],
+    ['Vaelzareth','Three seeds. Three friends. And not one whisker taller.',CHC.G],
+    ['Aurelith','Not one whisker. And yet I could swear he is bigger than when we met.',CHC.O]]}],
+  side:[],
+  close:[['Aurelith','Come. Back to the spring in the blossom fields. It will fill your bottle again, Kiro.',CHC.O],
+   ['Kiro','Kyu! (Kiro would like that very much.)',CK]],
+  sum:'Kiro and his friends took back Dravoryn\'s throne and found the last seed. Ashforge began making bells and spoons instead of chains. At the broken throne, Dravoryn remembered what his friend Hades told him: a king is the one who gets up first when somebody falls. Kiro was still exactly the same size.'}
+];
+const CHR_BOOKS={1:'The Smallest Squirrel',2:'What the Blind Hear',3:'The Dragon Made of Stone',4:'The Seneschal\'s Archive',5:'The Ember and the Crown'};
+const CHR_ROMAN=['','I','II','III','IV','V'];
+
+function chrOn(){try{return !!(F&&F.chr&&slot==='P'&&ng===0&&(!navigator.webdriver||window.__chrTest))}catch(e){return false}}
+function chrCur(){if(!chrOn())return null;const c=CHR_CH[F.chr.i||0];return c||null}
+function chrActive(){const c=chrCur();return !!(c&&c.land===land&&c.ready())}
+function chrPt(at){const k=worldGeneration+':'+land;if(CHR.wg!==k){CHR.wg=k;CHR.pos={};CHR.items=[]}
+  if(at==='cage')at='lm:sky';if(typeof at==='string'&&at.startsWith('lm:')){const m=LM&&LM[at.slice(3)];return m?{x:m.x,y:m.y+(at==='lm:dark'?70:0)}:{x:P.x,y:P.y}}
+  const key=JSON.stringify(at);if(CHR.pos[key])return CHR.pos[key];
+    const T=chrTownPos(),a=at[0]*Math.PI/180;const p=bwSpot(clamp(T.x+Math.cos(a)*at[1],200,WORLD-200),clamp(T.y+Math.sin(a)*at[1],200,WORLD-200));
+  CHR.pos[key]=p;return p}
+function chrTownPos(){const c=chrCur();const T=c&&CHR_TOWNS[c.town];const k=worldGeneration+':'+land;if(CHR.wg!==k){CHR.wg=k;CHR.pos={};CHR.items=[]}
+  if(CHR.pos.town)return CHR.pos.town;const s=MZ&&MZ.start?MZ.start:{x:WORLD/2,y:WORLD/2};const at=T?T.at:[260,-160];CHR.pos.town=bwSpot(s.x+at[0],s.y+at[1]);return CHR.pos.town}
+function chrNpcPos(who){const c=chrCur(),T=c&&CHR_TOWNS[c.town];if(!T)return null;const i=T.npc.findIndex(n=>n[0]===who);if(i<0)return null;const p=chrTownPos();return{x:p.x-140+i*140,y:p.y+56+(i===1?18:0)}}
+function chrSay(lines,cb){if(!lines||!lines.length){if(cb)cb();return}dialog(lines,cb||(()=>{}))}
+function chrQ(){const c=chrCur();if(!c||F.chr.st!==2)return null;return c.q[F.chr.s||0]||null}
+function chrSides(){const c=chrCur();return c&&c.land===land?c.side||[]:[]}
+function chrTarget(){const q=chrQ();if(!q)return null;
+  if(q.t==='talk')return chrNpcPos(q.who);
+  if(q.t==='go'||q.t==='boss'||q.t==='hold'){if(q.t==='boss'){const b=enemies.find(e=>e.boss===q.id&&!e.dead);if(b)return b}return chrPt(q.at)}
+  if(q.t==='get'){let best=null,bd=1e30;for(const it of CHR.items)if(it.q==='m'&&!it.got){const d=d2(it,P);if(d<bd){bd=d;best=it}}return best}
+  return null}
+function chrGoal(){const q=chrQ();if(!q)return'';const n=F.chr.n||0;
+  if(q.t==='kill'||q.t==='get')return`${q.goal} (${Math.min(n,q.n)}/${q.n})`;
+  if(q.t==='hold')return`${q.goal} (${Math.floor(Math.min(CHR.hold,q.s))}/${q.s}s)`;
+  return q.goal}
+function chrSideActive(){const out=[];for(const sq of chrSides()){const st=(F.chr.side||{})[sq.id];if(st===1)out.push(sq)}return out}
+function chrSpawnItems(key,n,col,band,name,have){const T=chrTownPos();const cur=CHR.items.filter(i=>i.q===key&&!i.got).length;let need=n-have-cur;let tries=0;
+  while(need>0&&tries<80){tries++;const a=Math.random()*Math.PI*2,r=band[0]+Math.random()*(band[1]-band[0]);const p=bwSpot(clamp(T.x+Math.cos(a)*r,200,WORLD-200),clamp(T.y+Math.sin(a)*r,200,WORLD-200));
+    if(Math.hypot(p.x-T.x,p.y-T.y)<band[0]*.6)continue;CHR.items.push({q:key,x:p.x,y:p.y,col,name,got:false,ph:Math.random()*6});need--}}
+function chrCard(c,endBook){const old=document.getElementById('chrCard');if(old)old.remove();const d=document.createElement('div');d.id='chrCard';
+  d.style.cssText='position:fixed;inset:0;z-index:99990;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at center,rgba(20,18,34,.96),rgba(4,4,10,.98));color:#fff;text-align:center;padding:28px;font-family:Fredoka,sans-serif;opacity:0;transition:opacity .6s';
+  const bk=CHR_ROMAN[c.book]||c.book;
+  d.innerHTML=endBook?`<div style="max-width:420px"><div style="letter-spacing:4px;font-size:13px;color:#f2d99b">END OF BOOK ${bk}</div><div style="font-size:30px;font-weight:700;margin:10px 0 14px;color:#ffe9b0">${CHR_BOOKS[c.book]}</div><div style="font-size:15px;line-height:1.5;opacity:.85">${kbgEsc(c.sum||'')}</div><div style="margin-top:22px;font-size:12px;opacity:.55">Tap to continue · The Story So Far is in the pause menu</div></div>`
+   :`<div style="max-width:420px">${c.no===1?`<div style="letter-spacing:4px;font-size:13px;color:#f2d99b">BOOK ${bk}</div><div style="font-size:22px;font-weight:700;margin:4px 0 18px;color:#f2d99b">${CHR_BOOKS[c.book]}</div>`:`<div style="letter-spacing:4px;font-size:12px;color:#f2d99b;opacity:.8">BOOK ${bk} · ${CHR_BOOKS[c.book]}</div>`}<div style="letter-spacing:3px;font-size:13px;opacity:.75;margin-top:8px">CHAPTER ${c.no}</div><div style="font-size:31px;font-weight:700;margin:6px 0 16px;color:#fff">${kbgEsc(c.n)}</div><div style="font-size:16px;line-height:1.5;font-style:italic;opacity:.88">“${kbgEsc(c.epi)}”</div><div style="font-size:12px;opacity:.5;margin-top:8px">from the tale</div><div style="margin-top:26px;font-size:12px;opacity:.5">Tap to continue</div></div>`;
+  document.body.appendChild(d);requestAnimationFrame(()=>d.style.opacity='1');let gone=false;const close=()=>{if(gone)return;gone=true;d.style.opacity='0';setTimeout(()=>d.remove(),600)};d.onclick=close;setTimeout(close,endBook?9000:6000);return d}
+function chrAdv(){const c=chrCur();if(!c)return;F.chr.s=(F.chr.s||0)+1;F.chr.n=0;CHR.hold=0;CHR.saidAt=-1;CHR.items=CHR.items.filter(i=>i.q!=='m');
+  if(F.chr.s>=c.q.length){F.chr.st=3;CHR.busy=true;save();chrSay(c.close,()=>{CHR.busy=false;chrFinish(c)})}else save()}
+function chrFinish(c){F.chr.log=F.chr.log||[];if(!F.chr.log.includes(c.id))F.chr.log.push(c.id);F.chr.i=(F.chr.i||0)+1;F.chr.s=0;F.chr.n=0;F.chr.st=0;const to=c.go,pend=F.chr.pend;F.chr.pend=null;save();
+  toast(`Chapter ${c.no} complete: ${c.n}`,'#f2d99b');
+  if(c.end)chrCard(c,true);
+  const dest=(to&&land===c.land)?to:pend;if(dest){gate=null;trans={t:0,to:dest,sw:false}}}
+function chrStart(c){F.chr.st=1;F.chr.s=0;F.chr.n=0;CHR.hold=0;CHR.saidAt=-1;save();chrCard(c);CHR.busy=true;chrSay(c.open,()=>{CHR.busy=false;F.chr.st=2;save();toast(`${CHR_TOWNS[c.town]?CHR_TOWNS[c.town].n+': ':''}people with ! want to talk to you.`,'#ffe9a0')})}
+function chrTick(dt){if(!chrOn()){CHR.kl=null;return}
+  const tot=(P.k||0)+(O.k||0)+(G.k||0)+(D.k||0);if(CHR.kl==null||!isFinite(tot))CHR.kl=tot;let dk=tot-CHR.kl;CHR.kl=tot;if(!(dk>0&&dk<5000))dk=0;
+  const c=chrCur();if(!c||c.land!==land||!c.ready())return;
+  if(state!=='play'||dlg||trans||CHR.busy)return;
+  if(!F.chr.st){chrStart(c);return}
+  if(F.chr.st===1){F.chr.st=2}
+  if(F.chr.st===3){CHR.busy=true;chrSay(c.close,()=>{CHR.busy=false;chrFinish(c)});return}
+  /* town: safe and healing */
+  const T=chrTownPos();const inTown=Math.hypot(P.x-T.x,P.y-T.y)<230;if(inTown){P.hp=Math.min(pMax(),P.hp+pMax()*.1*dt);if(!F.chr.tip){F.chr.tip=1;save();toast('Towns are safe: no creatures come in, and Kiro heals here.','#9dff9a')}}
+  for(const e of enemies){if(e.dead||e.boss)continue;const dx=e.x-T.x,dy=e.y-T.y,d=Math.hypot(dx,dy);if(d<240){const k=(250-d)/(d||1);e.x+=dx*k;e.y+=dy*k}}
+  /* side quests */
+  for(const sq of chrSides()){F.chr.side=F.chr.side||{};F.chr.sn=F.chr.sn||{};const st=F.chr.side[sq.id];const np=chrNpcPos(sq.who);
+    if(st==null&&np&&Math.hypot(P.x-np.x,P.y-np.y)<90&&!chrNpcBusy(sq.who)){F.chr.side[sq.id]=1;F.chr.sn[sq.id]=0;save();chrSay(sq.offer,()=>toast('Side quest: '+sq.goal,'#9fd8ff'));return}
+    if(st===1){if(sq.t==='kill'){F.chr.sn[sq.id]=(F.chr.sn[sq.id]||0)+dk;if(F.chr.sn[sq.id]>=sq.n){F.chr.side[sq.id]=2;save();toast(`${sq.goal}: done! Return to ${sq.who}.`,'#9fd8ff')}}
+      else if(sq.t==='get'){chrSpawnItems(sq.id,sq.n,sq.col,sq.band,sq.item,F.chr.sn[sq.id]||0);for(const it of CHR.items)if(it.q===sq.id&&!it.got&&Math.hypot(P.x-it.x,P.y-it.y)<P.r+30){it.got=true;F.chr.sn[sq.id]=(F.chr.sn[sq.id]||0)+1;burst(it.x,it.y,sq.col,16);toast(`${sq.item} ${F.chr.sn[sq.id]}/${sq.n}`,sq.col);if(F.chr.sn[sq.id]>=sq.n){F.chr.side[sq.id]=2;toast(`Return to ${sq.who}.`,'#9fd8ff')}save()}}
+      else if(sq.t==='go'){const p=chrPt(sq.at);if(Math.hypot(P.x-p.x,P.y-p.y)<120){F.chr.side[sq.id]=2;save();chrSay(sq.arrive,()=>toast(`Return to ${sq.who}.`,'#9fd8ff'));return}}}
+    if(st===2&&np&&Math.hypot(P.x-np.x,P.y-np.y)<90){F.chr.side[sq.id]=3;save();chrSay(sq.done,()=>{try{giveItem(sq.give||3)}catch(e){}toast('Side quest complete: '+sq.goal,'#9dff9a')});return}}
+  /* main quest */
+  const q=chrQ();if(!q)return;const si=F.chr.s||0;
+  if(q.say&&CHR.saidAt!==si&&!(F.chr.said===si&&F.chr.saidC===c.id)){CHR.saidAt=si;F.chr.said=si;F.chr.saidC=c.id;save();chrSay(q.say);return}
+  CHR.saidAt=si;
+  const fin=()=>{CHR.busy=true;chrSay(q.done||[],()=>{CHR.busy=false;chrAdv()})};
+  if(q.t==='talk'){const np=chrNpcPos(q.who);if(np&&Math.hypot(P.x-np.x,P.y-np.y)<90){CHR.busy=true;chrSay(q.lines,()=>{CHR.busy=false;chrAdv()})}return}
+  if(q.t==='go'){const p=chrPt(q.at);if(Math.hypot(P.x-p.x,P.y-p.y)<120){CHR.busy=true;chrSay(q.lines,()=>{CHR.busy=false;chrAdv()})}return}
+  if(q.t==='kill'){F.chr.n=(F.chr.n||0)+dk;if(F.chr.n>=q.n){F.chr.n=q.n;save();fin()}return}
+  if(q.t==='get'){chrSpawnItems('m',q.n,q.col,q.band,q.item,F.chr.n||0);for(const it of CHR.items)if(it.q==='m'&&!it.got&&Math.hypot(P.x-it.x,P.y-it.y)<P.r+30){it.got=true;F.chr.n=(F.chr.n||0)+1;burst(it.x,it.y,q.col,18);toast(`${q.item} ${F.chr.n}/${q.n}`,q.col);save()}if(F.chr.n>=q.n)fin();return}
+  if(q.t==='boss'){if(F.chr.bk===q.id){F.chr.bk=null;save();fin();return}const p=chrPt(q.at);if(!enemies.some(e=>e.boss===q.id&&!e.dead)&&Math.hypot(P.x-p.x,P.y-p.y)<950){const b=spawnBoss(q.id,p.x,p.y);if(b)b.chrQ=1;toast(`${BOSS[q.id].n} wakes up!`,'#ff8a6a')}return}
+  if(q.t==='hold'){const p=chrPt(q.at),inside=Math.hypot(P.x-p.x,P.y-p.y)<170;if(inside){CHR.hold+=dt;CHR.spawnT-=dt;if(CHR.spawnT<=0&&enemies.length<140){CHR.spawnT=.7;for(let i=0;i<2;i++){const a=Math.random()*6.283,r=520+Math.random()*200;spawnAt(clamp(p.x+Math.cos(a)*r,60,WORLD-60),clamp(p.y+Math.sin(a)*r,60,WORLD-60),pick(LANDS[land].e),rollK(p.x,p.y))}}}
+    if(CHR.hold>=q.s){CHR.hold=0;fin()}return}}
+function chrNpcBusy(who){const q=chrQ();return !!(q&&q.t==='talk'&&q.who===who)}
+function chrMark(who){const q=chrQ();if(q&&q.t==='talk'&&q.who===who)return'!';for(const sq of chrSides()){if(sq.who!==who)continue;const st=(F.chr.side||{})[sq.id];if(st==null&&!chrNpcBusy(who))return'!';if(st===2)return'?'}return''}
+
+/* ---------- critter villagers ---------- */
+function chrCritter(x,y,kind,col,mark){ctx.save();ctx.translate(x,y+Math.sin(time*2+x)*1.2);ctx.scale(1.55,1.55);ell(2,14,13,4,'rgba(0,0,0,.3)');
+  if(kind==='hedgehog'){ell(0,4,15,11,'#6b5640');for(let i=0;i<9;i++){const a=Math.PI+i/8*Math.PI;poly([[Math.cos(a)*11,4+Math.sin(a)*8],[Math.cos(a)*19,2+Math.sin(a)*15],[Math.cos(a+.2)*11,4+Math.sin(a+.2)*8]],'#4a3a2a')}ell(10,6,7,6,'#e8c9a0');ell(14,5,1.5,1.5,'#222');ell(17,7,1.6,1.4,'#3a2a2a')}
+  else if(kind==='mole'){ell(0,4,13,11,'#5a4a52');ell(9,2,7,6,'#6a5a62');ell(15,3,3,2.4,'#ff9ab0');ell(8,0,1.2,1.2,'#111');ctx.strokeStyle='#e9d7a0';ctx.lineWidth=1.5;ctx.beginPath();ctx.arc(8,0,3.2,0,6.3);ctx.stroke()}
+  else if(kind==='squirrel'){ctx.fillStyle='#c0552a';ctx.beginPath();ctx.ellipse(-11,-2,7,14,-.5,0,6.3);ctx.fill();ell(0,5,9,9,'#d8683a');ell(2,-6,7,7,'#d8683a');poly([[-3,-11],[-1,-19],[2,-12]],'#c0552a');poly([[3,-12],[6,-19],[7,-11]],'#c0552a');ell(4,-7,1.3,1.3,'#111');ell(0,7,4,5,'#f3c9a0')}
+  else if(kind==='angel'){ell(0,-2,8,13,'#fff7e0');ell(0,-15,6,6,'#f1d6b0');ctx.strokeStyle='#ffe07a';ctx.lineWidth=2;ctx.beginPath();ctx.ellipse(0,-23,6,2,0,0,6.3);ctx.stroke();ell(-10,-6,6,10,'rgba(255,255,255,.85)');ell(10,-6,6,10,'rgba(255,255,255,.85)');ell(-2,-15,1,1.2,'#222');ell(2,-15,1,1.2,'#222')}
+  else if(kind==='fox'){ctx.fillStyle='#f08a3a';for(let i=-1;i<=1;i++){ctx.beginPath();ctx.ellipse(-12+i*2,-2+i*3,5,13,-.9+i*.35,0,6.3);ctx.fill()}ell(0,5,9,9,'#f08a3a');ell(2,-6,7,6,'#f08a3a');poly([[-3,-10],[-2,-19],[3,-11]],'#f08a3a');poly([[4,-11],[8,-19],[8,-9]],'#f08a3a');ell(7,-4,3,2,'#fff2e0');ell(4,-7,1.2,1.2,'#111');ell(0,7,4,5,'#fff2e0')}
+  else if(kind==='oni'){poly([[-11,12],[11,12],[8,-4],[-8,-4]],'#5a3a2a');ell(0,-9,9,8,'#e05a4a');poly([[-6,-15],[-4,-24],[-2,-15]],'#fff2d0');poly([[2,-15],[4,-24],[6,-15]],'#fff2d0');ell(-3,-9,1.4,1.4,'#111');ell(3,-9,1.4,1.4,'#111');ctx.fillStyle='#fff';ctx.fillRect(-3,-5,6,2)}
+  else if(kind==='imp'){ell(0,4,8,9,'#c0482a');ell(0,-6,7,7,'#d85a3a');poly([[-5,-10],[-7,-18],[-2,-12]],'#5a2a1a');poly([[5,-10],[7,-18],[2,-12]],'#5a2a1a');ell(-2.5,-6,1.3,1.3,'#ffe07a');ell(2.5,-6,1.3,1.3,'#ffe07a');ctx.strokeStyle='#c0482a';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(6,8);ctx.quadraticCurveTo(16,6,14,-2);ctx.stroke()}
+  else if(kind==='smith'||kind==='soot'){poly([[-11,12],[11,12],[8,-4],[-8,-4]],kind==='smith'?'#5a3a2a':'#6a6060');ell(0,-9,8,8,kind==='smith'?'#c86a4a':'#b89a8a');ell(-2.5,-9,1.2,1.2,'#222');ell(2.5,-9,1.2,1.2,'#222');if(kind==='smith'){poly([[-7,-14],[-10,-24],[-3,-15]],'#3a2a2a');poly([[7,-14],[10,-24],[3,-15]],'#3a2a2a');ctx.fillStyle='#3a3a3a';ctx.fillRect(10,-6,4,16);ctx.fillRect(7,-8,10,5)}else{ell(0,-15,9,4,'#7a7070')}}
+  else if(kind==='child'){poly([[-7,12],[7,12],[5,0],[-5,0]],'#8a6ab0');ell(0,-6,6,6,'#f1c9a0');ell(-2,-6,1.1,.6,'#c9c9d6');ell(2,-6,1.1,.6,'#c9c9d6');ell(0,-11,7,4,'#5a3a2a')}
+  else if(kind==='keeper'||kind==='digger'||kind==='abbess'){poly([[-9,12],[9,12],[6,-4],[-6,-4]],kind==='keeper'?'#4a3e5e':kind==='digger'?'#4a4a3a':'#e8d8c0');ell(0,-9,7,7,'#f1c9a0');ell(-2.5,-9,1,1.2,'#222');ell(2.5,-9,1,1.2,'#222');
+    if(kind==='keeper'){poly([[-9,-10],[9,-10],[0,-26]],'#3a3048');ctx.shadowColor='#b48cff';ctx.shadowBlur=10;ell(12,-2,3.5,4.5,'#c8a0ff');ctx.shadowBlur=0}
+    else if(kind==='digger'){ell(0,-14,8,3,'#6a5a3a');ctx.strokeStyle='#8a7a5a';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(12,12);ctx.lineTo(12,-14);ctx.stroke();ell(12,12,4,3,'#aaa')}
+    else{ell(0,-10,8.5,8.5,'rgba(0,0,0,0)');ctx.strokeStyle='#c0392b';ctx.lineWidth=2;ctx.beginPath();ctx.arc(0,-9,8,Math.PI,0);ctx.stroke()}}
+  else{poly([[-9,12],[9,12],[6,-4],[-6,-4]],kind==='shepherd2'?'#a8c8f0':'#7fa0d0');ell(0,-9,7,7,'#f1c9a0');ell(-2.5,-9,1,1.2,'#222');ell(2.5,-9,1,1.2,'#222');ell(0,-15,9,4,'#f4f8ff');if(kind==='shepherd'){ctx.strokeStyle='#8a6a3a';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(12,12);ctx.lineTo(12,-18);ctx.arc(8,-18,4,0,Math.PI,true);ctx.stroke()}}
+  if(mark){const by=-38+Math.sin(time*4)*3;ctx.shadowColor='#ffd24a';ctx.shadowBlur=10;ctx.fillStyle=mark==='!'?'#ffd24a':'#7fe6ff';ctx.font='700 22px Fredoka,sans-serif';ctx.textAlign='center';ctx.fillText(mark,0,by);ctx.shadowBlur=0}ctx.restore()}
+function chrDrawWorld(){if(!chrOn()){CHR.pat=[];return}const c=chrCur();
+  if(c&&c.land===land&&c.ready()&&F.chr.st){const T=CHR_TOWNS[c.town],p=chrTownPos();
+    if(Math.abs(p.x-cam.x)<VW/cam.s+400&&Math.abs(p.y-cam.y)<VH/cam.s+400){ctx.save();
+      ell(p.x,p.y+22,200,96,land==='sky'?'rgba(255,255,255,.35)':land==='dark'?'rgba(150,120,200,.18)':land==='blossom'?'rgba(255,200,220,.3)':land==='hell'?'rgba(40,20,16,.45)':'rgba(120,90,50,.32)');
+      ctx.strokeStyle='rgba(255,233,160,.18)';ctx.lineWidth=2;ctx.setLineDash([8,10]);ctx.beginPath();ctx.ellipse(p.x,p.y+10,230,230*.62,0,0,6.3);ctx.stroke();ctx.setLineDash([]);
+      for(let i=0;i<3;i++){const hx=p.x-110+i*110,hy=p.y-44+(i===1?-18:0);ell(hx+6,hy+20,30,8,'rgba(0,0,0,.28)');
+        if(land==='meadow'){ell(hx,hy+4,26,22,'#7a5a34');ell(hx,hy-8,30,18,T.roof);ell(hx,hy+10,8,9,'#2a1a10');ctx.fillStyle='rgba(255,220,140,.85)';ctx.fillRect(hx+11,hy-2,6,6)}
+        else if(T.style==='dark'){ctx.fillStyle=T.wall;ctx.fillRect(hx-24,hy-10,48,30);poly([[hx-30,hy-8],[hx,hy-34],[hx+30,hy-8]],T.roof);ctx.fillStyle='#1a1424';ctx.fillRect(hx-6,hy+4,12,16);ctx.shadowColor='#b48cff';ctx.shadowBlur=14;ell(hx+34,hy-30,5,6,'#c8a0ff');ctx.shadowBlur=0;ctx.fillStyle='#2a2430';ctx.fillRect(hx+33,hy-24,2,40)}
+        else if(T.style==='forge'){ctx.fillStyle=T.wall;ctx.fillRect(hx-24,hy-12,48,32);ctx.fillStyle=T.roof;ctx.fillRect(hx-28,hy-18,56,8);ctx.fillStyle='#1a1010';ctx.fillRect(hx+10,hy-34,8,18);ctx.shadowColor='#ff7a2a';ctx.shadowBlur=14;ctx.fillStyle='#ff8a3a';ctx.fillRect(hx-7,hy+2,14,18);ctx.shadowBlur=0;ell(hx+14,hy-38+Math.sin(time*2+hx)*2,6,4,'rgba(80,70,70,.6)')}
+        else if(T.style==='temple'){ctx.fillStyle=T.wall;ctx.fillRect(hx-22,hy-8,44,28);poly([[hx-34,hy-6],[hx-26,hy-20],[hx+26,hy-20],[hx+34,hy-6]],T.roof);poly([[hx-24,hy-20],[hx-16,hy-32],[hx+16,hy-32],[hx+24,hy-20]],T.roof);ctx.fillStyle='#6a2a1a';ctx.fillRect(hx-6,hy+4,12,16);ctx.fillStyle='rgba(255,200,120,.8)';ctx.fillRect(hx+9,hy,6,6)}
+        else{ell(hx,hy+2,28,20,T.wall);ell(hx-10,hy-10,16,13,'#ffffff');ell(hx+10,hy-12,17,14,'#ffffff');ell(hx,hy+9,7,8,T.roof)}}
+      ell(p.x,p.y+6,10,5,'#5a4030');ctx.shadowColor='#ff9a3a';ctx.shadowBlur=12;ell(p.x,p.y+2,5+Math.sin(time*9),7,'#ffb040');ctx.shadowBlur=0;
+      if(land==='meadow'&&c.id==='c1'){const wx=p.x+150,wy=p.y-70;ell(wx,wy+30,14,5,'rgba(0,0,0,.3)');ctx.fillStyle='#5a4028';ctx.fillRect(wx-6,wy-40,12,70);ctx.fillStyle='#e9d7a0';for(let k=0;k<6;k++)ctx.fillRect(wx-6,wy+22-k*9,7,1.6);ctx.fillStyle='#5fe6ff';ctx.fillRect(wx-6,wy+24,9,2);
+        for(let k=0;k<7;k++){const a=-1.2+k*.4;ctx.strokeStyle='rgba(120,170,80,.8)';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(wx,wy-40);ctx.quadraticCurveTo(wx+Math.cos(a)*40,wy-60,wx+Math.cos(a)*46,wy-10+Math.sin(time+k)*2);ctx.stroke()}}
+      T.npc.forEach((n,i)=>{const np=chrNpcPos(n[0]);chrCritter(np.x,np.y,n[1],n[2],chrMark(n[0]))});ctx.restore()}
+    const q=chrQ();for(const it of CHR.items){if(it.got)continue;if(Math.abs(it.x-cam.x)>VW/cam.s+100||Math.abs(it.y-cam.y)>VH/cam.s+100)continue;const pu=1+.15*Math.sin(time*4+it.ph);ctx.save();ctx.shadowColor=it.col;ctx.shadowBlur=16;ell(it.x,it.y,9*pu,7*pu,it.col);ell(it.x,it.y-2,4,3,'#ffffff');ctx.restore()}
+    if(q&&(q.t==='go'||q.t==='hold'||q.t==='boss')){const p2=chrPt(q.at);ctx.save();const a=.35+.2*Math.sin(time*3);ctx.strokeStyle=`rgba(255,226,140,${a})`;ctx.lineWidth=4;ctx.beginPath();ctx.ellipse(p2.x,p2.y,q.t==='hold'?170:90,(q.t==='hold'?170:90)*.6,0,0,6.3);ctx.stroke();
+      if(q.t==='hold'&&CHR.hold>0){ctx.strokeStyle='#ffe07a';ctx.lineWidth=7;ctx.beginPath();ctx.ellipse(p2.x,p2.y,170,102,0,-Math.PI/2,-Math.PI/2+6.283*Math.min(1,CHR.hold/q.s));ctx.stroke()}ctx.restore()}
+    for(const sq of chrSides())if(sq.t==='go'&&(F.chr.side||{})[sq.id]===1){const p3=chrPt(sq.at);ctx.save();ctx.strokeStyle=`rgba(159,216,255,${.3+.2*Math.sin(time*3)})`;ctx.lineWidth=3;ctx.beginPath();ctx.ellipse(p3.x,p3.y,80,48,0,0,6.3);ctx.stroke();ctx.restore()}}
+  chrDrawPat()}
+function chrArrowTo(t,txt,col){if(!t)return;const dist=Math.hypot(t.x-P.x,t.y-P.y),[sx,sy]=scr(t.x,t.y),m=46;const onS=sx>m&&sx<VW-m&&sy>110&&sy<VH-m;
+  if(!onS){const cx=VW/2,cy=VH/2,nw=navStep(P.x,P.y,t.x,t.y),[nx,ny]=scr(nw.x,nw.y),a=Math.atan2(ny-cy,nx-cx),k=Math.min((VW/2-m)/Math.abs(Math.cos(a)||1e-6),(VH/2-m-60)/Math.abs(Math.sin(a)||1e-6)),ax=cx+Math.cos(a)*k,ay=cy+Math.sin(a)*k;
+    ctx.save();ctx.translate(ax,ay);ctx.rotate(a);ctx.shadowColor=col;ctx.shadowBlur=12;poly([[18,0],[-9,-12],[-4,0],[-9,12]],col);ctx.restore();ctx.font='700 11px Fredoka,sans-serif';ctx.textAlign='center';fillTxt(Math.round(dist/40)+'m',ax-Math.cos(a)*25,ay-Math.sin(a)*25,'#fff3c8','rgba(0,0,0,.6)')}
+  return dist}
+function chrDrawScreen(){if(!chrOn())return;const c=chrCur();if(!c||c.land!==land||!c.ready()||!F.chr.st)return;const T=CHR_TOWNS[c.town],p=chrTownPos();
+  label(p.x,p.y-104,T.n,'#ffe9a0',null,true,true);T.npc.forEach(n=>{const np=chrNpcPos(n[0]);label(np.x,np.y-34,n[0],n[2],null,false,true)});
+  for(const it of CHR.items)if(!it.got&&Math.hypot(it.x-P.x,it.y-P.y)<420)label(it.x,it.y-14,it.name,it.col,null,false,true);
+  const q=chrQ();if(q&&(q.t==='go'||q.t==='hold'||(q.t==='boss'&&!enemies.some(e=>e.boss===q.id&&!e.dead)))){const p2=chrPt(q.at);label(p2.x,p2.y-(q.t==='hold'?120:70),q.name||'','#ffe07a',null,true,true)}
+  for(const sq of chrSides())if(sq.t==='go'&&(F.chr.side||{})[sq.id]===1){const p3=chrPt(sq.at);label(p3.x,p3.y-60,sq.name||'','#9fd8ff',null,false,true)}
+  if(!gate&&!dlg){const t=chrTarget();if(t)chrArrowTo(t,'', '#ffd36b')}}
+
+/* ---------- boss patterns: marks, lines and rings ---------- */
+function chrHit(pct,what){if(P.sgInv>0||state!=='play')return;const m=pMax();const amt=m*pct;P.hp-=amt;P.hit=.2;shake=Math.min(12,shake+6);ftext(P.x,P.y-P.r-10,Math.round(amt),'#ff5a5a');texts.push({x:P.x,y:P.y-P.r-34,v:what,t:.9,c:'#ffb0a0'});if(P.hp<=0){P.hp=0;playerDown()}}
+function chrPatTick(dt){if(!chrOn()){CHR.pat=[];return}if(state!=='play'||dlg)return;
+  for(const e of enemies){if(!e.boss||e.dead||e.boss==='father'||e.boss==='shadow'||String(e.boss).startsWith('field_'))continue;if(Math.hypot(e.x-P.x,e.y-P.y)>1100)continue;
+    if(e.chrT==null)e.chrT=3.5;e.chrT-=dt;if(e.chrT>0)continue;const low=e.hp<e.max*.5;e.chrT=(low?3.4:4.8)+Math.random()*1.2;const r=Math.random();
+    if(r<.4){const n=low?5:3;for(let i=0;i<n;i++){const a=Math.random()*6.283,d=i===0?0:110+Math.random()*120;CHR.pat.push({k:'mark',x:P.x+Math.cos(a)*d,y:P.y+Math.sin(a)*d,R:88,t:1.15,T:1.15})}}
+    else if(r<.72){const a=Math.atan2(P.y-e.y,P.x-e.x);CHR.pat.push({k:'line',x:e.x,y:e.y,a,W:84,L:1600,t:1,T:1});if(low){CHR.pat.push({k:'line',x:e.x,y:e.y,a:a+.5,W:84,L:1600,t:1.3,T:1.3})}}
+    else{CHR.pat.push({k:'ring',x:e.x,y:e.y,r:0,sp:430,band:38,gap:Math.atan2(P.y-e.y,P.x-e.x)+(Math.random()<.5?1:-1)*(.9+Math.random()*1.4),gw:.55,t:2.8,T:2.8,hit:false,warn:.7})}}
+  for(const p of CHR.pat){p.t-=dt;
+    if(p.k==='mark'&&p.t<=0&&!p.done){p.done=1;if(Math.hypot(P.x-p.x,P.y-p.y)<p.R+P.r*.4)chrHit(.25,'MARKED');burst(p.x,p.y,'#ff6a4a',14)}
+    if(p.k==='line'&&p.t<=0&&!p.done){p.done=1;const dx=P.x-p.x,dy=P.y-p.y,al=dx*Math.cos(p.a)+dy*Math.sin(p.a),pe=Math.abs(-dx*Math.sin(p.a)+dy*Math.cos(p.a));if(al>-40&&al<p.L&&pe<p.W/2+P.r*.4)chrHit(.25,'STRUCK')}
+    if(p.k==='ring'){if(p.warn>0){p.warn-=dt;continue}p.r+=p.sp*dt;const d=Math.hypot(P.x-p.x,P.y-p.y);if(!p.hit&&Math.abs(d-p.r)<p.band/2+P.r*.4){let da=Math.atan2(P.y-p.y,P.x-p.x)-p.gap;da=Math.atan2(Math.sin(da),Math.cos(da));if(Math.abs(da)>p.gw){p.hit=true;chrHit(.2,'WAVE')}}if(p.r>1300)p.t=0}}
+  CHR.pat=CHR.pat.filter(p=>p.t>-.35)}
+function chrDrawPat(){for(const p of CHR.pat){ctx.save();
+  if(p.k==='mark'){const f=1-Math.max(0,p.t)/p.T;if(p.t>0){ctx.fillStyle='rgba(255,60,40,.16)';ctx.beginPath();ctx.arc(p.x,p.y,p.R,0,6.3);ctx.fill();ctx.fillStyle='rgba(255,70,40,.34)';ctx.beginPath();ctx.arc(p.x,p.y,p.R*f,0,6.3);ctx.fill();ctx.strokeStyle='rgba(255,120,90,.9)';ctx.lineWidth=3;ctx.beginPath();ctx.arc(p.x,p.y,p.R,0,6.3);ctx.stroke()}else{ctx.fillStyle=`rgba(255,200,150,${Math.max(0,.6+p.t*2)})`;ctx.beginPath();ctx.arc(p.x,p.y,p.R*1.05,0,6.3);ctx.fill()}}
+  else if(p.k==='line'){ctx.translate(p.x,p.y);ctx.rotate(p.a);if(p.t>0){const f=1-p.t/p.T;ctx.fillStyle='rgba(255,60,40,.14)';ctx.fillRect(0,-p.W/2,p.L,p.W);ctx.fillStyle='rgba(255,80,50,.32)';ctx.fillRect(0,-p.W/2*f,p.L,p.W*f);ctx.strokeStyle='rgba(255,130,100,.85)';ctx.lineWidth=2;ctx.strokeRect(0,-p.W/2,p.L,p.W)}else{ctx.fillStyle=`rgba(255,235,200,${Math.max(0,.7+p.t*2)})`;ctx.fillRect(0,-p.W/2,p.L,p.W)}}
+  else if(p.k==='ring'){if(p.warn>0){ctx.strokeStyle='rgba(255,90,60,.6)';ctx.lineWidth=3;ctx.setLineDash([10,8]);ctx.beginPath();ctx.arc(p.x,p.y,140,0,6.3);ctx.stroke();ctx.setLineDash([])}
+    ctx.strokeStyle='rgba(255,110,70,.75)';ctx.lineWidth=p.band;ctx.beginPath();ctx.arc(p.x,p.y,Math.max(1,p.r),p.gap+p.gw,p.gap-p.gw+6.283);ctx.stroke();
+    ctx.strokeStyle='rgba(150,255,190,.55)';ctx.lineWidth=4;ctx.beginPath();ctx.arc(p.x,p.y,Math.max(1,p.r),p.gap-p.gw,p.gap+p.gw);ctx.stroke()}
+  ctx.restore()}}
+
+/* ---------- journal ---------- */
+function chrJournal(){const log=(F&&F.chr&&F.chr.log)||[];const cur=chrCur();
+  let h='<p style="opacity:.75;margin:0 0 10px">The first journey, told as a tale in five Books.</p>';
+  for(let b=1;b<=5;b++){const chs=CHR_CH.filter(c=>c.book===b);h+=`<div style="margin:12px 0 4px;color:#f2d99b;font-weight:700">Book ${CHR_ROMAN[b]} · ${CHR_BOOKS[b]}</div>`;
+    if(!chs.length){h+='<div style="opacity:.5;font-size:14px">Not yet told.</div>';continue}
+    for(const c of chs){const done=log.includes(c.id),now=cur===c;h+=`<div style="margin:6px 0;padding:8px 10px;border-radius:10px;background:${now?'#2b2412':'#1b1e2e'};border:1px solid ${now?'#ffd36b':'#2a2f48'}"><b>${c.no}. ${done||now?kbgEsc(c.n):'? ? ?'}</b>${done?' ✓':now?' · now':''}${done?`<div style="font-size:14px;opacity:.85;margin-top:4px;line-height:1.45">${kbgEsc(c.sum)}</div>`:''}</div>`}}
+  const q=chrQ();if(q)h=`<div style="padding:10px;border-radius:10px;background:#15283a;border:1px solid #7fd8ff;margin-bottom:8px"><b>Now:</b> ${kbgEsc(chrGoal())}${chrSideActive().map(s=>`<br><span style="opacity:.85">Side: ${kbgEsc(s.goal)}</span>`).join('')}</div>`+h;
+  kbgPanel('The Story So Far',h)}
+
+/* ---------- hooks ---------- */
+{const _pg=progress;progress=function(){try{if(chrActive()&&!chrCur().hold)return}catch(e){}return _pg.apply(this,arguments)}}
+{const _uq=updGate;updGate=function(dt){try{chrTick(dt);chrPatTick(dt)}catch(e){if(!CHR.err){CHR.err=1;console.error('chronicle',e)}}return _uq.apply(this,arguments)}}
+{const _gl=goLand;goLand=function(l){try{const c=chrCur();if(c&&c.hold===l&&c.land===land&&c.ready()&&!(F.chr.log||[]).includes(c.id)){F.chr.pend=l;return}}catch(e){}return _gl.apply(this,arguments)}}
+{const _qb=qBossDown;qBossDown=function(e){try{if(chrOn()&&e&&e.B&&(e.chrQ||e.B.chr)){const q=chrQ();burst(e.x,e.y,'#ffffff',60);if(q&&q.t==='boss'&&q.id===e.boss){F.chr.bk=e.boss}try{giveItem(3)}catch(x){}save();return}}catch(x){}return _qb.apply(this,arguments)}}
+{const _dsr=drawSpringRitual;drawSpringRitual=function(){const r=_dsr.apply(this,arguments);try{chrDrawWorld()}catch(e){}return r}}
+{const _ga=gateArrow;gateArrow=function(){const r=_ga.apply(this,arguments);try{chrDrawScreen()}catch(e){}return r}}
+{const _ob=objective;objective=function(){try{if(chrActive()&&F.chr.st===2&&!gate){const c=chrCur(),q=chrQ();if(q)return`Ch ${c.no} · ${chrGoal()}`}}catch(e){}return _ob.apply(this,arguments)}}
+{const _ct=chapterTick;chapterTick=function(){if(chrOn()){try{if(typeof chapCard!=='undefined')chapCard=null}catch(e){}return}return _ct.apply(this,arguments)}}
+{const _pd=playerDown;playerDown=function(){try{if(chrOn()){F.chr.n=Math.floor((F.chr.n||0)/2);CHR.hold=0;CHR.pat=[]}}catch(e){}return _pd.apply(this,arguments)}}
+{const _sn=startNew;startNew=function(sl){const r=_sn.apply(this,arguments);try{if(sl==='P'&&F&&ng===0){F.chr={i:0,s:0,n:0,st:0,log:[],side:{},sn:{}};CHR.kl=null;save()}}catch(e){}return r}}
+{const CHR_STRIP=/\s*(Defeat|Zap) \d+ (more )?creatures[^.!]*[.!]/g,CHR_HAS=/(Defeat|Zap) \d+ (more )?creatures/;const _dl=dialog;dialog=function(lines,cb){try{if(chrOn()&&Array.isArray(lines)){
+   if(typeof L!=='undefined'&&lines===L.angelDown)lines=lines.slice(0,2);
+   lines=lines.map(l=>Array.isArray(l)&&typeof l[1]==='string'&&CHR_HAS.test(l[1])?[l[0],l[1].replace(CHR_STRIP,'').trim()||'The story goes on.',l[2]]:l)}}catch(e){}return _dl.call(this,lines,cb)}}
+{const _to=toast;toast=function(m,c){try{if(chrOn()&&typeof m==='string'&&/Defeat 50 creatures to unlock the mountains/.test(m))m='Kiro wakes in the meadow. Follow the marker to Acornhollow.'}catch(e){}return _to.call(this,m,c)}}
+{const _pz=pause;pause=function(){const r=_pz.apply(this,arguments);try{const box=document.querySelector('#pauseOv .box');if(box&&chrOn()&&!document.getElementById('chrJB')){const b=document.createElement('button');b.id='chrJB';b.textContent='📖 The Story So Far';b.style.cssText='min-height:44px;margin:4px auto 8px;display:block;padding:8px 22px;border-radius:12px;border:1px solid #f2d99b;background:#231f14;color:#f2d99b;font:700 16px Fredoka,sans-serif';b.onclick=chrJournal;const hb=document.getElementById('kbgHubB');if(hb)hb.after(b);else{const h=box.querySelector('h2');if(h)h.after(b);else box.prepend(b)}}const jb=document.getElementById('chrJB');if(jb)jb.hidden=!chrOn()}catch(e){}return r}}
+/* CHRONICLE_END */
 }
 </script>
 <script>

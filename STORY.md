@@ -1,5 +1,7 @@
 # Kiro: Storm Fields — Story canon
 
+The first journey is now told as the Chronicle, a novel in five Books: see CHRONICLE.md for the Books, chapters, towns, quests and character arcs. This file stays canon for every beat.
+
 ## Kiro's wish to grow up (first run)
 
 Kiro is the smallest squirrel. He feels that his size is tied to the height of the world itself, because he is connected to it.

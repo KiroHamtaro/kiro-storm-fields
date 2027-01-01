@@ -1,5 +1,17 @@
 # Changelog
 
+## v59-qa31 (2027-01-02)
+- **The Chronicle, Books I to III.** New first-run games on Slot 1 now tell the story as a novel in Books and chapters (see CHRONICLE.md).
+  - Book I, The Smallest Squirrel (4 chapters, Forgotten Meadow and Sky Land): the towns of Acornhollow and Cloudrest.
+  - Book II, What the Blind Hear (5 chapters, Dark Land and Blossom Field): Mosshollow, where blind Nell lives, and the Lotus Temple, where a fox offers to make Kiro tall.
+  - Book III, The Dragon Made of Stone (3 chapters, Hell Land): Ashforge, the town that forges Hell's chains, where Kiro spends his precious water on a child turning to stone.
+  - Each chapter has a chapter card with an epigraph, an opening scene, villagers, main quests (talk, gather, defend, reach, boss), side quests and a closing scene. The classic beats (the Sky Key, Aurelith, the Guardian Angel, Vaelzareth, the Slime King, the sacred spring, Dravoryn, the Demon Lord) now wait until each chapter's quests are done.
+- New boss: Bramblejaw, the Thorn Badger. The Storm Roc now guards the Sky Key.
+- Hard but fair: in the Chronicle, bosses telegraph three attacks (red marks, lanes and rings with a safe gap) that each cost a quarter of Kiro's health. Towns are safe and heal. Fainting halves the current quest's progress.
+- The Story So Far: a journal in the pause menu with each finished chapter's summary and the current goals.
+- Books IV and V (from the dry spring to the Celebration Garden) still play at the classic pace for now.
+- Older saves and New Game+ keep the classic pacing.
+
 ## v59-qa30 (2027-01-01)
 - Pause screen: the hero names under the figures now use the dialogue colours. Vaelzareth is dark red, Dravoryn purple, Nyxara pink.
 - Boss fights: the status chips (Burn, Sealed, TAP to finish) now sit above the boss name, instead of sliding under the bottom-left buttons and the "boss ready" badge.
