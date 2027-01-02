@@ -1,5 +1,8 @@
 # Changelog
 
+## v59-qa35a (2027-01-02)
+- QA: the first-time "Red on the ground" tip in the Bramblejaw fight showed twice (as "×2"); it now shows once. App cache v59-qa35a. All tiers pass.
+
 ## v59-qa35 (2027-01-02)
 First five minutes, tested by playing as a brand-new buyer on a phone and on PC:
 - **Playing within about 10 seconds** on every device. The opening is now 5 lines (narrator, the two hands, the Voice and the three seeds, Kiro waking) instead of a long cinematic and about 20 lines on PC. Chapter 1 opens in 3 lines; the Measuring Willow scene became the first walk-to quest.
