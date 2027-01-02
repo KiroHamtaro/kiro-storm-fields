@@ -182,7 +182,7 @@ body.cine .u5row,body.cine #pauseBtn,body.cine .hud,body.cine .ctrl,body.cine .u
 <div class="ov" id="startOv">
   <div class="box">
     <h1>Kiro: Before the Gods</h1>
-    <p>You are Kiro, a one-year-old lightning squirrel who has forgotten that he is the First Creation. Defeat creatures to grow, gather three legendary companions and face the Seneschal.</p>
+    <p>A tiny lightning squirrel who only says "Kyu" wants, more than anything, to be bigger. Zap through hordes, make three legendary friends, and find out what size really means. A story in five Books.</p>
     <div class="mm" id="mMain">
       <button class="go" id="mNew">New Game</button>
       <button class="go alt" id="mCont">Continue<small id="mContI"></small></button>
@@ -1510,11 +1510,8 @@ const WITNESS='? ? ?',WITNESS_GOLD='#f2d99b';
 // ? ? ? is the narrator. It grows more aware of the player with each New Game+.
 function narratorIntro(n){const W=t=>[WITNESS,t,WITNESS_GOLD];let h=12;try{h=new Date().getHours()}catch(e){}
  const when=h<5?'the middle of the night':h<12?'morning':h<18?'afternoon':h<22?'evening':'late';
- if(!n)return[W("Every story needs someone to tell it. For this one, that someone is me."),
-  W("No, you won't need my name. Names are for the ones inside the story. I am only the one holding the page."),
-  W("This is the tale of a very small squirrel who wanted, more than anything in the world, to be more than small... to matter."),
-  W("He doesn't know I'm watching. Squirrels rarely do."),
-  W("Shall we begin? Quietly, now. He's about to wake.")];
+ if(!n)return[W("This is the tale of a very small squirrel who wanted, more than anything in the world, to be more than small... to matter."),
+  W("He doesn't know I'm watching. Shall we begin? Quietly, now. He's about to wake.")];
  if(n===1)return[W("Hello again."),
   W("You've been here before, haven't you? I can tell. The way you paused just now, before pressing on."),
   W("You may find my voice familiar. That's all right. I find you familiar too, and you haven't said a single word."),
@@ -9176,7 +9173,7 @@ var navFrameOk=false,navErr='';
   if(!navFrameOk&&state==='play'&&!dlg){try{const ot=objTarget();if(ot){ctx.save();ctx.setTransform(DPR,0,0,DPR,0,0);ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';ctx.filter='none';ctx.shadowBlur=0;try{drawNavHud(ot)}finally{ctx.restore()}}}catch(e){navErr=String(e).slice(0,120)}}
   if(ex)throw ex}}
 /* BUILD_TAG_V1: the pause menu shows which build is running, so an old cached copy is easy to spot */
-var KIRO_BUILD='v59-qa34';
+var KIRO_BUILD='v59-qa35';
 {const _pzB=pause;pause=function(){const r=_pzB.apply(this,arguments);try{let t=document.getElementById('buildTag');const ov=document.getElementById('pauseOv');if(ov&&!t){t=document.createElement('p');t.id='buildTag';t.style.cssText='margin:6px 0 0;font-size:11px;opacity:.55;text-align:center';const ms=document.getElementById('msRow');(ms&&ms.parentNode===ov.firstElementChild?ms:null);(ms?ms.after(t):ov.appendChild(t))}if(t)t.textContent='Build '+KIRO_BUILD+(navErr?' · arrow note: '+navErr:'')}catch(e){}return r}}
 
 /* NAV_CLEAR_V1: a target only counts as "on screen" when no button or card covers it */
@@ -12304,7 +12301,7 @@ const CHR_TOWNS={
  highfold:{n:'Highfold, a thousand years ago',at:[260,-160],roof:'#8aa0c0',wall:'#f4f0ff',npc:[['Wren','shepherd2',CHC.WR],['Gran Moira','shepherd',CHC.MO]]},
  willow:{n:'Acornhollow',at:[260,-160],roof:'#8a5a2a',wall:'#c9a676',ring:1,npc:[['Old Bramble','hedgehog',CHC.BR],['Tuck','squirrel',CHC.TK],['Marigold','mole',CHC.MG],['Cirra','shepherd',CHC.CI],['Wisp','shepherd2',CHC.WI],['Brother Halo','angel',CHC.HA],['Keeper Ysolde','keeper',CHC.YS],['Nell','child',CHC.NL],['Koyu','fox',CHC.KY],['Abbess Plum','abbess',CHC.PL],['Cinder','imp',CHC.CN],['Forgemaster Varka','smith',CHC.VA]]},
  lotus:{n:'Lotus Temple',at:[260,-160],roof:'#c0392b',wall:'#f3e2c8',style:'temple',npc:[['Abbess Plum','abbess',CHC.PL],['Koyu','fox',CHC.KY],['Big Bo','oni',CHC.BO]]}};
-Object.assign(BOSS,{bramblejaw:{cat:'quest',chr:1,n:'Bramblejaw, the Thorn Badger',s:'Bramblejaw',art:'beast',pal:['#2a2016','#6a5030','#c8e078'],R:92,hx:7,ka:8,km:0,ab:['rain','nova','summon'],sum:'sprout'}});
+Object.assign(BOSS,{bramblejaw:{cat:'quest',chr:1,n:'Bramblejaw, the Thorn Badger',s:'Bramblejaw',art:'beast',pal:['#2a2016','#6a5030','#c8e078'],R:92,hx:3.5,ka:0,km:0,ab:['nova'],sum:'sprout'}});
 const CK=CHC.K,NRc=CHC.N;
 const CHR_CH=[
  /* ---------------- BOOK I: THE SMALLEST SQUIRREL ---------------- */
@@ -12312,15 +12309,19 @@ const CHR_CH=[
   ready:()=>land==='meadow',
   epi:'Every morning, the kits of Acornhollow measured themselves against the old willow. Every morning, one notch stayed exactly where it was.',
   open:[['','Over the hill, smoke curls from a ring of round doors dug into the willow roots: Acornhollow, where Kiro was found as a tiny kit, asleep in a flower with lightning in his ears.',NRc],
-   ['Kiro','Kyu! (Kiro sprints home. It is measuring morning, and today, he is certain, is the day.)',CK],
-   ['','The Measuring Willow leans over the village square. Its bark is covered in little notches, one for every kit, climbing year after year.',NRc],
-   ['Tuck','Look who it is! Thimble! Go on then, stand against it. Maybe the tree shrank.',CHC.TK],
-   ['Kiro','Kyu. (Kiro stands very straight. He stands on tiptoe. He is caught standing on tiptoe.)',CK],
-   ['Old Bramble','Heels down, little spark. The willow only measures what is true. ...Same as last spring. Same as the spring before.',CHC.BR],
-   ['Kiro','Kyu... (His ears droop until they are exactly the height of his notch.)',CK],
-   ['Old Bramble','Now, now. You know what my grandmother used to say? The wind carries the small ones farthest.',CHC.BR],
-   ['Old Bramble','Come and find me when you have finished sulking. I have been meaning to tell you about the High Wind.',CHC.BR]],
-  q:[{t:'talk',who:'Old Bramble',goal:'Talk to Old Bramble in Acornhollow',lines:[
+   ['Kiro','Kyu! (It is measuring morning. Today, Kiro is certain, is the day.)',CK],
+   ['Old Bramble','There you are, little spark! Come to the Measuring Willow. Everyone is waiting.',CHC.BR]],
+  q:[{t:'kill',n:5,goal:'Zap the thorn-slimes in the flowerbed',say:[
+    ['Kiro','Kyu! (Thorn-slimes in the flowerbed again! Kiro\'s ears crackle. Walk near them and his lightning does the rest.)',CK]],done:[
+    ['','Zap, zap, zap. Kiro\'s lightning leaps out on its own, the way it always does when something threatens the meadow.',NRc]]},
+   {t:'go',at:'willow',name:'the Measuring Willow',goal:'Go to the Measuring Willow in Acornhollow',lines:[
+    ['','The Measuring Willow leans over the village square. Its bark is covered in little notches, one for every kit, climbing year after year.',NRc],
+    ['Tuck','Look who it is! Thimble! Go on then, stand against it. Maybe the tree shrank.',CHC.TK],
+    ['Kiro','Kyu. (Kiro stands very straight. He stands on tiptoe. He is caught standing on tiptoe.)',CK],
+    ['Old Bramble','Heels down, little spark. The willow only measures what is true. ...Same as last spring. Same as the spring before.',CHC.BR],
+    ['Kiro','Kyu... (His ears droop until they are exactly the height of his notch.)',CK],
+    ['Old Bramble','Now, now. You know what my grandmother used to say? The wind carries the small ones farthest. Come and talk to me. I have been meaning to tell you about the High Wind.',CHC.BR]]},
+   {t:'talk',who:'Old Bramble',goal:'Talk to Old Bramble',lines:[
     ['Old Bramble','Once a year the High Wind comes down off the Sky Mountains and turns straight back up again. Tonight is that night.',CHC.BR],
     ['Old Bramble','When I was a young hedgehog we rode it on leaf-kites, up past the clouds to the roots of the mountains. Nobody has dared in thirty years.',CHC.BR],
     ['Kiro','Kyu?! (Past the clouds? Where the mountains are? Where things get TALL?)',CK],
@@ -12329,7 +12330,7 @@ const CHR_CH=[
    {t:'kill',n:45,goal:'Drive the thorn-slimes away from the seed store',done:[
     ['Old Bramble','Ha! Look at them run. Small, fast and full of lightning. You would make a terrible acorn and an excellent guard.',CHC.BR],
     ['','Kiro is sure he grew a little during that fight. He checks. He did not.',NRc]]},
-   {t:'get',n:5,item:'silk-leaf',col:'#c8f59a',band:[650,1500],goal:'Gather silk-leaves from the silkwood',say:[
+   {t:'get',n:5,item:'silk-leaf',col:'#c8f59a',band:[420,1000],goal:'Gather silk-leaves from the silkwood',say:[
     ['Old Bramble','Silk-leaves grow where the meadow turns into woods. They shine a little in the evening, as if they know they are special.',CHC.BR]],done:[
     ['Kiro','Kyu! (Five silk-leaves, stacked, smoothed and counted three times.)',CK]]},
    {t:'talk',who:'Marigold',goal:'Ask Marigold the mole for kite string',lines:[
@@ -12353,7 +12354,7 @@ const CHR_CH=[
     offer:[['Tuck','Bet you won\'t touch the Old Lightning Tree. It\'s where lightning lives. Touch it and your fur stands up for a week.',CHC.TK],['Kiro','Kyu. (Kiro\'s fur is already standing up. It always is. He is not worried.)',CK]],
     arrive:[['','The Old Lightning Tree is split down the middle and black as night. When Kiro touches it, it hums, and his fur crackles back.',NRc],['','Deep inside the trunk, something answers: a tiny spark that feels like hello.',NRc]],
     done:[['Tuck','You actually DID it? Your fur... okay, it looks exactly the same. That\'s not fair.',CHC.TK],['Tuck','...Fine. You\'re brave, Thimble. Braver than me. Don\'t tell anyone I said that.',CHC.TK],['Kiro','Kyu! (Kiro tells everyone.)',CK]]},
-   {id:'glow',who:'Marigold',t:'get',n:6,item:'glowcap',col:'#7fd8ff',band:[400,1200],goal:'Gather glowcaps for Marigold\'s lanterns',give:3,
+   {id:'glow',who:'Marigold',t:'get',n:6,item:'glowcap',col:'#7fd8ff',band:[400,1000],goal:'Gather glowcaps for Marigold\'s lanterns',give:3,
     offer:[['Marigold','Dark comes early under the roots, and my old eyes want lanterns. Six glowcaps, please: the blue mushrooms that light up when you sing to them.',CHC.MG],['Kiro','Kyu~ (Kiro practises singing. Three sparrows leave.)',CK]],
     done:[['Marigold','Six! Acornhollow will glow tonight. When you fly, look down: we will be the little blue lights.',CHC.MG]]}],
   close:[['','The High Wind arrives all at once, like the whole sky breathing in.',NRc],
@@ -13177,7 +13178,8 @@ function chrFinish(c){F.chr.log=F.chr.log||[];if(!F.chr.log.includes(c.id))F.chr
   if(c.end)chrCard(c,true);
   try{if(c.onDone)c.onDone()}catch(e){}
   const dest=(to&&chrHere(c))?to:pend;if(dest){gate=null;trans={t:0,to:dest,sw:false}}}
-function chrStart(c){F.chr.st=1;F.chr.s=0;F.chr.n=0;CHR.hold=0;CHR.saidAt=-1;save();chrCard(c);CHR.busy=true;chrSay(c.open,()=>{CHR.busy=false;F.chr.st=2;save();if(CHR_TOWNS[c.town]&&c.q.some(q=>q.t==='talk'))toast(`${CHR_TOWNS[c.town].n}: people with ! want to talk to you.`,'#ffe9a0')})}
+function chrFirstZap(){try{const T=chrTownPos();for(let i=0;i<5;i++){const a=Math.atan2(T.y-P.y,T.x-P.x)+Math.PI+(i-2)*.55,d=95+i*12;const x=P.x+Math.cos(a)*d,y=P.y+Math.sin(a)*d;spawnAt(clamp(x,60,WORLD-60),clamp(y,60,WORLD-60),'slime',0)}}catch(e){}}
+function chrStart(c){if(c.id==='c1')setTimeout(chrFirstZap,50);F.chr.st=1;F.chr.s=0;F.chr.n=0;CHR.hold=0;CHR.saidAt=-1;save();chrCard(c);CHR.busy=true;chrSay(c.open,()=>{CHR.busy=false;F.chr.st=2;save();if(CHR_TOWNS[c.town]&&c.q.some(q=>q.t==='talk'))toast(`${CHR_TOWNS[c.town].n}: people with ! want to talk to you.`,'#ffe9a0')})}
 function chrTick(dt){if(!chrOn()){CHR.kl=null;return}
   const tot=(P.k||0)+(O.k||0)+(G.k||0)+(D.k||0);if(CHR.kl==null||!isFinite(tot))CHR.kl=tot;let dk=tot-CHR.kl;CHR.kl=tot;if(!(dk>0&&dk<5000))dk=0;
   const c=chrCur();if(!c||!chrHere(c)||!c.ready())return;
@@ -13206,8 +13208,9 @@ function chrTick(dt){if(!chrOn()){CHR.kl=null;return}
   if(q.t==='go'){const p=chrPt(q.at);if(Math.hypot(P.x-p.x,P.y-p.y)<120){CHR.busy=true;chrSay(q.lines,()=>{CHR.busy=false;chrAdv()})}return}
   if(q.t==='kill'){F.chr.n=(F.chr.n||0)+dk;if(F.chr.n>=q.n){F.chr.n=q.n;save();fin()}return}
   if(q.t==='get'){chrSpawnItems('m',q.n,q.col,q.band,q.item,F.chr.n||0);for(const it of CHR.items)if(it.q==='m'&&!it.got&&Math.hypot(P.x-it.x,P.y-it.y)<P.r+30){it.got=true;F.chr.n=(F.chr.n||0)+1;burst(it.x,it.y,q.col,18);toast(`${q.item} ${F.chr.n}/${q.n}`,q.col);save()}if(F.chr.n>=q.n)fin();return}
-  if(q.t==='boss'){if(F.chr.bk===q.id){F.chr.bk=null;save();fin();return}const p=chrPt(q.at);if(!enemies.some(e=>e.boss===q.id&&!e.dead)&&Math.hypot(P.x-p.x,P.y-p.y)<950){const b=spawnBoss(q.id,p.x,p.y);if(b)b.chrQ=1;toast(`${BOSS[q.id].n} wakes up!`,'#ff8a6a')}return}
-  if(q.t==='hold'){const p=chrPt(q.at),inside=Math.hypot(P.x-p.x,P.y-p.y)<170;if(inside){CHR.hold+=dt;CHR.spawnT-=dt;if(CHR.spawnT<=0&&enemies.length<140){CHR.spawnT=.7;for(let i=0;i<2;i++){const a=Math.random()*6.283,r=520+Math.random()*200;spawnAt(clamp(p.x+Math.cos(a)*r,60,WORLD-60),clamp(p.y+Math.sin(a)*r,60,WORLD-60),pick(LANDS[land].e),rollK(p.x,p.y))}}}
+  if(q.t==='boss'){if(F.chr.bk===q.id){F.chr.bk=null;F.chr.bhp=null;save();fin();return}const p=chrPt(q.at);const live=enemies.find(e=>e.boss===q.id&&!e.dead);if(live){if((F.chr.i||0)<1&&Math.hypot(live.x-P.x,live.y-P.y)<700){try{damage(live,live.max*.03*dt,P,true)}catch(e){}}F.chr.bhp=Math.max(.05,live.hp/live.max);F.chr.bhpId=q.id}
+    else if(Math.hypot(P.x-p.x,P.y-p.y)<950){const b=spawnBoss(q.id,p.x,p.y);if(b){b.chrQ=1;if(F.chr.bhpId===q.id&&F.chr.bhp>0&&F.chr.bhp<1){b.hp=b.max*F.chr.bhp;toast(`${BOSS[q.id].s||BOSS[q.id].n} is still hurt from your last fight.`,'#ffd36b')}else toast(`${BOSS[q.id].n} wakes up!`,'#ff8a6a')}}return}
+  if(q.t==='hold'){const p=chrPt(q.at),inside=Math.hypot(P.x-p.x,P.y-p.y)<170;if(inside){CHR.hold+=dt;CHR.spawnT-=dt;const ci=F.chr.i||0,iv=ci<1?1.3:ci<4?.9:.7,nn=ci<4?1:2,cap=ci<1?26:ci<4?60:140;if(CHR.spawnT<=0&&enemies.filter(e=>!e.dead).length<cap){CHR.spawnT=iv;for(let i=0;i<nn;i++){const a=Math.random()*6.283,r=520+Math.random()*200;let kk=rollK(p.x,p.y);if(ci<4)kk=Math.min(kk,Math.floor((P.k||0)*.5));spawnAt(clamp(p.x+Math.cos(a)*r,60,WORLD-60),clamp(p.y+Math.sin(a)*r,60,WORLD-60),pick(LANDS[land].e),kk)}}}
     if(CHR.hold>=q.s){CHR.hold=0;fin()}return}}
 function chrNpcBusy(who){const q=chrQ();return !!(q&&q.t==='talk'&&q.who===who)}
 function chrMark(who){const q=chrQ();if(q&&q.t==='talk'&&q.who===who)return'!';for(const sq of chrSides()){if(sq.who!==who)continue;const st=(F.chr.side||{})[sq.id];if(st==null&&!chrNpcBusy(who))return'!';if(st===2)return'?'}return''}
@@ -13261,11 +13264,13 @@ function chrDrawScreen(){if(!chrOn())return;const c=chrCur();if(!c||!chrHere(c)|
   if(!gate&&!dlg){const t=chrTarget();if(t)chrArrowTo(t,'', '#ffd36b')}}
 
 /* ---------- boss patterns: marks, lines and rings ---------- */
-function chrHit(pct,what){if(P.sgInv>0||state!=='play')return;const m=pMax();const amt=m*pct;P.hp-=amt;P.hit=.2;shake=Math.min(12,shake+6);ftext(P.x,P.y-P.r-10,Math.round(amt),'#ff5a5a');texts.push({x:P.x,y:P.y-P.r-34,v:what,t:.9,c:'#ffb0a0'});if(P.hp<=0){P.hp=0;playerDown()}}
+function chrHit(pct,what){if(P.sgInv>0||state!=='play')return;const ci=(F.chr&&F.chr.i)||0;if(ci<1)pct*=.6;else if(ci<4)pct*=.8;const m=pMax();const amt=m*pct;P.hp-=amt;P.hit=.2;shake=Math.min(12,shake+6);ftext(P.x,P.y-P.r-10,Math.round(amt),'#ff5a5a');texts.push({x:P.x,y:P.y-P.r-34,v:what,t:.9,c:'#ffb0a0'});if(P.hp<=0){P.hp=0;playerDown()}}
 function chrPatTick(dt){if(!chrOn()){CHR.pat=[];return}if(state!=='play'||dlg)return;
   for(const e of enemies){if(!e.boss||e.dead||e.boss==='father'||e.boss==='shadow'||String(e.boss).startsWith('field_'))continue;if(Math.hypot(e.x-P.x,e.y-P.y)>1100)continue;
-    if(e.chrT==null)e.chrT=3.5;e.chrT-=dt;if(e.chrT>0)continue;const low=e.hp<e.max*.5;e.chrT=(low?3.4:4.8)+Math.random()*1.2;const r=Math.random();
-    if(r<.4){const n=low?5:3;for(let i=0;i<n;i++){const a=Math.random()*6.283,d=i===0?0:110+Math.random()*120;CHR.pat.push({k:'mark',x:P.x+Math.cos(a)*d,y:P.y+Math.sin(a)*d,R:88,t:1.15,T:1.15})}}
+    const ci=F.chr.i||0,tier=ci<1?0:ci<3?1:2;/* 0: Chapter 1 teaches marks only; 1: rest of Book I adds lanes; 2: everything */
+    if(e.chrT==null)e.chrT=tier?3.5:4.5;e.chrT-=dt;if(e.chrT>0)continue;const low=e.hp<e.max*.5;e.chrT=(tier===0?6.5:low?3.4:4.8)+Math.random()*1.2;let r=Math.random();if(tier===0)r=0;else if(tier===1)r=r*.72;
+    if(!F.chr.tipP){F.chr.tipP=1;save();toast('Red on the ground = a big attack is coming. Step out of it!','#ff8a6a');toast('Red on the ground = a big attack is coming. Step out of it!','#ff8a6a')}
+    if(r<.4){const n=tier===0?1:low?5:3,fz=tier===0?1.6:1.15;for(let i=0;i<n;i++){const a=Math.random()*6.283,d=i===0?0:110+Math.random()*120;CHR.pat.push({k:'mark',x:P.x+Math.cos(a)*d,y:P.y+Math.sin(a)*d,R:88,t:fz,T:fz})}}
     else if(r<.72){const a=Math.atan2(P.y-e.y,P.x-e.x);CHR.pat.push({k:'line',x:e.x,y:e.y,a,W:84,L:1600,t:1,T:1});if(low){CHR.pat.push({k:'line',x:e.x,y:e.y,a:a+.5,W:84,L:1600,t:1.3,T:1.3})}}
     else{CHR.pat.push({k:'ring',x:e.x,y:e.y,r:0,sp:430,band:38,gap:Math.atan2(P.y-e.y,P.x-e.x)+(Math.random()<.5?1:-1)*(.9+Math.random()*1.4),gw:.55,t:2.8,T:2.8,hit:false,warn:.7})}}
   for(const p of CHR.pat){p.t-=dt;
@@ -13292,20 +13297,38 @@ function chrJournal(){const log=(F&&F.chr&&F.chr.log)||[];const cur=chrCur();
 
 /* ---------- hooks ---------- */
 {const _pg=progress;progress=function(){try{if(chrActive()&&!chrCur().hold)return;if(chrOn()&&F.chr.i>=CHR_CH.length&&land==='meadow'&&F.n4&&F.n4.done)return}catch(e){}return _pg.apply(this,arguments)}}
-{const _uq=updGate;updGate=function(dt){try{chrTick(dt);chrPatTick(dt)}catch(e){if(!CHR.err){CHR.err=1;console.error('chronicle',e)}}return _uq.apply(this,arguments)}}
+{const _uq=updGate;updGate=function(dt){try{chrTick(dt);chrPatTick(dt);chrFinishHelp(dt)}catch(e){if(!CHR.err){CHR.err=1;console.error('chronicle',e)}}return _uq.apply(this,arguments)}}
 {const _gl=goLand;goLand=function(l){try{const c=chrCur();if(c&&c.hold===l&&chrHere(c)&&c.ready()&&!(F.chr.log||[]).includes(c.id)){F.chr.pend=l;return}}catch(e){}return _gl.apply(this,arguments)}}
 {const _qb=qBossDown;qBossDown=function(e){try{if(chrOn()&&e&&e.B&&(e.chrQ||e.B.chr)){const q=chrQ();burst(e.x,e.y,'#ffffff',60);if(q&&q.t==='boss'&&q.id===e.boss){F.chr.bk=e.boss}try{giveItem(3)}catch(x){}save();return}}catch(x){}return _qb.apply(this,arguments)}}
 {const _dsr=drawSpringRitual;drawSpringRitual=function(){const r=_dsr.apply(this,arguments);try{chrDrawWorld()}catch(e){}return r}}
 {const _ga=gateArrow;gateArrow=function(){const r=_ga.apply(this,arguments);try{chrDrawScreen()}catch(e){}return r}}
-{const _ob=objective;objective=function(){try{if(chrActive()&&F.chr.st===2&&!gate){const c=chrCur(),q=chrQ();if(q)return`Ch ${c.no} · ${chrGoal()}`}}catch(e){}return _ob.apply(this,arguments)}}
+{const _ob=objective;objective=function(){try{if(chrActive()&&!gate){const c=chrCur(),q=chrQ();if(q)return`Ch ${c.no} · ${chrGoal()}`;return`Ch ${c.no} · ${c.n}`}}catch(e){}return _ob.apply(this,arguments)}}
 {const _ct=chapterTick;chapterTick=function(){if(chrOn()){try{if(typeof chapCard!=='undefined')chapCard=null}catch(e){}return}return _ct.apply(this,arguments)}}
-{const _pd=playerDown;playerDown=function(){try{if(chrOn()){F.chr.n=Math.floor((F.chr.n||0)/2);CHR.hold=0;CHR.pat=[]}}catch(e){}return _pd.apply(this,arguments)}}
-{const _sn=startNew;startNew=function(sl){const r=_sn.apply(this,arguments);try{if(sl==='P'&&F&&ng===0){F.chr={i:0,s:0,n:0,st:0,log:[],side:{},sn:{}};CHR.kl=null;save()}}catch(e){}return r}}
+{const _pd=playerDown;playerDown=function(){try{save()}catch(e){}const k0=P.k,early=chrOn()&&(F.chr.i||0)<1;if(early){const h0=CHR.hold;const r=_pd.apply(this,arguments);try{P.k=Math.max(P.k,k0);const q=chrQ();if(q&&(q.t==='boss'||q.t==='hold'))CHR.tipF=1;CHR.pat=[];CHR.hold=h0}catch(e){}return r}try{if(chrOn()){F.chr.n=Math.floor((F.chr.n||0)/2);CHR.hold=0;CHR.pat=[];const q=chrQ();if(q&&(q.t==='boss'||q.t==='hold'))CHR.tipF=1}}catch(e){}return _pd.apply(this,arguments)}}
+{const _hd=hud;hud=function(){const r=_hd.apply(this,arguments);try{const on=chrOn(),early=on&&(F.chr.i||0)<2;const sb=$('sub');if(sb)sb.style.display=early?'none':'';for(const [id,h] of [['budO',O],['budG',G],['budD',D]]){const el=$(id);if(el)el.style.display=(on&&!h.on)?'none':''}if(CHR.tipF&&state==='play'){CHR.tipF=0;toast(chrQ()&&chrQ().t==='hold'?'Tip: stay inside the ring; towns heal you if you need a breather.':'Tip: step out of red circles and lanes before they flash. Bosses always warn you first.','#ffd36b')}}catch(e){}return r}}
+{const _sn=startNew;startNew=function(sl){const r=_sn.apply(this,arguments);try{if(sl==='P'&&F&&ng===0){F.chr={i:0,s:0,n:0,st:0,log:[],side:{},sn:{}};CHR.kl=null;save();
+  if(chrOn()){/* FTUE_OPEN_V1: playing within 20 seconds on every device: no long cinematic, six lines, then the chapter */
+    if(cine){cine=null;cineEnd=null;document.body.classList.remove('cine');try{$('cineSkip').hidden=true}catch(e){}}
+    dlg=null;dlgQ.length=0;try{$('dlgOv').hidden=true}catch(e){}state='play';prev=performance.now();
+    dialog([...narratorIntro(0),['','Darkness. For a moment, two hands hold Kiro in it, one black and one white. Then they let go.','#e8e0ff'],
+      ['A Voice','Little spark... wake up. Three seeds of mine are scattered across the lands. Find them, and you will find me.','#fff6c8'],
+      ['Kiro','Kyu...? (Kiro blinks awake in a meadow of flowers. Nobody is there. His ears crackle with lightning.)','#5fe6ff']])}}}catch(e){}return r}}
 {const CHR_STRIP=/\s*(Defeat|Zap) \d+ (more )?creatures[^.!]*[.!]/g,CHR_HAS=/(Defeat|Zap) \d+ (more )?creatures/;const _dl=dialog;dialog=function(lines,cb){try{if(chrOn()&&Array.isArray(lines)){
    if(typeof L!=='undefined'&&lines===L.angelDown)lines=lines.slice(0,2);
    lines=lines.map(l=>Array.isArray(l)&&typeof l[1]==='string'&&CHR_HAS.test(l[1])?[l[0],l[1].replace(CHR_STRIP,'').trim()||'The story goes on.',l[2]]:l)}}catch(e){}return _dl.call(this,lines,cb)}}
 {const _to=toast;toast=function(m,c){try{if(chrOn()&&typeof m==='string'&&/Defeat 50 creatures to unlock the mountains/.test(m))m='Kiro wakes in the meadow. Follow the marker to Acornhollow.'}catch(e){}return _to.call(this,m,c)}}
 {const _pz=pause;pause=function(){const r=_pz.apply(this,arguments);try{const box=document.querySelector('#pauseOv .box');if(box&&chrOn()&&!document.getElementById('chrJB')){const b=document.createElement('button');b.id='chrJB';b.textContent='📖 The Story So Far';b.style.cssText='min-height:44px;margin:4px auto 8px;display:block;padding:8px 22px;border-radius:12px;border:1px solid #f2d99b;background:#231f14;color:#f2d99b;font:700 16px Fredoka,sans-serif';b.onclick=chrJournal;const hb=document.getElementById('kbgHubB');if(hb)hb.after(b);else{const h=box.querySelector('h2');if(h)h.after(b);else box.prepend(b)}}const jb=document.getElementById('chrJB');if(jb)jb.hidden=!chrOn()}catch(e){}return r}}
+
+/* FTUE_TUNE_V1: Book I bosses (the free demo) are sized to Kiro's damage so each fight lasts about a minute, not ten */
+const CHR_BOSS_CAP={bramblejaw:5,stormroc:13,angel:100};
+{const _sb=spawnBoss;spawnBoss=function(id){const b=_sb.apply(this,arguments);try{if(b&&chrOn()&&(F.chr.i||0)<4&&CHR_BOSS_CAP[id]&&(typeof kbgDiff!=='function'||kbgDiff()==='normal'||!kbgDiff())){const cap=Math.max(500,pDmg()*CHR_BOSS_CAP[id]);if(b.max>cap){b.max=cap;b.hp=cap}}}catch(e){}return b}}
+{const _hp=hurtP;hurtP=function(a,e){try{if(chrOn()&&(F.chr.i||0)<1&&typeof a==='number'){const q=chrQ();if(e&&e.boss)a*=.25;else if(q&&(q.t==='boss'||q.t==='hold'))a*=.4}}catch(x){}return _hp.call(this,a,e)}}
+
+/* FTUE_FINISH_V1: new players don't know bosses wait for a tap. Tell them, and in Book I finish it for them after a while */
+function chrFinishHelp(dt){try{if(typeof fbReadyList!=='function'||state!=='play'||dlg)return;const L=fbReadyList();if(!L.length){CHR.fbT=0;return}
+  CHR.fbT=(CHR.fbT||0)+dt;CHR.fbH=(CHR.fbH||0)-dt;
+  if(CHR.fbT>1.2&&CHR.fbH<=0){CHR.fbH=4;toast('👆 TAP THE BOSS for the FINAL BLOW!','#ffe7a0')}
+  if(chrOn()&&(F.chr.i||0)<4&&CHR.fbT>9&&typeof fbFinish==='function'){CHR.fbT=0;fbFinish(L[0])}}catch(e){}}
 /* CHRONICLE_END */
 }
 </script>

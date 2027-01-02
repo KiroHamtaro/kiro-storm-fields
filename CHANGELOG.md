@@ -1,5 +1,16 @@
 # Changelog
 
+## v59-qa35 (2027-01-02)
+First five minutes, tested by playing as a brand-new buyer on a phone and on PC:
+- **Playing within about 10 seconds** on every device. The opening is now 5 lines (narrator, the two hands, the Voice and the three seeds, Kiro waking) instead of a long cinematic and about 20 lines on PC. Chapter 1 opens in 3 lines; the Measuring Willow scene became the first walk-to quest.
+- **Zapping in the first minute:** Chapter 1 starts with 5 thorn-slimes right next to Kiro and a one-line hint that walking near them is enough.
+- **Bosses tell you to finish them:** "TAP THE BOSS for the FINAL BLOW!" appears when a boss is waiting for its final blow. In Book I (the demo) the blow lands on its own after a few seconds if you don't tap.
+- **Book I bosses sized to a new player:** Bramblejaw, the Storm Roc and the Guardian Angel have their health set from Kiro's damage, so each fight takes about a minute instead of many. Bramblejaw no longer summons, hits softer, tires over time and only uses red marks (with a first-time hint); lanes arrive in Chapter 2 and rings in Book II.
+- **Fainting in Chapter 1 costs nothing:** you keep your kills and defend-quest progress, and a boss you hurt stays hurt.
+- **Calmer Chapter 1 defence** (fewer, weaker creatures) and silk-leaves closer to town.
+- **Cleaner early screen:** the long stat line and the companion "where to find" buttons are hidden until they matter.
+- The start menu now pitches the game instead of spoiling it.
+
 ## v59-qa34 (2027-01-02)
 - The Chronicle, Book V: a new chapter, **The Hollow He Never Looked For**. When Nyxara's Act reaches Ashgrim's Hollow, Dravoryn finds the grave of the teacher he sent away: "The one who used to sit with the eggs, little ember. If he had not, I would never have known how to sit with you." Book V now has 5 chapters (26 in all).
 - Chapters that a save has already passed are skipped cleanly.
