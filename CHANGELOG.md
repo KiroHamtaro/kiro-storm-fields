@@ -1,5 +1,9 @@
 # Changelog
 
+## v59-qa36 (2027-01-02)
+- **No boss fight drags:** in the Chronicle, every boss watches how fast the party is really hurting it (gear, forms and friends included). If the fight is on course to run past about 3 minutes, its remaining health shrinks so the rest of the fight takes a fair time. It never makes a boss tougher. Scripted fights (the Masked Host, the Father, the Shadow) keep their own rules.
+- A story-text check across all 591 Chronicle lines: Kiro only ever says "Kyu (meaning)", no line is too long, and every speaker has a colour.
+
 ## v59-qa35a (2027-01-02)
 - QA: the first-time "Red on the ground" tip in the Bramblejaw fight showed twice (as "×2"); it now shows once. App cache v59-qa35a. All tiers pass.
 

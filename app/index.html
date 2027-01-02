@@ -9176,7 +9176,7 @@ var navFrameOk=false,navErr='';
   if(!navFrameOk&&state==='play'&&!dlg){try{const ot=objTarget();if(ot){ctx.save();ctx.setTransform(DPR,0,0,DPR,0,0);ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';ctx.filter='none';ctx.shadowBlur=0;try{drawNavHud(ot)}finally{ctx.restore()}}}catch(e){navErr=String(e).slice(0,120)}}
   if(ex)throw ex}}
 /* BUILD_TAG_V1: the pause menu shows which build is running, so an old cached copy is easy to spot */
-var KIRO_BUILD='v59-qa35a';
+var KIRO_BUILD='v59-qa36';
 {const _pzB=pause;pause=function(){const r=_pzB.apply(this,arguments);try{let t=document.getElementById('buildTag');const ov=document.getElementById('pauseOv');if(ov&&!t){t=document.createElement('p');t.id='buildTag';t.style.cssText='margin:6px 0 0;font-size:11px;opacity:.55;text-align:center';const ms=document.getElementById('msRow');(ms&&ms.parentNode===ov.firstElementChild?ms:null);(ms?ms.after(t):ov.appendChild(t))}if(t)t.textContent='Build '+KIRO_BUILD+(navErr?' · arrow note: '+navErr:'')}catch(e){}return r}}
 
 /* NAV_CLEAR_V1: a target only counts as "on screen" when no button or card covers it */
@@ -13078,7 +13078,7 @@ const CHR_CH=[
   open:[['Dravoryn','...So this is where you went, old teacher.',CHC.D],
    ['Dravoryn','I sent you away for asking if I was happy. And I never looked for you. Not once, in all those ages.',CHC.D],
    ['Nyxara','Father? Whose grave is it?',CHC.NY],
-   ['Dravoryn','The one who used to sit with the eggs, little ember. If he had not, I would never have known how to sit with you.',CHC.D],
+   ['Dravoryn','The one who used to sit with the eggs, little one. If he had not, I would never have known how to sit with you.',CHC.D],
    ['','The white flowers on the grave lean towards Nyxara, as if they already know her.',NRc],
    ['Kiro','Kyu. (Kiro tucks one small white flower behind Dravoryn\'s horn. Dravoryn does not take it out.)',CK]],
   q:[],side:[],close:[],
@@ -13332,6 +13332,15 @@ function chrFinishHelp(dt){try{if(typeof fbReadyList!=='function'||state!=='play
   CHR.fbT=(CHR.fbT||0)+dt;CHR.fbH=(CHR.fbH||0)-dt;
   if(CHR.fbT>1.2&&CHR.fbH<=0){CHR.fbH=4;toast('👆 TAP THE BOSS for the FINAL BLOW!','#ffe7a0')}
   if(chrOn()&&(F.chr.i||0)<4&&CHR.fbT>9&&typeof fbFinish==='function'){CHR.fbT=0;fbFinish(L[0])}}catch(e){}}
+
+/* BOSS_PACE_V1: no boss fight in the Chronicle should drag past about 3 minutes. Each boss watches how fast the
+   party is really hurting it (gear, forms and friends included) and, if the fight is on course to run long,
+   quietly shrinks its remaining health so the rest of the fight lasts a fair amount of time. Never makes a boss tougher. */
+const CHR_PACE_SKIP=/^(host|father|shadow)$/;
+function chrPaceTick(dt){if(!chrOn()||state!=='play'||dlg)return;for(const e of enemies){if(!e.boss||e.dead||!isFinite(e.hp)||!isFinite(e.max)||e.max>1e200||CHR_PACE_SKIP.test(String(e.boss))||e.fbReady||e.fbGo)continue;
+  if(Math.hypot(e.x-P.x,e.y-P.y)>1100)continue;const pc=e.chrPace||(e.chrPace={t:0,w:0,h:e.hp});pc.t+=dt;pc.w+=dt;
+  if(pc.w>=8){const rate=(pc.h-e.hp)/pc.w;pc.w=0;pc.h=e.hp;if(rate>0){const left=Math.max(25,150-pc.t),eta=e.hp/rate;if(eta>left*1.15){const f=(rate*left)/e.hp;e.hp*=f;e.max*=f;pc.h=e.hp}}}}}
+{const _uq2=updGate;updGate=function(dt){try{chrPaceTick(dt)}catch(e){}return _uq2.apply(this,arguments)}}
 /* CHRONICLE_END */
 }
 </script>
