@@ -9176,7 +9176,7 @@ var navFrameOk=false,navErr='';
   if(!navFrameOk&&state==='play'&&!dlg){try{const ot=objTarget();if(ot){ctx.save();ctx.setTransform(DPR,0,0,DPR,0,0);ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';ctx.filter='none';ctx.shadowBlur=0;try{drawNavHud(ot)}finally{ctx.restore()}}}catch(e){navErr=String(e).slice(0,120)}}
   if(ex)throw ex}}
 /* BUILD_TAG_V1: the pause menu shows which build is running, so an old cached copy is easy to spot */
-var KIRO_BUILD='v59-qa33';
+var KIRO_BUILD='v59-qa34';
 {const _pzB=pause;pause=function(){const r=_pzB.apply(this,arguments);try{let t=document.getElementById('buildTag');const ov=document.getElementById('pauseOv');if(ov&&!t){t=document.createElement('p');t.id='buildTag';t.style.cssText='margin:6px 0 0;font-size:11px;opacity:.55;text-align:center';const ms=document.getElementById('msRow');(ms&&ms.parentNode===ov.firstElementChild?ms:null);(ms?ms.after(t):ov.appendChild(t))}if(t)t.textContent='Build '+KIRO_BUILD+(navErr?' · arrow note: '+navErr:'')}catch(e){}return r}}
 
 /* NAV_CLEAR_V1: a target only counts as "on screen" when no button or card covers it */
@@ -13068,7 +13068,18 @@ const CHR_CH=[
   close:[['Dravoryn','Three days old. Flying, listening, collecting pebbles. She will be ruling Hell by Tuesday.',CHC.D],
    ['Vaelzareth','Listen. Something is coming through the grass. It is smiling. I can hear it smile.',CHC.G]],
   sum:'Nyxara learned to fly from the words Queen Auralis once gave Aurelith: not useless, only unfinished. Vaelzareth taught her to listen. Kiro took her hunting for the smallest treasures, and she told him: you are small, and everything started with you.'},
- {id:'c24',book:5,no:24,n:'The Way Home',land:'*',go:'meadow',
+ {id:'c23b',book:5,no:24,n:'The Hollow He Never Looked For',land:'hollow',
+  ready:()=>land==='hollow',skip:()=>!!(F.emberAdult||(F.n4&&F.n4.done)),
+  epi:'For more ages than anyone could count, the old dragon had been waiting somewhere nobody looked.',
+  open:[['Dravoryn','...So this is where you went, old teacher.',CHC.D],
+   ['Dravoryn','I sent you away for asking if I was happy. And I never looked for you. Not once, in all those ages.',CHC.D],
+   ['Nyxara','Father? Whose grave is it?',CHC.NY],
+   ['Dravoryn','The one who used to sit with the eggs, little ember. If he had not, I would never have known how to sit with you.',CHC.D],
+   ['','The white flowers on the grave lean towards Nyxara, as if they already know her.',NRc],
+   ['Kiro','Kyu. (Kiro tucks one small white flower behind Dravoryn\'s horn. Dravoryn does not take it out.)',CK]],
+  q:[],side:[],close:[],
+  sum:'In Ashgrim\'s Hollow, Dravoryn found the grave of the teacher he had sent away and never looked for. The old dragon used to sit with the eggs; that was how Dravoryn knew how to sit with Nyxara.'},
+ {id:'c24',book:5,no:25,n:'The Way Home',land:'*',go:'meadow',
   ready:()=>!!(F.n4&&F.n4.done),
   epi:'After the balloons, after the last trial, after everything, there was one place left to go.',
   open:[['','The Celebration Garden is still full of balloons. Kiro looks at them for a long time. Then he looks the other way, towards a meadow he can only feel.',NRc],
@@ -13077,7 +13088,7 @@ const CHR_CH=[
    ['Nyxara','Then we all go. Obviously.',CHC.NY]],
   q:[],side:[],close:[],
   sum:'After the Celebration Garden, Kiro wanted to go home to Acornhollow, to tell Old Bramble what the mountains looked like.'},
- {id:'c25',book:5,no:25,n:'The Measuring Willow',land:'meadow',town:'willow',end:1,
+ {id:'c25',book:5,no:26,n:'The Measuring Willow',land:'meadow',town:'willow',end:1,
   ready:()=>land==='meadow'&&!!(F.n4&&F.n4.done),
   epi:'Every morning, the kits of Acornhollow measured themselves against the old willow. This morning was different.',
   open:[['','Acornhollow has never been so full. Somebody sent word across every land, and everybody came.',NRc],
@@ -13125,7 +13136,7 @@ const CHR_BOOKS={1:'The Smallest Squirrel',2:'What the Blind Hear',3:'The Dragon
 const CHR_ROMAN=['','I','II','III','IV','V'];
 
 function chrOn(){try{return !!(F&&F.chr&&slot==='P'&&ng===0&&(!navigator.webdriver||window.__chrTest))}catch(e){return false}}
-function chrCur(){if(!chrOn())return null;const c=CHR_CH[F.chr.i||0];return c||null}
+function chrCur(){if(!chrOn())return null;let c=CHR_CH[F.chr.i||0];let g=0;while(c&&c.skip&&!F.chr.st&&g++<5){let sk=false;try{sk=c.skip()}catch(e){}if(!sk)break;F.chr.log=F.chr.log||[];F.chr.i=(F.chr.i||0)+1;c=CHR_CH[F.chr.i]}return c||null}
 function chrHere(c){return !!c&&(c.land==='*'||c.land===land)}
 function chrActive(){const c=chrCur();return !!(c&&chrHere(c)&&c.ready())}
 function chrPt(at){const k=worldGeneration+':'+land;if(CHR.wg!==k){CHR.wg=k;CHR.pos={};CHR.items=[]}

@@ -1,5 +1,10 @@
 # Changelog
 
+## v59-qa34 (2027-01-02)
+- The Chronicle, Book V: a new chapter, **The Hollow He Never Looked For**. When Nyxara's Act reaches Ashgrim's Hollow, Dravoryn finds the grave of the teacher he sent away: "The one who used to sit with the eggs, little ember. If he had not, I would never have known how to sit with you." Book V now has 5 chapters (26 in all).
+- Chapters that a save has already passed are skipped cleanly.
+- Marketing: marketing/POSTING_PLAN.md, a dated daily posting plan for the seven TikTok clips.
+
 ## v59-qa33 (2027-01-02)
 - **The Chronicle, Book V: The Ember and the Crown.** The whole first journey is now told as a novel in five Books and 25 chapters.
   - **An Egg Wants Warmth** (the emotional peak): the egg found in the Unified World is too cold to hatch. Kiro builds a nest, Aurelith warms it with the candle flame from Lantern Night, Vaelzareth sings it Nell's lullaby, and Dravoryn curls round it the way his teacher Ashgrim once did. It still does not hatch, until Kiro, the smallest, curls up beside it. Dravoryn names her softly: Nyxara, night that is not lonely.
