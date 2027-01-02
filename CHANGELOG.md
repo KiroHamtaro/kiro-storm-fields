@@ -4,6 +4,7 @@
 - The Chronicle, Book V: a new chapter, **The Hollow He Never Looked For**. When Nyxara's Act reaches Ashgrim's Hollow, Dravoryn finds the grave of the teacher he sent away: "The one who used to sit with the eggs, little ember. If he had not, I would never have known how to sit with you." Book V now has 5 chapters (26 in all).
 - Chapters that a save has already passed are skipped cleanly.
 - Marketing: marketing/POSTING_PLAN.md, a dated daily posting plan for the seven TikTok clips.
+- QA (2 Jan): all three tiers pass on this build. New gameplay test plays the Hollow chapter in Ashgrim's Hollow (it must not start in the Unified World, must show Dravoryn's line at the grave, then move on to The Way Home). The private app's sync proposal is refreshed to this build.
 
 ## v59-qa33 (2027-01-02)
 - **The Chronicle, Book V: The Ember and the Crown.** The whole first journey is now told as a novel in five Books and 25 chapters.
